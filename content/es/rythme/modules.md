@@ -301,7 +301,9 @@ error[E017]: archivo `geometira.ry` no encontrado
 
 Corrección: `use geometria`. Comprueba también que el archivo esté de
 verdad en la misma carpeta que `main.ry` (o en la carpeta que indica la
-ruta).
+ruta). Cuando ningún archivo tiene un nombre parecido, por ejemplo con
+`use calculos`, el mensaje muestra en su lugar los archivos de la carpeta:
+`= note: los archivos de Rythme de esa carpeta son: ...`.
 
 ### Escribir .ry en el use
 

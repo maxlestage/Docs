@@ -299,7 +299,9 @@ error[E017]: file `geomerty.ry` not found
 ```
 
 Fix: `use geometry`. Also check that the file really is in the same folder
-as `main.ry` (or in the folder given by the path).
+as `main.ry` (or in the folder given by the path). When no file has a
+similar name, for example with `use calculations`, the message lists the
+files of the folder instead: `= note: the Rythme files there are: ...`.
 
 ### Writing .ry in the use
 

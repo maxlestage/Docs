@@ -304,6 +304,9 @@ erreur[E017]: fichier `geometrei.ry` introuvable
 
 Correction : `use geometrie`. Vérifiez aussi que le fichier est bien dans le
 même dossier que `main.ry` (ou dans le dossier indiqué par le chemin).
+Quand aucun fichier n'a un nom proche, par exemple avec `use calculs`, le
+message liste à la place les fichiers du dossier :
+`= note: les fichiers Rythme de ce dossier sont : ...`.
 
 ### Écrire .ry dans le use
 

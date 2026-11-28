@@ -214,6 +214,21 @@ $ printf 'pomme\npoire\n' | rythme lignes.ry
 Lancé sans `<` ni `|`, le programme attend que vous tapiez des lignes ;
 Ctrl-D (Ctrl-Z puis Entrée sous Windows) dit « c'est fini ».
 
+Ce qu'un programme reçoit ainsi s'appelle son **entrée standard**. Rythme
+sait y lire le programme lui-même : écrivez `-` à la place du nom de
+fichier. C'est pratique pour essayer une ligne sans créer de fichier :
+
+```text
+$ echo 'print(6 * 7)' | rythme run -
+42
+$ echo 'print(args())' | rythme run - Ada 36
+["Ada", "36"]
+```
+
+Les mots écrits après `-` vont dans `args()`, comme d'habitude. Mais
+l'entrée standard a servi à lire le programme : il n'en reste rien pour
+`input` ni pour `input_lines`.
+
 ## Les variables d'environnement : env
 
 Le système garde des **variables d'environnement** : des réglages nommés,
