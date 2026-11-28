@@ -1,6 +1,6 @@
 # Les pièges du débutant en Rythme
 
-Cette page rassemble les douze surprises qui bloquent le plus souvent les débutants en Rythme, surtout ceux qui viennent d'un autre langage, avec pour chacune le message réel et la bonne façon d'écrire.
+Cette page rassemble les treize surprises qui bloquent le plus souvent les débutants en Rythme, surtout ceux qui viennent d'un autre langage, avec pour chacune le message réel et la bonne façon d'écrire.
 
 > **Objectifs :**
 >
@@ -665,6 +665,45 @@ print(total)
 ```sortie
 7
 ```
+
+### 13. Sans virgules, attention au signe moins
+
+**Vous attendez :** `[4 -2]` est une liste de deux températures, 4 et -2.
+
+```rythme
+gel = [4 -2]
+semaine = [4 -2 7]
+print(gel semaine)
+```
+
+```sortie
+[2] [4, -2, 7]
+```
+
+**Pourquoi :** entre deux valeurs, `4 -2` est d'abord une soustraction :
+`4 - 2`. La première liste n'a donc qu'un élément, 2. Dans la seconde, les
+espaces entre `-2` et `7` montrent à Rythme que les éléments se suivent
+sans virgules : un `-` collé à un nombre, après une espace, commence alors
+un nouvel élément. Aucun message ne vous prévient, puisque les deux
+écritures sont valables.
+
+**La correction :** devant un nombre négatif, gardez la virgule. C'est ce
+que fait `rythme fmt`.
+
+```rythme
+gel = [4, -2]
+semaine = [4, -2 7]
+print(gel semaine)
+```
+
+```sortie
+[4, -2] [4, -2, 7]
+```
+
+> **À retenir :** une espace suffit presque toujours entre deux éléments.
+> Gardez une virgule quand l'élément suivant commence par `-`, par `[` ou
+> par `(` : sinon il pourrait continuer l'élément d'avant (`a -1` est une
+> soustraction, `a [0]` un indice, `f (2)` un appel).
 
 ## Erreurs fréquentes
 

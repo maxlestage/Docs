@@ -307,8 +307,14 @@ Line by line:
 - the last line gives two values: a text and the calculation `1 + 1`.
   Rythme calculates 2, then prints both.
 
-The values given to `print` are separated by commas. They are displayed
-separated by a space.
+The values given to `print` follow each other, separated by a space. They
+are also displayed separated by a space.
+
+> **Remember:** in Rythme, a space is enough between two values that follow
+> each other: `print("age:" 36)`, and later `[1 2 3]`. Many languages put a
+> comma there. Rythme accepts it (`print("age:", 36)` does the same thing),
+> but does not ask for it. When Rythme **displays** a list, it does put the
+> commas: `[1, 2, 3]`.
 
 ## Comments
 

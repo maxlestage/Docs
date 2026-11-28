@@ -33,6 +33,8 @@ jour la liste ci-dessous, puis publie.
 5. Avant de publier, tout doit passer :
    - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` ;
    - `ruby tools/verifier.rb content/<parcours>/<fichier>.md …` sur chaque page touchée ;
+   - `ruby tools/messages.rb content/…/rythme/<fichier>.md …` sur chaque page Rythme touchée
+     (les messages d'erreur cités ; `--write` les réécrit quand Rythme les a changés) ;
    - `ruby tools/suite.rb --check` et `ruby tools/i18n/ancres.rb --check` ;
    - l'export et ses liens : `BASE_PATH=/Docs cargo run --release -- export /tmp/dist`
      puis `ruby tools/liens.rb /tmp/dist /Docs`.

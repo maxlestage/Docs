@@ -70,6 +70,7 @@ sorties vérifiées, encadrés, liens) sont dans [`content/README.md`](content/R
 
 ```sh
 ruby tools/verifier.rb       # exécute chaque exemple et compare sa sortie
+ruby tools/messages.rb       # compare les messages d'erreur de Rythme cités aux vrais messages
 ruby tools/suite.rb          # relie chaque chapitre au suivant (« Suite : », « Next: », « Siguiente: »)
 ruby tools/i18n/ancres.rb    # les liens des traductions vers le glossaire traduit
 cargo test                   # chaque page, chaque lien et chaque ancre
@@ -100,7 +101,7 @@ dans le secret (ou la variable Heroku) `REPOS_TOKEN`.
 | Tâche | Ce qu'elle vérifie |
 |---|---|
 | Rust | `cargo fmt`, `clippy`, `cargo test` : chaque page, chaque lien, chaque ancre |
-| Exemples | chaque morceau de code, exécuté avec Ruby 3.3, Rust et Rythme, et sa sortie |
+| Exemples | chaque morceau de code, exécuté avec Ruby 3.3, Rust et Rythme, et sa sortie ; les messages d'erreur de Rythme cités dans les pages |
 | Export statique et navigateur | l'export comme sur GitHub Pages, chacun de ses liens (`tools/liens.rb`), puis chaque page dans Chromium, sur téléphone et sur ordinateur, en clair et en sombre, avec la recherche, le thème, le menu et « Copier » (`tests/navigateur.js`) |
 | Serveur | construit comme sur Heroku, démarré, interrogé |
 | Docker | l'image, construite, démarrée, interrogée |
@@ -120,6 +121,7 @@ dans le secret (ou la variable Heroku) `REPOS_TOKEN`.
 | `src/export.rs` | l'export en fichiers statiques |
 | `public/` | `site.css`, `site.js`, le logo |
 | `tools/verifier.rb` | exécute chaque exemple de la documentation |
+| `tools/messages.rb` | les messages d'erreur de Rythme cités après un code qui échoue exprès (`--write` les réécrit) |
 | `tests/site.rs` | le site entier, par le client de test de Paquets |
 | `tests/navigateur.js` | le site dans Chromium |
 | `tools/liens.rb` | chaque lien de l'export statique |

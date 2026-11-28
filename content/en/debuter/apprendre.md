@@ -175,7 +175,7 @@ rythme help reverse
 reverse(x)
   The list or text in reverse order.
   Example:
-    reverse([1, 2, 3])         # [3, 2, 1]
+    reverse([1 2 3])         # [3, 2, 1]
 ```
 
 The code itself can also tell you things. In Ruby, `methods` lists what

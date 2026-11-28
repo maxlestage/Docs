@@ -537,6 +537,6 @@ set("a", "b", "c", "d", "r") 5
 
 Bravo si vous êtes arrivé jusqu'ici ! Des exercices plus variés, du facile
 au difficile, vous attendent dans [les exercices corrigés](exercices.md).
-`rythme exercise` propose aussi 30 exercices dans le terminal.
+`rythme exercise` propose aussi 36 exercices dans le terminal.
 
 Suite : [Penser fonctionnel](fonctionnel.md)

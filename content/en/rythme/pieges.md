@@ -1,6 +1,6 @@
 # Beginner traps in Rythme
 
-This page gathers the twelve surprises that most often block beginners in Rythme, especially those coming from another language, each with the real message and the right way to write it.
+This page gathers the thirteen surprises that most often block beginners in Rythme, especially those coming from another language, each with the real message and the right way to write it.
 
 > **Goals:**
 >
@@ -663,6 +663,44 @@ print(total)
 ```sortie
 7
 ```
+
+### 13. Without commas, watch the minus sign
+
+**You expect:** `[4 -2]` is a list of two temperatures, 4 and -2.
+
+```rythme
+frost = [4 -2]
+week = [4 -2 7]
+print(frost week)
+```
+
+```sortie
+[2] [4, -2, 7]
+```
+
+**Why:** between two values, `4 -2` is first of all a subtraction:
+`4 - 2`. So the first list has only one element, 2. In the second one, the
+spaces between `-2` and `7` show Rythme that the elements follow each other
+without commas: a `-` stuck to a number, after a space, then starts a new
+element. No message warns you, since both ways of writing are valid.
+
+**The fix:** before a negative number, keep the comma. That is what
+`rythme fmt` does.
+
+```rythme
+frost = [4, -2]
+week = [4, -2 7]
+print(frost week)
+```
+
+```sortie
+[4, -2] [4, -2, 7]
+```
+
+> **Remember:** a space is almost always enough between two elements. Keep
+> a comma when the next element starts with `-`, with `[` or with `(`:
+> otherwise it could continue the element before it (`a -1` is a
+> subtraction, `a [0]` an index, `f (2)` a call).
 
 ## Common mistakes
 

@@ -18,7 +18,9 @@ guarda todos bajo un solo nombre.
 
 Una [lista](../debuter/glossaire.md#lista) es una serie de valores, en un
 orden preciso, como una lista de la compra. Se escribe entre corchetes, con
-comas entre los elementos.
+sus elementos separados por un espacio. Las comas están permitidas
+(`["manzana", "pera"]`), pero no hacen falta; Rythme sí las pone cuando
+muestra una lista.
 
 Cada elemento tiene una **posición**, su
 [índice](../debuter/glossaire.md#indice). Las posiciones empiezan en 0, y

@@ -310,8 +310,14 @@ Línea por línea:
 - la última línea da dos valores: un texto y el cálculo `1 + 1`. Rythme
   calcula 2 y luego muestra los dos.
 
-Los valores que se dan a `print` se separan con comas. Se muestran
-separados por un espacio.
+Los valores que se dan a `print` van uno tras otro, separados por un
+espacio. También se muestran separados por un espacio.
+
+> **Recuerda:** en Rythme, un espacio basta entre dos valores que van
+> seguidos: `print("edad:" 36)`, y más adelante `[1 2 3]`. Muchos lenguajes
+> ponen ahí una coma. Rythme la acepta (`print("edad:", 36)` hace lo mismo),
+> pero no la pide. Cuando Rythme **muestra** una lista, sí pone las comas:
+> `[1, 2, 3]`.
 
 ## Los comentarios
 

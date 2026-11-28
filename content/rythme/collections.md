@@ -17,8 +17,9 @@ articles d'un panier), une variable par valeur deviendrait vite ingérable. Une 
 les range toutes sous un seul nom.
 
 Une [liste](../debuter/glossaire.md#liste) est une suite de valeurs, dans un
-ordre précis, comme une liste de courses. Elle s'écrit entre crochets, avec
-des virgules entre les éléments.
+ordre précis, comme une liste de courses. Elle s'écrit entre crochets, ses
+éléments séparés par une espace. Les virgules sont permises (`["pomme",
+"poire"]`), mais inutiles ; Rythme, lui, les met quand il affiche une liste.
 
 Chaque élément a une **position**, son
 [indice](../debuter/glossaire.md#indice). Les positions commencent à 0, et

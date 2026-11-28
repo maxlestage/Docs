@@ -1,6 +1,6 @@
 # Las trampas del principiante en Rythme
 
-Esta página reúne las doce sorpresas que más a menudo bloquean a los principiantes en Rythme, sobre todo a quienes vienen de otro lenguaje, cada una con el mensaje real y la forma correcta de escribirlo.
+Esta página reúne las trece sorpresas que más a menudo bloquean a los principiantes en Rythme, sobre todo a quienes vienen de otro lenguaje, cada una con el mensaje real y la forma correcta de escribirlo.
 
 > **Objetivos:**
 >
@@ -665,6 +665,45 @@ print(total)
 ```sortie
 7
 ```
+
+### 13. Sin comas, cuidado con el signo menos
+
+**Esperas:** que `[4 -2]` sea una lista de dos temperaturas, 4 y -2.
+
+```rythme
+helada = [4 -2]
+semana = [4 -2 7]
+print(helada semana)
+```
+
+```sortie
+[2] [4, -2, 7]
+```
+
+**Por qué:** entre dos valores, `4 -2` es ante todo una resta: `4 - 2`. Por
+eso la primera lista solo tiene un elemento, 2. En la segunda, los espacios
+entre `-2` y `7` le muestran a Rythme que los elementos van seguidos sin
+comas: un `-` pegado a un número, después de un espacio, empieza entonces
+un elemento nuevo. Ningún mensaje te avisa, porque las dos escrituras son
+válidas.
+
+**La corrección:** delante de un número negativo, conserva la coma. Es lo
+que hace `rythme fmt`.
+
+```rythme
+helada = [4, -2]
+semana = [4, -2 7]
+print(helada semana)
+```
+
+```sortie
+[4, -2] [4, -2, 7]
+```
+
+> **Recuerda:** un espacio basta casi siempre entre dos elementos. Conserva
+> una coma cuando el elemento siguiente empieza por `-`, por `[` o por `(`:
+> si no, podría continuar el elemento anterior (`a -1` es una resta,
+> `a [0]` un índice, `f (2)` una llamada).
 
 ## Errores frecuentes
 

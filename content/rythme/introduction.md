@@ -41,7 +41,8 @@ Lisez-le de haut en bas, comme une chaîne de montage :
 
 1. `fn carre(x) = x * x` définit une [fonction](../debuter/glossaire.md#fonction)
    `carre` : elle reçoit un nombre `x` et donne `x * x` ;
-2. `[1, 2, 3, 4]` est une [liste](../debuter/glossaire.md#liste) de nombres ;
+2. `[1 2 3 4]` est une [liste](../debuter/glossaire.md#liste) de nombres :
+   une espace suffit entre ses éléments, sans virgules ;
 3. `|>` passe la valeur à l'étape suivante : on garde les nombres pairs
    (`[2, 4]`), on met chacun au carré (`[4, 16]`), on fait la somme (`20`),
    et on l'affiche.
@@ -66,8 +67,11 @@ seule façon de faire chaque chose.
   parenthèses (`puts "salut"`), des noms comme `even?`.
 - **De l'aide partout.** Chaque erreur dit où elle est, pourquoi, et comment
   la corriger. Le programme est vérifié avant d'être lancé.
-- **Six langues.** Les messages existent en français, anglais, espagnol,
-  allemand, portugais et chinois.
+- **Peu de signes.** Pas de point-virgule à la fin des lignes, et pas de
+  virgules entre les éléments : `[1 2 3]`, `print(nom age)`. Les virgules
+  restent permises, pour qui en a l'habitude.
+- **Huit langues.** Les messages existent en français, anglais, espagnol,
+  allemand, portugais, chinois, italien et japonais.
 
 Pensez à Rythme comme à une cuisine bien rangée : moins d'ustensiles, mais
 chacun a sa place, et rien ne change de place dans votre dos.
@@ -101,7 +105,7 @@ rythme version
 ```
 
 ```text
-rythme 0.1.0
+rythme 1.0.0
 ```
 
 Si le terminal répond « commande introuvable », fermez-le, rouvrez-le, et
@@ -121,7 +125,7 @@ aussi [REPL](../debuter/glossaire.md#repl)). Vous tapez une ligne, Rythme
 affiche tout de suite le résultat. C'est une calculatrice très savante.
 
 ```text
-Rythme 0.1.0 — :help pour l'aide, :quit pour quitter
+Rythme 1.0.0 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> nom = "Ada"

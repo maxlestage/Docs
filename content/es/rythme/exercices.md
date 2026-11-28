@@ -354,11 +354,11 @@ espacios: «Anita lava la tina» es un palíndromo.
 
 ## Para ir más lejos
 
-Rythme incluye **30 ejercicios más**, graduados y corregidos con pruebas.
+Rythme incluye **36 ejercicios más**, graduados y corregidos con pruebas.
 Lánzalos en un terminal:
 
 ```sh
-rythme exercise list                  # la lista de los 30 ejercicios
+rythme exercise list                  # la lista de los 36 ejercicios
 rythme exercise start 1               # escribe 01-valores.ry en la carpeta
 rythme exercise check 01-valores.ry   # comprueba tu solución
 ```

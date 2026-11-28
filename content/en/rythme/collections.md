@@ -17,8 +17,9 @@ basket), one variable per value would quickly become unmanageable. A list keeps 
 all under a single name.
 
 A [list](../debuter/glossaire.md#list) is a sequence of values, in a precise
-order, like a shopping list. You write it between square brackets, with commas
-between the elements.
+order, like a shopping list. You write it between square brackets, its
+elements separated by a space. Commas are allowed (`["apple", "pear"]`), but
+not needed; Rythme does put them when it displays a list.
 
 Each element has a **position**, its
 [index](../debuter/glossaire.md#index). Positions start at 0, and `-1` means

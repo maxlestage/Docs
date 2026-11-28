@@ -41,7 +41,8 @@ Read it from top to bottom, like an assembly line:
 
 1. `fn square(x) = x * x` defines a [function](../debuter/glossaire.md#function)
    `square`: it receives a number `x` and gives back `x * x`;
-2. `[1, 2, 3, 4]` is a [list](../debuter/glossaire.md#list) of numbers;
+2. `[1 2 3 4]` is a [list](../debuter/glossaire.md#list) of numbers: a
+   space is enough between its elements, no commas;
 3. `|>` passes the value on to the next step: we keep the even numbers
    (`[2, 4]`), square each one (`[4, 16]`), add them up (`20`),
    and print the result.
@@ -65,8 +66,11 @@ one way to do each thing.
   parentheses (`puts "hi"`), names like `even?`.
 - **Help everywhere.** Every error says where it is, why, and how to fix
   it. The program is checked before it runs.
-- **Six languages.** Messages exist in French, English, Spanish, German,
-  Portuguese and Chinese.
+- **Few signs.** No semicolon at the end of lines, and no commas between
+  elements: `[1 2 3]`, `print(name age)`. Commas are still allowed, for
+  those who are used to them.
+- **Eight languages.** Messages exist in French, English, Spanish, German,
+  Portuguese, Chinese, Italian and Japanese.
 
 Think of Rythme as a tidy kitchen: fewer utensils, but each one has its
 place, and nothing moves behind your back.
@@ -100,7 +104,7 @@ rythme version
 ```
 
 ```text
-rythme 0.1.0
+rythme 1.0.0
 ```
 
 If the terminal answers "command not found", close it, open it again, and
@@ -120,7 +124,7 @@ a [REPL](../debuter/glossaire.md#repl)). You type a line, and Rythme shows
 the result right away. It's a very clever calculator.
 
 ```text
-Rythme 0.1.0 — :help for help, :quit to leave
+Rythme 1.0.0 — :help for help, :quit to leave
 ry> 1 + 2
 3
 ry> name = "Ada"

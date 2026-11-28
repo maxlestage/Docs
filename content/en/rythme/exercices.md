@@ -354,11 +354,11 @@ A **palindrome** reads the same both ways, like "kayak". Write
 
 ## Going further
 
-Rythme itself contains **30 more** graded exercises, checked by tests. Run
+Rythme itself contains **36 more** graded exercises, checked by tests. Run
 them in a terminal:
 
 ```sh
-rythme exercise list                  # the list of the 30 exercises
+rythme exercise list                  # the list of the 36 exercises
 rythme exercise start 1               # writes 01-values.ry in the folder
 rythme exercise check 01-values.ry    # checks your solution
 ```

@@ -1,6 +1,6 @@
 # Venir de Ruby (ou de Python)
 
-Si vous connaissez déjà Ruby ou Python, Rythme vous semblera familier, à quelques grandes différences près : cette page les présente une à une, puis traduit pas à pas cinq petits programmes Ruby.
+Si vous connaissez déjà Ruby ou Python, Rythme vous semblera familier, à quelques grandes différences près : cette page les présente une à une, traduit pas à pas cinq petits programmes Ruby, puis dit en deux courtes sections ce qui attend ceux qui viennent de JavaScript ou de REBOL.
 
 > **Objectifs :**
 >
@@ -8,7 +8,8 @@ Si vous connaissez déjà Ruby ou Python, Rythme vous semblera familier, à quel
 > - vous saurez remplacer une boucle par `each`, `map`, `fold` ou une fonction récursive ;
 > - vous saurez construire de nouvelles valeurs au lieu de modifier les anciennes ;
 > - vous saurez remplacer `nil` par une `Option` et les exceptions par un `Result` ;
-> - vous saurez traduire un petit programme Ruby en Rythme.
+> - vous saurez traduire un petit programme Ruby en Rythme ;
+> - vous saurez retrouver en Rythme une fonction de JavaScript ou une habitude de REBOL.
 
 ## Ce qui ne change pas
 
@@ -41,8 +42,51 @@ Bonjour, Alan !
 true
 ```
 
-Et de Python, Rythme garde `print`, `len`, les listes `[1, 2]`, `//` pour
-la division entière, et des entiers sans limite de taille.
+Les symboles de Ruby existent aussi (`:ok`, voir
+[les symboles](symboles.md)). Après la version 1.0, ils ont gagné le droit
+de finir par `?` : `:even?` est un seul symbole.
+
+Et de Python, Rythme garde `print`, `len`, les listes entre crochets, `//`
+pour la division entière, et des entiers sans limite de taille.
+
+### Les noms Ruby reconnus
+
+Un nom Ruby est un **second nom** pour une fonction de Rythme : `upcase`
+est `upper`, `select` est `filter`, `size` est `len`. C'est exactement la
+même fonction. Après la version 1.0, 26 noms se sont ajoutés :
+
+| Pour | Noms Ruby | Noms Rythme |
+|------|-----------|-------------|
+| les nombres | `clamp`, `positive?`, `negative?`, `zero?`, `nan?`, `finite?` | `constrain`, `is_positive`, `is_negative`, `is_zero`, `is_nan`, `is_finite` |
+| les textes | `swapcase`, `ljust`, `rjust`, `ord`, `chr`, `delete_prefix`, `delete_suffix` | `swap_case`, `pad_right`, `pad_left`, `char_code`, `char`, `remove_prefix`, `remove_suffix` |
+| les listes | `detect`, `collect`, `rindex`, `rotate`, `combination`, `permutation` | `find`, `map`, `last_index_of`, `rotate_by`, `combinations`, `permutations` |
+| les dictionnaires | `transform_values`, `transform_keys`, `each_pair`, `to_h` | `map_values`, `map_keys`, `each`, `dict` |
+| les ensembles | `subset?`, `disjoint?` | `is_subset`, `is_disjoint` |
+| la sortie d'erreur | `warn` | `print_error` |
+
+```rythme
+puts 15.clamp(0 10)
+puts "Ada".swapcase
+puts "7".rjust(3 "0")
+puts [3 8 5].detect(even?)
+puts [1 2 3].rotate
+puts({a: 1 b: 2}.transform_values { |v| v * 10 })
+puts 0.zero?
+```
+
+```sortie
+10
+aDA
+007
+Some(8)
+[2, 3, 1]
+{a: 10, b: 20}
+true
+```
+
+Le nom vient de Ruby, mais le résultat reste celui de Rythme : `detect`
+donne une Option, `Some(8)`, et non `8` ou `nil`. Dans le doute,
+`rythme help detect` dit de quelle fonction un nom Ruby est le second nom.
 
 ## Le grand tableau de correspondance
 
@@ -57,13 +101,13 @@ la division entière, et des entiers sans limite de taille.
 | garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs is_even)` |
 | réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs 0 fn(a x) = a + x)` |
 | enchaîner | `xs.sort.reverse` | `sorted(xs)[::-1]` | `xs \|> sort \|> reverse` |
-| répéter | `xs.each { ... }`, `while` | `for x in xs:` | `each(xs, f)`, récursion |
+| répéter | `xs.each { ... }`, `while` | `for x in xs:` | `each(xs f)`, récursion |
 | condition | `a if c` (sans else possible) | `a if c else b` | `if c then a else b` (else obligatoire) |
 | choisir un cas | `case x when 1 then ...` | `match x: case 1: ...` | `match x` puis `1 -> ...` et `end` |
 | pas de valeur | `nil` | `None` | `None`, et `Some(x)` pour une valeur |
 | un échec | `raise` / `rescue` | `raise` / `except` | `Err(e)` / `Ok(x)`, avec `match` ou `?` |
 | modifier | `x += 1`, `xs << 4` | `x += 1`, `xs.append(4)` | impossible : `x2 = x + 1`, `push(xs 4)` |
-| des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada", age: 36}` |
+| des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada" age: 36}` |
 | un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada" 36]])` |
 | des sortes de valeurs | `class` | `class` | `type Forme = Cercle(r) \| Carre(c)` |
 | `7 / 2` | `3` | `3.5` | `3.5` (et `7 // 2` vaut `3`) |
@@ -211,7 +255,13 @@ Ce qui change
   pas de classes  enregistrements {nom: "Ada"} et types : type Forme = Cercle(r) | Carre(c)
   pas de boucles  each, map, select, reduce, ou une fonction qui s'appelle
   case/when       match valeur ... end, un cas par ligne : motif -> résultat
+  hashes          dict([[:ada, 36]]) (des clés de toute sorte, symboles
+                  compris), ou enregistrements {nom: "Ada", age: 36}
+...
 ```
+
+L'aide garde ici des virgules : elles restent permises, mais `rythme fmt`
+écrit `dict([[:ada 36]])` et `{nom: "Ada" age: 36}`.
 
 ## Traduire cinq programmes Ruby
 
@@ -429,6 +479,139 @@ L'appel récursif est la dernière chose que fait la fonction : c'est un
 appel terminal, aussi léger qu'un tour de boucle. Pour le voir
 fonctionner, essayez `rythme etapes` (voir [les étapes](etapes.md)).
 
+## Venir de JavaScript
+
+Rythme a les fonctions de la bibliothèque standard de JavaScript, sous
+d'autres noms : en minuscules avec des `_` (`find_last`, pas `findLast`),
+et souvent plus courts (`upper`, pas `toUpperCase`). Une méthode est une
+fonction : `notes.map(f)` et `map(notes f)` s'écrivent tous les deux.
+
+| JavaScript | Rythme |
+|------------|--------|
+| `console.log(x)` | `print(x)` |
+| `s.toUpperCase()` | `upper(s)` |
+| `xs.includes(15)` | `contains(xs 15)` |
+| `xs.findLast(f)` | `find_last(xs f)` : une Option |
+| `xs.some(f)`, `xs.every(f)` | `any(xs f)`, `all(xs f)` |
+| `xs.reduce(f, 0)` | `fold(xs 0 f)` : la valeur de départ avant la fonction |
+| `parseInt("42")` | `parse_int("42")` : un Result, jamais `NaN` |
+| `n.toFixed(2)` | `text(n 2)` |
+
+```rythme
+notes = [12 7 15 9]
+
+print(upper("ada") contains(notes 15))
+print(find_last(notes fn(n) = n >= 10))
+print(any(notes fn(n) = n < 10) all(notes fn(n) = n < 10))
+print(fold(notes 0 fn(total n) = total + n))
+print(parse_int("42") parse_int("4x2"))
+print(text(3.14159 2))
+print(notes.map(fn(n) = n * 2).filter(fn(n) = n > 20))
+```
+
+```sortie
+ADA true
+Some(15)
+true false
+43
+Ok(42) Err("\"4x2\" n'est pas un nombre entier")
+3.14
+[24, 30]
+```
+
+Si vous écrivez un nom JavaScript par habitude, le message donne le nom
+Rythme :
+
+```rythme norun
+notes = [12 7 15 9]
+print(notes.findLast(fn(n) = n >= 10))
+```
+
+```text
+erreur[E003]: aucune fonction nommée `findLast`
+ --> main.ry:2:13
+  |
+2 | print(notes.findLast(fn(n) = n >= 10))
+  |             ^^^^^^^^ non défini
+  |
+  = note: `valeur.findLast(...)` appelle `findLast(valeur, ...)`
+  = aide: en Rythme, cela s'appelle `find_last`
+  = en savoir plus : `rythme explain E003`
+```
+
+Juste avant cette erreur, un avertissement (W005) dit la même chose.
+`rythme help javascript` (ou `rythme help js`) fait le tour : le langage
+(`const`, `=>`, `===`, `null`, `try`/`catch`) et les fonctions les plus
+utilisées. Le reste de cette page vaut aussi pour vous : pas de boucles,
+pas de mutation, pas de `null`, pas d'exceptions.
+
+## Venir de REBOL
+
+Rythme doit à REBOL son goût pour les mots courts, qui disent ce qu'ils
+font. Trois choses en viennent :
+
+- **les virgules facultatives** : `[1 2 3]`, `print(a b)`,
+  `{nom: "Ada" age: 36}`, comme dans un bloc REBOL ;
+- **`read`**, un seul mot pour lire un texte, dans un fichier
+  (`read("notes.txt")`) ou à une adresse web
+  (`read("https://example.com")`) : il donne un Result, `Ok(texte)` ou
+  `Err(message)` ;
+- **des seconds noms**, comme ceux de Ruby : `probe` (`debug`), `ask`
+  (`input`), `form` (`text`), `mold` (`inspect`), `rejoin` (`join`),
+  `length?` (`len`), `foreach` (`each`), `found?` (`is_some`), `none?`
+  (`is_none`), `write` (`write_file`), `exists?` (`file_exists`)...
+
+```rythme
+write("courses.txt" "pain\nlait\nœufs")
+print(exists?("courses.txt") read("courses.txt"))
+print(read("absent.txt"))
+
+courses = lines(unwrap_or(read("courses.txt") ""))
+print(length?(courses) found?(find(courses fn(c) = c == "lait")))
+
+foreach courses do |c|
+  print(rejoin(["- " c]))
+end
+
+print(form(3.5) mold("lait"))
+```
+
+```sortie
+true Ok("pain\nlait\nœufs")
+Err("fichier introuvable : absent.txt")
+3 true
+- pain
+- lait
+- œufs
+3.5 "lait"
+```
+
+Une habitude de REBOL qui ne marche pas en Rythme reçoit un message qui
+dit comment l'écrire :
+
+```rythme norun
+x: 10
+print(x)
+```
+
+```text
+erreur[E001]: un type attendu, mais trouvé le nombre `10`
+ --> main.ry:1:4
+  |
+1 | x: 10
+  |    ^^ un type attendu ici
+  |
+  = aide: pour donner une valeur à `x`, écrivez `x = ...` : `x: valeur` est la façon de REBOL, mais en Rythme un `:` après un nom commence son type, comme dans `total: Int = 10`
+  = en savoir plus : `rythme explain E001`
+```
+
+Écrivez `x = 10`, ou laissez `rythme fix main.ry` le faire. `%notes.txt`
+(en Rythme `"notes.txt"`), `'ok` (`:ok`), `either` et `func` ont aussi
+leur message, et `rythme help rebol` résume le tout.
+
+> **Attention :** Rythme calcule comme en mathématiques : `1 + 2 * 3`
+> vaut `7`, alors que REBOL, qui lit de gauche à droite, donne `9`.
+
 ## Erreurs fréquentes
 
 ### Appeler une fonction sans parenthèses dans une expression
@@ -451,8 +634,8 @@ erreur[E001]: inattendu ici : le nom `xs`
 ```
 
 Comme en Ruby, `puts "salut"` marche au début d'une ligne. Mais dans une
-expression, comme après `=`, les parenthèses sont obligatoires :
-`n = len(xs)`, ou `n = xs.size`.
+expression, comme après le `=` qui nomme une valeur, les parenthèses sont
+obligatoires : `n = len(xs)`, ou `n = xs.size`.
 
 ### Écrire un if à la fin de la ligne
 
@@ -555,6 +738,9 @@ l'équivalent Ruby ?
   avec `?`.
 - `if` a toujours un `else`, et la dernière ligne d'une fonction est son
   résultat, sans `return`.
+- Venir de JavaScript ou de REBOL : un nom ou une habitude de ces langages
+  reçoit un message qui donne l'écriture de Rythme ;
+  `rythme help javascript` et `rythme help rebol` font le tour.
 
 Suite : [organiser un projet](projet.md). Pour revoir Ruby lui-même, voir
 [l'introduction à Ruby](../ruby/introduction.md).

@@ -310,8 +310,14 @@ Ligne par ligne :
 - la dernière ligne donne deux valeurs : un texte et le calcul `1 + 1`.
   Rythme calcule 2, puis affiche les deux.
 
-Les valeurs données à `print` sont séparées par des virgules. Elles
-s'affichent séparées par une espace.
+Les valeurs données à `print` se suivent, séparées par une espace. Elles
+s'affichent aussi séparées par une espace.
+
+> **À retenir :** en Rythme, une espace suffit entre deux valeurs qui se
+> suivent : `print("âge :" 36)`, et plus loin `[1 2 3]`. Beaucoup de
+> langages y mettent une virgule. Rythme l'accepte (`print("âge :", 36)`
+> fait la même chose), mais ne la demande pas. Quand Rythme **affiche** une
+> liste, lui met les virgules : `[1, 2, 3]`.
 
 ## Les commentaires
 

@@ -93,6 +93,9 @@ jobs:
       - name: Les pages traduites mènent au glossaire traduit
         if: matrix.track == 'debuter'
         run: ruby tools/i18n/ancres.rb --check
+      - name: Les messages d'erreur de Rythme cités dans les pages
+        if: matrix.track == 'rythme'
+        run: ruby tools/messages.rb
       - name: Exécuter chaque exemple (en français, en anglais, en espagnol)
         run: |
           shopt -s nullglob

@@ -41,7 +41,8 @@ Léelo de arriba abajo, como una cadena de montaje:
 
 1. `fn cuadrado(x) = x * x` define una [función](../debuter/glossaire.md#funcion)
    `cuadrado`: recibe un número `x` y da `x * x`;
-2. `[1, 2, 3, 4]` es una [lista](../debuter/glossaire.md#lista) de números;
+2. `[1 2 3 4]` es una [lista](../debuter/glossaire.md#lista) de números:
+   basta un espacio entre sus elementos, sin comas;
 3. `|>` pasa el valor a la etapa siguiente: nos quedamos con los números
    pares (`[2, 4]`), elevamos cada uno al cuadrado (`[4, 16]`), hacemos la
    suma (`20`) y la mostramos.
@@ -64,8 +65,11 @@ y una sola manera de hacer cada cosa.
   paréntesis (`puts "hola"`), nombres como `even?`.
 - **Ayuda en todas partes.** Cada error dice dónde está, por qué y cómo
   corregirlo. El programa se comprueba antes de ejecutarse.
-- **Seis idiomas.** Los mensajes existen en francés, inglés, español,
-  alemán, portugués y chino.
+- **Pocos signos.** Sin punto y coma al final de las líneas, y sin comas
+  entre los elementos: `[1 2 3]`, `print(nombre edad)`. Las comas siguen
+  permitidas, para quien tenga la costumbre.
+- **Ocho idiomas.** Los mensajes existen en francés, inglés, español,
+  alemán, portugués, chino, italiano y japonés.
 
 Piensa en Rythme como en una cocina bien ordenada: menos utensilios, pero
 cada uno tiene su sitio, y nada cambia de sitio a tus espaldas.
@@ -99,7 +103,7 @@ rythme version
 ```
 
 ```text
-rythme 0.1.0
+rythme 1.0.0
 ```
 
 Si la terminal responde «comando no encontrado», ciérrala, vuelve a abrirla
@@ -120,7 +124,7 @@ Escribe `rythme` sin nada más: es el **modo interactivo** (también se dice
 el resultado enseguida. Es una calculadora muy sabia.
 
 ```text
-Rythme 0.1.0 — :help para la ayuda, :quit para salir
+Rythme 1.0.0 — :help para la ayuda, :quit para salir
 ry> 1 + 2
 3
 ry> nombre = "Ada"

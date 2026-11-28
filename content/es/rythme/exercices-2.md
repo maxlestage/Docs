@@ -716,7 +716,7 @@ Prueba: `print(rpn("3 x +"))`. La palabra `x` no es un número:
 ¡Enhorabuena! Has terminado las tres series de ejercicios de este recorrido. Para
 seguir:
 
-- `rythme exercise list` propone otros 30 ejercicios, comprobados por
+- `rythme exercise list` propone otros 36 ejercicios, comprobados por
   tests;
 - [los proyectos guiados](projets.md) lo reúnen todo en programas
   de verdad;

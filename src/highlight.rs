@@ -127,7 +127,8 @@ const RUST: Syntax = Syntax {
 
 const RYTHME: Syntax = Syntax {
     keywords: &[
-        "and", "do", "else", "end", "fn", "if", "match", "not", "or", "test", "then", "type", "use", "unless", "as",
+        "and", "as", "async", "await", "do", "else", "end", "fn", "if", "match", "not", "or", "test", "then", "type", "unless",
+        "use",
     ],
     constants: &["true", "false"],
     line_comment: "#",

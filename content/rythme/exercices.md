@@ -354,11 +354,11 @@ Un **palindrome** se lit pareil dans les deux sens, comme « kayak ». Écrivez
 
 ## Pour aller plus loin
 
-Rythme contient lui-même **30 autres exercices** gradués, corrigés par des
+Rythme contient lui-même **36 autres exercices** gradués, corrigés par des
 tests. Lancez-les dans un terminal :
 
 ```sh
-rythme exercise list                  # la liste des 30 exercices
+rythme exercise list                  # la liste des 36 exercices
 rythme exercise start 1               # écrit 01-valeurs.ry dans le dossier
 rythme exercise check 01-valeurs.ry   # vérifie votre solution
 ```

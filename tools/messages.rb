@@ -77,8 +77,12 @@ def messages(pair)
 end
 
 # Le message de la page est-il dans ce que Rythme affiche (qui peut en dire plus) ?
+# Les grands nombres ne comptent pas : le nombre d'appels imbriqués avant E014 dépend
+# de la machine.
 def shown?(shown, got)
-  want = shown.map(&:rstrip)
+  same = ->(line) { line.rstrip.gsub(/\d{4,}/, "N") }
+  want = shown.map(&same)
+  got = got.map(&same)
   (0..got.size - want.size).any? { |k| got[k, want.size] == want }
 end
 

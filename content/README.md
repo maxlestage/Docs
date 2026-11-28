@@ -21,6 +21,15 @@ des pages et leur ordre sont dans `src/catalog.rs`.
 - Un bloc ` ```sortie ` juste après un bloc exécuté donne sa sortie exacte : elle est
   vérifiée.
 - ` ```sh ` pour les commandes, ` ```toml `, ` ```text ` pour le reste.
+- Le code Rythme s'écrit **sans virgules**, comme l'écrit `rythme fmt` : `print(a b)`,
+  `[1 2 3]`, `{nom: "Ada" age: 36}`. Une virgule reste devant un élément qui commence
+  par `-`, `[`, `(` ou `..` dans une liste (`[4, -2]`, `[0, ..xs]`). Les valeurs
+  affichées gardent leurs virgules (`[1, 2, 3]`), les signatures aussi
+  (`round(x, chiffres)`) ; dans une phrase, un appel concret n'en a pas
+  (`round(3.14159 2)`).
+- Un message d'erreur de Rythme, dans un bloc ` ```text ` juste après le bloc
+  ` ```rythme norun ` qui le provoque, est comparé au vrai message par
+  `tools/messages.rb`.
 
 ## Encadrés
 
@@ -111,6 +120,8 @@ sans accents, les espaces remplacés par des `-` : `## Les boucles for` → `#le
 ```sh
 ruby tools/verifier.rb                      # tout
 ruby tools/verifier.rb content/rust/*.md    # une partie
+ruby tools/messages.rb                      # les messages d'erreur de Rythme cités
+ruby tools/messages.rb --write              # … et les réécrire quand Rythme les change
 ```
 
 ## Traductions (anglais, espagnol)
