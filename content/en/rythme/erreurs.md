@@ -33,8 +33,8 @@ whether it is full or empty. Rythme doesn't let you forget to check.
 the first element that matches... if there is one:
 
 ```rythme
-print(first([10, 20]), first([]))
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
+print(first([10 20]) first([]))
+print(find([1 4 7] is_even) find([1 3] is_even))
 ```
 
 ```sortie
@@ -52,7 +52,7 @@ fn describe(list) = match first(list)
   None -> "empty list"
 end
 
-print(describe([5, 6]), "/", describe([]))
+print(describe([5 6]) "/" describe([]))
 ```
 
 ```sortie
@@ -65,7 +65,7 @@ starts with 5 / empty list
 gives a `Result`, `Ok(number)` or `Err(message)`.
 
 ```rythme
-print(parse_int("42"), parse_int("forty"))
+print(parse_int("42") parse_int("forty"))
 ```
 
 ```sortie
@@ -77,15 +77,15 @@ Ok(42) Err("\"forty\" is not a whole number")
 Your functions can return a `Result` too:
 
 ```rythme
-fn divide(a, b) = if b == 0 then Err("division by zero") else Ok(a / b)
+fn divide(a b) = if b == 0 then Err("division by zero") else Ok(a / b)
 
 fn show(result) = match result
   Ok(v) -> "result: {v}"
   Err(e) -> "error: {e}"
 end
 
-print(show(divide(10, 4)))
-print(show(divide(1, 0)))
+print(show(divide(10 4)))
+print(show(divide(1 0)))
 ```
 
 ```sortie
@@ -99,9 +99,9 @@ error: division by zero
 or contains an error:
 
 ```rythme
-grades = dict([["Ada", 19]])
-print(unwrap_or(get(grades, "Ada"), 0), unwrap_or(get(grades, "Eve"), 0))
-print(parse_int("12") |> unwrap_or(0), parse_int("??") |> unwrap_or(0))
+grades = dict([["Ada" 19]])
+print(unwrap_or(get(grades "Ada") 0) unwrap_or(get(grades "Eve") 0))
+print(parse_int("12") |> unwrap_or(0) parse_int("??") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -121,14 +121,14 @@ Inside a function, `?` after a value means:
   value.
 
 ```rythme
-fn add(a, b)
+fn add(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(add("1", "2"))
-print(add("1", "two"))
+print(add("1" "2"))
+print(add("1" "two"))
 ```
 
 ```sortie
@@ -159,8 +159,8 @@ are:
 ```rythme
 fn positive(n) = if n > 0 then Ok(n) else Err("not positive")
 
-print(Some(3) |> map(fn(x) = x * 10), None |> map(fn(x) = x * 10))
-print(parse_int("8") |> and_then(positive), parse_int("-2") |> and_then(positive))
+print(Some(3) |> map(fn(x) = x * 10) None |> map(fn(x) = x * 10))
+print(parse_int("8") |> and_then(positive) parse_int("-2") |> and_then(positive))
 print(first([]) |> ok_or("empty list"))
 print(parse_int("x") |> map_err(fn(e) = "bad input"))
 ```
@@ -185,8 +185,8 @@ function with a clear message.
 | `fail(message)` | stops the program with a message |
 
 ```rythme
-print(is_some(first([1, 2])), is_none(first([])))
-print(is_ok(parse_int("7")), is_err(parse_int("x")))
+print(is_some(first([1 2])) is_none(first([])))
+print(is_ok(parse_int("7")) is_err(parse_int("x")))
 ```
 
 ```sortie
@@ -288,7 +288,7 @@ there.
 ### Computing with an Option without opening it
 
 ```rythme norun
-grades = [12, 15]
+grades = [12 15]
 print(first(grades) + 1)
 ```
 
@@ -303,7 +303,7 @@ error[E005]: cannot use `+` with Option and Int
 ```
 
 `first(grades)` is the box `Some(12)`, not the number 12. Open it:
-`unwrap_or(first(grades), 0) + 1`, or with `match`.
+`unwrap_or(first(grades) 0) + 1`, or with `match`.
 
 ### Using ? outside a function
 
@@ -348,7 +348,7 @@ for the failure case: `parse_int("twelve") |> unwrap_or(0)`.
 
 ## Test yourself
 
-**Question 1:** what do `get([1, 2], 5)` and `get([1, 2], 0)` give?
+**Question 1:** what do `get([1 2] 5)` and `get([1 2] 0)` give?
 
 > **Answer**
 >
@@ -361,7 +361,7 @@ for the failure case: `parse_int("twelve") |> unwrap_or(0)`.
 > When you want to say **why** it failed: `Err("file
 > not found")` carries a message, `None` says nothing.
 
-**Question 3:** what does `add("5", "x")` return, with the `add` function
+**Question 3:** what does `add("5" "x")` return, with the `add` function
 from this page?
 
 > **Answer**

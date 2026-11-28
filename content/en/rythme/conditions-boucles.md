@@ -35,7 +35,7 @@ To combine conditions, you use words:
 
 ```rythme
 x = 7
-print(x > 0 and x < 10, x < 0 or x == 7, not (x == 7))
+print(x > 0 and x < 10 x < 0 or x == 7 not (x == 7))
 ```
 
 ```sortie
@@ -100,7 +100,7 @@ fn classify(n) =
     "big"
   end else "small"
 
-print(classify(500), classify(3))
+print(classify(500) classify(3))
 ```
 
 ```sortie
@@ -122,7 +122,7 @@ fn sign(n) =
   else if n == 0 then "zero"
   else "positive"
 
-print(sign(-3), sign(0), sign(8))
+print(sign(-3) sign(0) sign(8))
 ```
 
 ```sortie
@@ -195,7 +195,7 @@ fn day(n) = match n
   _ -> "a weekday"
 end
 
-print(day(6), day(2))
+print(day(6) day(2))
 ```
 
 ```sortie
@@ -225,7 +225,7 @@ fn grade(score) = match score
   _ -> "needs work"
 end
 
-print(grade(17), grade(13), grade(10), grade(8))
+print(grade(17) grade(13) grade(10) grade(8))
 ```
 
 ```sortie
@@ -238,7 +238,7 @@ A pattern can even recognize the beginning of a text:
 fn greet("Dr " + name) = "Hello Doctor {name}"
 fn greet(name) = "Hello {name}"
 
-print(greet("Dr Grace"), "/", greet("Ada"))
+print(greet("Dr Grace") "/" greet("Ada"))
 ```
 
 ```sortie
@@ -261,7 +261,7 @@ and 2, "spring" from 3 to 5, "summer" from 6 to 8, and "autumn" otherwise. Print
 >   _ -> "autumn"
 > end
 >
-> print(season(1), season(7), season(10))
+> print(season(1) season(7) season(10))
 > ```
 >
 > ```sortie
@@ -289,6 +289,7 @@ error[E019]: this `if` has no `else`
   |
   = help: in Rythme, `if` always gives a value, so it needs both cases:
         if age >= 18 then "adult" else "minor"
+  = help: when there is nothing to do otherwise, give the unit value: `if x > 0 then print(x) else ()`
   = more about this error: `rythme explain E019`
 ```
 
@@ -353,7 +354,7 @@ fn size(n) = match n
   1..9 -> "small"
   _ -> "big"
 end
-print(size(0), size(7), size(42))
+print(size(0) size(7) size(42))
 ```
 
 > **Answer**

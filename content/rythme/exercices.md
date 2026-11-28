@@ -56,7 +56,7 @@ Niveau : ★☆☆
 > ```rythme
 > fn parite(n) = if n % 2 == 0 then "pair" else "impair"
 >
-> print(parite(4), parite(7), parite(0))
+> print(parite(4) parite(7) parite(0))
 > ```
 >
 > ```sortie
@@ -103,7 +103,7 @@ les autres. Écrivez `prix(age)` avec une définition par cas et des gardes.
 > fn prix(age) if age < 18 = 7
 > fn prix(_) = 10
 >
-> print(prix(8), prix(15), prix(40))
+> print(prix(8) prix(15) prix(40))
 > ```
 >
 > ```sortie
@@ -126,7 +126,7 @@ Niveau : ★★☆
 > fn somme(0) = 0
 > fn somme(n) = n + somme(n - 1)
 >
-> print(somme(4), somme(100))
+> print(somme(4) somme(100))
 > print(sum(1..100))
 > ```
 >
@@ -143,7 +143,7 @@ Niveau : ★★☆
 
 Niveau : ★☆☆
 
-Avec la liste `notes = [12, 8, 15, 19, 10]`, affichez la moyenne, la
+Avec la liste `notes = [12 8 15 19 10]`, affichez la moyenne, la
 meilleure note et la liste des notes inférieures à 10.
 
 > **Indice :** `sum`, `len`, `max` et `filter`. `/` donne un nombre à
@@ -152,10 +152,10 @@ meilleure note et la liste des notes inférieures à 10.
 > **Solution**
 >
 > ```rythme
-> notes = [12, 8, 15, 19, 10]
-> print("Moyenne :", sum(notes) / len(notes))
-> print("Meilleure :", max(notes))
-> print("Sous 10 :", filter(notes, fn(n) = n < 10))
+> notes = [12 8 15 19 10]
+> print("Moyenne :" sum(notes) / len(notes))
+> print("Meilleure :" max(notes))
+> print("Sous 10 :" filter(notes fn(n) = n < 10))
 > ```
 >
 > ```sortie
@@ -172,15 +172,15 @@ Niveau : ★★☆
 `{nom: "Ada", age: 36}` et donne un **nouvel** enregistrement avec un an de
 plus.
 
-> **Indice :** `{..p, age: ...}` recopie `p` en changeant un champ. Voir
+> **Indice :** `{..p age: ...}` recopie `p` en changeant un champ. Voir
 > [mettre à jour un enregistrement](collections.md#mettre-a-jour-un-enregistrement).
 
 > **Solution**
 >
 > ```rythme
-> fn anniversaire(p) = {..p, age: p.age + 1}
+> fn anniversaire(p) = {..p age: p.age + 1}
 >
-> ada = {nom: "Ada", age: 36}
+> ada = {nom: "Ada" age: 36}
 > plus_vieille = anniversaire(ada)
 > print(ada)
 > print(plus_vieille)
@@ -217,7 +217,7 @@ et un bloc `{ |x| ... }`.
 >   .map { |x| x * x }
 >   .sum
 >
-> print(avec_pipe, avec_points)
+> print(avec_pipe avec_points)
 > ```
 >
 > ```sortie
@@ -249,7 +249,7 @@ Créez un type `Boisson` avec trois variantes : `Cafe`, `The` et
 >   Jus(f) -> "un jus de {f}, 2 €"
 > end
 >
-> [Cafe, Jus("pomme"), The] |> each(fn(b) = print(decrire(b)))
+> [Cafe Jus("pomme") The] |> each(fn(b) = print(decrire(b)))
 > ```
 >
 > ```sortie
@@ -272,15 +272,15 @@ l'élève n'est pas dans la liste.
 > **Solution**
 >
 > ```rythme
-> eleves = [{nom: "Ada", note: 17}, {nom: "Alan", note: 12}]
+> eleves = [{nom: "Ada" note: 17} {nom: "Alan" note: 12}]
 >
-> fn note_de(eleves, nom) = match find(eleves, fn(e) = e.nom == nom)
+> fn note_de(eleves nom) = match find(eleves fn(e) = e.nom == nom)
 >   Some(e) -> "{nom} : {e.note}"
 >   None -> "{nom} : inconnue"
 > end
 >
-> print(note_de(eleves, "Ada"))
-> print(note_de(eleves, "Eve"))
+> print(note_de(eleves "Ada"))
+> print(note_de(eleves "Eve"))
 > ```
 >
 > ```sortie
@@ -330,14 +330,14 @@ Un **palindrome** se lit pareil dans les deux sens, comme « kayak ». Écrivez
 « Esope reste ici et se repose » est un palindrome.
 
 > **Indice :** mettez en minuscules avec `lower`, enlevez les espaces avec
-> `replace(texte, " ", "")`, puis comparez avec `reverse(texte)`. Voir
+> `replace(texte " " "")`, puis comparez avec `reverse(texte)`. Voir
 > [travailler avec du texte](texte.md).
 
 > **Solution**
 >
 > ```rythme
 > fn palindrome?(phrase)
->   propre = phrase |> lower |> replace(" ", "")
+>   propre = phrase |> lower |> replace(" " "")
 >   propre == reverse(propre)
 > end
 >

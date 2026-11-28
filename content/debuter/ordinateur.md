@@ -206,8 +206,8 @@ B
 En Rythme, `char_code` et `char` font le même travail :
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
@@ -356,7 +356,7 @@ erreur[E023]: `char_code` a besoin d'un seul caractère, mais "AB" en a 2
 ```
 
 Un numéro correspond à **un** caractère. Pour un mot entier, découpez-le
-d'abord : `map(chars("AB"), char_code)` donne `[65, 66]`.
+d'abord : `map(chars("AB") char_code)` donne `[65, 66]`.
 
 ### Se tromper de dossier
 

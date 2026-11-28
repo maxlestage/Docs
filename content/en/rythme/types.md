@@ -23,7 +23,7 @@ and of the variants start with an uppercase letter:
 type Light = Red | Orange | Green
 
 light = Orange
-print(light, type_of(light))
+print(light type_of(light))
 ```
 
 ```sortie
@@ -38,11 +38,11 @@ A variant can carry **fields**: it is then used like a function that builds
 a value. You read a field with a dot, like in a record:
 
 ```rythme
-type Shape = Circle(radius) | Rect(width, height)
+type Shape = Circle(radius) | Rect(width height)
 
 c = Circle(2)
-r = Rect(3, 4)
-print(c, r, r.width)
+r = Rect(3 4)
+print(c r r.width)
 ```
 
 ```sortie
@@ -57,39 +57,39 @@ box, `radius`, the "rectangle" template has two boxes, `width` and `height`.
 `match` recognizes each variant, and gives a name to its fields:
 
 ```rythme
-type Shape = Circle(radius) | Rect(width, height)
+type Shape = Circle(radius) | Rect(width height)
 
 fn area(shape) = match shape
   Circle(r) -> 3 * r * r
-  Rect(w, h) -> w * h
+  Rect(w h) -> w * h
 end
 
-print(area(Circle(2)), area(Rect(3, 4)))
+print(area(Circle(2)) area(Rect(3 4)))
 ```
 
 ```sortie
 12 12
 ```
 
-In the case `Rect(w, h)`, `w` receives the width and `h` the height: you
+In the case `Rect(w h)`, `w` receives the width and `h` the height: you
 choose the names.
 
 You can also write a definition by cases, without `match`:
 
 ```rythme
-type Shape = Circle(radius) | Rect(width, height)
+type Shape = Circle(radius) | Rect(width height)
 
 fn perimeter(Circle(r)) = 2 * pi * r
-fn perimeter(Rect(w, h)) = 2 * (w + h)
+fn perimeter(Rect(w h)) = 2 * (w + h)
 
-print(round(perimeter(Circle(1)), 2), perimeter(Rect(3, 4)))
+print(round(perimeter(Circle(1)) 2) perimeter(Rect(3 4)))
 ```
 
 ```sortie
 6.28 14
 ```
 
-`pi` is the constant 3.14159..., and `round(x, 2)` keeps two decimals.
+`pi` is the constant 3.14159..., and `round(x 2)` keeps two decimals.
 
 ## The checker spots forgotten cases
 
@@ -129,21 +129,21 @@ forgot.
 ## List patterns
 
 A **pattern** describes the shape of a value. A pattern can describe a list:
-`[]` for the empty list, `[x]` for a single element, `[first, ..rest]`
+`[]` for the empty list, `[x]` for a single element, `[first ..rest]`
 for "at least one element".
 
 ```rythme
 fn describe(list) = match list
   [] -> "empty"
   [x] -> "only {x}"
-  [a, b] -> "{a} then {b}"
-  [first, ..rest] -> "{first}, and {len(rest)} more"
+  [a b] -> "{a} then {b}"
+  [first ..rest] -> "{first}, and {len(rest)} more"
 end
 
 print(describe([]))
 print(describe([1]))
-print(describe([1, 2]))
-print(describe([1, 2, 3, 4]))
+print(describe([1 2]))
+print(describe([1 2 3 4]))
 ```
 
 ```sortie
@@ -160,14 +160,14 @@ only 1
 
 ```rythme
 fn greet(person) = match person
-  {name, age: 0} -> "Welcome to the world, {name}!"
-  {name, city} -> "Hello {name}, from {city}."
+  {name age: 0} -> "Welcome to the world, {name}!"
+  {name city} -> "Hello {name}, from {city}."
   {name} -> "Hello {name}."
 end
 
-print(greet({name: "Léa", age: 0}))
-print(greet({name: "Ada", city: "London", age: 36}))
-print(greet({name: "Alan", age: 41}))
+print(greet({name: "Léa" age: 0}))
+print(greet({name: "Ada" city: "London" age: 36}))
+print(greet({name: "Alan" age: 41}))
 ```
 
 ```sortie
@@ -191,7 +191,7 @@ fn classify(n) = match n
   _ -> "odd"
 end
 
-print([0, -4, 6, 7] |> map(classify))
+print([0 -4 6 7] |> map(classify))
 ```
 
 ```sortie
@@ -208,7 +208,7 @@ fn instruction(light) = match light
   Green -> "go"
 end
 
-print(instruction(Orange), instruction(Green))
+print(instruction(Orange) instruction(Green))
 ```
 
 ```sortie
@@ -228,8 +228,8 @@ fn label(state) = match state
   _ -> "unknown"
 end
 
-order = {number: 12, state: :pending}
-print(order.state, label(order.state), label(:lost))
+order = {number: 12 state: :pending}
+print(order.state label(order.state) label(:lost))
 ```
 
 ```sortie
@@ -302,7 +302,7 @@ program stops. Do not leave a W002 warning: add `Orange -> Red`.
 ### Forgetting a field of a variant
 
 ```rythme norun
-type Shape = Circle(radius) | Rect(width, height)
+type Shape = Circle(radius) | Rect(width height)
 r = Rect(3)
 ```
 
@@ -313,15 +313,15 @@ error[E004]: `Rect` takes 2 arguments, but 1 was given
 2 | r = Rect(3)
   |     ^^^^^^^ 1 argument(s) here
   |
-1 | type Shape = Circle(radius) | Rect(width, height)
-  |                               ------------------- defined here
+1 | type Shape = Circle(radius) | Rect(width height)
+  |                               ------------------ defined here
   |
   = help: usage: `Rect(width, height)`
   = more about this error: `rythme explain E004`
 ```
 
 A variant with fields is like a function: give one value per field,
-`Rect(3, 4)`.
+`Rect(3 4)`.
 
 ### Putting _ first
 
@@ -362,14 +362,14 @@ The program prints `other`: `_` catches everything, even 0. Always put
 ```rythme norun
 fn head(list) = match list
   [] -> "nothing"
-  [x, ..] -> "starts with {x}"
+  [x ..] -> "starts with {x}"
 end
-print(head([7, 8, 9]), head([]))
+print(head([7 8 9]) head([]))
 ```
 
 > **Answer**
 >
-> `starts with 7 nothing`. `[x, ..]` recognizes a list of at least one
+> `starts with 7 nothing`. `[x ..]` recognizes a list of at least one
 > element, and names the first one `x`.
 
 **Question 3:** why is a `type` safer than a symbol to describe the state
@@ -387,7 +387,7 @@ of an order?
 - A variant can carry fields: `Circle(radius)`, read with a dot.
 - `match` handles each variant, in order, and names its fields; `_`
   goes last.
-- Patterns also recognize lists (`[first, ..rest]`) and records
+- Patterns also recognize lists (`[first ..rest]`) and records
   (`{name}`); an `if` guard adds a condition.
 - `rythme check` reports forgotten cases in a `match`.
 

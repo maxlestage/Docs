@@ -41,10 +41,10 @@ c'est un fichier Rythme ordinaire.
 
 ```rythme norun
 ## L'aire d'un rectangle.
-fn aire_rectangle(largeur, hauteur) = largeur * hauteur
+fn aire_rectangle(largeur hauteur) = largeur * hauteur
 
 ## L'aire d'un carré.
-fn aire_carre(cote) = aire_rectangle(cote, cote)
+fn aire_carre(cote) = aire_rectangle(cote cote)
 ```
 
 Le fichier `main.ry` les utilise :
@@ -52,7 +52,7 @@ Le fichier `main.ry` les utilise :
 ```rythme norun
 use geometrie
 
-print(geometrie.aire_rectangle(2, 3))
+print(geometrie.aire_rectangle(2 3))
 print(geometrie.aire_carre(4))
 ```
 
@@ -107,10 +107,10 @@ Voici `formes/cercle.ry` :
 
 ```rythme norun
 ## L'aire d'un cercle, arrondie à 2 décimales.
-fn aire(rayon) = round(pi * rayon ** 2, 2)
+fn aire(rayon) = round(pi * rayon ** 2 2)
 
 ## Le périmètre d'un cercle, arrondi à 2 décimales.
-fn perimetre(rayon) = round(2 * pi * rayon, 2)
+fn perimetre(rayon) = round(2 * pi * rayon 2)
 ```
 
 Dans `main.ry`, on écrit le chemin avec une barre `/`, toujours sans `.ry` :
@@ -206,10 +206,10 @@ nom qui commence par `_`. Voici `points.ry` :
 
 ```rythme norun
 ## Le point de départ, au centre.
-origine = {x: 0, y: 0}
+origine = {x: 0 y: 0}
 
 ## La distance entre deux points {x, y}.
-fn distance(a, b) = sqrt(_carre(a.x - b.x) + _carre(a.y - b.y))
+fn distance(a b) = sqrt(_carre(a.x - b.x) + _carre(a.y - b.y))
 
 fn _carre(x) = x * x
 ```
@@ -221,7 +221,7 @@ Mais `main.ry` ne voit que `origine` et `distance` :
 use points
 
 print(points.origine)
-print(points.distance(points.origine, {x: 3, y: 4}))
+print(points.distance(points.origine {x: 3 y: 4}))
 ```
 
 ```text

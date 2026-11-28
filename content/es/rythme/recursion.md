@@ -6,7 +6,7 @@ Rythme no tiene bucles: para repetir, una función se llama a sí misma, y esta 
 >
 > - sabrás qué es una función recursiva, y por qué se detiene;
 > - sabrás escribir un caso base y un caso recursivo;
-> - sabrás recorrer una lista con el patrón `[x, ..resto]`;
+> - sabrás recorrer una lista con el patrón `[x ..resto]`;
 > - sabrás usar un acumulador para llegar tan lejos como quieras;
 > - sabrás cuándo preferir `map`, `filter` o `fold`.
 
@@ -99,7 +99,7 @@ En Rythme, se escribe exactamente eso, una línea por caso:
 fn factorial(0) = 1
 fn factorial(n) = n * factorial(n - 1)
 
-print(factorial(5), factorial(20))
+print(factorial(5) factorial(20))
 ```
 
 ```sortie
@@ -111,10 +111,10 @@ Las definiciones se prueban **en orden** (mira
 primero. La misma idea da la potencia:
 
 ```rythme
-fn potencia(x, 0) = 1
-fn potencia(x, n) = x * potencia(x, n - 1)
+fn potencia(x 0) = 1
+fn potencia(x n) = x * potencia(x n - 1)
 
-print(potencia(2, 10), potencia(3, 4))
+print(potencia(2 10) potencia(3 4))
 ```
 
 ```sortie
@@ -125,16 +125,16 @@ print(potencia(2, 10), potencia(3, 4))
 
 Una lista se divide de forma natural en dos trozos: su primer elemento, y
 **el resto**, que es a su vez una lista, más corta. El patrón
-`[x, ..resto]` hace esta división. El caso base es la lista vacía `[]`.
+`[x ..resto]` hace esta división. El caso base es la lista vacía `[]`.
 
 ```rythme
 fn longitud([]) = 0
-fn longitud([_, ..resto]) = 1 + longitud(resto)
+fn longitud([_ ..resto]) = 1 + longitud(resto)
 
 fn suma([]) = 0
-fn suma([x, ..resto]) = x + suma(resto)
+fn suma([x ..resto]) = x + suma(resto)
 
-print(longitud([4, 8, 15]), suma([4, 8, 15]))
+print(longitud([4 8 15]) suma([4 8 15]))
 ```
 
 ```sortie
@@ -148,13 +148,13 @@ Una función recursiva también puede construir una lista nueva:
 
 ```rythme
 fn duplicar([]) = []
-fn duplicar([x, ..resto]) = [x * 2, ..duplicar(resto)]
+fn duplicar([x ..resto]) = [x * 2, ..duplicar(resto)]
 
 fn positivos([]) = []
-fn positivos([x, ..resto]) if x > 0 = [x, ..positivos(resto)]
-fn positivos([_, ..resto]) = positivos(resto)
+fn positivos([x ..resto]) if x > 0 = [x, ..positivos(resto)]
+fn positivos([_ ..resto]) = positivos(resto)
 
-print(duplicar([1, 2, 3]), positivos([3, -1, 4, -5]))
+print(duplicar([1 2 3]) positivos([3 -1 4 -5]))
 ```
 
 ```sortie
@@ -162,7 +162,7 @@ print(duplicar([1, 2, 3]), positivos([3, -1, 4, -5]))
 ```
 
 `positivos` usa una guarda, `if x > 0`: se queda con `x` solo si es
-positivo. El patrón `[x, ..resto]` se explica en detalle en
+positivo. El patrón `[x ..resto]` se explica en detalle en
 [el pattern matching](pattern-matching.md).
 
 ## Ver el cálculo paso a paso
@@ -209,11 +209,11 @@ La solución: llevar el resultado **contigo**, en un parámetro más, el
 lugar de apuntar cada oveja en un montón de papeles.
 
 ```rythme
-fn suma([], total) = total
-fn suma([x, ..resto], total) = suma(resto, total + x)
+fn suma([] total) = total
+fn suma([x ..resto] total) = suma(resto total + x)
 
-print(suma([4, 8, 15], 0))
-print(suma(1..1000000, 0))
+print(suma([4 8 15] 0))
+print(suma(1..1000000 0))
 ```
 
 ```sortie
@@ -225,17 +225,17 @@ El cálculo paso a paso muestra la diferencia: ya nada espera, el total
 avanza en cada llamada.
 
 ```text
-suma([1, 2, 3], 0)
-  → suma([2, 3], 1)
-  → suma([3], 3)
-  → suma([], 6)
+suma([1 2 3] 0)
+  → suma([2 3] 1)
+  → suma([3] 3)
+  → suma([] 6)
   → 6
 ```
 
 ## Las llamadas finales
 
 ¿Por qué el acumulador llega tan lejos? Porque la llamada
-`suma(resto, total + x)` es **lo último** que hace la función. Es una
+`suma(resto total + x)` es **lo último** que hace la función. Es una
 **llamada final** (o llamada de cola): Rythme no tiene nada que recordar,
 y puede repetir esta llamada millones de veces sin llenar la pila.
 
@@ -243,18 +243,18 @@ y puede repetir esta llamada millones de veces sin llenar la pila.
 |-----------|-----------------|---------|
 | `x + suma(resto)` | no | queda por hacer `x + ...` después de la llamada |
 | `n * factorial(n - 1)` | no | queda la multiplicación |
-| `suma(resto, total + x)` | sí | no pasa nada después de la llamada |
+| `suma(resto total + x)` | sí | no pasa nada después de la llamada |
 | `if n == 0 then 1 else contar(n - 1)` | sí | la llamada es el resultado de una rama |
 
 Para no obligar a quien use la función a dar el 0 inicial, esconde el
 acumulador en una pequeña función:
 
 ```rythme
-fn suma_desde([], total) = total
-fn suma_desde([x, ..resto], total) = suma_desde(resto, total + x)
-fn suma(lista) = suma_desde(lista, 0)
+fn suma_desde([] total) = total
+fn suma_desde([x ..resto] total) = suma_desde(resto total + x)
+fn suma(lista) = suma_desde(lista 0)
 
-print(suma([1, 2, 3]))
+print(suma([1 2 3]))
 ```
 
 ```sortie
@@ -274,9 +274,9 @@ ti, sin límite de tamaño:
 | suma | `sum(lista)` |
 
 ```rythme
-print(map([1, 2, 3], fn(x) = x * 2))
-print(filter([3, -1, 4, -5], fn(x) = x > 0))
-print(fold(1..1000000, 0, fn(total, x) = total + x), sum(1..1000000))
+print(map([1 2 3] fn(x) = x * 2))
+print(filter([3 -1 4 -5] fn(x) = x > 0))
+print(fold(1..1000000 0 fn(total x) = total + x) sum(1..1000000))
 ```
 
 ```sortie
@@ -299,7 +299,7 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: demasiadas llamadas anidadas (962627 llamadas en curso)
+error[E014]: demasiadas llamadas anidadas (917504 llamadas en curso)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
@@ -308,12 +308,12 @@ error[E014]: demasiadas llamadas anidadas (962627 llamadas en curso)
   = ayuda: ¿una función recursiva que nunca se detiene? Comprueba que siempre llega a un caso base.
       Si no, haz que la llamada recursiva sea lo último que hace la función
       (llamada final), por ejemplo con un acumulador:
-        fn suma([], acc) = acc
-        fn suma([x, ..resto], acc) = suma(resto, acc + x)
+        fn suma([] acc) = acc
+        fn suma([x ..resto] acc) = suma(resto acc + x)
       o usa `fold`, `map`, `filter`, que no tienen límite.
   = llamadas en curso (la más reciente primero):
       en `factorial` (×40) llamada en main.ry:1:23
-      … y 962587 llamadas más
+      … y 917464 llamadas más
   = más sobre este error: `rythme explain E014`
 ```
 
@@ -350,8 +350,8 @@ dos líneas.
 
 ```rythme norun
 fn suma([]) = 0
-fn suma([x, resto]) = x + suma(resto)
-print(suma([1, 2, 3]))
+fn suma([x resto]) = x + suma(resto)
+print(suma([1 2 3]))
 ```
 
 ```text
@@ -367,21 +367,21 @@ advertencia[W002]: `suma` no trata todos los argumentos posibles
 error[E006]: ninguna definición de `suma` acepta estos argumentos: suma([1, 2, 3])
  --> main.ry:3:7
   |
-3 | print(suma([1, 2, 3]))
-  |       ^^^^^^^^^^^^^^^ llamada aquí
+3 | print(suma([1 2 3]))
+  |       ^^^^^^^^^^^^^ llamada aquí
   |
 1 | fn suma([]) = 0
   | ----------- no encaja
   |
-2 | fn suma([x, resto]) = x + suma(resto)
-  | ------------------- no encaja
+2 | fn suma([x resto]) = x + suma(resto)
+  | ------------------ no encaja
   |
   = ayuda: añade una definición que trate este caso, por ejemplo una que termine con un simple nombre o `_`
   = más sobre este error: `rythme explain E006`
 ```
 
 `[x, resto]` quiere decir «una lista de exactamente dos elementos». Para
-«el primero, y luego todo el resto», escribe `[x, ..resto]`.
+«el primero, y luego todo el resto», escribe `[x ..resto]`.
 
 ## Ponte a prueba
 
@@ -396,20 +396,20 @@ error[E006]: ninguna definición de `suma` acepta estos argumentos: suma([1, 2, 
 
 ```rythme norun
 fn contar([]) = 0
-fn contar([_, ..resto]) = 1 + contar(resto)
+fn contar([_ ..resto]) = 1 + contar(resto)
 ```
 
 > **Respuesta**
 >
 > No: después de la llamada `contar(resto)`, queda sumar 1. Con un
-> acumulador, `fn contar([_, ..resto], n) = contar(resto, n + 1)` es una
+> acumulador, `fn contar([_ ..resto] n) = contar(resto n + 1)` es una
 > llamada final.
 
-**Pregunta 3:** ¿cuánto vale `f([1, 2, 3])` con estas definiciones?
+**Pregunta 3:** ¿cuánto vale `f([1 2 3])` con estas definiciones?
 
 ```rythme norun
 fn f([]) = []
-fn f([x, ..resto]) = [..f(resto), x]
+fn f([x ..resto]) = [..f(resto) x]
 ```
 
 > **Respuesta**
@@ -422,7 +422,7 @@ fn f([x, ..resto]) = [..f(resto), x]
 - Rythme repite con la recursión: una función que se llama a sí misma.
 - Hace falta un caso base, escrito primero, y un caso recursivo que se
   acerque al caso base.
-- `[x, ..resto]` divide una lista en su primer elemento y el resto; `[]`
+- `[x ..resto]` divide una lista en su primer elemento y el resto; `[]`
   es el caso base.
 - Un acumulador hace que la llamada sea final: la función puede entonces
   llamarse millones de veces.

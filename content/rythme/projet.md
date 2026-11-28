@@ -81,7 +81,7 @@ le fichier `src/salutation.ry` du projet `bonjour`.
 # Les tests : `rythme test` dans le dossier du projet.
 use bonjour/salutation
 
-test "bonjour" = assert_eq(salutation.bonjour("Ada"), "Bonjour, Ada !")
+test "bonjour" = assert_eq(salutation.bonjour("Ada") "Bonjour, Ada !")
 ```
 
 ## Lancer et tester le projet
@@ -140,15 +140,15 @@ projets. `rythme help projects` explique comment faire.
 lignes vides. Il ne change jamais ce que fait le programme.
 
 ```rythme norun
-fn  aire(l,h)=l*h
-print( aire(2,3) )
+fn  aire(l h)=l*h
+print( aire(2 3) )
 ```
 
 Après `rythme fmt brouillon.ry` :
 
 ```rythme
-fn aire(l, h) = l * h
-print(aire(2, 3))
+fn aire(l h) = l * h
+print(aire(2 3))
 ```
 
 ```sortie

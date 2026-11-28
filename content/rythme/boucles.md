@@ -43,7 +43,7 @@ Le même, à la manière de Ruby, avec un **bloc** `do |nom| ... end` :
 `|nom|` donne un nom à l'élément en cours.
 
 ```rythme
-["Ada", "Alan"].each do |nom|
+["Ada" "Alan"].each do |nom|
   puts "Bonjour, #{nom} !"
 end
 ```
@@ -59,7 +59,7 @@ la liste `["pain", "lait", "riz"]`, avec `each`.
 > **Solution**
 >
 > ```rythme
-> ["pain", "lait", "riz"] |> each(fn(article) = print("À acheter : {article}"))
+> ["pain" "lait" "riz"] |> each(fn(article) = print("À acheter : {article}"))
 > ```
 >
 > ```sortie
@@ -99,7 +99,7 @@ ou une liste de courses numérotée.
 partir de 0 :
 
 ```rythme
-["pain", "lait", "œufs"].each_with_index do |article, i|
+["pain" "lait" "œufs"].each_with_index do |article i|
   print("{i + 1}. {article}")
 end
 ```
@@ -205,7 +205,7 @@ fois, puis « Bravo ! ». Appelez `applaudir(3)`.
 ### Écrire une boucle for
 
 ```rythme norun
-nombres = [1, 2, 3]
+nombres = [1 2 3]
 for n in nombres
   print(n)
 end
@@ -220,7 +220,7 @@ erreur[E001]: `for` n'est pas utilisé en Rythme
   |
   = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       ou écrivez une fonction récursive. Voir `rythme help functional`.
   = en savoir plus : `rythme explain E001`
 ```
@@ -259,7 +259,7 @@ donne la valeur vide `()`, de type `Unit`. Pour calculer une nouvelle liste, uti
 > Par exemple `2..10 |> step_by(2) |> each(fn(n) = print(n))`, ou
 > `2..10 |> filter(is_even) |> each(fn(n) = print(n))`.
 
-**Question 2 :** que fait `["a", "b"] |> map(fn(x) = x + "!")`, et en quoi est-ce différent de `each` ?
+**Question 2 :** que fait `["a" "b"] |> map(fn(x) = x + "!")`, et en quoi est-ce différent de `each` ?
 
 > **Réponse**
 >

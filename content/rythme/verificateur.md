@@ -40,7 +40,7 @@ Le vérificateur regarde **tout** le code, même celui qui ne s'exécute pas
 pourtant ses erreurs sont trouvées :
 
 ```rythme norun
-fn aire(largeur, hauteur) = largeur * hauteru
+fn aire(largeur hauteur) = largeur * hauteru
 
 fn rapport()
   total = aire(2)
@@ -248,7 +248,7 @@ erreur[E001]: `for` n'est pas utilisé en Rythme
 En suivant l'aide :
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print(x))
+[1 2 3] |> each(fn(x) = print(x))
 ```
 
 ```sortie
@@ -397,26 +397,29 @@ print("b")
 ```
 
 ```text
-erreur[E001]: `,` ou `)` attendu, mais trouvé le nom `print`
- --> main.ry:2:1
+erreur[E001]: `,` ou `)` attendu, mais trouvé la fin du code
+ --> main.ry:3:1
   |
-2 | print("b")
-  | ^^^^^ `,` ou `)` attendu ici
+3 |
+  | ^ `,` ou `)` attendu ici
   |
-  = aide: séparez les éléments par des virgules
+1 | print("a"
+  |      - ouvert ici
+  |
   = en savoir plus : `rythme explain E001`
 ```
 
-Le message montre la ligne 2, mais l'oubli est à la ligne 1 : la
-parenthèse n'y est jamais fermée. Rythme signale l'endroit où il s'est
-rendu compte du problème. Quand la ligne indiquée semble juste, regardez
-celle d'avant.
+Le message montre la ligne 3, la fin du fichier, mais l'oubli est à la
+ligne 1 : la parenthèse n'y est jamais fermée. Rythme signale l'endroit où
+il s'est rendu compte du problème, et ajoute « ouvert ici » sous la
+parenthèse qui attend. Quand la ligne indiquée semble juste, lisez aussi
+cette seconde flèche, et regardez les lignes d'avant.
 
 ### Ignorer un avertissement
 
 ```rythme norun
-liste = [3, 1, 2]
-push(liste, 4)
+liste = [3 1 2]
+push(liste 4)
 print(liste)
 ```
 
@@ -424,8 +427,8 @@ print(liste)
 avertissement[W008]: le résultat de `push` est perdu
  --> main.ry:2:1
   |
-2 | push(liste, 4)
-  | ^^^^^^^^^^^^^^ cette valeur est perdue
+2 | push(liste 4)
+  | ^^^^^^^^^^^^^ cette valeur est perdue
   |
   = aide: les valeurs ne changent jamais : `push(list, x)` donne une nouvelle valeur, et ne modifie rien.
       Pour la garder, donnez-lui un nom : `nouveau = push(list, x)`
@@ -434,7 +437,7 @@ avertissement[W008]: le résultat de `push` est perdu
 ```
 
 Le programme tourne, mais affiche `[3, 1, 2]` : le 4 n'est pas là.
-L'avertissement l'avait dit. Correction : `plus = push(liste, 4)`, puis
+L'avertissement l'avait dit. Correction : `plus = push(liste 4)`, puis
 `print(plus)`.
 
 ### Écrire une fonction avec une majuscule

@@ -26,7 +26,7 @@ Aquí tienes un programa completo:
 ```rythme
 fn cuadrado(x) = x * x
 
-[1, 2, 3, 4]
+[1 2 3 4]
   |> filter(is_even)
   |> map(cuadrado)
   |> sum

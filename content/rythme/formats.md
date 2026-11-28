@@ -47,9 +47,9 @@ Dans un objet JSON, les noms des champs sont toujours entre guillemets.
 `to_json(valeur)` donne le texte JSON d'une valeur, sur une seule ligne :
 
 ```rythme
-ada = {nom: "Ada", age: 36, langues: ["fr", "en"], actif: true, chef: None}
+ada = {nom: "Ada" age: 36 langues: ["fr" "en"] actif: true chef: None}
 print(to_json(ada))
-print(to_json([1, 2.5, "x", :ok]))
+print(to_json([1 2.5 "x" :ok]))
 ```
 
 ```sortie
@@ -66,8 +66,8 @@ argument, le nombre d'espaces de décalage : chaque élément va alors sur sa
 propre ligne.
 
 ```rythme
-ada = {nom: "Ada", age: 36, langues: ["fr", "en"]}
-print(to_json(ada, 2))
+ada = {nom: "Ada" age: 36 langues: ["fr" "en"]}
+print(to_json(ada 2))
 ```
 
 ```sortie
@@ -147,8 +147,8 @@ champ qui peut manquer avec `get` :
 
 ```rythme
 texte = "\{\"nom complet\": \"Ada Lovelace\"\}"
-personne = unwrap_or(parse_json(texte), {})
-print(personne["nom complet"], get(personne, "ville"))
+personne = unwrap_or(parse_json(texte) {})
+print(personne["nom complet"] get(personne "ville"))
 ```
 
 ```sortie
@@ -162,15 +162,15 @@ fichier avec `write_file`, et on le relit avec `read_file` (voir
 [fichiers](fichiers.md)). Chaque étape peut échouer : `?` transmet l'erreur.
 
 ```rythme
-fn sauver(chemin, valeur) = write_file(chemin, to_json(valeur, 2))
+fn sauver(chemin valeur) = write_file(chemin to_json(valeur 2))
 
 fn charger(chemin)
   texte = read_file(chemin)?
   parse_json(texte)
 end
 
-eleves = [{nom: "Ada", note: 17}, {nom: "Alan", note: 12}]
-sauver("eleves.json", eleves)
+eleves = [{nom: "Ada" note: 17} {nom: "Alan" note: 12}]
+sauver("eleves.json" eleves)
 print(read_file("eleves.json") |> unwrap)
 
 match charger("eleves.json")
@@ -207,9 +207,9 @@ programme complète avec des valeurs par défaut.
 Pour l'exemple, le programme crée d'abord le fichier :
 
 ```rythme
-write_file("config.json", to_json({port: 3000, langue: "en"}, 2))
+write_file("config.json" to_json({port: 3000 langue: "en"} 2))
 
-defauts = {port: 8080, langue: "fr", debug: false}
+defauts = {port: 8080 langue: "fr" debug: false}
 
 fn lire_config(chemin)
   texte = read_file(chemin)?
@@ -233,7 +233,7 @@ garde sa valeur par défaut.
 
 > **Astuce :** pour une configuration qui doit toujours marcher, remplacez
 > l'erreur par les valeurs par défaut :
-> `config = unwrap_or(lire_config("config.json"), defauts)`.
+> `config = unwrap_or(lire_config("config.json") defauts)`.
 
 ## Les erreurs de JSON
 
@@ -344,7 +344,7 @@ directement la valeur ?
 > Parce que le texte peut ne pas être du JSON correct. Le `Result` oblige à
 > prévoir ce cas : `Ok(valeur)` ou `Err(message)`.
 
-**Question 3 :** que fait `to_json(valeur, 4)` ?
+**Question 3 :** que fait `to_json(valeur 4)` ?
 
 > **Réponse**
 >
@@ -355,7 +355,7 @@ directement la valeur ?
 
 - JSON écrit des données en texte : objets, tableaux, textes, nombres,
   booléens et `null`.
-- `to_json(valeur)` écrit sur une ligne, `to_json(valeur, 2)` joliment
+- `to_json(valeur)` écrit sur une ligne, `to_json(valeur 2)` joliment
   indenté.
 - `parse_json(texte)` donne un `Result` ; les objets deviennent des
   enregistrements, les tableaux des listes, `null` devient `None`.

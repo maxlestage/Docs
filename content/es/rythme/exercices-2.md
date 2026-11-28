@@ -56,7 +56,7 @@ la lista `[0, 20, 37, 100]` de una vez:
 > ```rythme
 > fn fahrenheit(c) = c * 9 / 5 + 32
 >
-> print([0, 20, 37, 100] |> map(fahrenheit))
+> print([0 20 37 100] |> map(fahrenheit))
 > ```
 >
 > ```sortie
@@ -149,10 +149,10 @@ Nivel: ★☆☆
 > **Solución**
 >
 > ```rythme
-> fn vocal?(letra) = contains("aeiouy", letra)
+> fn vocal?(letra) = contains("aeiouy" letra)
 >
 > palabra = "anticonstitucionalmente"
-> print(count(chars(palabra), vocal?))
+> print(count(chars(palabra) vocal?))
 > ```
 >
 > ```sortie
@@ -191,11 +191,11 @@ un nombre y un precio. Muestra el número de artículos y el total a pagar:
 >
 > ```rythme
 > cesta = [
->   {articulo: "pan", precio: 2},
->   {articulo: "queso", precio: 7},
->   {articulo: "zumo", precio: 3}
+>   {articulo: "pan" precio: 2}
+>   {articulo: "queso" precio: 7}
+>   {articulo: "zumo" precio: 3}
 > ]
-> total = sum(cesta, fn(a) = a.precio)
+> total = sum(cesta fn(a) = a.precio)
 > print("{len(cesta)} artículos, total: {total} €")
 > ```
 >
@@ -297,19 +297,19 @@ Muestra el saldo después de cada operación y luego el saldo final:
 > **Solución**
 >
 > ```rythme
-> fn aplicar(saldo, operacion) = match operacion
->   {tipo: :ingreso, importe: m} -> saldo + m
->   {tipo: :retirada, importe: m} -> saldo - m
+> fn aplicar(saldo operacion) = match operacion
+>   {tipo: :ingreso importe: m} -> saldo + m
+>   {tipo: :retirada importe: m} -> saldo - m
 > end
 >
 > operaciones = [
->   {tipo: :ingreso, importe: 50},
->   {tipo: :retirada, importe: 20},
->   {tipo: :ingreso, importe: 15},
->   {tipo: :retirada, importe: 30}
+>   {tipo: :ingreso importe: 50}
+>   {tipo: :retirada importe: 20}
+>   {tipo: :ingreso importe: 15}
+>   {tipo: :retirada importe: 30}
 > ]
-> print(scan(operaciones, 100, aplicar))
-> print(fold(operaciones, 100, aplicar))
+> print(scan(operaciones 100 aplicar))
+> print(fold(operaciones 100 aplicar))
 > ```
 >
 > ```sortie
@@ -358,14 +358,14 @@ hola zoe
 > ```rythme
 > alfabeto = "abcdefghijklmnopqrstuvwxyz"
 >
-> fn desplazar(c, k) =
->   if contains(alfabeto, c) then char((char_code(c) - 97 + k) % 26 + 97) else c
+> fn desplazar(c k) =
+>   if contains(alfabeto c) then char((char_code(c) - 97 + k) % 26 + 97) else c
 >
-> fn cesar(mensaje, k) = chars(mensaje) |> map(fn(c) = desplazar(c, k)) |> join("")
+> fn cesar(mensaje k) = chars(mensaje) |> map(fn(c) = desplazar(c k)) |> join("")
 >
-> secreto = cesar("hola zoe", 3)
+> secreto = cesar("hola zoe" 3)
 > print(secreto)
-> print(cesar(secreto, 23))
+> print(cesar(secreto 23))
 > ```
 >
 > ```sortie
@@ -388,7 +388,7 @@ hola zoe
 > | `z` | 25 | 28 | 2 | `c` |
 > | espacio | | | | espacio (sin cambios) |
 
-Prueba: `cesar("abc", 1)` da `bcd`, y `cesar("abc", 26)` devuelve
+Prueba: `cesar("abc" 1)` da `bcd`, y `cesar("abc" 26)` devuelve
 `abc`: una vuelta completa no cambia nada.
 
 ### Ejercicio 8: La suma de las cifras
@@ -417,7 +417,7 @@ para 1234, 9 y 99.
 > fn suma_cifras(0) = 0
 > fn suma_cifras(n) = n % 10 + suma_cifras(n // 10)
 >
-> print(suma_cifras(1234), suma_cifras(9), suma_cifras(99))
+> print(suma_cifras(1234) suma_cifras(9) suma_cifras(99))
 > ```
 >
 > ```sortie
@@ -458,8 +458,8 @@ las frutas que empiezan por `p`:
 > **Solución**
 >
 > ```rythme
-> frutas = ["pera", "piña", "banana", "albaricoque", "breva", "plátano"]
-> por_letra = group_by(frutas, fn(f) = f[0])
+> frutas = ["pera" "piña" "banana" "albaricoque" "breva" "plátano"]
+> por_letra = group_by(frutas fn(f) = f[0])
 > print(por_letra)
 > print(por_letra.p)
 > ```
@@ -507,7 +507,7 @@ La primera línea muestra los paquetes de `"aaabcc"`, la segunda los textos
 comprimidos de `"aaabcc"` y de `"zzzzzzzzzz"`.
 
 > **Pista:** escribe primero una función recursiva `paquetes(letras)`
-> sobre la lista de letras. Para la lista `[c, ..resto]`, `take_while`
+> sobre la lista de letras. Para la lista `[c ..resto]`, `take_while`
 > toma de `resto` las letras iguales a `c`, y `drop` quita esas
 > letras.
 
@@ -518,17 +518,17 @@ comprimidos de `"aaabcc"` y de `"zzzzzzzzzz"`.
 >
 > ```rythme
 > fn paquetes([]) = []
-> fn paquetes([c, ..resto])
->   iguales = take_while(resto, fn(x) = x == c)
->   siguiente = drop(resto, len(iguales))
->   [[c, 1 + len(iguales)], ..paquetes(siguiente)]
+> fn paquetes([c ..resto])
+>   iguales = take_while(resto fn(x) = x == c)
+>   siguiente = drop(resto len(iguales))
+>   [[c 1 + len(iguales)] ..paquetes(siguiente)]
 > end
 >
 > fn comprimir(palabra) =
 >   paquetes(chars(palabra)) |> map(fn(p) = "{p[0]}{p[1]}") |> join("")
 >
 > print(paquetes(chars("aaabcc")))
-> print(comprimir("aaabcc"), comprimir("zzzzzzzzzz"))
+> print(comprimir("aaabcc") comprimir("zzzzzzzzzz"))
 > ```
 >
 > ```sortie
@@ -575,14 +575,14 @@ Para los secretos 37, 50, 1 y 100:
 > **Solución**
 >
 > ```rythme
-> fn adivinar(secreto, bajo, alto, intentos)
+> fn adivinar(secreto bajo alto intentos)
 >   medio = (bajo + alto) // 2
 >   if medio == secreto then intentos
->   else if medio < secreto then adivinar(secreto, medio + 1, alto, intentos + 1)
->   else adivinar(secreto, bajo, medio - 1, intentos + 1)
+>   else if medio < secreto then adivinar(secreto medio + 1 alto intentos + 1)
+>   else adivinar(secreto bajo medio - 1 intentos + 1)
 > end
 >
-> print(adivinar(37, 1, 100, 1), adivinar(50, 1, 100, 1), adivinar(1, 1, 100, 1), adivinar(100, 1, 100, 1))
+> print(adivinar(37 1 100 1) adivinar(50 1 100 1) adivinar(1 1 100 1) adivinar(100 1 100 1))
 > ```
 >
 > ```sortie
@@ -606,7 +606,7 @@ Para los secretos 37, 50, 1 y 100:
 >             26 ── 49                       intento 3: ¡37!
 > ```
 
-Prueba: añade `print(bajo, alto, medio)` justo después de la línea
+Prueba: añade `print(bajo alto medio)` justo después de la línea
 `medio = ...`. El programa muestra entonces cada intento, y puedes
 compararlo con tu tabla.
 
@@ -643,27 +643,27 @@ para `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` y `"3 4"`.
 > **Solución**
 >
 > ```rythme
-> operadores = ["+", "-", "*"]
+> operadores = ["+" "-" "*"]
 >
-> fn calcular(op, a, b) = match op
+> fn calcular(op a b) = match op
 >   "+" -> a + b
 >   "-" -> a - b
 >   _ -> a * b
 > end
 >
-> fn paso([b, a, ..resto], op) if contains(operadores, op) =
->   Ok([calcular(op, a, b), ..resto])
-> fn paso(_, op) if contains(operadores, op) = Err("falta un número antes de {op}")
-> fn paso(pila, palabra)
+> fn paso([b a ..resto] op) if contains(operadores op) =
+>   Ok([calcular(op a b) ..resto])
+> fn paso(_ op) if contains(operadores op) = Err("falta un número antes de {op}")
+> fn paso(pila palabra)
 >   n = parse_int(palabra)?
 >   Ok([n, ..pila])
 > end
 >
 > fn evaluar([], [resultado]) = Ok(resultado)
-> fn evaluar([], _) = Err("quedan varios números")
-> fn evaluar([palabra, ..resto], pila)
->   nueva = paso(pila, palabra)?
->   evaluar(resto, nueva)
+> fn evaluar([] _) = Err("quedan varios números")
+> fn evaluar([palabra ..resto] pila)
+>   nueva = paso(pila palabra)?
+>   evaluar(resto nueva)
 > end
 >
 > fn rpn(texto) = evaluar(split(texto), [])
@@ -685,7 +685,7 @@ para `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` y `"3 4"`.
 >
 > Por qué funciona: la pila guarda los números que esperan. Cuidado con
 > el orden: la parte de arriba de la pila es el **segundo** número (`b`), de ahí
-> `calcular(op, a, b)` y no `(op, b, a)`. Para `10 2 3 * -`:
+> `calcular(op a b)` y no `(op b a)`. Para `10 2 3 * -`:
 >
 > | Paso | palabra | pila antes | pila después |
 > |------|---------|------------|--------------|

@@ -6,7 +6,7 @@ Esta página muestra cómo escribir números legibles con `format_number`, aline
 >
 > - sabrás escribir un número para las personas: miles separados, decimales, coma a la
 >   española;
-> - sabrás elegir entre `format_number`, `text(x, 2)` y `round`;
+> - sabrás elegir entre `format_number`, `text(x 2)` y `round`;
 > - sabrás rellenar un texto por la izquierda o por la derecha para alinear columnas;
 > - sabrás calcular el ancho de una columna a partir de los datos;
 > - sabrás construir un informe línea a línea, y después volver a unir las líneas con
@@ -48,8 +48,8 @@ de un archivo, mira [los archivos](fichiers.md).
 - sigue la forma de escribir de un idioma: `"es"` para el español.
 
 ```rythme
-print(format_number(1234567.891, 2, "es"))
-print(format_number(1234567.891, 2))
+print(format_number(1234567.891 2 "es"))
+print(format_number(1234567.891 2))
 print(format_number(1234567))
 ```
 
@@ -67,8 +67,8 @@ El resultado es un **texto**, no un número: se muestra, ya no se calcula
 con él.
 
 ```rythme
-bonito = format_number(1500, 2, "es")
-print(bonito, type_of(bonito))
+bonito = format_number(1500 2 "es")
+print(bonito type_of(bonito))
 ```
 
 ```sortie
@@ -83,10 +83,10 @@ print(bonito, type_of(bonito))
 | Llamada | Lo que da | Por qué |
 |---------|-----------|---------|
 | `format_number(7)` | `7` | no se piden decimales: el número tal cual |
-| `format_number(7, 2)` | `7.00` | exactamente 2 decimales, ceros si hace falta |
-| `format_number(7, 2, "es")` | `7,00` | la coma española |
-| `format_number(2.5, 0)` | `3` | 0 decimales: se redondea |
-| `format_number(12345, 0, "de")` | `12.345` | en alemán, también un punto entre los miles |
+| `format_number(7 2)` | `7.00` | exactamente 2 decimales, ceros si hace falta |
+| `format_number(7 2 "es")` | `7,00` | la coma española |
+| `format_number(2.5 0)` | `3` | 0 decimales: se redondea |
+| `format_number(12345 0 "de")` | `12.345` | en alemán, también un punto entre los miles |
 
 Los idiomas conocidos son `"en"` (por defecto), `"fr"`, `"de"`, `"es"`,
 `"it"`, `"nl"` y `"pt"`.
@@ -102,7 +102,7 @@ y el problema desaparece al mostrarlo:
 
 ```rythme
 print(0.1 + 0.2)
-print(format_number(0.1 + 0.2, 2, "es"))
+print(format_number(0.1 + 0.2 2 "es"))
 ```
 
 ```sortie
@@ -119,15 +119,15 @@ Tres funciones saben redondear. No dan lo mismo:
 
 | Herramienta | Ejemplo | Resultado | Es... |
 |-------------|---------|-----------|-------|
-| `round(x, 2)` | `round(3.14159, 2)` | `3.14` | un **número** |
-| `text(x, 2)` | `text(3.14159, 2)` | `"3.14"` | un texto, con un punto |
-| `format_number(x, 2, "es")` | `format_number(3.14159, 2, "es")` | `"3,14"` | un texto, con miles y coma |
+| `round(x 2)` | `round(3.14159 2)` | `3.14` | un **número** |
+| `text(x 2)` | `text(3.14159 2)` | `"3.14"` | un texto, con un punto |
+| `format_number(x 2 "es")` | `format_number(3.14159 2 "es")` | `"3,14"` | un texto, con miles y coma |
 
 ```rythme
 x = 1234.5
-print(round(x, 2), type_of(round(x, 2)))
-print(text(x, 2), type_of(text(x, 2)))
-print(format_number(x, 2, "es"), type_of(format_number(x, 2, "es")))
+print(round(x 2) type_of(round(x 2)))
+print(text(x 2) type_of(text(x 2)))
+print(format_number(x 2 "es") type_of(format_number(x 2 "es")))
 ```
 
 ```sortie
@@ -138,14 +138,14 @@ print(format_number(x, 2, "es"), type_of(format_number(x, 2, "es")))
 
 Mira la primera línea: `round` da un número, y un número no guarda los
 ceros del final. Para **mostrar** dos decimales, hace falta un texto:
-`text(x, 2)` o `format_number`.
+`text(x 2)` o `format_number`.
 
 ¿Qué función elegir?
 
 ```text
- Quiero seguir calculando ................ round(x, 2)
- Quiero un texto simple (archivo, JSON) ... text(x, 2)
- Quiero mostrárselo a una persona ......... format_number(x, 2, "es")
+ Quiero seguir calculando ................ round(x 2)
+ Quiero un texto simple (archivo, JSON) ... text(x 2)
+ Quiero mostrárselo a una persona ......... format_number(x 2 "es")
 ```
 
 > **Recuerda:** `round` da un número; `text` y `format_number` dan un
@@ -158,10 +158,10 @@ Para el dinero, una buena costumbre: contar en **céntimos**, con
 Solo se divide entre 100 para mostrar:
 
 ```rythme
-precios_centimos = [199, 250, 1005]
+precios_centimos = [199 250 1005]
 total = sum(precios_centimos)
 print(total)
-print(format_number(total / 100, 2, "es") + " €")
+print(format_number(total / 100 2 "es") + " €")
 ```
 
 ```sortie
@@ -186,9 +186,9 @@ Para **ver** los espacios, rellenemos con puntos (el tercer argumento elige
 el carácter):
 
 ```rythme
-print(pad_right("Fresas", 10, "."))
-print(pad_left("12", 5, "."))
-print(pad_left("12", 5) + "|")
+print(pad_right("Fresas" 10 "."))
+print(pad_left("12" 5 "."))
+print(pad_left("12" 5) + "|")
 ```
 
 ```sortie
@@ -201,7 +201,7 @@ Como una regla graduada: se parte de la longitud del texto, y se añade
 justo lo necesario para llegar al ancho.
 
 ```text
-pad_right("Fresas", 10)          pad_left("12", 5)
+pad_right("Fresas" 10)           pad_left("12" 5)
  F r e s a s · · · ·              · · · 1 2
  └─── 6 ───┘ └─ 4 ─┘              └─ 3 ─┘ └2┘
  └────── 10 ───────┘              └─── 5 ───┘
@@ -213,8 +213,8 @@ Alineadas a la derecha, las unidades quedan bajo las unidades y las decenas
 bajo las decenas. Se comparan de un vistazo:
 
 ```rythme
-numeros = [5, 120, 42]
-numeros |> each(fn(n) = print(pad_right(n, 5) + "|" + pad_left(n, 5) + "|"))
+numeros = [5 120 42]
+numeros |> each(fn(n) = print(pad_right(n 5) + "|" + pad_left(n 5) + "|"))
 ```
 
 ```sortie
@@ -227,7 +227,7 @@ A la izquierda, `pad_right`: las cifras no están unas debajo de otras. A
 la derecha, `pad_left`: la columna se lee como una suma hecha en el
 colegio.
 
-Prueba: cambia `5` por `2` en `pad_left(n, 5)`. El número `120` ya tiene 3
+Prueba: cambia `5` por `2` en `pad_left(n 5)`. El número `120` ya tiene 3
 caracteres: se sale, y la columna se descoloca. La siguiente sección
 resuelve este problema.
 
@@ -240,8 +240,8 @@ Si el texto ya es más largo que el ancho, `pad_left` y `pad_right` lo
 devuelven **tal cual**. Nunca cortan:
 
 ```rythme
-print("[" + pad_right("Melocotones", 8) + "]")
-print("[" + take("Melocotones", 8) + "]")
+print("[" + pad_right("Melocotones" 8) + "]")
+print("[" + take("Melocotones" 8) + "]")
 ```
 
 ```sortie
@@ -253,9 +253,9 @@ Para cortar, usa `take(texto, n)`: guarda los `n` primeros caracteres. Una
 pequeña función hace las dos cosas, cortar y después rellenar:
 
 ```rythme
-fn ajustar(t, ancho) = pad_right(take(t, ancho), ancho)
+fn ajustar(t ancho) = pad_right(take(t ancho) ancho)
 
-["Kiwi", "Melocotones"] |> each(fn(p) = print("[" + ajustar(p, 8) + "]"))
+["Kiwi" "Melocotones"] |> each(fn(p) = print("[" + ajustar(p 8) + "]"))
 ```
 
 ```sortie
@@ -269,10 +269,10 @@ En lugar de adivinar el ancho, calculémoslo: es la longitud del texto
 **más largo** de la columna.
 
 ```rythme
-nombres = ["Fresas", "Mangos", "Limones"]
+nombres = ["Fresas" "Mangos" "Limones"]
 ancho = nombres |> map(len) |> max
 print(ancho)
-nombres |> each(fn(n) = print(pad_right(n, ancho) + " |"))
+nombres |> each(fn(n) = print(pad_right(n ancho) + " |"))
 ```
 
 ```sortie
@@ -316,13 +316,13 @@ transforma **una** venta en **una** línea de texto. Y una pequeña función
 `euros` para los importes:
 
 ```rythme
-fn euros(x) = format_number(x, 2, "es") + " €"
+fn euros(x) = format_number(x 2 "es") + " €"
 
 fn fila(v) =
-  pad_right(v.nombre, 10) + pad_left(v.cant, 5) + pad_left(euros(v.cant * v.precio), 12)
+  pad_right(v.nombre 10) + pad_left(v.cant 5) + pad_left(euros(v.cant * v.precio) 12)
 
-print(fila({nombre: "Fresas", cant: 12, precio: 0.85}))
-print(fila({nombre: "Mangos", cant: 3, precio: 2.5}))
+print(fila({nombre: "Fresas" cant: 12 precio: 0.85}))
+print(fila({nombre: "Mangos" cant: 3 precio: 2.5}))
 ```
 
 ```sortie
@@ -334,10 +334,10 @@ Descompongamos la primera línea, trozo a trozo:
 
 | Trozo | Cálculo | Texto obtenido | Ancho |
 |-------|---------|----------------|-------|
-| nombre | `pad_right("Fresas", 10)` | `"Fresas    "` | 10 |
-| cantidad | `pad_left(12, 5)` | `"   12"` | 5 |
+| nombre | `pad_right("Fresas" 10)` | `"Fresas    "` | 10 |
+| cantidad | `pad_left(12 5)` | `"   12"` | 5 |
 | importe | `12 * 0.85` → `10.2` → `euros(10.2)` | `"10,20 €"` | 7 |
-| importe alineado | `pad_left("10,20 €", 12)` | `"     10,20 €"` | 12 |
+| importe alineado | `pad_left("10,20 €" 12)` | `"     10,20 €"` | 12 |
 | la línea | los tres unidos con `+` | `"Fresas       12     10,20 €"` | 27 |
 
 `pad_left` también acepta un número, como `12`: primero lo transforma en
@@ -349,14 +349,14 @@ No hay bucles en Rythme: `map` aplica `fila` a cada venta y da la lista de
 las líneas.
 
 ```rythme
-fn euros(x) = format_number(x, 2, "es") + " €"
+fn euros(x) = format_number(x 2 "es") + " €"
 fn fila(v) =
-  pad_right(v.nombre, 10) + pad_left(v.cant, 5) + pad_left(euros(v.cant * v.precio), 12)
+  pad_right(v.nombre 10) + pad_left(v.cant 5) + pad_left(euros(v.cant * v.precio) 12)
 
 ventas = [
-  {nombre: "Fresas", cant: 12, precio: 0.85},
-  {nombre: "Mangos", cant: 3, precio: 2.5},
-  {nombre: "Limones", cant: 40, precio: 1.2},
+  {nombre: "Fresas" cant: 12 precio: 0.85}
+  {nombre: "Mangos" cant: 3 precio: 2.5}
+  {nombre: "Limones" cant: 40 precio: 1.2}
 ]
 cuerpo = ventas |> map(fila)
 print(len(cuerpo))
@@ -391,26 +391,26 @@ en el paso siguiente, lo calcula así:
 
 Fabricamos la cabecera, una raya y el pie con los **mismos anchos** (10, 5
 y 12). Después ponemos todas las líneas en una sola lista, y
-`join(lista, "\n")` las vuelve a unir con un salto de línea entre cada una.
+`join(lista "\n")` las vuelve a unir con un salto de línea entre cada una.
 
 ```rythme
-fn euros(x) = format_number(x, 2, "es") + " €"
+fn euros(x) = format_number(x 2 "es") + " €"
 fn fila(v) =
-  pad_right(v.nombre, 10) + pad_left(v.cant, 5) + pad_left(euros(v.cant * v.precio), 12)
+  pad_right(v.nombre 10) + pad_left(v.cant 5) + pad_left(euros(v.cant * v.precio) 12)
 
 ventas = [
-  {nombre: "Fresas", cant: 12, precio: 0.85},
-  {nombre: "Mangos", cant: 3, precio: 2.5},
-  {nombre: "Limones", cant: 40, precio: 1.2},
+  {nombre: "Fresas" cant: 12 precio: 0.85}
+  {nombre: "Mangos" cant: 3 precio: 2.5}
+  {nombre: "Limones" cant: 40 precio: 1.2}
 ]
 cuerpo = ventas |> map(fila)
 total = ventas |> sum(fn(v) = v.cant * v.precio)
 
-cabecera = pad_right("Producto", 10) + pad_left("Cant.", 5) + pad_left("Importe", 12)
-raya = repeat("-", 27)
-pie = pad_right("Total", 15) + pad_left(euros(total), 12)
+cabecera = pad_right("Producto" 10) + pad_left("Cant." 5) + pad_left("Importe" 12)
+raya = repeat("-" 27)
+pie = pad_right("Total" 15) + pad_left(euros(total) 12)
 
-informe = [cabecera, raya, ..cuerpo, raya, pie] |> join("\n")
+informe = [cabecera raya ..cuerpo raya pie] |> join("\n")
 print(informe)
 ```
 
@@ -455,10 +455,10 @@ cambiar nada más.
 va **entre** los trozos, nunca al principio ni al final:
 
 ```rythme
-trozos = ["a", "b", "c"]
-print(join(trozos, ", "))
-print(join(trozos, ""))
-print(join(trozos, "\n"))
+trozos = ["a" "b" "c"]
+print(join(trozos ", "))
+print(join(trozos ""))
+print(join(trozos "\n"))
 ```
 
 ```sortie
@@ -469,7 +469,7 @@ b
 c
 ```
 
-`join` también acepta una lista de números: `join([1, 2, 3], " + ")` da
+`join` también acepta una lista de números: `join([1 2 3] " + ")` da
 `"1 + 2 + 3"`.
 
 ### Una lista en español: «a, b y c»
@@ -482,10 +482,10 @@ En español, se escribe «fresas, kiwis y piñas»: comas, salvo antes de la
 fn lista_humana([]) = ""
 fn lista_humana([sola]) = sola
 fn lista_humana(palabras) =
-  join(take(palabras, len(palabras) - 1), ", ") + " y " + unwrap(last(palabras))
+  join(take(palabras len(palabras) - 1) ", ") + " y " + unwrap(last(palabras))
 
-print(lista_humana(["fresas", "kiwis", "piñas"]))
-print(lista_humana(["fresas", "kiwis"]))
+print(lista_humana(["fresas" "kiwis" "piñas"]))
+print(lista_humana(["fresas" "kiwis"]))
 print(lista_humana(["fresas"]))
 ```
 
@@ -499,8 +499,8 @@ Para `["fresas", "kiwis", "piñas"]`:
 
 | Paso | Cálculo | Valor |
 |------|---------|-------|
-| 1 | `take(palabras, 2)` | `["fresas", "kiwis"]` |
-| 2 | `join(..., ", ")` | `"fresas, kiwis"` |
+| 1 | `take(palabras 2)` | `["fresas", "kiwis"]` |
+| 2 | `join(... ", ")` | `"fresas, kiwis"` |
 | 3 | `unwrap(last(palabras))` | `"piñas"` |
 | 4 | `"fresas, kiwis" + " y " + "piñas"` | `"fresas, kiwis y piñas"` |
 
@@ -534,21 +534,21 @@ dáselo a `format_number`.
 ### Rellenar con varios caracteres
 
 ```rythme norun
-print(pad_left(7, 3, "00"))
+print(pad_left(7 3 "00"))
 ```
 
 ```text
 error[E023]: `pad_left` necesita un solo carácter, pero "00" tiene 2
  --> main.ry:1:7
   |
-1 | print(pad_left(7, 3, "00"))
-  |       ^^^^^^^^^^^^^^^^^^^^
+1 | print(pad_left(7 3 "00"))
+  |       ^^^^^^^^^^^^^^^^^^
   |
   = más sobre este error: `rythme explain E023`
 ```
 
 El relleno es **un** carácter, repetido tantas veces como haga falta:
-`pad_left(7, 3, "0")` da `"007"`.
+`pad_left(7 3 "0")` da `"007"`.
 
 ### El mayor ancho de una lista vacía
 
@@ -576,7 +576,7 @@ columna.
 
 ## Ponte a prueba
 
-**Pregunta 1:** ¿qué da `format_number(9876.5, 2, "es")`? ¿Y es un
+**Pregunta 1:** ¿qué da `format_number(9876.5 2 "es")`? ¿Y es un
 número?
 
 > **Respuesta**
@@ -585,8 +585,8 @@ número?
 > dos decimales. Es un **texto** (`Text`): se muestra, ya no se calcula con
 > él.
 
-**Pregunta 2:** ¿qué dan `pad_left("abc", 6, "*")` y
-`pad_right("abc", 2)`?
+**Pregunta 2:** ¿qué dan `pad_left("abc" 6 "*")` y
+`pad_right("abc" 2)`?
 
 > **Respuesta**
 >
@@ -599,14 +599,14 @@ una línea por elemento, en un solo `print`?
 
 > **Respuesta**
 >
-> `print(join(filas, "\n"))`: `join` pone un salto de línea **entre** cada
+> `print(join(filas "\n"))`: `join` pone un salto de línea **entre** cada
 > elemento, y después `print` lo muestra todo.
 
 ## En resumen
 
-- `format_number(x, decimales, "es")` escribe un número para las personas:
+- `format_number(x decimales "es")` escribe un número para las personas:
   `1.234,50`. Da un texto: llámalo justo antes de mostrar.
-- `round` da un número; `text(x, 2)` y `format_number` dan un texto. Para el
+- `round` da un número; `text(x 2)` y `format_number` dan un texto. Para el
   dinero, cuenta en céntimos y divide entre 100 al final.
 - `pad_right` alinea las palabras a la izquierda, `pad_left` alinea los
   números a la derecha; nunca cortan: `take` corta.

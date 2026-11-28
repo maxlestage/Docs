@@ -148,8 +148,8 @@ siguiente, el **acumulador** (`acc`), como una cesta que llenas mientras
 avanzas por una tienda.
 
 ```rythme
-compras = [4, 10, 3, 7]
-total = fold(compras, 0, fn(acc, x) = acc + x)
+compras = [4 10 3 7]
+total = fold(compras 0 fn(acc x) = acc + x)
 print("Total: {total}")
 ```
 
@@ -183,8 +183,8 @@ pero da **todos** los resultados intermedios, es decir, tu última
 columna:
 
 ```rythme
-compras = [4, 10, 3, 7]
-print(scan(compras, 0, fn(acc, x) = acc + x))
+compras = [4 10 3 7]
+print(scan(compras 0 fn(acc x) = acc + x))
 ```
 
 ```sortie
@@ -204,7 +204,7 @@ fn con_iva(neto) = neto + neto * 20 // 100
 
 libro = con_iva(15)
 boli = con_iva(5)
-print(libro, boli, libro + boli)
+print(libro boli libro + boli)
 ```
 
 **Antes de ejecutarlo, adivina lo que se muestra.** `con_iva` añade un 20 %
@@ -261,12 +261,12 @@ de **dentro**: `con_iva(10)` da 12, luego `con_iva(12)` da
 Contamos los alumnos aprobados (nota de 10 o más):
 
 ```rythme
-notas = [12, 7, 15, 9, 10]
+notas = [12 7 15 9 10]
 
-fn contar_si_aprueba(cuenta, nota) =
+fn contar_si_aprueba(cuenta nota) =
   if nota >= 10 then cuenta + 1 else cuenta
 
-aprobados = fold(notas, 0, contar_si_aprueba)
+aprobados = fold(notas 0 contar_si_aprueba)
 print("{aprobados} aprobados de {len(notas)}")
 ```
 
@@ -295,8 +295,8 @@ Cuando hayas entendido la tabla, aquí tienes la versión corta. `count` hace
 el mismo trabajo en una línea:
 
 ```rythme
-notas = [12, 7, 15, 9, 10]
-print(count(notas, fn(n) = n >= 10))
+notas = [12 7 15 9 10]
+print(count(notas fn(n) = n >= 10))
 ```
 
 ```sortie
@@ -318,10 +318,10 @@ misma, sobre una lista más corta, hasta llegar a la lista vacía (mira
 [la recursión](recursion.md)). Aquí tienes una suma hecha a mano:
 
 ```rythme
-fn sumar([], total) = total
-fn sumar([x, ..resto], total) = sumar(resto, total + x)
+fn sumar([] total) = total
+fn sumar([x ..resto] total) = sumar(resto total + x)
 
-print(sumar([4, 10, 3, 7], 0))
+print(sumar([4 10 3 7] 0))
 ```
 
 **Antes de ejecutarlo, adivina lo que se muestra.**
@@ -331,10 +331,10 @@ parámetros:
 
 | Llamada | Lista recibida | total recibido | Definición elegida | x | resto | Llamada siguiente |
 |---------|----------------|----------------|--------------------|---|-------|-------------------|
-| 1 | `[4, 10, 3, 7]` | 0 | `[x, ..resto]` | 4 | `[10, 3, 7]` | `sumar([10, 3, 7], 4)` |
-| 2 | `[10, 3, 7]` | 4 | `[x, ..resto]` | 10 | `[3, 7]` | `sumar([3, 7], 14)` |
-| 3 | `[3, 7]` | 14 | `[x, ..resto]` | 3 | `[7]` | `sumar([7], 17)` |
-| 4 | `[7]` | 17 | `[x, ..resto]` | 7 | `[]` | `sumar([], 24)` |
+| 1 | `[4, 10, 3, 7]` | 0 | `[x ..resto]` | 4 | `[10, 3, 7]` | `sumar([10 3 7] 4)` |
+| 2 | `[10, 3, 7]` | 4 | `[x ..resto]` | 10 | `[3, 7]` | `sumar([3 7] 14)` |
+| 3 | `[3, 7]` | 14 | `[x ..resto]` | 3 | `[7]` | `sumar([7] 17)` |
+| 4 | `[7]` | 17 | `[x ..resto]` | 7 | `[]` | `sumar([] 24)` |
 | 5 | `[]` | 24 | `[]`: se para | | | resultado: 24 |
 
 ```sortie
@@ -345,14 +345,14 @@ Compara con el programa 3: la columna `total` es exactamente la columna
 `acc` del `fold`. Un `fold` es esta recursión ya escrita para ti.
 
 ```text
- sumar([4, 10, 3, 7], 0)
-   └─► sumar([10, 3, 7], 4)
-         └─► sumar([3, 7], 14)
-               └─► sumar([7], 17)
-                     └─► sumar([], 24)  ──►  24
+ sumar([4 10 3 7] 0)
+   └─► sumar([10 3 7] 4)
+         └─► sumar([3 7] 14)
+               └─► sumar([7] 17)
+                     └─► sumar([] 24)  ──►  24
 ```
 
-Prueba: llama a `sumar([], 0)`. La tabla solo tiene una fila: se elige
+Prueba: llama a `sumar([] 0)`. La tabla solo tiene una fila: se elige
 enseguida la primera definición, y el programa muestra `0`.
 
 > **Recuerda:** para una recursión, una fila por llamada. Anota qué
@@ -371,8 +371,8 @@ bloque `do ... end` permite mostrar y luego dar el nuevo acumulador (la
 última línea del bloque):
 
 ```rythme
-notas = [12, 7, 15]
-aprobados = fold(notas, 0, fn(cuenta, nota) = do
+notas = [12 7 15]
+aprobados = fold(notas 0 fn(cuenta nota) = do
   nueva = if nota >= 10 then cuenta + 1 else cuenta
   print("cuenta = {cuenta}, nota = {nota} -> {nueva}")
   nueva
@@ -424,8 +424,8 @@ Lo viste en el programa 3: cambia `fold` por `scan`, y obtienes la última
 columna de tu tabla, de una vez.
 
 ```rythme
-notas = [12, 7, 15, 9, 10]
-print(scan(notas, 0, fn(c, n) = if n >= 10 then c + 1 else c))
+notas = [12 7 15 9 10]
+print(scan(notas 0 fn(c n) = if n >= 10 then c + 1 else c))
 ```
 
 ```sortie
@@ -468,12 +468,12 @@ hecha. Para una sola expresión, dala entre comillas. Con el programa 6 en
 `suma.ry`:
 
 ```text
-$ rythme steps suma.ry "sumar([4, 10, 3, 7], 0)"
-sumar([4, 10, 3, 7], 0)
-  → sumar([10, 3, 7], 4)
-  → sumar([3, 7], 14)
-  → sumar([7], 17)
-  → sumar([], 24)
+$ rythme steps suma.ry "sumar([4 10 3 7] 0)"
+sumar([4 10 3 7] 0)
+  → sumar([10 3 7] 4)
+  → sumar([3 7] 14)
+  → sumar([7] 17)
+  → sumar([] 24)
   → 24
 ```
 
@@ -503,7 +503,7 @@ equivocada.
 Piensas «en cada vuelta, `total` aumenta», como una caja que se llena:
 
 ```rythme norun
-compras = [4, 10, 3]
+compras = [4 10 3]
 total = 0
 compras.each do |x|
   total = total + x
@@ -527,7 +527,7 @@ El programa muestra `0`. Dentro del bloque, `total = total + x` crea un
 **nuevo** `total`, que desaparece al final del bloque. El `total` de fuera
 sigue valiendo 0. En la tabla, la casilla `total` de la línea 2 nunca
 cambia. Para llevar un valor de una vuelta a otra, usa `fold`:
-`total = fold(compras, 0, fn(acc, x) = acc + x)`.
+`total = fold(compras 0 fn(acc x) = acc + x)`.
 
 ### Volver al valor inicial en vez del último
 
@@ -535,8 +535,8 @@ En un `fold`, es frecuente equivocarse de columna: se vuelve a empezar con
 el valor inicial en vez del de la vuelta anterior.
 
 ```rythme
-compras = [4, 10, 3, 7]
-print(fold(compras, 0, fn(acc, x) = 0 + x))
+compras = [4 10 3 7]
+print(fold(compras 0 fn(acc x) = 0 + x))
 ```
 
 ```sortie
@@ -549,12 +549,12 @@ columna «acc (recibido)» nunca se usa. Escribe `acc + x`.
 
 ### Olvidar una vuelta, o contar una de más
 
-`1..5` contiene **5** números: 1 y 5 incluidos. Pero `slice(lista, 1, 3)`
+`1..5` contiene **5** números: 1 y 5 incluidos. Pero `slice(lista 1 3)`
 se para **antes** de la posición 3, y las posiciones empiezan en 0.
 
 ```rythme
-print(len(1..5), 1..5)
-print(slice([10, 20, 30, 40], 1, 3))
+print(len(1..5) 1..5)
+print(slice([10 20 30 40] 1 3))
 ```
 
 ```sortie
@@ -605,7 +605,7 @@ print(a + b + c)
 >
 > Muestra `20`: 5 + 10 + 5.
 
-**Pregunta 2:** ¿cuánto vale `fold([2, 3, 4], 1, fn(acc, x) = acc * x)`?
+**Pregunta 2:** ¿cuánto vale `fold([2 3 4] 1 fn(acc x) = acc * x)`?
 Haz la tabla de las vueltas.
 
 > **Respuesta**

@@ -19,12 +19,12 @@ les textes. Beaucoup de noms Ruby existent aussi : `select`, `reduce`,
 Ruby :
 
 ```rythme
-noms = ["Ada", "Grace", "Alan"]
+noms = ["Ada" "Grace" "Alan"]
 noms.each do |nom|
   puts "Bonjour, #{nom} !"
 end
 
-carres = [1, 2, 3, 4, 5, 6]
+carres = [1 2 3 4 5 6]
   .select(even?)
   .map { |x| x * x }
   .sum
@@ -53,21 +53,21 @@ la division entière, et des entiers sans limite de taille.
 | une fonction | `def double(x) = x * 2` | `def double(x): return x * 2` | `fn double(x) = x * 2` |
 | une fonction anonyme | `->(x) { x * 2 }` | `lambda x: x * 2` | `fn(x) = x * 2` |
 | le résultat | dernière ligne, ou `return` | `return` | dernière ligne, toujours |
-| transformer | `xs.map { \|x\| x * 2 }` | `[x * 2 for x in xs]` | `map(xs, fn(x) = x * 2)` |
-| garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs, is_even)` |
-| réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs, 0, fn(a, x) = a + x)` |
+| transformer | `xs.map { \|x\| x * 2 }` | `[x * 2 for x in xs]` | `map(xs fn(x) = x * 2)` |
+| garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs is_even)` |
+| réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs 0 fn(a x) = a + x)` |
 | enchaîner | `xs.sort.reverse` | `sorted(xs)[::-1]` | `xs \|> sort \|> reverse` |
 | répéter | `xs.each { ... }`, `while` | `for x in xs:` | `each(xs, f)`, récursion |
 | condition | `a if c` (sans else possible) | `a if c else b` | `if c then a else b` (else obligatoire) |
 | choisir un cas | `case x when 1 then ...` | `match x: case 1: ...` | `match x` puis `1 -> ...` et `end` |
 | pas de valeur | `nil` | `None` | `None`, et `Some(x)` pour une valeur |
 | un échec | `raise` / `rescue` | `raise` / `except` | `Err(e)` / `Ok(x)`, avec `match` ou `?` |
-| modifier | `x += 1`, `xs << 4` | `x += 1`, `xs.append(4)` | impossible : `x2 = x + 1`, `push(xs, 4)` |
+| modifier | `x += 1`, `xs << 4` | `x += 1`, `xs.append(4)` | impossible : `x2 = x + 1`, `push(xs 4)` |
 | des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada", age: 36}` |
-| un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada", 36]])` |
+| un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada" 36]])` |
 | des sortes de valeurs | `class` | `class` | `type Forme = Cercle(r) \| Carre(c)` |
 | `7 / 2` | `3` | `3.5` | `3.5` (et `7 // 2` vaut `3`) |
-| tester | `minitest`, `rspec` | `pytest` | `test "nom" = assert_eq(a, b)` |
+| tester | `minitest`, `rspec` | `pytest` | `test "nom" = assert_eq(a b)` |
 
 Les quatre plus grandes différences sont dans les sections suivantes.
 
@@ -105,14 +105,14 @@ Rythme, les valeurs sont [immuables](../debuter/glossaire.md#immuable) :
 on **construit une nouvelle valeur**, avec un nouveau nom.
 
 ```rythme
-liste = [1, 2, 3]
-plus_long = push(liste, 4)
+liste = [1 2 3]
+plus_long = push(liste 4)
 
-compte = {titulaire: "Ada", solde: 100}
-apres_depot = {..compte, solde: compte.solde + 50}
+compte = {titulaire: "Ada" solde: 100}
+apres_depot = {..compte solde: compte.solde + 50}
 
-print(liste, plus_long)
-print(compte.solde, apres_depot.solde)
+print(liste plus_long)
+print(compte.solde apres_depot.solde)
 ```
 
 ```sortie
@@ -120,7 +120,7 @@ print(compte.solde, apres_depot.solde)
 100 150
 ```
 
-`{..compte, solde: ...}` recopie tous les champs de `compte` et remplace
+`{..compte solde: ...}` recopie tous les champs de `compte` et remplace
 `solde`. L'ancien compte reste intact : aucune fonction ne peut le changer
 dans votre dos.
 
@@ -133,8 +133,8 @@ donne la célèbre `NoMethodError: undefined method for nil`. En Rythme,
 la boîte, donc sans penser au cas vide.
 
 ```rythme
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
-print(unwrap_or(first([]), "rien"))
+print(find([1 4 7] is_even) find([1 3] is_even))
+print(unwrap_or(first([]) "rien"))
 ```
 
 ```sortie
@@ -150,7 +150,7 @@ En Ruby, `Integer("abc")` lève une exception, qui remonte jusqu'à un
 ou `Err(message)`. L'échec est une valeur ordinaire, visible dans le code.
 
 ```rythme
-print(parse_int("42"), parse_int("abc"))
+print(parse_int("42") parse_int("abc"))
 ```
 
 ```sortie
@@ -238,7 +238,7 @@ Deux obstacles : `total += n` modifie une valeur, et `if` n'a pas de
 fait la **somme**. Écrivons exactement cela :
 
 ```rythme
-nombres = [3, 8, 5, 12, 7, 4]
+nombres = [3 8 5 12 7 4]
 
 print(nombres |> filter(is_even) |> sum)
 print(nombres.select(even?).sum)
@@ -273,7 +273,7 @@ avec la clé mise à jour.
 ```rythme
 mots = split("le chat et le chien et le loup")
 
-compte = fold(mots, dict(), fn(d, m) = put(d, m, unwrap_or(get(d, m), 0) + 1))
+compte = fold(mots dict() fn(d m) = put(d m unwrap_or(get(d m) 0) + 1))
 print(compte)
 ```
 
@@ -281,7 +281,7 @@ print(compte)
 dict("chat" => 1, "chien" => 1, "et" => 2, "le" => 3, "loup" => 1)
 ```
 
-`get(d, m)` est une Option (le mot peut être absent) : `unwrap_or(..., 0)`
+`get(d m)` est une Option (le mot peut être absent) : `unwrap_or(... 0)`
 joue le rôle du `Hash.new(0)` de Ruby.
 
 ### 3. Chercher, et ne pas trouver
@@ -300,14 +300,14 @@ En Ruby, oublier le `trouve.nil?` ferait planter le programme. En Rythme,
 `find` donne une Option, et `match` oblige à traiter les deux cas :
 
 ```rythme
-utilisateurs = [{nom: "Ada", age: 36}, {nom: "Alan", age: 41}]
+utilisateurs = [{nom: "Ada" age: 36} {nom: "Alan" age: 41}]
 
-fn age_de(nom) = match find(utilisateurs, fn(u) = u.nom == nom)
+fn age_de(nom) = match find(utilisateurs fn(u) = u.nom == nom)
   Some(u) -> text(u.age)
   None -> "inconnu"
 end
 
-print(age_de("Grace"), age_de("Ada"))
+print(age_de("Grace") age_de("Ada"))
 ```
 
 ```sortie
@@ -348,13 +348,13 @@ Erreur : solde insuffisant
 Trois traductions à la fois :
 
 - la classe devient un enregistrement `{solde: 100}` ;
-- `@solde -= montant` devient un **nouveau** compte, `{..compte, solde: ...}` ;
+- `@solde -= montant` devient un **nouveau** compte, `{..compte solde: ...}` ;
 - `raise` devient `Err(...)`, et le succès `Ok(nouveau_compte)`.
 
 ```rythme
-fn retirer(compte, montant) =
+fn retirer(compte montant) =
   if montant > compte.solde then Err("solde insuffisant")
-  else Ok({..compte, solde: compte.solde - montant})
+  else Ok({..compte solde: compte.solde - montant})
 
 fn montrer(resultat) = match resultat
   Ok(c) -> print(c.solde)
@@ -362,8 +362,8 @@ fn montrer(resultat) = match resultat
 end
 
 compte = {solde: 100}
-montrer(retirer(compte, 30))
-montrer(retirer(compte, 500))
+montrer(retirer(compte 30))
+montrer(retirer(compte 500))
 ```
 
 ```sortie
@@ -375,16 +375,16 @@ Pour enchaîner deux retraits, `?` remplace le `begin`/`rescue` : au premier
 échec, la fonction renvoie l'erreur.
 
 ```rythme
-fn retirer(compte, montant) =
+fn retirer(compte montant) =
   if montant > compte.solde then Err("solde insuffisant")
-  else Ok({..compte, solde: compte.solde - montant})
+  else Ok({..compte solde: compte.solde - montant})
 
 fn deux_retraits(compte)
-  apres_un = retirer(compte, 30)?
-  retirer(apres_un, 50)
+  apres_un = retirer(compte 30)?
+  retirer(apres_un 50)
 end
 
-print(deux_retraits({solde: 100}), deux_retraits({solde: 60}))
+print(deux_retraits({solde: 100}) deux_retraits({solde: 60}))
 ```
 
 ```sortie
@@ -415,10 +415,10 @@ fonction récursive. Ce qui changeait à chaque tour (`n` et `etapes`)
 devient ses **paramètres**, et la condition d'arrêt devient un cas :
 
 ```rythme
-fn etapes(1, compte) = compte
-fn etapes(n, compte) = etapes(if is_even(n) then n // 2 else 3 * n + 1, compte + 1)
+fn etapes(1 compte) = compte
+fn etapes(n compte) = etapes(if is_even(n) then n // 2 else 3 * n + 1 compte + 1)
 
-print(etapes(6, 0))
+print(etapes(6 0))
 ```
 
 ```sortie
@@ -434,7 +434,7 @@ fonctionner, essayez `rythme etapes` (voir [les étapes](etapes.md)).
 ### Appeler une fonction sans parenthèses dans une expression
 
 ```rythme norun
-xs = [1, 2, 3]
+xs = [1 2 3]
 n = len xs
 print(n)
 ```
@@ -462,13 +462,13 @@ puts "oui" if ok
 ```
 
 ```text
-erreur[E001]: inattendu ici : le mot-clé `if`
- --> main.ry:2:12
+erreur[E001]: `then` attendu, mais trouvé la fin de la ligne
+ --> main.ry:2:17
   |
 2 | puts "oui" if ok
-  |            ^^ l'instruction devrait se terminer avant ceci
+  |                 ^ `then` attendu ici
   |
-  = aide: mettez chaque instruction sur sa propre ligne
+  = aide: un `if` s'écrit : `if condition then valeur else autre_valeur`
   = en savoir plus : `rythme explain E001`
 ```
 
@@ -496,7 +496,7 @@ erreur[E001]: impossible de donner une valeur à ceci
   = en savoir plus : `rythme explain E001`
 ```
 
-Construisez un nouvel enregistrement : `compte2 = {..compte, solde: 150}`.
+Construisez un nouvel enregistrement : `compte2 = {..compte solde: 150}`.
 
 ### Écrire nil
 
@@ -531,10 +531,10 @@ erreur[E001]: `nil` n'est pas utilisé en Rythme
 
 > **Réponse**
 >
-> `scores2 = push(scores, 15)`. `push` ne modifie pas `scores` : il renvoie
+> `scores2 = push(scores 15)`. `push` ne modifie pas `scores` : il renvoie
 > une nouvelle liste, à laquelle on donne un nom.
 
-**Question 3 :** que renvoie `find([1, 3, 5], is_even)`, et que renverrait
+**Question 3 :** que renvoie `find([1 3 5] is_even)`, et que renverrait
 l'équivalent Ruby ?
 
 > **Réponse**
@@ -550,7 +550,7 @@ l'équivalent Ruby ?
 - Pas de boucles : `each`, `map`, `filter`, `fold`, ou une fonction
   récursive dont les paramètres remplacent les variables de la boucle.
 - Pas de mutation : on construit une nouvelle valeur (`push`,
-  `{..e, champ: v}`) avec un nouveau nom.
+  `{..e champ: v}`) avec un nouveau nom.
 - Pas de `nil` : une `Option` ; pas d'exceptions : un `Result`, transmis
   avec `?`.
 - `if` a toujours un `else`, et la dernière ligne d'une fonction est son

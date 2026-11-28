@@ -24,7 +24,7 @@ fn jour(n) = match n
   _ -> "un jour de semaine"
 end
 
-print(jour(6), jour(2))
+print(jour(6) jour(2))
 ```
 
 ```sortie
@@ -51,7 +51,7 @@ fn reponse(x) = match x
   _ -> "autre chose"
 end
 
-print([0, 0.0, 2.5, "oui", true, (), :ok, 99] |> map(reponse))
+print([0 0.0 2.5 "oui" true () :ok 99] |> map(reponse))
 ```
 
 ```sortie
@@ -68,7 +68,7 @@ fn decrire(x) = match x
   n -> "le nombre {n}"
 end
 
-print(decrire(0), "/", decrire(42))
+print(decrire(0) "/" decrire(42))
 ```
 
 ```sortie
@@ -89,7 +89,7 @@ fn mention(note) = match note
   _ -> "pas une note"
 end
 
-print([17, 12, 10, 3, 25] |> map(mention))
+print([17 12 10 3 25] |> map(mention))
 ```
 
 ```sortie
@@ -136,18 +136,18 @@ Un motif de liste décrit sa longueur et ses éléments :
 | `[]` | la liste vide |
 | `[x]` | une liste d'exactement un élément |
 | `[x, y]` | une liste d'exactement deux éléments |
-| `[premier, ..reste]` | une liste d'au moins un élément ; `reste` est la suite |
-| `[a, b, ..]` | au moins deux éléments ; la suite n'a pas de nom |
+| `[premier ..reste]` | une liste d'au moins un élément ; `reste` est la suite |
+| `[a b ..]` | au moins deux éléments ; la suite n'a pas de nom |
 
 ```rythme
 fn decrire(liste) = match liste
   [] -> "vide"
   [x] -> "un seul : {x}"
-  [x, y] -> "deux : {x} et {y}"
-  [premier, ..reste] -> "{premier} puis {len(reste)} autres"
+  [x y] -> "deux : {x} et {y}"
+  [premier ..reste] -> "{premier} puis {len(reste)} autres"
 end
 
-print(decrire([]), "/", decrire([7]), "/", decrire([7, 8]), "/", decrire([1, 2, 3, 4]))
+print(decrire([]) "/" decrire([7]) "/" decrire([7 8]) "/" decrire([1 2 3 4]))
 ```
 
 ```sortie
@@ -165,15 +165,15 @@ donne ce champ sous le nom `nom`. `{age: 0}` exige que le champ `age` vaille
 
 ```rythme
 fn fiche(p) = match p
-  {nom, age: 0} -> "{nom} vient de naître"
-  {nom, ville: "Paris"} -> "{nom} habite Paris"
-  {nom, age} -> "{nom} a {age} ans"
+  {nom age: 0} -> "{nom} vient de naître"
+  {nom ville: "Paris"} -> "{nom} habite Paris"
+  {nom age} -> "{nom} a {age} ans"
   {} -> "pas une personne"
 end
 
-print(fiche({nom: "Léo", age: 0}))
-print(fiche({nom: "Ada", age: 36, ville: "Paris"}))
-print(fiche({nom: "Alan", age: 41}))
+print(fiche({nom: "Léo" age: 0}))
+print(fiche({nom: "Ada" age: 36 ville: "Paris"}))
+print(fiche({nom: "Alan" age: 41}))
 print(fiche({titre: "Livre"}))
 ```
 
@@ -193,15 +193,15 @@ Les variantes d'un type (voir [vos propres types](types.md)), et `Some`,
 leur tour des motifs :
 
 ```rythme
-type Forme = Cercle(rayon) | Rect(largeur, hauteur) | Point
+type Forme = Cercle(rayon) | Rect(largeur hauteur) | Point
 
 fn aire(f) = match f
-  Cercle(r) -> round(pi * r ** 2, 2)
-  Rect(l, h) -> l * h
+  Cercle(r) -> round(pi * r ** 2 2)
+  Rect(l h) -> l * h
   Point -> 0
 end
 
-print(map([Cercle(1), Rect(2, 3), Point], aire))
+print(map([Cercle(1) Rect(2 3) Point] aire))
 ```
 
 ```sortie
@@ -218,7 +218,7 @@ fn genre(jour) = match jour
   _ -> "semaine"
 end
 
-print(genre("samedi"), genre("lundi"))
+print(genre("samedi") genre("lundi"))
 ```
 
 ```sortie
@@ -235,15 +235,15 @@ n'est choisi que si le motif correspond **et** que la condition vaut
 `true`. Les noms du motif sont utilisables dans la garde.
 
 ```rythme
-type Forme = Cercle(rayon) | Rect(largeur, hauteur) | Point
+type Forme = Cercle(rayon) | Rect(largeur hauteur) | Point
 
 fn nature(f) = match f
-  Rect(l, h) if l == h -> "un carré de côté {l}"
-  Rect(l, h) -> "un rectangle {l} × {h}"
+  Rect(l h) if l == h -> "un carré de côté {l}"
+  Rect(l h) -> "un rectangle {l} × {h}"
   Cercle(_) | Point -> "rond ou point"
 end
 
-print(nature(Rect(2, 2)), "/", nature(Rect(2, 5)), "/", nature(Point))
+print(nature(Rect(2 2)) "/" nature(Rect(2 5)) "/" nature(Point))
 ```
 
 ```sortie
@@ -255,12 +255,12 @@ valeur qui n'est pas écrite dans le code :
 
 ```rythme
 fn ton(phrase) = match phrase
-  t if ends_with(t, "?") -> "question"
-  t if ends_with(t, "!") -> "exclamation"
+  t if ends_with(t "?") -> "question"
+  t if ends_with(t "!") -> "exclamation"
   _ -> "affirmation"
 end
 
-print(ton("Vraiment ?"), ton("Bravo !"), ton("Il pleut."))
+print(ton("Vraiment ?") ton("Bravo !") ton("Il pleut."))
 ```
 
 ```sortie
@@ -274,18 +274,18 @@ qui contient un enregistrement et une liste, une liste de `Result`...
 
 ```rythme
 fn resume(commande) = match commande
-  {client: {nom}, articles: [premier, ..]} -> "{nom} commande d'abord {premier}"
-  {client: {nom}, articles: []} -> "{nom} n'a rien commandé"
+  {client: {nom} articles: [premier ..]} -> "{nom} commande d'abord {premier}"
+  {client: {nom} articles: []} -> "{nom} n'a rien commandé"
   _ -> "commande illisible"
 end
 
-print(resume({client: {nom: "Ada", ville: "Londres"}, articles: ["thé", "scones"]}))
-print(resume({client: {nom: "Alan"}, articles: []}))
+print(resume({client: {nom: "Ada" ville: "Londres"} articles: ["thé" "scones"]}))
+print(resume({client: {nom: "Alan"} articles: []}))
 
-fn premier([Ok(v), ..]) = "premier résultat : {v}"
-fn premier([Err(e), ..]) = "erreur : {e}"
+fn premier([Ok(v) ..]) = "premier résultat : {v}"
+fn premier([Err(e) ..]) = "erreur : {e}"
 fn premier([]) = "rien"
-print(premier([Ok(3), Err("x")]), "/", premier([Err("oups")]))
+print(premier([Ok(3) Err("x")]) "/" premier([Err("oups")]))
 ```
 
 ```sortie
@@ -300,12 +300,12 @@ Les paramètres d'une fonction sont, eux aussi, des motifs. Une fonction
 définie par cas est donc un `match` caché :
 
 ```rythme
-fn distance({x: x1, y: y1}, {x: x2, y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-print(distance({x: 0, y: 0}, {x: 3, y: 4}))
+fn distance({x: x1 y: y1} {x: x2 y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+print(distance({x: 0 y: 0} {x: 3 y: 4}))
 
-fn tete([x, ..]) = Some(x)
+fn tete([x ..]) = Some(x)
 fn tete([]) = None
-print(tete([5, 6]), tete([]))
+print(tete([5 6]) tete([]))
 ```
 
 ```sortie
@@ -316,9 +316,9 @@ Some(5) None
 Les motifs servent enfin à nommer plusieurs morceaux d'un coup :
 
 ```rythme
-[a, b, ..] = [10, 20, 30]
-{nom} = {nom: "Ada", age: 36}
-print(a, b, nom)
+[a b ..] = [10 20 30]
+{nom} = {nom: "Ada" age: 36}
+print(a b nom)
 ```
 
 ```sortie
@@ -393,19 +393,19 @@ Mettez les cas les plus précis en haut, et `_` tout en bas.
 ### Utiliser deux fois le même nom
 
 ```rythme norun
-fn egaux([a, a]) = true
+fn egaux([a a]) = true
 fn egaux(_) = false
-print(egaux([1, 1]))
+print(egaux([1 1]))
 ```
 
 ```text
 erreur[E011]: `a` apparaît deux fois dans ce motif
- --> main.ry:1:14
+ --> main.ry:1:13
   |
-1 | fn egaux([a, a]) = true
-  |              ^
+1 | fn egaux([a a]) = true
+  |             ^
   |
-1 | fn egaux([a, a]) = true
+1 | fn egaux([a a]) = true
   |           - une première fois ici
   |
   = aide: utilisez deux noms différents, puis comparez-les avec `==` dans une condition : `[a, b] if a == b -> ...`
@@ -413,7 +413,7 @@ erreur[E011]: `a` apparaît deux fois dans ce motif
 ```
 
 Un motif ne compare pas deux morceaux entre eux. Écrivez
-`fn egaux([a, b]) if a == b = true`.
+`fn egaux([a b]) if a == b = true`.
 
 ### Reconnaître la fin d'un texte
 
@@ -437,39 +437,39 @@ erreur[E001]: seul un texte peut venir avant `+` dans un motif
   = en savoir plus : `rythme explain E001`
 ```
 
-Seul le début d'un texte se reconnaît. Pour la fin : `t if ends_with(t, "!") -> ...`.
+Seul le début d'un texte se reconnaît. Pour la fin : `t if ends_with(t "!") -> ...`.
 
 ### Donner un nom dans un motif avec |
 
 ```rythme norun
 fn debut(liste) = match liste
-  [x] | [x, _] -> x
+  [x] | [x _] -> x
   _ -> 0
 end
-print(debut([4, 5]))
+print(debut([4 5]))
 ```
 
 ```text
 erreur[E001]: des motifs reliés par `|` ne peuvent pas donner de noms (ici `x`)
  --> main.ry:2:4
   |
-2 |   [x] | [x, _] -> x
+2 |   [x] | [x _] -> x
   |    ^
   |
   = aide: écrivez plutôt des cas séparés
   = en savoir plus : `rythme explain E001`
 ```
 
-Écrivez deux cas : `[x] -> x` puis `[x, _] -> x`.
+Écrivez deux cas : `[x] -> x` puis `[x _] -> x`.
 
 ## Testez-vous
 
-**Question 1 :** quelles valeurs acceptent les motifs `[x]`, `[x, ..]` et
-`[x, ..reste]` ?
+**Question 1 :** quelles valeurs acceptent les motifs `[x]`, `[x ..]` et
+`[x ..reste]` ?
 
 > **Réponse**
 >
-> `[x]` : une liste d'exactement un élément. `[x, ..]` et `[x, ..reste]` :
+> `[x]` : une liste d'exactement un élément. `[x ..]` et `[x ..reste]` :
 > une liste d'au moins un élément ; le second nomme aussi la suite.
 
 **Question 2 :** que donne `classer(15)` ?
@@ -498,11 +498,11 @@ end
 
 - Un motif décrit une forme : valeur exacte, intervalle `a..b`, début de
   texte `"M. " + nom`, liste, enregistrement, constructeur.
-- `[x, ..reste]` découpe une liste ; `{nom}` prend un champ ; `_` accepte
+- `[x ..reste]` découpe une liste ; `{nom}` prend un champ ; `_` accepte
   tout sans nom.
 - `|` offre plusieurs possibilités (sans noms) ; `if` ajoute une garde.
 - Les motifs s'imbriquent, et servent aussi dans les paramètres des
-  fonctions et dans `[a, b] = liste`.
+  fonctions et dans `[a b] = liste`.
 - W002 signale un cas oublié, W004 un cas jamais atteint.
 
 Suite : [Gérer les erreurs](erreurs.md)

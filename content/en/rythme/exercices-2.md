@@ -56,7 +56,7 @@ by 5, then add 32. Write `fahrenheit(c)`, then convert the whole list
 > ```rythme
 > fn fahrenheit(c) = c * 9 / 5 + 32
 >
-> print([0, 20, 37, 100] |> map(fahrenheit))
+> print([0 20 37 100] |> map(fahrenheit))
 > ```
 >
 > ```sortie
@@ -149,10 +149,10 @@ How many vowels (a, e, i, o, u, y) are there in the word
 > **Solution**
 >
 > ```rythme
-> fn vowel?(letter) = contains("aeiouy", letter)
+> fn vowel?(letter) = contains("aeiouy" letter)
 >
 > word = "anticonstitutionally"
-> print(count(chars(word), vowel?))
+> print(count(chars(word) vowel?))
 > ```
 >
 > ```sortie
@@ -191,11 +191,11 @@ a name and a price. Print the number of items and the total to pay:
 >
 > ```rythme
 > basket = [
->   {item: "bread", price: 2},
->   {item: "cheese", price: 7},
->   {item: "juice", price: 3}
+>   {item: "bread" price: 2}
+>   {item: "cheese" price: 7}
+>   {item: "juice" price: 3}
 > ]
-> total = sum(basket, fn(a) = a.price)
+> total = sum(basket fn(a) = a.price)
 > print("{len(basket)} items, total: {total} €")
 > ```
 >
@@ -297,19 +297,19 @@ Print the balance after each operation, then the final balance:
 > **Solution**
 >
 > ```rythme
-> fn apply(balance, operation) = match operation
->   {type: :deposit, amount: m} -> balance + m
->   {type: :withdrawal, amount: m} -> balance - m
+> fn apply(balance operation) = match operation
+>   {type: :deposit amount: m} -> balance + m
+>   {type: :withdrawal amount: m} -> balance - m
 > end
 >
 > operations = [
->   {type: :deposit, amount: 50},
->   {type: :withdrawal, amount: 20},
->   {type: :deposit, amount: 15},
->   {type: :withdrawal, amount: 30}
+>   {type: :deposit amount: 50}
+>   {type: :withdrawal amount: 20}
+>   {type: :deposit amount: 15}
+>   {type: :withdrawal amount: 30}
 > ]
-> print(scan(operations, 100, apply))
-> print(fold(operations, 100, apply))
+> print(scan(operations 100 apply))
+> print(fold(operations 100 apply))
 > ```
 >
 > ```sortie
@@ -358,14 +358,14 @@ hello zoe
 > ```rythme
 > alphabet = "abcdefghijklmnopqrstuvwxyz"
 >
-> fn shift(c, k) =
->   if contains(alphabet, c) then char((char_code(c) - 97 + k) % 26 + 97) else c
+> fn shift(c k) =
+>   if contains(alphabet c) then char((char_code(c) - 97 + k) % 26 + 97) else c
 >
-> fn caesar(message, k) = chars(message) |> map(fn(c) = shift(c, k)) |> join("")
+> fn caesar(message k) = chars(message) |> map(fn(c) = shift(c k)) |> join("")
 >
-> secret = caesar("hello zoe", 3)
+> secret = caesar("hello zoe" 3)
 > print(secret)
-> print(caesar(secret, 23))
+> print(caesar(secret 23))
 > ```
 >
 > ```sortie
@@ -388,7 +388,7 @@ hello zoe
 > | `z` | 25 | 28 | 2 | `c` |
 > | space | | | | space (unchanged) |
 
-Try it: `caesar("abc", 1)` gives `bcd`, and `caesar("abc", 26)` gives back
+Try it: `caesar("abc" 1)` gives `bcd`, and `caesar("abc" 26)` gives back
 `abc`: a full turn changes nothing.
 
 ### Exercise 8: The sum of the digits
@@ -417,7 +417,7 @@ for 1234, 9 and 99.
 > fn digit_sum(0) = 0
 > fn digit_sum(n) = n % 10 + digit_sum(n // 10)
 >
-> print(digit_sum(1234), digit_sum(9), digit_sum(99))
+> print(digit_sum(1234) digit_sum(9) digit_sum(99))
 > ```
 >
 > ```sortie
@@ -458,8 +458,8 @@ the fruits that start with `p`:
 > **Solution**
 >
 > ```rythme
-> fruits = ["peach", "pear", "banana", "apricot", "blueberry", "plum"]
-> by_letter = group_by(fruits, fn(f) = f[0])
+> fruits = ["peach" "pear" "banana" "apricot" "blueberry" "plum"]
+> by_letter = group_by(fruits fn(f) = f[0])
 > print(by_letter)
 > print(by_letter.p)
 > ```
@@ -507,7 +507,7 @@ The first line shows the groups of `"aaabcc"`, the second the compressed
 texts of `"aaabcc"` and `"zzzzzzzzzz"`.
 
 > **Hint:** first write a recursive function `groups(letters)`
-> on the list of letters. For the list `[c, ..rest]`, `take_while`
+> on the list of letters. For the list `[c ..rest]`, `take_while`
 > takes from `rest` the letters equal to `c`, and `drop` removes those
 > letters.
 
@@ -518,17 +518,17 @@ texts of `"aaabcc"` and `"zzzzzzzzzz"`.
 >
 > ```rythme
 > fn groups([]) = []
-> fn groups([c, ..rest])
->   same = take_while(rest, fn(x) = x == c)
->   next = drop(rest, len(same))
->   [[c, 1 + len(same)], ..groups(next)]
+> fn groups([c ..rest])
+>   same = take_while(rest fn(x) = x == c)
+>   next = drop(rest len(same))
+>   [[c 1 + len(same)] ..groups(next)]
 > end
 >
 > fn compress(word) =
 >   groups(chars(word)) |> map(fn(g) = "{g[0]}{g[1]}") |> join("")
 >
 > print(groups(chars("aaabcc")))
-> print(compress("aaabcc"), compress("zzzzzzzzzz"))
+> print(compress("aaabcc") compress("zzzzzzzzzz"))
 > ```
 >
 > ```sortie
@@ -575,14 +575,14 @@ For the secrets 37, 50, 1 and 100:
 > **Solution**
 >
 > ```rythme
-> fn guess(secret, low, high, tries)
+> fn guess(secret low high tries)
 >   middle = (low + high) // 2
 >   if middle == secret then tries
->   else if middle < secret then guess(secret, middle + 1, high, tries + 1)
->   else guess(secret, low, middle - 1, tries + 1)
+>   else if middle < secret then guess(secret middle + 1 high tries + 1)
+>   else guess(secret low middle - 1 tries + 1)
 > end
 >
-> print(guess(37, 1, 100, 1), guess(50, 1, 100, 1), guess(1, 1, 100, 1), guess(100, 1, 100, 1))
+> print(guess(37 1 100 1) guess(50 1 100 1) guess(1 1 100 1) guess(100 1 100 1))
 > ```
 >
 > ```sortie
@@ -606,7 +606,7 @@ For the secrets 37, 50, 1 and 100:
 >             26 ── 49                       try 3: 37!
 > ```
 
-Try it: add `print(low, high, middle)` just after the line
+Try it: add `print(low high middle)` just after the line
 `middle = ...`. The program then prints each try, and you can
 compare with your table.
 
@@ -643,27 +643,27 @@ for `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` and `"3 4"`.
 > **Solution**
 >
 > ```rythme
-> operations = ["+", "-", "*"]
+> operations = ["+" "-" "*"]
 >
-> fn compute(op, a, b) = match op
+> fn compute(op a b) = match op
 >   "+" -> a + b
 >   "-" -> a - b
 >   _ -> a * b
 > end
 >
-> fn step([b, a, ..rest], op) if contains(operations, op) =
->   Ok([compute(op, a, b), ..rest])
-> fn step(_, op) if contains(operations, op) = Err("a number is missing before {op}")
-> fn step(stack, word)
+> fn step([b a ..rest] op) if contains(operations op) =
+>   Ok([compute(op a b) ..rest])
+> fn step(_ op) if contains(operations op) = Err("a number is missing before {op}")
+> fn step(stack word)
 >   n = parse_int(word)?
 >   Ok([n, ..stack])
 > end
 >
 > fn evaluate([], [result]) = Ok(result)
-> fn evaluate([], _) = Err("several numbers are left")
-> fn evaluate([word, ..rest], stack)
->   new_stack = step(stack, word)?
->   evaluate(rest, new_stack)
+> fn evaluate([] _) = Err("several numbers are left")
+> fn evaluate([word ..rest] stack)
+>   new_stack = step(stack word)?
+>   evaluate(rest new_stack)
 > end
 >
 > fn rpn(input) = evaluate(split(input), [])
@@ -685,7 +685,7 @@ for `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` and `"3 4"`.
 >
 > Why it works: the stack holds the numbers that are waiting. Watch
 > the order: the top of the stack is the **second** number (`b`), hence
-> `compute(op, a, b)` and not `(op, b, a)`. For `10 2 3 * -`:
+> `compute(op a b)` and not `(op b a)`. For `10 2 3 * -`:
 >
 > | Step | word | stack before | stack after |
 > |------|------|--------------|-------------|

@@ -26,7 +26,7 @@ Voici un programme complet :
 ```rythme
 fn carre(x) = x * x
 
-[1, 2, 3, 4]
+[1 2 3 4]
   |> filter(is_even)
   |> map(carre)
   |> sum

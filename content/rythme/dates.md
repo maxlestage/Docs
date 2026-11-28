@@ -17,10 +17,10 @@ Pas de type spécial à apprendre : une date est un
 `year` (l'année), `month` (le mois, de 1 à 12) et `day` (le jour).
 
 ```rythme
-fete = {year: 2024, month: 7, day: 14}
+fete = {year: 2024 month: 7 day: 14}
 
 print(fete)
-print(fete.year, fete.month, fete.day)
+print(fete.year fete.month fete.day)
 ```
 
 ```sortie
@@ -37,8 +37,8 @@ Comme toutes les valeurs de Rythme, une date est
 en construire une nouvelle.
 
 `is_date` dit si un enregistrement est une date qui existe vraiment :
-`is_date({year: 2024, month: 2, day: 29})` vaut `true` (2024 est
-bissextile), mais `is_date({year: 2024, month: 4, day: 31})` vaut `false` :
+`is_date({year: 2024 month: 2 day: 29})` vaut `true` (2024 est
+bissextile), mais `is_date({year: 2024 month: 4 day: 31})` vaut `false` :
 avril n'a que 30 jours.
 
 ## Lire une date dans un texte
@@ -87,7 +87,7 @@ pas une date : demain
 `format_date` fait le chemin inverse : il écrit une date en ISO 8601.
 
 ```rythme
-print(format_date({year: 2024, month: 7, day: 4}))
+print(format_date({year: 2024 month: 7 day: 4}))
 ```
 
 ```sortie
@@ -95,12 +95,12 @@ print(format_date({year: 2024, month: 7, day: 4}))
 ```
 
 Pour un affichage « à la française », construisez le texte vous-même.
-`pad_left(x, 2, "0")` ajoute un zéro devant les nombres à un chiffre :
+`pad_left(x 2 "0")` ajoute un zéro devant les nombres à un chiffre :
 
 ```rythme
 fn date_francaise(d) = "{pad_left(d.day, 2, "0")}/{pad_left(d.month, 2, "0")}/{d.year}"
 
-print(date_francaise({year: 2024, month: 7, day: 4}))
+print(date_francaise({year: 2024 month: 7 day: 4}))
 ```
 
 ```sortie
@@ -116,7 +116,7 @@ Une date peut aussi avoir une heure : les champs `hour`, `minute` et
 rdv = unwrap(parse_date("2024-07-14T09:30"))
 
 print(rdv)
-print(format_date({year: 2024, month: 7, day: 14, hour: 18}))
+print(format_date({year: 2024 month: 7 day: 14 hour: 18}))
 ```
 
 ```sortie
@@ -131,8 +131,8 @@ le temps universel (UTC). Paris en été a 120 minutes d'avance, Londres 60 :
 paris = unwrap(parse_date("2024-07-14T12:00:00+02:00"))
 londres = unwrap(parse_date("2024-07-14T11:00:00+01:00"))
 
-print(paris.offset, londres.offset)
-print(seconds_between(paris, londres))
+print(paris.offset londres.offset)
+print(seconds_between(paris londres))
 ```
 
 ```sortie
@@ -149,12 +149,12 @@ print(seconds_between(paris, londres))
 Le résultat est négatif quand `b` est avant `a`.
 
 ```rythme
-fete = {year: 2024, month: 7, day: 14}
-noel = {year: 2024, month: 12, day: 25}
+fete = {year: 2024 month: 7 day: 14}
+noel = {year: 2024 month: 12 day: 25}
 
-print(days_between(fete, noel))
-print(days_between(noel, fete))
-print(days_between({year: 2024, month: 1, day: 1}, {year: 2025, month: 1, day: 1}))
+print(days_between(fete noel))
+print(days_between(noel fete))
+print(days_between({year: 2024 month: 1 day: 1} {year: 2025 month: 1 day: 1}))
 ```
 
 ```sortie
@@ -173,11 +173,11 @@ Les années bissextiles et la longueur des mois sont comptées pour vous :
 pour vous :
 
 ```rythme
-fete = {year: 2024, month: 7, day: 14}
+fete = {year: 2024 month: 7 day: 14}
 
-print(add_days(fete, 30) |> format_date)
+print(add_days(fete 30) |> format_date)
 print(add_days(fete, -14) |> format_date)
-print(add_days({year: 2024, month: 12, day: 31}, 1) |> format_date)
+print(add_days({year: 2024 month: 12 day: 31} 1) |> format_date)
 ```
 
 ```sortie
@@ -190,9 +190,9 @@ print(add_days({year: 2024, month: 12, day: 31}, 1) |> format_date)
 `90 * 60` :
 
 ```rythme
-rdv = {year: 2024, month: 3, day: 31, hour: 23, minute: 15}
+rdv = {year: 2024 month: 3 day: 31 hour: 23 minute: 15}
 
-print(add_seconds(rdv, 90 * 60) |> format_date)
+print(add_seconds(rdv 90 * 60) |> format_date)
 ```
 
 ```sortie
@@ -203,8 +203,8 @@ Il n'y a pas de boucle en Rythme : pour une suite de dates, comme un cours
 chaque semaine, utilisez `map` sur un intervalle.
 
 ```rythme
-debut = {year: 2024, month: 9, day: 2}
-seances = map(0..3, fn(i) = add_days(debut, 7 * i) |> format_date)
+debut = {year: 2024 month: 9 day: 2}
+seances = map(0..3 fn(i) = add_days(debut 7 * i) |> format_date)
 
 print(seances)
 ```
@@ -220,13 +220,13 @@ noms le transforme en mot ; attention, les positions d'une liste commencent
 à 0, d'où le `- 1` :
 
 ```rythme
-jours = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+jours = ["lundi" "mardi" "mercredi" "jeudi" "vendredi" "samedi" "dimanche"]
 
 fn nom_du_jour(date) = jours[day_of_week(date) - 1]
 fn est_weekend(date) = day_of_week(date) >= 6
 
-print(nom_du_jour({year: 1969, month: 7, day: 21}))
-print(est_weekend({year: 2024, month: 7, day: 13}))
+print(nom_du_jour({year: 1969 month: 7 day: 21}))
+print(est_weekend({year: 2024 month: 7 day: 13}))
 ```
 
 ```sortie
@@ -242,8 +242,8 @@ Deux fonctions répondent aux questions de calendrier :
 - `is_leap_year(annee)` : l'année a-t-elle un 29 février ?
 
 ```rythme
-print(days_in_month(2024, 2), days_in_month(2023, 2), days_in_month(2024, 4))
-print(is_leap_year(2024), is_leap_year(1900), is_leap_year(2000))
+print(days_in_month(2024 2) days_in_month(2023 2) days_in_month(2024 4))
+print(is_leap_year(2024) is_leap_year(1900) is_leap_year(2000))
 ```
 
 ```sortie
@@ -275,20 +275,20 @@ print(now())
 > [tester](tests.md) : vous choisissez le jour.
 
 ```rythme
-fn age(naissance, jour)
-  pas_encore = [jour.month, jour.day] < [naissance.month, naissance.day]
+fn age(naissance jour)
+  pas_encore = [jour.month jour.day] < [naissance.month naissance.day]
   jour.year - naissance.year - (if pas_encore then 1 else 0)
 end
 
-ada = {year: 1815, month: 12, day: 10}
-print(age(ada, {year: 1852, month: 11, day: 27}))
+ada = {year: 1815 month: 12 day: 10}
+print(age(ada {year: 1852 month: 11 day: 27}))
 ```
 
 ```sortie
 36
 ```
 
-Dans le vrai programme, vous écrirez `age(ada, today())`. Ici, les listes
+Dans le vrai programme, vous écrirez `age(ada today())`. Ici, les listes
 `[mois, jour]` se comparent élément par élément : l'anniversaire de
 l'année n'est pas encore passé, on enlève 1.
 
@@ -298,17 +298,17 @@ Rassemblons tout. La page d'un mois commence par des cases vides jusqu'au
 jour de la semaine du 1er, puis les jours, coupés en semaines de 7 :
 
 ```rythme
-noms_mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+noms_mois = ["janvier" "février" "mars" "avril" "mai" "juin" "juillet" "août" "septembre" "octobre" "novembre" "décembre"]
 
-fn page(annee, mois)
-  premier = {year: annee, month: mois, day: 1}
-  vides = repeat(["  "], day_of_week(premier) - 1)
-  jours = map(1..days_in_month(annee, mois), fn(j) = pad_left(j, 2))
-  semaines = chunks(vides + jours, 7) |> map(fn(semaine) = join(semaine, " "))
-  ["{noms_mois[mois - 1]} {annee}", "lu ma me je ve sa di"] + semaines
+fn page(annee mois)
+  premier = {year: annee month: mois day: 1}
+  vides = repeat(["  "] day_of_week(premier) - 1)
+  jours = map(1..days_in_month(annee mois) fn(j) = pad_left(j 2))
+  semaines = chunks(vides + jours 7) |> map(fn(semaine) = join(semaine " "))
+  ["{noms_mois[mois - 1]} {annee}" "lu ma me je ve sa di"] + semaines
 end
 
-page(2024, 2) |> each(print)
+page(2024 2) |> each(print)
 ```
 
 ```sortie
@@ -325,9 +325,9 @@ Pas à pas :
 
 1. le 1er février 2024 est un jeudi (`day_of_week` vaut 4) : il faut 3 cases
    vides, de deux espaces chacune ;
-2. `pad_left(j, 2)` écrit chaque jour sur deux caractères, pour aligner les
+2. `pad_left(j 2)` écrit chaque jour sur deux caractères, pour aligner les
    colonnes ;
-3. `chunks(..., 7)` coupe la liste en semaines, et `join` fait une ligne de
+3. `chunks(... 7)` coupe la liste en semaines, et `join` fait une ligne de
    chaque semaine ;
 4. `each(print)` affiche les lignes une à une.
 
@@ -339,14 +339,14 @@ programme, `calendar.ry`.
 ### Donner un texte au lieu d'une date
 
 ```rythme norun
-print(add_days("2024-07-14", 1))
+print(add_days("2024-07-14" 1))
 ```
 
 ```text
 erreur[E005]: `add_days` attend une date (un enregistrement {year, month, day}) comme argument 1, mais a reçu Text "2024-07-14"
  --> main.ry:1:16
   |
-1 | print(add_days("2024-07-14", 1))
+1 | print(add_days("2024-07-14" 1))
   |                ^^^^^^^^^^^^ mauvaise sorte de valeur
   |
   = aide: utilisation : `add_days(date, n)`
@@ -361,14 +361,14 @@ Un texte qui ressemble à une date n'est pas une date. Lisez-le d'abord avec
 
 ```rythme norun
 depart = parse_date("2024-07-14")
-print(add_days(depart, 7))
+print(add_days(depart 7))
 ```
 
 ```text
 erreur[E005]: `add_days` attend une date (un enregistrement {year, month, day}) comme argument 1, mais a reçu une valeur de type Result
  --> main.ry:2:16
   |
-2 | print(add_days(depart, 7))
+2 | print(add_days(depart 7))
   |                ^^^^^^ mauvaise sorte de valeur
   |
   = aide: utilisation : `add_days(date, n)`
@@ -382,7 +382,7 @@ erreur[E005]: `add_days` attend une date (un enregistrement {year, month, day}) 
 ### Écrire une date qui n'existe pas
 
 ```rythme norun
-rentree = {year: 2024, month: 9, day: 31}
+rentree = {year: 2024 month: 9 day: 31}
 print(format_date(rentree))
 ```
 
@@ -404,8 +404,8 @@ d'arrêter le programme.
 ### Comparer deux dates avec <
 
 ```rythme norun
-a = {year: 2024, month: 7, day: 14}
-b = {year: 2024, month: 12, day: 25}
+a = {year: 2024 month: 7 day: 14}
+b = {year: 2024 month: 12 day: 25}
 print(a < b)
 ```
 
@@ -420,11 +420,11 @@ erreur[E005]: impossible d'utiliser `<` avec Record et Record
 ```
 
 Les enregistrements ne se rangent pas avec `<`. Demandez plutôt
-`days_between(a, b) > 0` : « b est-il après a ? ».
+`days_between(a b) > 0` : « b est-il après a ? ».
 
 ## Testez-vous
 
-**Question 1 :** que donne `add_days({year: 2023, month: 2, day: 28}, 1) |> format_date` ?
+**Question 1 :** que donne `add_days({year: 2023 month: 2 day: 28} 1) |> format_date` ?
 
 > **Réponse**
 >
@@ -444,7 +444,7 @@ Les enregistrements ne se rangent pas avec `<`. Demandez plutôt
 
 > **Réponse**
 >
-> `day_of_week({year: 2030, month: 1, day: 1}) == 7`. Le dimanche est le
+> `day_of_week({year: 2030 month: 1 day: 1}) == 7`. Le dimanche est le
 > jour 7, le lundi le jour 1. Ici, la réponse est `false` : `day_of_week`
 > donne 2, c'est un mardi.
 

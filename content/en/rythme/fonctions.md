@@ -21,9 +21,9 @@ parentheses, `=`, then the result:
 
 ```rythme
 fn double(x) = x * 2
-fn area(width, height) = width * height
+fn area(width height) = width * height
 
-print(double(21), area(3, 4))
+print(double(21) area(3 4))
 ```
 
 ```sortie
@@ -34,9 +34,9 @@ Line by line:
 
 - `fn double(x) = x * 2` creates a function named `double`. Nothing is printed yet:
   you have only written the recipe;
-- `fn area(width, height) = …` creates a second function, with two parameters;
-- `print(double(21), area(3, 4))` calls both functions: `x` receives 21, so
-  `double(21)` is 42; `width` receives 3 and `height` receives 4, so `area(3, 4)`
+- `fn area(width height) = …` creates a second function, with two parameters;
+- `print(double(21) area(3 4))` calls both functions: `x` receives 21, so
+  `double(21)` is 42; `width` receives 3 and `height` receives 4, so `area(3 4)`
   is 12;
 - `print` shows both results, separated by a space.
 
@@ -44,14 +44,14 @@ There is no `return`: what follows `=` **is** the result.
 
 **Your turn:** write a program that defines a function `perimeter`, which receives the
 width and height of a rectangle and gives its perimeter (twice the sum of the two),
-then prints `perimeter(3, 4)`.
+then prints `perimeter(3 4)`.
 
 > **Solution**
 >
 > ```rythme
-> fn perimeter(width, height) = 2 * (width + height)
+> fn perimeter(width height) = 2 * (width + height)
 >
-> print(perimeter(3, 4))
+> print(perimeter(3 4))
 > ```
 >
 > ```sortie
@@ -66,9 +66,9 @@ the boxes are always the same, but everyone writes their own answers in them.
 Two words come up all the time:
 
 - a [parameter](../debuter/glossaire.md#parameter) is the name written in
-  the definition: `width` and `height` in `fn area(width, height)`;
+  the definition: `width` and `height` in `fn area(width height)`;
 - an [argument](../debuter/glossaire.md#argument) is the value given in the
-  call: `3` and `4` in `area(3, 4)`.
+  call: `3` and `4` in `area(3 4)`.
 
 In the call, `width` receives 3 and `height` receives 4, in order. You must
 give exactly one argument per parameter.
@@ -86,12 +86,12 @@ When you need several lines, you remove the `=` and close with `end`.
 **The last line gives the result**:
 
 ```rythme
-fn introduce(name, age)
+fn introduce(name age)
   year = 2024 - age
   "{name} was born around {year}."
 end
 
-print(introduce("Ada", 36))
+print(introduce("Ada" 36))
 ```
 
 ```sortie
@@ -100,9 +100,9 @@ Ada was born around 1988.
 
 Line by line:
 
-- `fn introduce(name, age)` opens the block, and `end` closes it: everything in
+- `fn introduce(name age)` opens the block, and `end` closes it: everything in
   between is part of the function;
-- `print(introduce("Ada", 36))` calls the function: `name` receives `"Ada"` and `age`
+- `print(introduce("Ada" 36))` calls the function: `name` receives `"Ada"` and `age`
   receives 36;
 - inside the function, `year = 2024 - age` computes 1988 and stores it in `year`;
 - the text line is the last line of the block: it is the result, and `print` shows it.
@@ -176,7 +176,7 @@ fn describe([]) = "an empty list"
 fn describe([x]) = "a single element: {x}"
 fn describe(list) = "{len(list)} elements"
 
-print(describe([]), "/", describe([7]), "/", describe([1, 2, 3]))
+print(describe([]) "/" describe([7]) "/" describe([1 2 3]))
 ```
 
 ```sortie
@@ -197,7 +197,7 @@ fn category(age) if age < 13 = "child"
 fn category(age) if age < 18 = "teenager"
 fn category(_) = "adult"
 
-print(category(8), category(15), category(40))
+print(category(8) category(15) category(40))
 ```
 
 ```sortie
@@ -228,7 +228,7 @@ gives "cold" under 10 degrees, "mild" under 25, and "hot" otherwise. Print
 > fn weather(degrees) if degrees < 25 = "mild"
 > fn weather(_) = "hot"
 >
-> print(weather(5), weather(18), weather(30))
+> print(weather(5) weather(18) weather(30))
 > ```
 >
 > ```sortie
@@ -243,10 +243,10 @@ At the start of a line, you can call a function without parentheses, as in
 Ruby:
 
 ```rythme
-fn greet(name, greeting) = print("#{greeting}, #{name}!")
+fn greet(name greeting) = print("#{greeting}, #{name}!")
 
-greet "Ada", "Hello"
-greet("Alan", "Hi")
+greet "Ada" "Hello"
+greet("Alan" "Hi")
 ```
 
 ```sortie
@@ -268,7 +268,7 @@ the dot becomes the first argument. Without other arguments, the
 parentheses are optional:
 
 ```rythme
-print("hi".upper(), [3, 1, 2].sort, 10.max(20))
+print("hi".upper() [3 1 2].sort 10.max(20))
 ```
 
 ```sortie
@@ -295,8 +295,8 @@ A function that answers yes or no can end in `?`, as in Ruby:
 ```rythme
 fn adult?(person) = person.age >= 18
 
-ada = {name: "Ada", age: 36}
-print(adult?(ada), ada.adult?, even?(4))
+ada = {name: "Ada" age: 36}
+print(adult?(ada) ada.adult? even?(4))
 ```
 
 ```sortie
@@ -318,7 +318,7 @@ function.
 ```rythme
 triple = fn(x) = x * 3
 print(triple(5))
-print([1, 2, 3] |> map(fn(x) = x + 10))
+print([1 2 3] |> map(fn(x) = x + 10))
 ```
 
 ```sortie
@@ -331,7 +331,7 @@ Line by line:
 - `triple = fn(x) = x * 3` stores a function without a name in `triple`; nothing is
   computed yet;
 - `triple(5)` calls it like an ordinary function: `x` receives 5, the result is 15;
-- `[1, 2, 3] |> map(fn(x) = x + 10)` gives the list to `map`, with a function written
+- `[1 2 3] |> map(fn(x) = x + 10)` gives the list to `map`, with a function written
   right there; `map` calls it on 1, then 2, then 3, and puts 11, 12 and 13 in a new
   list.
 
@@ -344,7 +344,7 @@ with `map` and an anonymous function, then prints the new list.
 > **Solution**
 >
 > ```rythme
-> print([10, 20, 30] |> map(fn(price) = price + 5))
+> print([10 20 30] |> map(fn(price) = price + 5))
 > ```
 >
 > ```sortie
@@ -360,7 +360,7 @@ An anonymous function can use the names written before it:
 
 ```rythme
 rate = 3
-print([1, 2, 3] |> map(fn(x) = x * rate))
+print([1 2 3] |> map(fn(x) = x * rate))
 ```
 
 ```sortie
@@ -375,7 +375,7 @@ fn adder(n) = fn(x) = x + n
 
 plus10 = adder(10)
 plus1 = adder(1)
-print(plus10(5), plus1(5))
+print(plus10(5) plus1(5))
 ```
 
 ```sortie
@@ -396,9 +396,9 @@ A named function can also be given to another function, by its name,
 
 ```rythme
 fn square(x) = x * x
-fn apply_twice(f, x) = f(f(x))
+fn apply_twice(f x) = f(f(x))
 
-print(apply_twice(square, 3), map([1, 2, 3], square))
+print(apply_twice(square 3) map([1 2 3] square))
 ```
 
 ```sortie
@@ -409,8 +409,8 @@ Line by line:
 
 - `square` gives the square of a number;
 - `apply_twice(f, x)` receives a function `f` and calls it twice: `f(f(x))`;
-- `apply_twice(square, 3)`: `square(3)` is 9, then `square(9)` is 81;
-- `map([1, 2, 3], square)` applies `square` to each element: `[1, 4, 9]`.
+- `apply_twice(square 3)`: `square(3)` is 9, then `square(9)` is 81;
+- `map([1 2 3] square)` applies `square` to each element: `[1, 4, 9]`.
 
 `square` is the function itself; `square(3)` is its result, 9.
 
@@ -443,7 +443,7 @@ everything on one line: `fn double(x) = x * 2`.
 ### Forgetting an argument
 
 ```rythme norun
-fn area(width, height) = width * height
+fn area(width height) = width * height
 print(area(3))
 ```
 
@@ -454,7 +454,7 @@ error[E004]: `area` takes 2 arguments, but 1 was given
 2 | print(area(3))
   |       ^^^^^^^ 1 argument(s) here
   |
-1 | fn area(width, height) = width * height
+1 | fn area(width height) = width * height
   |    ---- defined here
   |
   = help: usage: `area(width, height)`
@@ -462,7 +462,7 @@ error[E004]: `area` takes 2 arguments, but 1 was given
 ```
 
 Rythme has no default values: give one argument per parameter,
-`area(3, 4)`.
+`area(3 4)`.
 
 ### Forgetting the parentheses of a function without parameters
 
@@ -512,8 +512,8 @@ line.
 
 ## Test yourself
 
-**Question 1:** in `fn price(quantity, unit_price) = quantity * unit_price`
-and the call `price(3, 2)`, what are the parameters and the arguments?
+**Question 1:** in `fn price(quantity unit_price) = quantity * unit_price`
+and the call `price(3 2)`, what are the parameters and the arguments?
 
 > **Answer**
 >
@@ -526,7 +526,7 @@ and the call `price(3, 2)`, what are the parameters and the arguments?
 fn sign(n) if n < 0 = "negative"
 fn sign(0) = "zero"
 fn sign(_) = "positive"
-print(sign(0), sign(-2), sign(5))
+print(sign(0) sign(-2) sign(5))
 ```
 
 > **Answer**

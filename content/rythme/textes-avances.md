@@ -5,7 +5,7 @@ Cette page montre comment écrire des nombres lisibles avec `format_number`, ali
 > **Objectifs :**
 >
 > - vous saurez écrire un nombre pour les humains : milliers séparés, décimales, virgule à la française ;
-> - vous saurez choisir entre `format_number`, `text(x, 2)` et `round` ;
+> - vous saurez choisir entre `format_number`, `text(x 2)` et `round` ;
 > - vous saurez remplir un texte à gauche ou à droite pour aligner des colonnes ;
 > - vous saurez calculer la largeur d'une colonne à partir des données ;
 > - vous saurez construire un rapport ligne par ligne, puis recoller les lignes avec `join`.
@@ -45,8 +45,8 @@ des données dans un fichier, voir [les fichiers](fichiers.md).
 - il suit l'écriture d'une langue : `"fr"` pour le français.
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
 print(format_number(1234567))
 ```
 
@@ -64,8 +64,8 @@ Le résultat est un **texte**, pas un nombre : on l'affiche, on ne calcule
 plus avec.
 
 ```rythme
-joli = format_number(1500, 2, "fr")
-print(joli, type_of(joli))
+joli = format_number(1500 2 "fr")
+print(joli type_of(joli))
 ```
 
 ```sortie
@@ -80,10 +80,10 @@ print(joli, type_of(joli))
 | Appel | Ce qu'il donne | Pourquoi |
 |-------|----------------|----------|
 | `format_number(7)` | `7` | pas de décimales demandées : le nombre tel quel |
-| `format_number(7, 2)` | `7.00` | exactement 2 décimales, des zéros si besoin |
-| `format_number(7, 2, "fr")` | `7,00` | la virgule française |
-| `format_number(2.5, 0)` | `3` | 0 décimale : on arrondit |
-| `format_number(12345, 0, "de")` | `12.345` | en allemand, un point entre les milliers |
+| `format_number(7 2)` | `7.00` | exactement 2 décimales, des zéros si besoin |
+| `format_number(7 2 "fr")` | `7,00` | la virgule française |
+| `format_number(2.5 0)` | `3` | 0 décimale : on arrondit |
+| `format_number(12345 0 "de")` | `12.345` | en allemand, un point entre les milliers |
 
 Les langues connues sont `"en"` (par défaut), `"fr"`, `"de"`, `"es"`,
 `"it"`, `"nl"` et `"pt"`.
@@ -100,7 +100,7 @@ arrondit, et le problème disparaît à l'affichage :
 
 ```rythme
 print(0.1 + 0.2)
-print(format_number(0.1 + 0.2, 2, "fr"))
+print(format_number(0.1 + 0.2 2 "fr"))
 ```
 
 ```sortie
@@ -117,15 +117,15 @@ Trois fonctions savent arrondir. Elles ne donnent pas la même chose :
 
 | Outil | Exemple | Résultat | C'est... |
 |-------|---------|----------|----------|
-| `round(x, 2)` | `round(3.14159, 2)` | `3.14` | un **nombre** |
-| `text(x, 2)` | `text(3.14159, 2)` | `"3.14"` | un texte, avec un point |
-| `format_number(x, 2, "fr")` | `format_number(3.14159, 2, "fr")` | `"3,14"` | un texte, avec milliers et virgule |
+| `round(x 2)` | `round(3.14159 2)` | `3.14` | un **nombre** |
+| `text(x 2)` | `text(3.14159 2)` | `"3.14"` | un texte, avec un point |
+| `format_number(x 2 "fr")` | `format_number(3.14159 2 "fr")` | `"3,14"` | un texte, avec milliers et virgule |
 
 ```rythme
 x = 1234.5
-print(round(x, 2), type_of(round(x, 2)))
-print(text(x, 2), type_of(text(x, 2)))
-print(format_number(x, 2, "fr"), type_of(format_number(x, 2, "fr")))
+print(round(x 2) type_of(round(x 2)))
+print(text(x 2) type_of(text(x 2)))
+print(format_number(x 2 "fr") type_of(format_number(x 2 "fr")))
 ```
 
 ```sortie
@@ -136,14 +136,14 @@ print(format_number(x, 2, "fr"), type_of(format_number(x, 2, "fr")))
 
 Regardez la première ligne : `round` donne un nombre, et un nombre ne
 garde pas les zéros de la fin. Pour **afficher** deux décimales, il faut un
-texte : `text(x, 2)` ou `format_number`.
+texte : `text(x 2)` ou `format_number`.
 
 Quelle fonction choisir ?
 
 ```text
- Je veux continuer à calculer ............ round(x, 2)
- Je veux un texte simple (fichier, JSON) .. text(x, 2)
- Je veux l'afficher à une personne ........ format_number(x, 2, "fr")
+ Je veux continuer à calculer ............ round(x 2)
+ Je veux un texte simple (fichier, JSON) .. text(x 2)
+ Je veux l'afficher à une personne ........ format_number(x 2 "fr")
 ```
 
 > **À retenir :** `round` donne un nombre ; `text` et `format_number`
@@ -156,10 +156,10 @@ Pour de l'argent, une bonne habitude : compter en **centimes**, avec des
 On divise par 100 seulement pour afficher :
 
 ```rythme
-prix_centimes = [199, 250, 1005]
+prix_centimes = [199 250 1005]
 total = sum(prix_centimes)
 print(total)
-print(format_number(total / 100, 2, "fr") + " €")
+print(format_number(total / 100 2 "fr") + " €")
 ```
 
 ```sortie
@@ -184,9 +184,9 @@ Pour **voir** les espaces, remplissons avec des points (le troisième
 argument choisit le caractère) :
 
 ```rythme
-print(pad_right("Pommes", 10, "."))
-print(pad_left("12", 5, "."))
-print(pad_left("12", 5) + "|")
+print(pad_right("Pommes" 10 "."))
+print(pad_left("12" 5 "."))
+print(pad_left("12" 5) + "|")
 ```
 
 ```sortie
@@ -199,7 +199,7 @@ Comme une règle graduée : on part de la longueur du texte, et on ajoute
 juste ce qu'il faut pour arriver à la largeur.
 
 ```text
-pad_right("Pommes", 10)          pad_left("12", 5)
+pad_right("Pommes" 10)           pad_left("12" 5)
  P o m m e s · · · ·              · · · 1 2
  └─── 6 ───┘ └─ 4 ─┘              └─ 3 ─┘ └2┘
  └────── 10 ───────┘              └─── 5 ───┘
@@ -211,8 +211,8 @@ Alignés à droite, les unités sont sous les unités et les dizaines sous les
 dizaines. On compare d'un coup d'œil :
 
 ```rythme
-nombres = [5, 120, 42]
-nombres |> each(fn(n) = print(pad_right(n, 5) + "|" + pad_left(n, 5) + "|"))
+nombres = [5 120 42]
+nombres |> each(fn(n) = print(pad_right(n 5) + "|" + pad_left(n 5) + "|"))
 ```
 
 ```sortie
@@ -224,7 +224,7 @@ nombres |> each(fn(n) = print(pad_right(n, 5) + "|" + pad_left(n, 5) + "|"))
 À gauche, `pad_right` : les chiffres ne sont pas les uns sous les autres.
 À droite, `pad_left` : la colonne se lit comme une addition posée à l'école.
 
-Essayez : remplacez `5` par `2` dans `pad_left(n, 5)`. Le nombre `120` a
+Essayez : remplacez `5` par `2` dans `pad_left(n 5)`. Le nombre `120` a
 déjà 3 caractères : il dépasse, et la colonne se décale. La section
 suivante règle ce problème.
 
@@ -237,8 +237,8 @@ Si le texte est déjà plus long que la largeur, `pad_left` et `pad_right`
 le rendent **tel quel**. Ils ne coupent jamais :
 
 ```rythme
-print("[" + pad_right("Pamplemousses", 8) + "]")
-print("[" + take("Pamplemousses", 8) + "]")
+print("[" + pad_right("Pamplemousses" 8) + "]")
+print("[" + take("Pamplemousses" 8) + "]")
 ```
 
 ```sortie
@@ -250,9 +250,9 @@ Pour couper, utilisez `take(texte, n)` : il garde les `n` premiers
 caractères. Une petite fonction fait les deux, couper puis remplir :
 
 ```rythme
-fn ajuster(t, largeur) = pad_right(take(t, largeur), largeur)
+fn ajuster(t largeur) = pad_right(take(t largeur) largeur)
 
-["Kiwi", "Pamplemousses"] |> each(fn(m) = print("[" + ajuster(m, 8) + "]"))
+["Kiwi" "Pamplemousses"] |> each(fn(m) = print("[" + ajuster(m 8) + "]"))
 ```
 
 ```sortie
@@ -266,10 +266,10 @@ Plutôt que de deviner la largeur, calculons-la : c'est la longueur du
 **plus long** texte de la colonne.
 
 ```rythme
-noms = ["Pommes", "Ananas", "Fraises"]
+noms = ["Pommes" "Ananas" "Fraises"]
 largeur = noms |> map(len) |> max
 print(largeur)
-noms |> each(fn(n) = print(pad_right(n, largeur) + " |"))
+noms |> each(fn(n) = print(pad_right(n largeur) + " |"))
 ```
 
 ```sortie
@@ -313,13 +313,13 @@ transforme **une** vente en **une** ligne de texte. Et une petite fonction
 `euros` pour les montants :
 
 ```rythme
-fn euros(x) = format_number(x, 2, "fr") + " €"
+fn euros(x) = format_number(x 2 "fr") + " €"
 
 fn ligne(v) =
-  pad_right(v.nom, 10) + pad_left(v.qte, 5) + pad_left(euros(v.qte * v.prix), 12)
+  pad_right(v.nom 10) + pad_left(v.qte 5) + pad_left(euros(v.qte * v.prix) 12)
 
-print(ligne({nom: "Pommes", qte: 12, prix: 0.85}))
-print(ligne({nom: "Ananas", qte: 3, prix: 2.5}))
+print(ligne({nom: "Pommes" qte: 12 prix: 0.85}))
+print(ligne({nom: "Ananas" qte: 3 prix: 2.5}))
 ```
 
 ```sortie
@@ -331,10 +331,10 @@ Décomposons la première ligne, morceau par morceau :
 
 | Morceau | Calcul | Texte obtenu | Largeur |
 |---------|--------|--------------|---------|
-| nom | `pad_right("Pommes", 10)` | `"Pommes    "` | 10 |
-| quantité | `pad_left(12, 5)` | `"   12"` | 5 |
+| nom | `pad_right("Pommes" 10)` | `"Pommes    "` | 10 |
+| quantité | `pad_left(12 5)` | `"   12"` | 5 |
 | montant | `12 * 0.85` → `10.2` → `euros(10.2)` | `"10,20 €"` | 7 |
-| montant aligné | `pad_left("10,20 €", 12)` | `"     10,20 €"` | 12 |
+| montant aligné | `pad_left("10,20 €" 12)` | `"     10,20 €"` | 12 |
 | la ligne | les trois collés avec `+` | `"Pommes       12     10,20 €"` | 27 |
 
 `pad_left` accepte aussi un nombre, comme `12` : il le transforme d'abord en
@@ -346,14 +346,14 @@ Il n'y a pas de boucle en Rythme : `map` applique `ligne` à chaque vente et
 donne la liste des lignes.
 
 ```rythme
-fn euros(x) = format_number(x, 2, "fr") + " €"
+fn euros(x) = format_number(x 2 "fr") + " €"
 fn ligne(v) =
-  pad_right(v.nom, 10) + pad_left(v.qte, 5) + pad_left(euros(v.qte * v.prix), 12)
+  pad_right(v.nom 10) + pad_left(v.qte 5) + pad_left(euros(v.qte * v.prix) 12)
 
 ventes = [
-  {nom: "Pommes", qte: 12, prix: 0.85},
-  {nom: "Ananas", qte: 3, prix: 2.5},
-  {nom: "Fraises", qte: 40, prix: 1.2},
+  {nom: "Pommes" qte: 12 prix: 0.85}
+  {nom: "Ananas" qte: 3 prix: 2.5}
+  {nom: "Fraises" qte: 40 prix: 1.2}
 ]
 corps = ventes |> map(ligne)
 print(len(corps))
@@ -388,26 +388,26 @@ complet, à l'étape suivante, le calcule ainsi :
 
 On fabrique l'en-tête, un trait et le pied avec les **mêmes largeurs**
 (10, 5 et 12). Puis on met toutes les lignes dans une seule liste, et
-`join(liste, "\n")` les recolle avec un retour à la ligne entre chacune.
+`join(liste "\n")` les recolle avec un retour à la ligne entre chacune.
 
 ```rythme
-fn euros(x) = format_number(x, 2, "fr") + " €"
+fn euros(x) = format_number(x 2 "fr") + " €"
 fn ligne(v) =
-  pad_right(v.nom, 10) + pad_left(v.qte, 5) + pad_left(euros(v.qte * v.prix), 12)
+  pad_right(v.nom 10) + pad_left(v.qte 5) + pad_left(euros(v.qte * v.prix) 12)
 
 ventes = [
-  {nom: "Pommes", qte: 12, prix: 0.85},
-  {nom: "Ananas", qte: 3, prix: 2.5},
-  {nom: "Fraises", qte: 40, prix: 1.2},
+  {nom: "Pommes" qte: 12 prix: 0.85}
+  {nom: "Ananas" qte: 3 prix: 2.5}
+  {nom: "Fraises" qte: 40 prix: 1.2}
 ]
 corps = ventes |> map(ligne)
 total = ventes |> sum(fn(v) = v.qte * v.prix)
 
-entete = pad_right("Produit", 10) + pad_left("Qté", 5) + pad_left("Montant", 12)
-trait = repeat("-", 27)
-pied = pad_right("Total", 15) + pad_left(euros(total), 12)
+entete = pad_right("Produit" 10) + pad_left("Qté" 5) + pad_left("Montant" 12)
+trait = repeat("-" 27)
+pied = pad_right("Total" 15) + pad_left(euros(total) 12)
 
-rapport = [entete, trait, ..corps, trait, pied] |> join("\n")
+rapport = [entete trait ..corps trait pied] |> join("\n")
 print(rapport)
 ```
 
@@ -452,10 +452,10 @@ d'autre à changer.
 va **entre** les morceaux, jamais au début ni à la fin :
 
 ```rythme
-morceaux = ["a", "b", "c"]
-print(join(morceaux, ", "))
-print(join(morceaux, ""))
-print(join(morceaux, "\n"))
+morceaux = ["a" "b" "c"]
+print(join(morceaux ", "))
+print(join(morceaux ""))
+print(join(morceaux "\n"))
 ```
 
 ```sortie
@@ -466,7 +466,7 @@ b
 c
 ```
 
-`join` accepte aussi une liste de nombres : `join([1, 2, 3], " + ")` donne
+`join` accepte aussi une liste de nombres : `join([1 2 3] " + ")` donne
 `"1 + 2 + 3"`.
 
 ### Une liste en français : « a, b et c »
@@ -479,10 +479,10 @@ avant le dernier mot. On sépare le cas en trois, avec une
 fn liste_humaine([]) = ""
 fn liste_humaine([seul]) = seul
 fn liste_humaine(mots) =
-  join(take(mots, len(mots) - 1), ", ") + " et " + unwrap(last(mots))
+  join(take(mots len(mots) - 1) ", ") + " et " + unwrap(last(mots))
 
-print(liste_humaine(["pommes", "kiwis", "ananas"]))
-print(liste_humaine(["pommes", "kiwis"]))
+print(liste_humaine(["pommes" "kiwis" "ananas"]))
+print(liste_humaine(["pommes" "kiwis"]))
 print(liste_humaine(["pommes"]))
 ```
 
@@ -496,8 +496,8 @@ Pour `["pommes", "kiwis", "ananas"]` :
 
 | Étape | Calcul | Valeur |
 |-------|--------|--------|
-| 1 | `take(mots, 2)` | `["pommes", "kiwis"]` |
-| 2 | `join(..., ", ")` | `"pommes, kiwis"` |
+| 1 | `take(mots 2)` | `["pommes", "kiwis"]` |
+| 2 | `join(... ", ")` | `"pommes, kiwis"` |
 | 3 | `unwrap(last(mots))` | `"ananas"` |
 | 4 | `"pommes, kiwis" + " et " + "ananas"` | `"pommes, kiwis et ananas"` |
 
@@ -532,21 +532,21 @@ donnez-le à `format_number`.
 ### Remplir avec plusieurs caractères
 
 ```rythme norun
-print(pad_left(7, 3, "00"))
+print(pad_left(7 3 "00"))
 ```
 
 ```text
 erreur[E023]: `pad_left` a besoin d'un seul caractère, mais "00" en a 2
  --> main.ry:1:7
   |
-1 | print(pad_left(7, 3, "00"))
-  |       ^^^^^^^^^^^^^^^^^^^^
+1 | print(pad_left(7 3 "00"))
+  |       ^^^^^^^^^^^^^^^^^^
   |
   = en savoir plus : `rythme explain E023`
 ```
 
 Le remplissage est **un** caractère, répété autant qu'il faut :
-`pad_left(7, 3, "0")` donne `"007"`.
+`pad_left(7 3 "0")` donne `"007"`.
 
 ### La plus grande largeur d'une liste vide
 
@@ -574,7 +574,7 @@ la colonne, de toute façon.
 
 ## Testez-vous
 
-**Question 1 :** que donne `format_number(9876.5, 2, "fr")` ? Et est-ce un
+**Question 1 :** que donne `format_number(9876.5 2 "fr")` ? Et est-ce un
 nombre ?
 
 > **Réponse**
@@ -583,8 +583,8 @@ nombre ?
 > exactement deux décimales. C'est un **texte** (`Text`) : on l'affiche, on
 > ne calcule plus avec.
 
-**Question 2 :** que donnent `pad_left("abc", 6, "*")` et
-`pad_right("abc", 2)` ?
+**Question 2 :** que donnent `pad_left("abc" 6 "*")` et
+`pad_right("abc" 2)` ?
 
 > **Réponse**
 >
@@ -597,14 +597,14 @@ avec une ligne par élément, en un seul `print` ?
 
 > **Réponse**
 >
-> `print(join(lignes, "\n"))` : `join` met un retour à la ligne **entre**
+> `print(join(lignes "\n"))` : `join` met un retour à la ligne **entre**
 > chaque élément, puis `print` affiche le tout.
 
 ## En résumé
 
-- `format_number(x, decimales, "fr")` écrit un nombre pour les humains :
+- `format_number(x decimales "fr")` écrit un nombre pour les humains :
   `1 234,50`. Il donne un texte : appelez-le juste avant d'afficher.
-- `round` donne un nombre ; `text(x, 2)` et `format_number` donnent un
+- `round` donne un nombre ; `text(x 2)` et `format_number` donnent un
   texte. Pour l'argent, comptez en centimes et divisez par 100 à la fin.
 - `pad_right` aligne les mots à gauche, `pad_left` aligne les nombres à
   droite ; ils ne coupent jamais : `take` coupe.

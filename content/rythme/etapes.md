@@ -76,10 +76,10 @@ visible. Voici deux façons de calculer une factorielle
 fn factorielle(0) = 1
 fn factorielle(n) = n * factorielle(n - 1)
 
-fn factorielle_acc(0, acc) = acc
-fn factorielle_acc(n, acc) = factorielle_acc(n - 1, n * acc)
+fn factorielle_acc(0 acc) = acc
+fn factorielle_acc(n acc) = factorielle_acc(n - 1 n * acc)
 
-print(factorielle(4), factorielle_acc(4, 1))
+print(factorielle(4) factorielle_acc(4 1))
 ```
 
 ```sortie
@@ -109,12 +109,12 @@ l'extérieur. C'est la forme d'une pile d'assiettes qu'on empile, puis qu'on
 dépile.
 
 ```text
-$ rythme etapes factorielle.ry "factorielle_acc(4, 1)"
-factorielle_acc(4, 1)
-  → factorielle_acc(3, 4)
-  → factorielle_acc(2, 12)
-  → factorielle_acc(1, 24)
-  → factorielle_acc(0, 24)
+$ rythme etapes factorielle.ry "factorielle_acc(4 1)"
+factorielle_acc(4 1)
+  → factorielle_acc(3 4)
+  → factorielle_acc(2 12)
+  → factorielle_acc(1 24)
+  → factorielle_acc(0 24)
   → 24
 ```
 
@@ -155,9 +155,9 @@ fonctions, elles, sont détaillées. Avec ce fichier, `listes.ry` :
 ```rythme
 fn carre(x) = x * x
 fn somme([]) = 0
-fn somme([x, ..reste]) = x + somme(reste)
+fn somme([x ..reste]) = x + somme(reste)
 
-print(map([1, 2, 3], carre), somme([1, 4, 9]))
+print(map([1 2 3] carre) somme([1 4 9]))
 ```
 
 ```sortie
@@ -165,10 +165,10 @@ print(map([1, 2, 3], carre), somme([1, 4, 9]))
 ```
 
 ```text
-$ rythme etapes listes.ry "[1, 2, 3] |> map(carre) |> somme"
-somme(map([1, 2, 3], carre))
-  → somme([1, 4, 9])
-  → 1 + somme([4, 9])
+$ rythme etapes listes.ry "[1 2 3] |> map(carre) |> somme"
+somme(map([1 2 3] carre))
+  → somme([1 4 9])
+  → 1 + somme([4 9])
   → 1 + (4 + somme([9]))
   → 1 + (4 + (9 + somme([])))
   → 1 + (4 + (9 + 0))
@@ -177,10 +177,12 @@ somme(map([1, 2, 3], carre))
   → 14
 ```
 
-Deux choses à remarquer : le `|>` est montré comme les appels qu'il fait
+Trois choses à remarquer : le `|>` est montré comme les appels qu'il fait
 (`somme(map(...))`), et `map` se fait en une étape. `somme`, elle, défait
-la liste élément par élément : `[x, ..reste]` prend le premier et laisse
-le reste, jusqu'à la liste vide.
+la liste élément par élément : `[x ..reste]` prend le premier et laisse
+le reste, jusqu'à la liste vide. Enfin, les étapes sont du **code** : les
+listes y sont écrites sans virgules (`[1 4 9]`), comme dans un programme.
+`print`, lui, affiche les valeurs avec leurs virgules (`[1, 4, 9]`).
 
 ## Tout un fichier
 
@@ -189,7 +191,7 @@ expression du fichier, dans l'ordre. Ce que le programme affiche apparaît
 au moment où il est affiché. Avec `notes.ry` :
 
 ```rythme
-notes = [12, 15, 9]
+notes = [12 15 9]
 moyenne = sum(notes) / len(notes)
 print("moyenne : {moyenne}")
 ```
@@ -200,12 +202,12 @@ moyenne : 12.0
 
 ```text
 $ rythme etapes notes.ry
-notes = [12, 15, 9]
+notes = [12 15 9]
 
 moyenne = sum(notes) / len(notes)
-  → sum([12, 15, 9]) / len(notes)
+  → sum([12 15 9]) / len(notes)
   → 36 / len(notes)
-  → 36 / len([12, 15, 9])
+  → 36 / len([12 15 9])
   → 36 / 3
   → 12.0
 
@@ -262,7 +264,7 @@ même redéfinir un nom ; `:etapes` y montre les étapes d'une expression :
 
 ```text
 $ rythme
-Rythme 0.1.0 — :help pour l'aide, :quit pour quitter
+Rythme 1.0.0 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> fn fact(0) = 1
@@ -289,9 +291,15 @@ exemple :
 ry> :doc map
 map(list, f)
   Applique la fonction f à chaque élément et renvoie la liste des résultats. Fonctionne aussi sur Option et Result, et sur un ensemble (en donnant l'ensemble des résultats).
+  Pareil que : `collect` (ses noms Ruby)
+  Pareil que : `map_each` (ses noms REBOL)
   Exemple :
-    [1, 2, 3] |> map(fn(x) = x * 2)   # [2, 4, 6]
+    [1 2 3] |> map(fn(x) = x * 2)   # [2, 4, 6]
 ```
+
+Les lignes « Pareil que » donnent les autres noms de la même fonction :
+ceux que connaissent les personnes qui viennent de Ruby ou de REBOL (voir
+[Venir de Ruby](venir-de-ruby.md)).
 
 Les autres commandes utiles : `:load fichier` charge un fichier,
 `:names` liste les noms définis, `:explain E019` explique un code d'erreur,
@@ -310,7 +318,7 @@ propres fonctions, il affiche les lignes `##` écrites juste au-dessus de
 ```rythme norun
 ## L'aire d'un rectangle.
 ## Les deux côtés sont des nombres, dans la même unité.
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 
 help(aire)
 ```
@@ -334,9 +342,10 @@ help(len)
 len(x)
   Longueur d'un texte (en caractères), d'une liste, d'un enregistrement, d'un dictionnaire ou d'un ensemble.
   Pareil que : `length`, `size` (ses noms Ruby)
+  Pareil que : `length?` (ses noms REBOL)
   Exemple :
     len("été")                 # 3
-    len([1, 2])                # 2
+    len([1 2])                # 2
 ```
 
 Dans le mode interactif, après `:load` de ce fichier, `:doc aire` montre la
@@ -379,18 +388,18 @@ s'arrête jamais. Les étapes le montrent tout de suite. Correction : tester
 ```text
 $ rythme etapes fib.ry "fibo(3)"
 erreur[E003]: nom inconnu `fibo`
- --> fib.ry:4:1
+ --> <expression>:1:1
   |
-4 | fibo(3)
+1 | fibo(3)
   | ^^^^ non défini
   |
   = aide: vouliez-vous dire `fib` ?
   = en savoir plus : `rythme explain E003`
 ```
 
-L'expression est vérifiée comme si elle était écrite à la fin du fichier :
-d'où la « ligne 4 » d'un fichier qui n'en a que 3. Elle ne peut utiliser
-que les noms que le fichier définit. Ici, l'aide donne le bon nom :
+`<expression>` désigne l'expression donnée entre guillemets, pas une ligne
+du fichier. Elle ne peut utiliser que les noms que le fichier définit. Ici,
+l'aide donne le bon nom :
 `rythme etapes fib.ry "fib(3)"`. Gardez aussi les guillemets autour de
 l'expression : sans eux, le terminal donne lui-même un sens aux
 parenthèses.
@@ -406,7 +415,7 @@ grandit-elle avant de rétrécir ?
 > suivant pour multiplier. Les multiplications ne se font qu'une fois
 > `factorielle(0)` atteint.
 
-**Question 2 :** pourquoi `map([1, 2, 3], carre)` se fait-il en une seule
+**Question 2 :** pourquoi `map([1 2 3] carre)` se fait-il en une seule
 étape ?
 
 > **Réponse**

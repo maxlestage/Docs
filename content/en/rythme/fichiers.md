@@ -92,7 +92,7 @@ Writing can fail (a folder that does not exist, no permission to write...),
 so the answer is a `Result`: `Ok(())` if all goes well.
 
 ```rythme
-result = write_file("shopping.txt", "bread\nmilk\neggs")
+result = write_file("shopping.txt" "bread\nmilk\neggs")
 print(result)
 ```
 
@@ -112,7 +112,7 @@ program. `\n` starts a new line: the file has three lines.
 `Ok(content)`, or `Err(message)` if the file does not exist.
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 print(read_file("shopping.txt"))
 print(read_file("forgotten.txt"))
@@ -126,7 +126,7 @@ Err("file not found: forgotten.txt")
 You handle both cases with `match`:
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 match read_file("shopping.txt")
   Ok(content) -> print(content)
@@ -152,7 +152,7 @@ fn line_count(path)
   Ok(len(lines(content)))
 end
 
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 print(line_count("shopping.txt"))
 print(line_count("forgotten.txt"))
 ```
@@ -171,9 +171,9 @@ Err("file not found: forgotten.txt")
 the file if it does not exist yet. It's handy for a log:
 
 ```rythme
-append_file("log.txt", "monday: 5 km\n")
-append_file("log.txt", "tuesday: rest\n")
-append_file("log.txt", "wednesday: 8 km\n")
+append_file("log.txt" "monday: 5 km\n")
+append_file("log.txt" "tuesday: rest\n")
+append_file("log.txt" "wednesday: 8 km\n")
 
 print(read_file("log.txt") |> unwrap_or(""))
 ```
@@ -191,9 +191,9 @@ Don't forget the `\n` at the end of each added line.
 `file_exists(path)` simply answers `true` or `false`:
 
 ```rythme
-write_file("notes.txt", "17")
+write_file("notes.txt" "17")
 
-print(file_exists("notes.txt"), file_exists("absent.txt"))
+print(file_exists("notes.txt") file_exists("absent.txt"))
 message = if file_exists("settings.txt") then "settings found" else "default settings"
 print(message)
 ```
@@ -209,10 +209,10 @@ Often, you read the file, split it into lines with `lines`, then
 work on the list with `map`, `filter` or `each`:
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 content = read_file("shopping.txt") |> unwrap_or("")
-lines(content) |> each_with_index(fn(item, i) = print("{i + 1}. {item}"))
+lines(content) |> each_with_index(fn(item i) = print("{i + 1}. {item}"))
 ```
 
 ```sortie
@@ -226,15 +226,15 @@ lines(content) |> each_with_index(fn(item, i) = print("{i + 1}. {item}"))
 ## A small CSV file
 
 A **CSV** file is a table written as text: one line per row, with
-commas between the columns. You read it with `lines`, then `split(line, ",")`
+commas between the columns. You read it with `lines`, then `split(line ",")`
 for each line:
 
 ```rythme
-write_file("grades.csv", "Ada,17\nAlan,12\nGrace,19")
+write_file("grades.csv" "Ada,17\nAlan,12\nGrace,19")
 
 fn read_student(line)
-  [name, grade] = split(line, ",")
-  {name: name, grade: parse_int(grade) |> unwrap_or(0)}
+  [name grade] = split(line ",")
+  {name: name grade: parse_int(grade) |> unwrap_or(0)}
 end
 
 students = read_file("grades.csv")
@@ -245,7 +245,7 @@ students = read_file("grades.csv")
 students.each do |s|
   print("{s.name}: {s.grade}")
 end
-print("Average:", sum(map(students, fn(s) = s.grade)) / len(students))
+print("Average:" sum(map(students fn(s) = s.grade)) / len(students))
 ```
 
 ```sortie
@@ -255,7 +255,7 @@ Grace: 19
 Average: 16.0
 ```
 
-`[name, grade] = split(...)` gives a name to each of the two pieces (see
+`[name grade] = split(...)` gives a name to each of the two pieces (see
 [taking a value apart](collections.md#taking-a-value-apart)).
 
 ## The JSON format
@@ -265,7 +265,7 @@ Average: 16.0
 text back. Records become JSON objects, and the other way around.
 
 ```rythme
-ada = {name: "Ada", grades: [17, 19]}
+ada = {name: "Ada" grades: [17 19]}
 print(to_json(ada))
 ```
 
@@ -278,14 +278,14 @@ file, then read it back. `parse_json` gives a `Result`, because the text may
 not be valid JSON:
 
 ```rythme
-fn save(path, value) = write_file(path, to_json(value))
+fn save(path value) = write_file(path to_json(value))
 
 fn load(path)
   content = read_file(path)?
   parse_json(content)
 end
 
-save("ada.json", {name: "Ada", grades: [17, 19]})
+save("ada.json" {name: "Ada" grades: [17 19]})
 
 match load("ada.json")
   Ok(student) -> print("{student.name} has {len(student.grades)} grades.")
@@ -299,7 +299,7 @@ Ada has 2 grades.
 true
 ```
 
-> **Tip:** `to_json(value, 2)` writes one element per line, indented by
+> **Tip:** `to_json(value 2)` writes one element per line, indented by
 > 2 spaces: the file is easier for a human to read.
 
 ## Common mistakes
@@ -330,7 +330,7 @@ The error is found before the question is even asked.
 ### Forgetting that read_file gives a Result
 
 ```rythme norun
-write_file("shopping.txt", "bread\nmilk")
+write_file("shopping.txt" "bread\nmilk")
 content = read_file("shopping.txt")
 print(lines(content))
 ```
@@ -354,16 +354,16 @@ a function.
 
 ```rythme norun
 line = "Ada;17"
-[name, grade] = split(line, ",")
-print(name, grade)
+[name grade] = split(line ",")
+print(name grade)
 ```
 
 ```text
 error[E006]: the value List ["Ada;17"] does not match this pattern
  --> main.ry:2:1
   |
-2 | [name, grade] = split(line, ",")
-  | ^^^^^^^^^^^^^
+2 | [name grade] = split(line ",")
+  | ^^^^^^^^^^^^
   |
   = help: use `match` to handle the different possible shapes of a value
   = more about this error: `rythme explain E006`
@@ -371,7 +371,7 @@ error[E006]: the value List ["Ada;17"] does not match this pattern
 
 The line is separated by `;`, not `,`: `split` gives a single
 piece, and `[name, grade]` expects two. Look at your file and
-write `split(line, ";")`.
+write `split(line ";")`.
 
 ## Test yourself
 

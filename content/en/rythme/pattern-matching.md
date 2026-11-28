@@ -24,7 +24,7 @@ fn day(n) = match n
   _ -> "a weekday"
 end
 
-print(day(6), day(2))
+print(day(6) day(2))
 ```
 
 ```sortie
@@ -51,7 +51,7 @@ fn answer(x) = match x
   _ -> "something else"
 end
 
-print([0, 0.0, 2.5, "yes", true, (), :ok, 99] |> map(answer))
+print([0 0.0 2.5 "yes" true () :ok 99] |> map(answer))
 ```
 
 ```sortie
@@ -68,7 +68,7 @@ fn describe(x) = match x
   n -> "the number {n}"
 end
 
-print(describe(0), "/", describe(42))
+print(describe(0) "/" describe(42))
 ```
 
 ```sortie
@@ -89,7 +89,7 @@ fn grade(score) = match score
   _ -> "not a score"
 end
 
-print([17, 12, 10, 3, 25] |> map(grade))
+print([17 12 10 3 25] |> map(grade))
 ```
 
 ```sortie
@@ -136,18 +136,18 @@ A list pattern describes its length and its elements:
 | `[]` | the empty list |
 | `[x]` | a list of exactly one element |
 | `[x, y]` | a list of exactly two elements |
-| `[first, ..rest]` | a list of at least one element; `rest` is what follows |
-| `[a, b, ..]` | at least two elements; what follows has no name |
+| `[first ..rest]` | a list of at least one element; `rest` is what follows |
+| `[a b ..]` | at least two elements; what follows has no name |
 
 ```rythme
 fn describe(list) = match list
   [] -> "empty"
   [x] -> "only one: {x}"
-  [x, y] -> "two: {x} and {y}"
-  [first, ..rest] -> "{first} then {len(rest)} others"
+  [x y] -> "two: {x} and {y}"
+  [first ..rest] -> "{first} then {len(rest)} others"
 end
 
-print(describe([]), "/", describe([7]), "/", describe([7, 8]), "/", describe([1, 2, 3, 4]))
+print(describe([]) "/" describe([7]) "/" describe([7 8]) "/" describe([1 2 3 4]))
 ```
 
 ```sortie
@@ -165,15 +165,15 @@ be 0. The record may have other fields.
 
 ```rythme
 fn card(p) = match p
-  {name, age: 0} -> "{name} was just born"
-  {name, city: "Paris"} -> "{name} lives in Paris"
-  {name, age} -> "{name} is {age} years old"
+  {name age: 0} -> "{name} was just born"
+  {name city: "Paris"} -> "{name} lives in Paris"
+  {name age} -> "{name} is {age} years old"
   {} -> "not a person"
 end
 
-print(card({name: "Léo", age: 0}))
-print(card({name: "Ada", age: 36, city: "Paris"}))
-print(card({name: "Alan", age: 41}))
+print(card({name: "Léo" age: 0}))
+print(card({name: "Ada" age: 36 city: "Paris"}))
+print(card({name: "Alan" age: 41}))
 print(card({title: "Book"}))
 ```
 
@@ -193,15 +193,15 @@ The variants of a type (see [your own types](types.md)), and `Some`,
 patterns in turn:
 
 ```rythme
-type Shape = Circle(radius) | Rect(width, height) | Point
+type Shape = Circle(radius) | Rect(width height) | Point
 
 fn area(s) = match s
-  Circle(r) -> round(pi * r ** 2, 2)
-  Rect(w, h) -> w * h
+  Circle(r) -> round(pi * r ** 2 2)
+  Rect(w h) -> w * h
   Point -> 0
 end
 
-print(map([Circle(1), Rect(2, 3), Point], area))
+print(map([Circle(1) Rect(2 3) Point] area))
 ```
 
 ```sortie
@@ -218,7 +218,7 @@ fn kind(day) = match day
   _ -> "week"
 end
 
-print(kind("Saturday"), kind("Monday"))
+print(kind("Saturday") kind("Monday"))
 ```
 
 ```sortie
@@ -234,15 +234,15 @@ only chosen if the pattern fits **and** the condition is `true`. The names
 from the pattern can be used in the guard.
 
 ```rythme
-type Shape = Circle(radius) | Rect(width, height) | Point
+type Shape = Circle(radius) | Rect(width height) | Point
 
 fn nature(s) = match s
-  Rect(w, h) if w == h -> "a square with side {w}"
-  Rect(w, h) -> "a {w} × {h} rectangle"
+  Rect(w h) if w == h -> "a square with side {w}"
+  Rect(w h) -> "a {w} × {h} rectangle"
   Circle(_) | Point -> "round or point"
 end
 
-print(nature(Rect(2, 2)), "/", nature(Rect(2, 5)), "/", nature(Point))
+print(nature(Rect(2 2)) "/" nature(Rect(2 5)) "/" nature(Point))
 ```
 
 ```sortie
@@ -254,12 +254,12 @@ that is not written in the code:
 
 ```rythme
 fn tone(sentence) = match sentence
-  t if ends_with(t, "?") -> "question"
-  t if ends_with(t, "!") -> "exclamation"
+  t if ends_with(t "?") -> "question"
+  t if ends_with(t "!") -> "exclamation"
   _ -> "statement"
 end
 
-print(tone("Really?"), tone("Well done!"), tone("It is raining."))
+print(tone("Really?") tone("Well done!") tone("It is raining."))
 ```
 
 ```sortie
@@ -273,18 +273,18 @@ a record and a list, a list of `Result`...
 
 ```rythme
 fn summary(order) = match order
-  {customer: {name}, items: [first, ..]} -> "{name} first orders {first}"
-  {customer: {name}, items: []} -> "{name} ordered nothing"
+  {customer: {name} items: [first ..]} -> "{name} first orders {first}"
+  {customer: {name} items: []} -> "{name} ordered nothing"
   _ -> "unreadable order"
 end
 
-print(summary({customer: {name: "Ada", city: "London"}, items: ["tea", "scones"]}))
-print(summary({customer: {name: "Alan"}, items: []}))
+print(summary({customer: {name: "Ada" city: "London"} items: ["tea" "scones"]}))
+print(summary({customer: {name: "Alan"} items: []}))
 
-fn first_result([Ok(v), ..]) = "first result: {v}"
-fn first_result([Err(e), ..]) = "error: {e}"
+fn first_result([Ok(v) ..]) = "first result: {v}"
+fn first_result([Err(e) ..]) = "error: {e}"
 fn first_result([]) = "nothing"
-print(first_result([Ok(3), Err("x")]), "/", first_result([Err("oops")]))
+print(first_result([Ok(3) Err("x")]) "/" first_result([Err("oops")]))
 ```
 
 ```sortie
@@ -299,12 +299,12 @@ The parameters of a function are patterns too. A function defined by
 cases is therefore a hidden `match`:
 
 ```rythme
-fn distance({x: x1, y: y1}, {x: x2, y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-print(distance({x: 0, y: 0}, {x: 3, y: 4}))
+fn distance({x: x1 y: y1} {x: x2 y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+print(distance({x: 0 y: 0} {x: 3 y: 4}))
 
-fn head([x, ..]) = Some(x)
+fn head([x ..]) = Some(x)
 fn head([]) = None
-print(head([5, 6]), head([]))
+print(head([5 6]) head([]))
 ```
 
 ```sortie
@@ -315,9 +315,9 @@ Some(5) None
 Finally, patterns let you name several pieces at once:
 
 ```rythme
-[a, b, ..] = [10, 20, 30]
-{name} = {name: "Ada", age: 36}
-print(a, b, name)
+[a b ..] = [10 20 30]
+{name} = {name: "Ada" age: 36}
+print(a b name)
 ```
 
 ```sortie
@@ -392,19 +392,19 @@ Put the most precise cases at the top, and `_` at the very bottom.
 ### Using the same name twice
 
 ```rythme norun
-fn equal([a, a]) = true
+fn equal([a a]) = true
 fn equal(_) = false
-print(equal([1, 1]))
+print(equal([1 1]))
 ```
 
 ```text
 error[E011]: `a` appears twice in this pattern
- --> main.ry:1:14
+ --> main.ry:1:13
   |
-1 | fn equal([a, a]) = true
-  |              ^
+1 | fn equal([a a]) = true
+  |             ^
   |
-1 | fn equal([a, a]) = true
+1 | fn equal([a a]) = true
   |           - first here
   |
   = help: use two different names, then compare them with `==` in a condition: `[a, b] if a == b -> ...`
@@ -412,7 +412,7 @@ error[E011]: `a` appears twice in this pattern
 ```
 
 A pattern does not compare two pieces with each other. Write
-`fn equal([a, b]) if a == b = true`.
+`fn equal([a b]) if a == b = true`.
 
 ### Recognizing the end of a text
 
@@ -436,39 +436,39 @@ error[E001]: only a text can come before `+` in a pattern
   = more about this error: `rythme explain E001`
 ```
 
-Only the start of a text can be recognized. For the end: `t if ends_with(t, "!") -> ...`.
+Only the start of a text can be recognized. For the end: `t if ends_with(t "!") -> ...`.
 
 ### Giving a name in a pattern with |
 
 ```rythme norun
 fn start(list) = match list
-  [x] | [x, _] -> x
+  [x] | [x _] -> x
   _ -> 0
 end
-print(start([4, 5]))
+print(start([4 5]))
 ```
 
 ```text
 error[E001]: patterns joined with `|` cannot give names (here `x`)
  --> main.ry:2:4
   |
-2 |   [x] | [x, _] -> x
+2 |   [x] | [x _] -> x
   |    ^
   |
   = help: write separate cases instead
   = more about this error: `rythme explain E001`
 ```
 
-Write two cases: `[x] -> x` then `[x, _] -> x`.
+Write two cases: `[x] -> x` then `[x _] -> x`.
 
 ## Test yourself
 
-**Question 1:** which values do the patterns `[x]`, `[x, ..]` and
-`[x, ..rest]` accept?
+**Question 1:** which values do the patterns `[x]`, `[x ..]` and
+`[x ..rest]` accept?
 
 > **Answer**
 >
-> `[x]`: a list of exactly one element. `[x, ..]` and `[x, ..rest]`: a
+> `[x]`: a list of exactly one element. `[x ..]` and `[x ..rest]`: a
 > list of at least one element; the second one also names what follows.
 
 **Question 2:** what does `classify(15)` give?
@@ -497,11 +497,11 @@ end
 
 - A pattern describes a shape: exact value, range `a..b`, start of a text
   `"Mr " + name`, list, record, constructor.
-- `[x, ..rest]` takes a list apart; `{name}` takes a field; `_` accepts
+- `[x ..rest]` takes a list apart; `{name}` takes a field; `_` accepts
   anything without a name.
 - `|` offers several possibilities (without names); `if` adds a guard.
 - Patterns nest, and also work in function parameters and in
-  `[a, b] = list`.
+  `[a b] = list`.
 - W002 points out a forgotten case, W004 a case never reached.
 
 Next: [handling errors](erreurs.md)

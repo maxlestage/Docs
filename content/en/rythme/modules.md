@@ -41,10 +41,10 @@ ordinary Rythme file.
 
 ```rythme norun
 ## The area of a rectangle.
-fn rectangle_area(width, height) = width * height
+fn rectangle_area(width height) = width * height
 
 ## The area of a square.
-fn square_area(side) = rectangle_area(side, side)
+fn square_area(side) = rectangle_area(side side)
 ```
 
 The file `main.ry` uses them:
@@ -52,7 +52,7 @@ The file `main.ry` uses them:
 ```rythme norun
 use geometry
 
-print(geometry.rectangle_area(2, 3))
+print(geometry.rectangle_area(2 3))
 print(geometry.square_area(4))
 ```
 
@@ -105,10 +105,10 @@ Here is `shapes/circle.ry`:
 
 ```rythme norun
 ## The area of a circle, rounded to 2 decimal places.
-fn area(radius) = round(pi * radius ** 2, 2)
+fn area(radius) = round(pi * radius ** 2 2)
 
 ## The perimeter of a circle, rounded to 2 decimal places.
-fn perimeter(radius) = round(2 * pi * radius, 2)
+fn perimeter(radius) = round(2 * pi * radius 2)
 ```
 
 In `main.ry`, you write the path with a slash `/`, still without `.ry`:
@@ -204,10 +204,10 @@ with `_`. Here is `points.ry`:
 
 ```rythme norun
 ## The starting point, at the center.
-origin = {x: 0, y: 0}
+origin = {x: 0 y: 0}
 
 ## The distance between two points {x, y}.
-fn distance(a, b) = sqrt(_square(a.x - b.x) + _square(a.y - b.y))
+fn distance(a b) = sqrt(_square(a.x - b.x) + _square(a.y - b.y))
 
 fn _square(x) = x * x
 ```
@@ -219,7 +219,7 @@ But `main.ry` only sees `origin` and `distance`:
 use points
 
 print(points.origin)
-print(points.distance(points.origin, {x: 3, y: 4}))
+print(points.distance(points.origin {x: 3 y: 4}))
 ```
 
 ```text

@@ -191,7 +191,7 @@ fn sens(200) = "tout va bien"
 fn sens(404) = "page introuvable"
 fn sens(_) = "autre réponse"
 
-each([200, 404, 418], fn(code) = print("{code} : {sens(code)}"))
+each([200 404 418] fn(code) = print("{code} : {sens(code)}"))
 ```
 
 ```sortie
@@ -269,12 +269,12 @@ puts relu["portions"] + 1
 En Rythme, `to_json` et `parse_json` sont déjà là :
 
 ```rythme
-recette = {nom: "Crêpes", portions: 4, vegetarien: true}
+recette = {nom: "Crêpes" portions: 4 vegetarien: true}
 texte = to_json(recette)
 print(texte)
 match parse_json(texte)
   Ok(r) -> print(r.portions + 1)
-  Err(e) -> print("JSON invalide :", e)
+  Err(e) -> print("JSON invalide :" e)
 end
 ```
 
@@ -365,10 +365,10 @@ dans le navigateur.
 Un programme peut aussi **fabriquer** une page. En Rythme :
 
 ```rythme
-plats = ["Crêpes", "Gaufres", "Tarte aux pommes"]
-lignes = map(plats, fn(p) = "  <li>{p}</li>")
-page = "<h1>Mes recettes</h1>\n<ul>\n" + join(lignes, "\n") + "\n</ul>"
-write_file("recettes.html", page)
+plats = ["Crêpes" "Gaufres" "Tarte aux pommes"]
+lignes = map(plats fn(p) = "  <li>{p}</li>")
+page = "<h1>Mes recettes</h1>\n<ul>\n" + join(lignes "\n") + "\n</ul>"
+write_file("recettes.html" page)
 print(unwrap(read_file("recettes.html")))
 ```
 

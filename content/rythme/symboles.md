@@ -22,7 +22,7 @@ celui-là ».
 
 ```rythme
 reponse = :oui
-print(reponse, type_of(reponse))
+print(reponse type_of(reponse))
 ```
 
 ```sortie
@@ -40,7 +40,7 @@ Lisez la première ligne : « le nom `reponse` désigne le symbole `:oui` ».
 ou `Text`.
 
 ```rythme
-print(type_of(:oui), type_of("oui"), type_of(1))
+print(type_of(:oui) type_of("oui") type_of(1))
 ```
 
 ```sortie
@@ -59,7 +59,7 @@ Un symbole suit les mêmes règles qu'un nom : des lettres, des chiffres et
 `_`, et les accents sont permis.
 
 ```rythme
-print(:fait, :a_faire, :été, :etape2)
+print(:fait :a_faire :été :etape2)
 ```
 
 ```sortie
@@ -81,7 +81,7 @@ Deux symboles sont égaux quand ils ont le même nom. On les compare avec
 
 ```rythme
 reponse = :oui
-print(reponse == :oui, reponse == :non, reponse != :non)
+print(reponse == :oui reponse == :non reponse != :non)
 ```
 
 ```sortie
@@ -97,7 +97,7 @@ true false true
 Les symboles se rangent aussi dans l'ordre alphabétique de leurs noms :
 
 ```rythme
-print(sort([:poire, :abricot, :kiwi]), :abricot < :kiwi)
+print(sort([:poire :abricot :kiwi]) :abricot < :kiwi)
 ```
 
 ```sortie
@@ -134,7 +134,7 @@ Pour mettre un symbole dans un texte, l'insertion `{...}` et `text`
 marchent. Le symbole garde ses deux points :
 
 ```rythme
-print("réponse : {:oui}", text(:oui), len(text(:oui)))
+print("réponse : {:oui}" text(:oui) len(text(:oui)))
 ```
 
 ```sortie
@@ -148,7 +148,7 @@ Quand on écrit du [JSON](../debuter/glossaire.md#json) avec `to_json`, un
 symbole devient un texte ordinaire, sans les deux points :
 
 ```rythme
-print(to_json({etat: :fait, nombre: 2}))
+print(to_json({etat: :fait nombre: 2}))
 ```
 
 ```sortie
@@ -170,7 +170,7 @@ fn icone(etat) = match etat
   _ -> "[ ]"
 end
 
-print(icone(:fait), icone(:en_cours), icone(:a_faire))
+print(icone(:fait) icone(:en_cours) icone(:a_faire))
 ```
 
 ```sortie
@@ -194,7 +194,7 @@ fn traduire(:oui) = "yes"
 fn traduire(:non) = "no"
 fn traduire(_) = "?"
 
-print(traduire(:oui), traduire(:non), traduire(:bof))
+print(traduire(:oui) traduire(:non) traduire(:bof))
 ```
 
 ```sortie
@@ -210,9 +210,9 @@ Un symbole est idéal pour décrire l'**état** de quelque chose : une tâche
 faite ou pas, une commande en attente ou livrée.
 
 ```rythme
-tache = {nom: "courses", etat: :a_faire}
-tache2 = {..tache, etat: :fait}
-print(tache.etat, tache2.etat)
+tache = {nom: "courses" etat: :a_faire}
+tache2 = {..tache etat: :fait}
+print(tache.etat tache2.etat)
 ```
 
 ```sortie
@@ -233,10 +233,10 @@ Avec une liste de tâches, on peut filtrer selon l'état :
 
 ```rythme
 taches = [
-  {nom: "courses", etat: :fait},
-  {nom: "ménage", etat: :a_faire},
-  {nom: "devoirs", etat: :en_cours},
-  {nom: "vaisselle", etat: :fait},
+  {nom: "courses" etat: :fait}
+  {nom: "ménage" etat: :a_faire}
+  {nom: "devoirs" etat: :en_cours}
+  {nom: "vaisselle" etat: :fait}
 ]
 fn icone(:fait) = "[x]"
 fn icone(:en_cours) = "[~]"
@@ -264,9 +264,9 @@ Un symbole fait aussi une bonne clé de
 [dictionnaires et ensembles](dictionnaires.md)) :
 
 ```rythme
-stock = dict([[:pomme, 3], [:poire, 0], [:kiwi, 5]])
+stock = dict([[:pomme 3] [:poire 0] [:kiwi 5]])
 print(stock[:kiwi])
-print(get(stock, :banane) |> unwrap_or(0))
+print(get(stock :banane) |> unwrap_or(0))
 print(keys(stock))
 ```
 
@@ -281,7 +281,7 @@ Le dictionnaire est rangé dans l'ordre des noms des symboles : `kiwi`,
 
 > **Note :** si vous venez de Ruby, `{pomme: 3}` en Rythme n'est pas un
 > dictionnaire avec la clé `:pomme`. C'est un enregistrement avec un champ
-> `pomme`. Pour des clés symboles, écrivez `dict([[:pomme, 3]])`.
+> `pomme`. Pour des clés symboles, écrivez `dict([[:pomme 3]])`.
 
 ## Un exemple : se déplacer sur une grille
 
@@ -289,16 +289,16 @@ Les symboles décrivent bien une **direction**. Voici un pion qui part de
 la case `{x: 0, y: 0}` :
 
 ```rythme
-fn bouger(p, :haut) = {..p, y: p.y - 1}
-fn bouger(p, :bas) = {..p, y: p.y + 1}
-fn bouger(p, :gauche) = {..p, x: p.x - 1}
-fn bouger(p, :droite) = {..p, x: p.x + 1}
+fn bouger(p, :haut) = {..p y: p.y - 1}
+fn bouger(p, :bas) = {..p y: p.y + 1}
+fn bouger(p, :gauche) = {..p x: p.x - 1}
+fn bouger(p, :droite) = {..p x: p.x + 1}
 
-depart = {x: 0, y: 0}
-p1 = bouger(depart, :droite)
-p2 = bouger(p1, :droite)
-p3 = bouger(p2, :bas)
-print(depart, p1, p2, p3)
+depart = {x: 0 y: 0}
+p1 = bouger(depart :droite)
+p2 = bouger(p1 :droite)
+p3 = bouger(p2 :bas)
+print(depart p1 p2 p3)
 ```
 
 ```sortie
@@ -316,13 +316,13 @@ Comme le chemin est une liste de symboles, `fold` peut faire tous les pas
 d'un coup (voir [penser fonctionnel](fonctionnel.md)) :
 
 ```rythme
-fn bouger(p, :haut) = {..p, y: p.y - 1}
-fn bouger(p, :bas) = {..p, y: p.y + 1}
-fn bouger(p, :gauche) = {..p, x: p.x - 1}
-fn bouger(p, :droite) = {..p, x: p.x + 1}
+fn bouger(p, :haut) = {..p y: p.y - 1}
+fn bouger(p, :bas) = {..p y: p.y + 1}
+fn bouger(p, :gauche) = {..p x: p.x - 1}
+fn bouger(p, :droite) = {..p x: p.x + 1}
 
-chemin = [:droite, :droite, :bas]
-print(fold(chemin, {x: 0, y: 0}, bouger))
+chemin = [:droite :droite :bas]
+print(fold(chemin {x: 0 y: 0} bouger))
 ```
 
 ```sortie
@@ -341,7 +341,7 @@ fn vers_reponse("oui") = Some(:oui)
 fn vers_reponse("non") = Some(:non)
 fn vers_reponse(_) = None
 
-print(map(["oui", "non", "bof"], vers_reponse))
+print(map(["oui" "non" "bof"] vers_reponse))
 ```
 
 ```sortie
@@ -369,7 +369,7 @@ fn icone(:fait) = "[x]"
 fn icone(:en_cours) = "[~]"
 fn icone(_) = "[ ]"
 
-tache = {nom: "devoirs", etat: :en_cour}
+tache = {nom: "devoirs" etat: :en_cour}
 print(icone(tache.etat))
 ```
 
@@ -392,7 +392,7 @@ fn icone(e) = match e
   Fait -> "[x]"
 end
 
-print(icone(EnCours), icone(Fait))
+print(icone(EnCours) icone(Fait))
 ```
 
 ```sortie
@@ -512,7 +512,7 @@ on ne calcule pas avec. Pour un texte, passez par `text(:pomme)`.
 fn signal(:vert) = "passez"
 fn signal(:rouge) = "stop"
 fn signal(_) = "prudence"
-print(signal(:rouge), signal(:orange))
+print(signal(:rouge) signal(:orange))
 ```
 
 > **Réponse**

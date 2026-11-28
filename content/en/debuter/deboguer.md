@@ -201,7 +201,7 @@ error shows up one step later.
 ### In Rythme
 
 ```rythme norun
-grades = [12, 15, 9]
+grades = [12 15 9]
 print(len(grade))
 ```
 
@@ -301,7 +301,7 @@ the program's real results if you save them to a file.
 then returns it, like `dbg!`:
 
 ```rythme
-prices = [12, 5, 8]
+prices = [12 5 8]
 total = debug(sum(prices))
 print("Average: {total / len(prices)}")
 ```

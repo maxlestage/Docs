@@ -36,7 +36,7 @@ Pour combiner des conditions, on utilise des mots :
 
 ```rythme
 x = 7
-print(x > 0 and x < 10, x < 0 or x == 7, not (x == 7))
+print(x > 0 and x < 10 x < 0 or x == 7 not (x == 7))
 ```
 
 ```sortie
@@ -101,7 +101,7 @@ fn classer(n) =
     "grand"
   end else "petit"
 
-print(classer(500), classer(3))
+print(classer(500) classer(3))
 ```
 
 ```sortie
@@ -123,7 +123,7 @@ fn signe(n) =
   else if n == 0 then "zéro"
   else "positif"
 
-print(signe(-3), signe(0), signe(8))
+print(signe(-3) signe(0) signe(8))
 ```
 
 ```sortie
@@ -197,7 +197,7 @@ fn jour(n) = match n
   _ -> "un jour de semaine"
 end
 
-print(jour(6), jour(2))
+print(jour(6) jour(2))
 ```
 
 ```sortie
@@ -227,7 +227,7 @@ fn mention(note) = match note
   _ -> "à retravailler"
 end
 
-print(mention(17), mention(13), mention(10), mention(8))
+print(mention(17) mention(13) mention(10) mention(8))
 ```
 
 ```sortie
@@ -240,7 +240,7 @@ Un motif peut même reconnaître le début d'un texte :
 fn saluer("Dr " + nom) = "Bonjour docteur {nom}"
 fn saluer(nom) = "Bonjour {nom}"
 
-print(saluer("Dr Grace"), "/", saluer("Ada"))
+print(saluer("Dr Grace") "/" saluer("Ada"))
 ```
 
 ```sortie
@@ -263,7 +263,7 @@ Bonjour docteur Grace / Bonjour Ada
 >   _ -> "automne"
 > end
 >
-> print(saison(1), saison(7), saison(10))
+> print(saison(1) saison(7) saison(10))
 > ```
 >
 > ```sortie
@@ -291,6 +291,7 @@ erreur[E019]: ce `if` n'a pas de `else`
   |
   = aide: en Rythme, `if` donne toujours une valeur, il lui faut donc les deux cas :
         if age >= 18 then "majeur" else "mineur"
+  = aide: quand il n'y a rien à faire sinon, donnez la valeur unité : `if x > 0 then print(x) else ()`
   = en savoir plus : `rythme explain E019`
 ```
 
@@ -355,7 +356,7 @@ fn taille(n) = match n
   1..9 -> "petit"
   _ -> "grand"
 end
-print(taille(0), taille(7), taille(42))
+print(taille(0) taille(7) taille(42))
 ```
 
 > **Réponse**

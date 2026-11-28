@@ -206,8 +206,8 @@ B
 En Rythme, `char_code` y `char` hacen el mismo trabajo:
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
@@ -356,7 +356,7 @@ error[E023]: `char_code` necesita un solo carácter, pero "AB" tiene 2
 ```
 
 Un número corresponde a **un** carácter. Para una palabra entera, divídela
-primero: `map(chars("AB"), char_code)` da `[65, 66]`.
+primero: `map(chars("AB") char_code)` da `[65, 66]`.
 
 ### Equivocarse de carpeta
 

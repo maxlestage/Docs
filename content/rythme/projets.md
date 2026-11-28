@@ -38,14 +38,14 @@ Tout le jeu repose sur une fonction : elle reçoit le nombre secret et une
 proposition, et donne la réponse.
 
 ```rythme
-fn indice(secret, proposition) =
+fn indice(secret proposition) =
   if proposition < secret then "trop petit"
   else if proposition > secret then "trop grand"
   else "gagné !"
 
-print(indice(42, 50))
-print(indice(42, 10))
-print(indice(42, 42))
+print(indice(42 50))
+print(indice(42 10))
+print(indice(42 42))
 ```
 
 ```sortie
@@ -63,13 +63,13 @@ Le joueur fait plusieurs propositions. `each` les essaie l'une après
 l'autre :
 
 ```rythme
-fn indice(secret, proposition) =
+fn indice(secret proposition) =
   if proposition < secret then "trop petit"
   else if proposition > secret then "trop grand"
   else "gagné !"
 
 secret = 42
-propositions = [50, 25, 37, 43, 42]
+propositions = [50 25 37 43 42]
 
 propositions.each do |p|
   print("{p} : {indice(secret, p)}")
@@ -95,21 +95,21 @@ boucle `while` : on écrit une fonction **récursive** (voir
 l'essai :
 
 ```rythme
-fn indice(secret, proposition) =
+fn indice(secret proposition) =
   if proposition < secret then "trop petit"
   else if proposition > secret then "trop grand"
   else "gagné !"
 
-fn jouer(secret, [], _) = print("Perdu ! Le nombre était {secret}.")
-fn jouer(secret, [p, ..reste], essai)
+fn jouer(secret, [] _) = print("Perdu ! Le nombre était {secret}.")
+fn jouer(secret, [p ..reste] essai)
   print("Essai {essai} : {p}, {indice(secret, p)}")
   if p == secret then print("Trouvé en {essai} essais.")
-  else jouer(secret, reste, essai + 1)
+  else jouer(secret reste essai + 1)
 end
 
-jouer(42, [50, 25, 37, 43, 42, 99], 1)
+jouer(42 [50 25 37 43 42 99] 1)
 print("---")
-jouer(42, [10, 20], 1)
+jouer(42 [10 20] 1)
 ```
 
 ```sortie
@@ -143,20 +143,20 @@ basse. « Trop petit » ? Dans la moitié haute. À chaque essai, on élimine la
 moitié des nombres.
 
 ```rythme
-fn indice(secret, proposition) =
+fn indice(secret proposition) =
   if proposition < secret then "trop petit"
   else if proposition > secret then "trop grand"
   else "gagné !"
 
-fn deviner(secret, bas, haut, essai)
+fn deviner(secret bas haut essai)
   milieu = (bas + haut) // 2
   print("Essai {essai} : {milieu}, {indice(secret, milieu)}")
   if milieu == secret then essai
-  else if milieu < secret then deviner(secret, milieu + 1, haut, essai + 1)
-  else deviner(secret, bas, milieu - 1, essai + 1)
+  else if milieu < secret then deviner(secret milieu + 1 haut essai + 1)
+  else deviner(secret bas milieu - 1 essai + 1)
 end
 
-essais = deviner(42, 1, 100, 1)
+essais = deviner(42 1 100 1)
 print("L'ordinateur a trouvé en {essais} essais.")
 ```
 
@@ -176,35 +176,35 @@ méthode, 7 essais suffisent toujours entre 1 et 100.
 
 ### Étape 5 : jouer au clavier
 
-Voici enfin le vrai jeu. Le secret est tiré au hasard avec `random(1, 100)`,
+Voici enfin le vrai jeu. Le secret est tiré au hasard avec `random(1 100)`,
 et les propositions sont lues au clavier avec `input` (voir
 [lire au clavier](fichiers.md#lire-au-clavier-avec-input)). Ce programme
 attend quelqu'un au clavier : il n'est pas lancé sur ce site.
 
 ```rythme norun
-fn indice(secret, proposition) =
+fn indice(secret proposition) =
   if proposition < secret then "trop petit"
   else if proposition > secret then "trop grand"
   else "gagné !"
 
-fn tour(secret, essai) = match parse_int(input("Votre proposition ? "))
-  Ok(p) -> reagir(secret, p, essai)
-  Err(_) -> pas_un_nombre(secret, essai)
+fn tour(secret essai) = match parse_int(input("Votre proposition ? "))
+  Ok(p) -> reagir(secret p essai)
+  Err(_) -> pas_un_nombre(secret essai)
 end
 
-fn reagir(secret, p, essai)
-  print(indice(secret, p))
+fn reagir(secret p essai)
+  print(indice(secret p))
   if p == secret then print("Trouvé en {essai} essais.")
-  else tour(secret, essai + 1)
+  else tour(secret essai + 1)
 end
 
-fn pas_un_nombre(secret, essai)
+fn pas_un_nombre(secret essai)
   print("Tapez un nombre entier, par exemple 50.")
-  tour(secret, essai)
+  tour(secret essai)
 end
 
 print("J'ai choisi un nombre entre 1 et 100.")
-tour(random(1, 100), 1)
+tour(random(1 100) 1)
 ```
 
 Une partie, dans le terminal :
@@ -247,11 +247,11 @@ La liste est une liste d'enregistrements :
 
 ```rythme
 taches = [
-  {titre: "Acheter du pain", faite: true},
-  {titre: "Réviser Rythme", faite: false},
+  {titre: "Acheter du pain" faite: true}
+  {titre: "Réviser Rythme" faite: false}
 ]
 
-fn afficher(taches) = taches.each_with_index do |tache, i|
+fn afficher(taches) = taches.each_with_index do |tache i|
   marque = if tache.faite then "[x]" else "[ ]"
   print("{i + 1}. {marque} {tache.titre}")
 end
@@ -273,17 +273,17 @@ Les valeurs ne changent jamais en Rythme : `ajouter` et `terminer` ne
 modifient pas la liste, elles donnent une **nouvelle** liste.
 
 ```rythme
-fn afficher(taches) = taches.each_with_index do |tache, i|
+fn afficher(taches) = taches.each_with_index do |tache i|
   marque = if tache.faite then "[x]" else "[ ]"
   print("{i + 1}. {marque} {tache.titre}")
 end
 
-fn ajouter(taches, titre) = push(taches, {titre: titre, faite: false})
+fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
-fn terminer(taches, numero) if numero < 1 or numero > len(taches) = taches
-fn terminer(taches, numero)
+fn terminer(taches numero) if numero < 1 or numero > len(taches) = taches
+fn terminer(taches numero)
   i = numero - 1
-  set_at(taches, i, {..taches[i], faite: true})
+  set_at(taches i {..taches[i] faite: true})
 end
 
 liste = []
@@ -302,8 +302,8 @@ afficher(liste)
 3. [ ] Arroser les plantes
 ```
 
-- `push(taches, tache)` donne une nouvelle liste, avec la tâche à la fin.
-- `{..tache, faite: true}` copie la tâche en changeant un seul champ, et
+- `push(taches tache)` donne une nouvelle liste, avec la tâche à la fin.
+- `{..tache faite: true}` copie la tâche en changeant un seul champ, et
   `set_at` la remet à sa place.
 - La première version de `terminer` a une **garde** (voir
   [les gardes](fonctions.md#les-gardes)) : pour un numéro qui n'existe pas,
@@ -312,15 +312,15 @@ afficher(liste)
 ### Étape 3 : sauver et relire en JSON
 
 Pour garder la liste, on l'écrit dans un fichier au format JSON (voir
-[le format JSON](fichiers.md#le-format-json)). `to_json(taches, 2)` écrit
+[le format JSON](fichiers.md#le-format-json)). `to_json(taches 2)` écrit
 un élément par ligne : le fichier reste lisible pour un humain.
 
 ```rythme
-fn ajouter(taches, titre) = push(taches, {titre: titre, faite: false})
+fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
-fn sauver(taches) = write_file("taches.json", to_json(taches, 2))
+fn sauver(taches) = write_file("taches.json" to_json(taches 2))
 
-sauver(ajouter([], "Acheter du pain"))
+sauver(ajouter([] "Acheter du pain"))
 print(read_file("taches.json") |> unwrap_or(""))
 ```
 
@@ -341,9 +341,9 @@ donne un `Result`.
 ```rythme
 fichier = "taches.json"
 
-fn ajouter(taches, titre) = push(taches, {titre: titre, faite: false})
+fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
-fn sauver(taches) = write_file(fichier, to_json(taches, 2))
+fn sauver(taches) = write_file(fichier to_json(taches 2))
 
 fn lire()
   texte = read_file(fichier)?
@@ -353,7 +353,7 @@ end
 fn charger() = if file_exists(fichier) then lire() else Ok([])
 
 print(charger())
-sauver(ajouter([], "Acheter du pain"))
+sauver(ajouter([] "Acheter du pain"))
 print(charger())
 ```
 
@@ -379,20 +379,20 @@ lancements à la suite :
 ```rythme
 fichier = "taches.json"
 
-fn afficher(taches) = taches.each_with_index do |tache, i|
+fn afficher(taches) = taches.each_with_index do |tache i|
   marque = if tache.faite then "[x]" else "[ ]"
   print("{i + 1}. {marque} {tache.titre}")
 end
 
-fn ajouter(taches, titre) = push(taches, {titre: titre, faite: false})
+fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
-fn terminer(taches, numero) if numero < 1 or numero > len(taches) = taches
-fn terminer(taches, numero)
+fn terminer(taches numero) if numero < 1 or numero > len(taches) = taches
+fn terminer(taches numero)
   i = numero - 1
-  set_at(taches, i, {..taches[i], faite: true})
+  set_at(taches i {..taches[i] faite: true})
 end
 
-fn sauver(taches) = write_file(fichier, to_json(taches, 2))
+fn sauver(taches) = write_file(fichier to_json(taches 2))
 
 fn lire()
   texte = read_file(fichier)?
@@ -401,22 +401,22 @@ end
 
 fn charger() = if file_exists(fichier) then lire() else Ok([])
 
-fn executer(taches, ["ajouter", titre]) = ajouter(taches, titre)
-fn executer(taches, ["finir", numero]) = terminer(taches, parse_int(numero) |> unwrap_or(0))
-fn executer(taches, _) = taches
+fn executer(taches, ["ajouter" titre]) = ajouter(taches titre)
+fn executer(taches, ["finir" numero]) = terminer(taches parse_int(numero) |> unwrap_or(0))
+fn executer(taches _) = taches
 
 fn lancer(commande)
   taches = charger() |> unwrap_or([])
-  nouvelles = executer(taches, commande)
+  nouvelles = executer(taches commande)
   sauver(nouvelles)
   afficher(nouvelles)
 end
 
-lancer(["ajouter", "Acheter du pain"])
+lancer(["ajouter" "Acheter du pain"])
 print("---")
-lancer(["ajouter", "Réviser Rythme"])
+lancer(["ajouter" "Réviser Rythme"])
 print("---")
-lancer(["finir", "1"])
+lancer(["finir" "1"])
 ```
 
 ```sortie
@@ -485,8 +485,8 @@ aligné.
 ### Étape 1 : découper le texte CSV
 
 Le CSV est ici un texte écrit dans le programme ; la première ligne donne le
-nom des colonnes. `lines` découpe en lignes, `drop(lignes, 1)` enlève la
-première, et `split(ligne, ",")` découpe une ligne en colonnes :
+nom des colonnes. `lines` découpe en lignes, `drop(lignes 1)` enlève la
+première, et `split(ligne ",")` découpe une ligne en colonnes :
 
 ```rythme
 csv = "nom,maths,français,histoire
@@ -497,8 +497,8 @@ Edsger,9,13,11"
 
 lignes = lines(csv)
 print(lignes[0])
-print(drop(lignes, 1))
-print(split("Ada,18,15,17", ","))
+print(drop(lignes 1))
+print(split("Ada,18,15,17" ","))
 ```
 
 ```sortie
@@ -513,7 +513,7 @@ notes sont encore des **textes** (`"18"`), pas des nombres.
 ### Étape 2 : des enregistrements
 
 Chaque ligne devient un enregistrement `{nom, notes}`. Le motif
-`[nom, ..notes]` met la première colonne dans `nom`, et toutes les autres
+`[nom ..notes]` met la première colonne dans `nom`, et toutes les autres
 dans la liste `notes`. Puis `parse_int` lit chaque note comme un nombre :
 
 ```rythme
@@ -524,8 +524,8 @@ Grace,19,17,15
 Edsger,9,13,11"
 
 fn lire_eleve(ligne)
-  [nom, ..notes] = split(ligne, ",")
-  {nom: nom, notes: map(notes, fn(n) = parse_int(n) |> unwrap_or(0))}
+  [nom ..notes] = split(ligne ",")
+  {nom: nom notes: map(notes fn(n) = parse_int(n) |> unwrap_or(0))}
 end
 
 eleves = lines(csv) |> drop(1) |> map(lire_eleve)
@@ -546,7 +546,7 @@ end
 
 ### Étape 3 : moyennes et meilleur élève
 
-On ajoute à chaque élève un champ `moyenne`, avec `{..e, moyenne: ...}`.
+On ajoute à chaque élève un champ `moyenne`, avec `{..e moyenne: ...}`.
 Puis `max_by` trouve l'élève qui a la plus grande moyenne :
 
 ```rythme
@@ -557,8 +557,8 @@ Grace,19,17,15
 Edsger,9,13,11"
 
 fn lire_eleve(ligne)
-  [nom, ..notes] = split(ligne, ",")
-  {nom: nom, notes: map(notes, fn(n) = parse_int(n) |> unwrap_or(0))}
+  [nom ..notes] = split(ligne ",")
+  {nom: nom notes: map(notes fn(n) = parse_int(n) |> unwrap_or(0))}
 end
 
 fn moyenne(nombres) = sum(nombres) / len(nombres)
@@ -566,13 +566,13 @@ fn moyenne(nombres) = sum(nombres) / len(nombres)
 eleves = lines(csv)
   |> drop(1)
   |> map(lire_eleve)
-  |> map(fn(e) = {..e, moyenne: moyenne(e.notes)})
+  |> map(fn(e) = {..e moyenne: moyenne(e.notes)})
 
 eleves.each do |e|
   print("{e.nom} : {text(e.moyenne, 1)}")
 end
 
-premier = max_by(eleves, fn(e) = e.moyenne)
+premier = max_by(eleves fn(e) = e.moyenne)
 print("Meilleure moyenne : {premier.nom}")
 print("Moyenne de la classe : {text(moyenne(map(eleves, fn(e) = e.moyenne)), 1)}")
 ```
@@ -586,7 +586,7 @@ Meilleure moyenne : Grace
 Moyenne de la classe : 14.7
 ```
 
-`text(x, 1)` écrit un nombre avec exactement 1 décimale : `16.666...`
+`text(x 1)` écrit un nombre avec exactement 1 décimale : `16.666...`
 devient `16.7`, et `14` devient `14.0`.
 
 ### Étape 4 : un bulletin aligné
@@ -606,26 +606,26 @@ Grace,19,17,15
 Edsger,9,13,11"
 
 fn lire_eleve(ligne)
-  [nom, ..notes] = split(ligne, ",")
-  {nom: nom, notes: map(notes, fn(n) = parse_int(n) |> unwrap_or(0))}
+  [nom ..notes] = split(ligne ",")
+  {nom: nom notes: map(notes fn(n) = parse_int(n) |> unwrap_or(0))}
 end
 
 fn moyenne(nombres) = sum(nombres) / len(nombres)
 
-fn rangee(nom, cases) = pad_right(nom, 8) + join(map(cases, fn(c) = pad_left(c, 10)), "")
+fn rangee(nom cases) = pad_right(nom 8) + join(map(cases fn(c) = pad_left(c 10)) "")
 
-[entete, ..lignes] = lines(csv)
-[_, ..matieres] = split(entete, ",")
+[entete ..lignes] = lines(csv)
+[_ ..matieres] = split(entete ",")
 
 eleves = lignes
   |> map(lire_eleve)
-  |> map(fn(e) = {..e, moyenne: moyenne(e.notes)})
+  |> map(fn(e) = {..e moyenne: moyenne(e.notes)})
   |> sort_by(fn(e) = -e.moyenne)
 
-print(rangee("Élève", [..matieres, "moyenne"]))
-print(repeat("-", 48))
+print(rangee("Élève" [..matieres "moyenne"]))
+print(repeat("-" 48))
 eleves.each do |e|
-  print(rangee(e.nom, [..map(e.notes, text), text(e.moyenne, 1)]))
+  print(rangee(e.nom [..map(e.notes text) text(e.moyenne 1)]))
 end
 ```
 
@@ -640,12 +640,12 @@ Edsger           9        13        11      11.0
 
 Quelques nouveautés :
 
-- `[entete, ..lignes] = lines(csv)` sépare la première ligne des autres ;
-  `[_, ..matieres]` laisse de côté `nom` et garde le nom des matières.
+- `[entete ..lignes] = lines(csv)` sépare la première ligne des autres ;
+  `[_ ..matieres]` laisse de côté `nom` et garde le nom des matières.
 - `sort_by(fn(e) = -e.moyenne)` classe par moyenne **décroissante** : le
   signe `-` inverse l'ordre.
-- `map(e.notes, text)` transforme chaque note en texte, pour l'aligner.
-- `[..matieres, "moyenne"]` est une nouvelle liste : les matières, plus une
+- `map(e.notes text)` transforme chaque note en texte, pour l'aligner.
+- `[..matieres "moyenne"]` est une nouvelle liste : les matières, plus une
   case.
 
 ### Pour aller plus loin
@@ -665,7 +665,7 @@ Quelques nouveautés :
 `read_file` donne `Ok(texte)` ou `Err(message)`, pas directement le texte :
 
 ```rythme norun
-write_file("taches.json", "[]")
+write_file("taches.json" "[]")
 taches = parse_json(read_file("taches.json"))
 ```
 
@@ -690,8 +690,8 @@ Correction : dans une fonction, `texte = read_file(chemin)?`, comme `lire`
 
 ```rythme norun
 fn lire_eleve(ligne)
-  [nom, ..notes] = split(ligne, ",")
-  {nom: nom, notes: notes}
+  [nom ..notes] = split(ligne ",")
+  {nom: nom notes: notes}
 end
 
 fn moyenne(nombres) = sum(nombres) / len(nombres)
@@ -712,28 +712,28 @@ erreur[E023]: `sum` a besoin d'une liste de nombres, mais elle contient Text "18
   = en savoir plus : `rythme explain E023`
 ```
 
-Correction : `notes: map(notes, fn(n) = parse_int(n) |> unwrap_or(0))`.
+Correction : `notes: map(notes fn(n) = parse_int(n) |> unwrap_or(0))`.
 
 ### Un numéro de tâche qui n'existe pas
 
 Sans la garde de l'étape 2, `terminer` plante sur un numéro trop grand :
 
 ```rythme norun
-fn terminer(taches, numero)
+fn terminer(taches numero)
   i = numero - 1
-  set_at(taches, i, {..taches[i], faite: true})
+  set_at(taches i {..taches[i] faite: true})
 end
 
-taches = [{titre: "Acheter du pain", faite: false}]
-print(terminer(taches, 3))
+taches = [{titre: "Acheter du pain" faite: false}]
+print(terminer(taches 3))
 ```
 
 ```text
 erreur[E007]: l'indice 2 est hors limites : la liste a 1 élément(s)
- --> taches.ry:3:31
+ --> taches.ry:3:29
   |
-3 |   set_at(taches, i, {..taches[i], faite: true})
-  |                               ^ aucun élément ici
+3 |   set_at(taches i {..taches[i] faite: true})
+  |                             ^ aucun élément ici
   |
   = aide: les indices valides vont de 0 à 0 (ou -1 pour le dernier élément)
   = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x, 2)`
@@ -743,7 +743,7 @@ erreur[E007]: l'indice 2 est hors limites : la liste a 1 élément(s)
 ```
 
 Correction : ajoutez la garde
-`fn terminer(taches, numero) if numero < 1 or numero > len(taches) = taches`
+`fn terminer(taches numero) if numero < 1 or numero > len(taches) = taches`
 avant l'autre cas.
 
 ## Testez-vous
@@ -765,7 +765,7 @@ avant l'autre cas.
 > erreur, c'est une liste vide. Le fichier sera créé par le premier
 > `sauver`.
 
-3. Que donne `pad_left("7", 4)` ?
+3. Que donne `pad_left("7" 4)` ?
 
 > **Réponse**
 >
@@ -777,7 +777,7 @@ avant l'autre cas.
 - On construit un programme par petites étapes, en le lançant à chaque fois.
 - Pour répéter jusqu'à une condition, une fonction récursive : un cas pour
   s'arrêter, un cas qui s'appelle avec la suite.
-- Les valeurs ne changent pas : `push`, `set_at` et `{..r, champ: x}`
+- Les valeurs ne changent pas : `push`, `set_at` et `{..r champ: x}`
   donnent de nouvelles valeurs.
 - `to_json` et `write_file` gardent des données ; `read_file` et
   `parse_json` les relisent, dans des `Result`.

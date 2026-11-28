@@ -26,7 +26,7 @@ Here is a complete program:
 ```rythme
 fn square(x) = x * x
 
-[1, 2, 3, 4]
+[1 2 3 4]
   |> filter(is_even)
   |> map(square)
   |> sum

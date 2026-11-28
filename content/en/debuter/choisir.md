@@ -243,7 +243,7 @@ Rust wants to know the type of the result: `i32`, an integer.
 ### In Rythme
 
 ```rythme
-numbers = [4, 8, 15, 16, 23, 42]
+numbers = [4 8 15 16 23 42]
 print(sum(numbers))
 ```
 
@@ -366,7 +366,7 @@ say anything in this case.
 ### Writing a for loop in Rythme
 
 ```rythme norun
-numbers = [1, 2, 3]
+numbers = [1 2 3]
 for n in numbers
   print(n)
 end
@@ -381,7 +381,7 @@ error[E001]: `for` is not used in Rythme
   |
   = help: Rythme has no loops. Work on the whole list instead:
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       or write a recursive function. See `rythme help functional`.
   = more about this error: `rythme explain E001`
 ```

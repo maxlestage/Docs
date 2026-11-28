@@ -38,7 +38,7 @@ n'en reçoit pas. Un `match` sur la liste le fait proprement :
 
 ```rythme
 nom = match args()
-  [premier, ..] -> premier
+  [premier ..] -> premier
   [] -> "le monde"
 end
 
@@ -75,9 +75,9 @@ Des options peuvent être mal écrites. `options()` renvoie donc un
 `Err(message)`. Pour essayer sans terminal, donnez-lui une liste de mots :
 
 ```rythme
-print(options(["--majuscules", "--nom=Ada", "notes.txt", "-v"]))
+print(options(["--majuscules" "--nom=Ada" "notes.txt" "-v"]))
 print(options(["--dry-run"]))
-print(options(["--nom=Ada", "--nom=Bob"]))
+print(options(["--nom=Ada" "--nom=Bob"]))
 ```
 
 ```sortie
@@ -107,23 +107,23 @@ Erreur : `-abc` n'est pas une option que Rythme comprend : écrivez `--abc` pour
 Une option absente n'est pas un champ de l'enregistrement. Pour la lire
 sans risque :
 
-- `has(opts, "nom")` dit si elle est là (un Bool) ;
-- `get(opts, "nom")` donne une [Option](../debuter/glossaire.md#option) :
+- `has(opts "nom")` dit si elle est là (un Bool) ;
+- `get(opts "nom")` donne une [Option](../debuter/glossaire.md#option) :
   `Some(valeur)` ou `None` ;
-- `unwrap_or(get(opts, "nom"), defaut)` donne sa valeur, ou une valeur par
+- `unwrap_or(get(opts "nom") defaut)` donne sa valeur, ou une valeur par
   défaut.
 
 ```rythme
 fn saluer(mots)
   opts = options(mots)?
-  nom = unwrap_or(get(opts, "nom"), "le monde")
+  nom = unwrap_or(get(opts "nom") "le monde")
   message = "Bonjour, {nom} !"
-  Ok(if has(opts, "majuscules") then upper(message) else message)
+  Ok(if has(opts "majuscules") then upper(message) else message)
 end
 
 print(saluer([]))
 print(saluer(["--nom=Ada"]))
-print(saluer(["--nom=Ada", "--majuscules"]))
+print(saluer(["--nom=Ada" "--majuscules"]))
 ```
 
 ```sortie
@@ -199,7 +199,7 @@ lit **toutes** les lignes reçues ainsi, jusqu'à la fin, dans un `Result` :
 
 ```rythme norun
 match input_lines()
-  Ok(lignes) -> print(len(lignes), "ligne(s) lue(s) :", lignes)
+  Ok(lignes) -> print(len(lignes) "ligne(s) lue(s) :" lignes)
   Err(message) -> print("Erreur : {message}")
 end
 ```
@@ -221,7 +221,7 @@ comme `HOME` (votre dossier personnel). `env(nom)` en lit une, sous forme
 d'Option, car elle peut ne pas exister :
 
 ```rythme
-couleur = unwrap_or(env("COULEUR"), "bleu")
+couleur = unwrap_or(env("COULEUR") "bleu")
 
 print("Couleur : {couleur}")
 ```
@@ -248,23 +248,23 @@ Pour que l'exemple tourne tel quel, il écrit d'abord son propre fichier,
 `poeme.txt`, et prend des mots par défaut quand `args()` est vide :
 
 ```rythme
-write_file("poeme.txt", "Le chat dort.\nLe chien dort aussi.\nLe soleil brille.")
+write_file("poeme.txt" "Le chat dort.\nLe chien dort aussi.\nLe soleil brille.")
 
 ## Les lignes, les mots et les caractères d'un texte.
 fn compter(texte) = {
-  lignes: len(lines(texte)),
-  mots: len(words(texte)),
-  caracteres: len(texte),
+  lignes: len(lines(texte))
+  mots: len(words(texte))
+  caracteres: len(texte)
 }
 
 ## Les `n` mots les plus fréquents, avec leur nombre.
-fn frequents(texte, n)
+fn frequents(texte n)
   words(texte)
     |> map(lower)
     |> group_by(fn(m) = m)
     |> entries
-    |> map(fn([mot, liste]) = [mot, len(liste)])
-    |> sort_by(fn([mot, nombre]) = [-nombre, mot])
+    |> map(fn([mot liste]) = [mot len(liste)])
+    |> sort_by(fn([mot nombre]) = [-nombre mot])
     |> take(n)
 end
 
@@ -274,13 +274,13 @@ fn lancer(mots)
   texte = read_file(chemin)?
   c = compter(texte)
   print("{chemin} : {c.lignes} ligne(s), {c.mots} mot(s), {c.caracteres} caractère(s)")
-  if has(opts, "frequents") then
-    frequents(texte, 3) |> each(fn([mot, nombre]) = print("  {mot} : {nombre}"))
+  if has(opts "frequents") then
+    frequents(texte 3) |> each(fn([mot nombre]) = print("  {mot} : {nombre}"))
   else ()
   Ok(())
 end
 
-mots = if is_empty(args()) then ["--frequents", "poeme.txt"] else args()
+mots = if is_empty(args()) then ["--frequents" "poeme.txt"] else args()
 
 match lancer(mots)
   Ok(_) -> ()
@@ -387,7 +387,7 @@ et de petits nombres (1, 2...) pour les problèmes.
 
 ## Testez-vous
 
-**Question 1 :** que donne `options(["--verbose", "rapport.txt"])` ?
+**Question 1 :** que donne `options(["--verbose" "rapport.txt"])` ?
 
 > **Réponse**
 >

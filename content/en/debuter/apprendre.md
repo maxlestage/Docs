@@ -76,17 +76,17 @@ Remove a piece on purpose, and read the error message. In Rythme,
 let's remove the last parenthesis:
 
 ```rythme norun
-each(1..3, fn(n) = print("3 x {n} = {3 * n}")
+each(1..3 fn(n) = print("3 x {n} = {3 * n}")
 ```
 
 ```text
 error[E001]: expected `,` or `)`, found the end of the code
  --> main.ry:2:1
   |
-2 | 
+2 |
   | ^ expected `,` or `)` here
   |
-1 | each(1..3, fn(n) = print("3 x {n} = {3 * n}")
+1 | each(1..3 fn(n) = print("3 x {n} = {3 * n}")
   |     - opened here
   |
   = more about this error: `rythme explain E001`
@@ -96,7 +96,7 @@ The day you make this mistake without meaning to, you will recognize the
 message right away. Here is the fixed version:
 
 ```rythme
-each(1..3, fn(n) = print("3 x {n} = {3 * n}"))
+each(1..3 fn(n) = print("3 x {n} = {3 * n}"))
 ```
 
 ```sortie

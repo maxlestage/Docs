@@ -24,7 +24,7 @@ Rythme has no special syntax for dictionaries: you call the `dict`
 function with a list of `[key, value]` pairs:
 
 ```rythme
-capitals = dict([["France", "Paris"], ["Italy", "Rome"], ["Japan", "Tokyo"]])
+capitals = dict([["France" "Paris"] ["Italy" "Rome"] ["Japan" "Tokyo"]])
 print(capitals)
 print(len(capitals))
 ```
@@ -44,13 +44,13 @@ Line by line:
 
 The display puts an arrow `=>` between each key and its value. This form is
 only used for display: in your code, always write
-`dict([[key, value], ...])`.
+`dict([[key value] ...])`.
 
 `dict()` is the empty dictionary. When a key appears twice, the last value
 wins:
 
 ```rythme
-print(dict(), dict([[1, "one"], [2, "two"], [1, "ONE"]]))
+print(dict() dict([[1 "one"] [2 "two"] [1 "ONE"]]))
 ```
 
 ```sortie
@@ -66,9 +66,9 @@ Keys are not always texts. They can be numbers,
 a grid is identified by its coordinates `[x, y]`:
 
 ```rythme
-grid = dict([[[0, 0], "start"], [[2, 1], "finish"]])
-print(grid[[2, 1]])
-stock = dict([[:apple, 3], [:pear, 0]])
+grid = dict([[[0 0] "start"] [[2 1] "finish"]])
+print(grid[[2 1]])
+stock = dict([[:apple 3] [:pear 0]])
 print(stock[:apple])
 ```
 
@@ -95,11 +95,11 @@ There are two ways to read, as with lists:
 `has(dict, key)` tells whether the key exists:
 
 ```rythme
-capitals = dict([["France", "Paris"], ["Japan", "Tokyo"]])
+capitals = dict([["France" "Paris"] ["Japan" "Tokyo"]])
 print(capitals["Japan"])
-print(get(capitals, "Japan"), get(capitals, "Chile"))
-print(has(capitals, "France"), has(capitals, "Chile"))
-print(unwrap_or(get(capitals, "Chile"), "unknown"))
+print(get(capitals "Japan") get(capitals "Chile"))
+print(has(capitals "France") has(capitals "Chile"))
+print(unwrap_or(get(capitals "Chile") "unknown"))
 ```
 
 ```sortie
@@ -115,7 +115,7 @@ Line by line:
 - `get` gives `Some("Tokyo")` for Japan, and `None` ("nothing") for Chile, which is not
   in the dictionary;
 - `has` answers `true` for France and `false` for Chile;
-- `unwrap_or(..., "unknown")` opens the option: it gives the value if there is one,
+- `unwrap_or(... "unknown")` opens the option: it gives the value if there is one,
   and otherwise the fallback text `"unknown"`.
 
 Use `[...]` when you are sure the key exists, and `get` otherwise. Options
@@ -127,9 +127,9 @@ Alan is 41. Print Ada's age, then Grace's age, or 0 if she is not in it.
 > **Solution**
 >
 > ```rythme
-> ages = dict([["Ada", 36], ["Alan", 41]])
+> ages = dict([["Ada" 36] ["Alan" 41]])
 > print(ages["Ada"])
-> print(unwrap_or(get(ages, "Grace"), 0))
+> print(unwrap_or(get(ages "Grace") 0))
 > ```
 >
 > ```sortie
@@ -147,10 +147,10 @@ A dictionary never changes: it is
 **new** dictionary:
 
 ```rythme
-capitals = dict([["France", "Paris"], ["Italy", "Rome"]])
-more = put(capitals, "Chile", "Santiago")
-fewer = remove(capitals, "Italy")
-fixed = put(capitals, "France", "PARIS")
+capitals = dict([["France" "Paris"] ["Italy" "Rome"]])
+more = put(capitals "Chile" "Santiago")
+fewer = remove(capitals "Italy")
+fixed = put(capitals "France" "PARIS")
 print(more)
 print(fewer)
 print(fixed)
@@ -174,14 +174,14 @@ Line by line:
 `put` adds the key, or replaces its value if it already exists. The
 original `capitals` dictionary has not moved.
 
-**Your turn:** start from `basket = dict([["apple", 2]])`. Create a new dictionary
+**Your turn:** start from `basket = dict([["apple" 2]])`. Create a new dictionary
 `full` with 3 pears added, then print `full` and `basket`.
 
 > **Solution**
 >
 > ```rythme
-> basket = dict([["apple", 2]])
-> full = put(basket, "pear", 3)
+> basket = dict([["apple" 2]])
+> full = put(basket "pear" 3)
 > print(full)
 > print(basket)
 > ```
@@ -197,7 +197,7 @@ Sometimes you only want part of the dictionary: the list of countries, or the li
 of capitals, for example to sort them or count them.
 
 ```rythme
-capitals = dict([["France", "Paris"], ["Italy", "Rome"]])
+capitals = dict([["France" "Paris"] ["Italy" "Rome"]])
 print(keys(capitals))
 print(values(capitals))
 print(entries(capitals))
@@ -227,9 +227,9 @@ ask Rythme to visit each of them.
 **two** values: the key and the value.
 
 ```rythme
-capitals = dict([["France", "Paris"], ["Japan", "Tokyo"]])
-each(capitals, fn(country, city) = print("{country}: {city}"))
-capitals.each do |country, city|
+capitals = dict([["France" "Paris"] ["Japan" "Tokyo"]])
+each(capitals fn(country city) = print("{country}: {city}"))
+capitals.each do |country city|
   print("The capital of {country} is {city}.")
 end
 ```
@@ -246,18 +246,18 @@ Line by line:
 - `each` takes the first pair: `country` is `"France"` and `city` is `"Paris"`. The
   small function prints `France: Paris`;
 - then it moves to the next pair, Japan, and starts again;
-- the lines `capitals.each do |country, city|` ... `end` do the same thing, with
+- the lines `capitals.each do |country city|` ... `end` do the same thing, with
   another sentence.
 
-The style with `do |country, city|` is Ruby's; both ways of writing it do
+The style with `do |country city|` is Ruby's; both ways of writing it do
 the same thing.
 
 `filter` keeps the chosen pairs, and `map_values` transforms each value:
 
 ```rythme
-prices = dict([["apple", 3], ["pear", 5], ["fig", 9]])
-print(filter(prices, fn(fruit, p) = p < 6))
-print(map_values(prices, fn(p) = p * 2))
+prices = dict([["apple" 3] ["pear" 5] ["fig" 9]])
+print(filter(prices fn(fruit p) = p < 6))
+print(map_values(prices fn(p) = p * 2))
 ```
 
 ```sortie
@@ -265,14 +265,14 @@ dict("apple" => 3, "pear" => 5)
 dict("apple" => 6, "fig" => 18, "pear" => 10)
 ```
 
-**Your turn:** with `prices = dict([["apple", 3], ["pear", 5]])`, print one line per
+**Your turn:** with `prices = dict([["apple" 3] ["pear" 5]])`, print one line per
 fruit, in the form "apple costs 3 €".
 
 > **Solution**
 >
 > ```rythme
-> prices = dict([["apple", 3], ["pear", 5]])
-> each(prices, fn(fruit, p) = print("{fruit} costs {p} €"))
+> prices = dict([["apple" 3] ["pear" 5]])
+> each(prices fn(fruit p) = print("{fruit} costs {p} €"))
 > ```
 >
 > ```sortie
@@ -292,13 +292,13 @@ to its counter (0 if it doesn't exist yet). `fold` passes the dictionary
 from one word to the next (see [thinking functionally](fonctionnel.md)):
 
 ```rythme
-fn count(counts, word)
-  already = unwrap_or(get(counts, word), 0)
-  put(counts, word, already + 1)
+fn count(counts word)
+  already = unwrap_or(get(counts word) 0)
+  put(counts word already + 1)
 end
 
 text = "the cat and the dog and the cat"
-counts = fold(split(text), dict(), count)
+counts = fold(split(text) dict() count)
 print(counts)
 print(counts["the"])
 ```
@@ -320,7 +320,7 @@ Line by line:
 To find the most frequent words, you go through the list of pairs:
 
 ```rythme
-counts = dict([["and", 2], ["cat", 2], ["dog", 1], ["the", 3]])
+counts = dict([["and" 2] ["cat" 2] ["dog" 1] ["the" 3]])
 podium = entries(counts) |> sort_by(fn(pair) = -pair[1]) |> take(2)
 print(podium)
 ```
@@ -337,10 +337,10 @@ A **set** (`set`) holds values **without duplicates**, like a stamp album
 where each stamp appears only once. You build it with `set` and a list:
 
 ```rythme
-colors = set(["red", "green", "red", "blue"])
-print(colors, len(colors))
+colors = set(["red" "green" "red" "blue"])
+print(colors len(colors))
 print(set(chars("banana")))
-print(set(), is_empty(set()))
+print(set() is_empty(set()))
 ```
 
 ```sortie
@@ -366,10 +366,10 @@ above all you check whether a person is on the list.
 The names are the same as for lists and dictionaries:
 
 ```rythme
-friends = set(["Ada", "Alan", "Grace"])
-print(push(friends, "Linus"))
-print(remove(friends, "Ada"))
-print(contains(friends, "Ada"), has(friends, "Linus"))
+friends = set(["Ada" "Alan" "Grace"])
+print(push(friends "Linus"))
+print(remove(friends "Ada"))
+print(contains(friends "Ada") has(friends "Linus"))
 print(values(friends))
 ```
 
@@ -395,12 +395,12 @@ Sets answer these questions in one line.
 Think of two overlapping circles: Ada's friends and Linus's friends.
 
 ```rythme
-a = set(["Alan", "Grace", "Tim"])
-b = set(["Alan", "Linus", "Tim"])
-print(union(a, b))
-print(intersection(a, b))
-print(difference(a, b))
-print(is_subset(set(["Alan"]), a))
+a = set(["Alan" "Grace" "Tim"])
+b = set(["Alan" "Linus" "Tim"])
+print(union(a b))
+print(intersection(a b))
+print(difference(a b))
+print(is_subset(set(["Alan"]) a))
 ```
 
 ```sortie
@@ -426,10 +426,10 @@ the students who came on both days, then those who came only on Monday.
 > **Solution**
 >
 > ```rythme
-> monday = set(["Ada", "Léa", "Tom"])
-> tuesday = set(["Léa", "Sam"])
-> print(intersection(monday, tuesday))
-> print(difference(monday, tuesday))
+> monday = set(["Ada" "Léa" "Tom"])
+> tuesday = set(["Léa" "Sam"])
+> print(intersection(monday tuesday))
+> print(difference(monday tuesday))
 > ```
 >
 > ```sortie
@@ -445,8 +445,8 @@ the names in advance?**
 | Collection | When to choose it | Example |
 |------------|-------------------|---------|
 | [record](../debuter/glossaire.md#record) | a form whose fields are known when you write the program | `{name: "Ada", age: 36}` |
-| dictionary | keys that come with the data: words, first names, coordinates | `dict([["Ada", 36], ["Alan", 41]])` |
-| set | only knowing **whether** a value is present, without duplicates | `set(["Ada", "Alan"])` |
+| dictionary | keys that come with the data: words, first names, coordinates | `dict([["Ada" 36] ["Alan" 41]])` |
+| set | only knowing **whether** a value is present, without duplicates | `set(["Ada" "Alan"])` |
 
 A student always has a `name` and a `grade`: that's a record. The words of a
 book are not known in advance: to count them, use a dictionary. To know
@@ -457,7 +457,7 @@ which words you have already seen, a set is enough.
 ### Reading a key that doesn't exist
 
 ```rythme norun
-stock = dict([["apple", 3], ["pear", 0]])
+stock = dict([["apple" 3] ["pear" 0]])
 print(stock["kiwi"])
 ```
 
@@ -472,41 +472,41 @@ error[E010]: this dict has no key "kiwi"
   = more about this error: `rythme explain E010`
 ```
 
-If the key can be missing, write `get(stock, "kiwi")`, or
-`unwrap_or(get(stock, "kiwi"), 0)` to get 0 by default.
+If the key can be missing, write `get(stock "kiwi")`, or
+`unwrap_or(get(stock "kiwi") 0)` to get 0 by default.
 
 ### Forgetting the brackets around the pairs
 
 ```rythme norun
-ages = dict(["Ada", 36])
+ages = dict(["Ada" 36])
 ```
 
 ```text
 error[E023]: `dict` needs a list of [key, value] pairs, but it contains Text "Ada"
  --> main.ry:1:8
   |
-1 | ages = dict(["Ada", 36])
-  |        ^^^^^^^^^^^^^^^^^
+1 | ages = dict(["Ada" 36])
+  |        ^^^^^^^^^^^^^^^^
   |
-  = help: each pair is a list of two elements, like `dict([["Ada", 36], ["Alan", 41]])`
+  = help: each pair is a list of two elements, like `dict([["Ada" 36] ["Alan" 41]])`
   = more about this error: `rythme explain E023`
 ```
 
-You need a list **of pairs**: `dict([["Ada", 36]])`, with two sets of
+You need a list **of pairs**: `dict([["Ada" 36]])`, with two sets of
 brackets.
 
 ### Looking for an add function
 
 ```rythme norun
-seen = set([1, 2])
-print(add(seen, 3))
+seen = set([1 2])
+print(add(seen 3))
 ```
 
 ```text
 error[E003]: unknown name `add`
  --> main.ry:2:7
   |
-2 | print(add(seen, 3))
+2 | print(add(seen 3))
   |       ^^^ not defined
   |
   = help: in Rythme, this is called `push`
@@ -518,8 +518,8 @@ For a set as for a list, you "add" with `push`.
 ### Thinking that put changes the dictionary
 
 ```rythme norun
-stock = dict([["apple", 3]])
-put(stock, "kiwi", 5)
+stock = dict([["apple" 3]])
+put(stock "kiwi" 5)
 print(stock)
 ```
 
@@ -527,8 +527,8 @@ print(stock)
 warning[W008]: the result of `put` is lost
  --> main.ry:2:1
   |
-2 | put(stock, "kiwi", 5)
-  | ^^^^^^^^^^^^^^^^^^^^^ this value is lost
+2 | put(stock "kiwi" 5)
+  | ^^^^^^^^^^^^^^^^^^^ this value is lost
   |
   = help: values never change: `put(record, name, value)` gives a new value, and changes nothing.
       To keep it, give it a name: `new = put(record, name, value)`
@@ -536,18 +536,18 @@ warning[W008]: the result of `put` is lost
 dict("apple" => 3)
 ```
 
-The kiwi doesn't appear. Keep the result: `stock2 = put(stock, "kiwi", 5)`.
+The kiwi doesn't appear. Keep the result: `stock2 = put(stock "kiwi" 5)`.
 
 ## Test yourself
 
-**Question 1:** with `d = dict([["a", 1], ["b", 2]])`, what are
-`get(d, "b")`, `get(d, "z")` and `keys(d)`?
+**Question 1:** with `d = dict([["a" 1] ["b" 2]])`, what are
+`get(d "b")`, `get(d "z")` and `keys(d)`?
 
 > **Answer**
 >
 > `Some(2)`, `None` and `["a", "b"]`.
 
-**Question 2:** what does `print(len(set([1, 2, 2, 3, 3, 3])))` print?
+**Question 2:** what does `print(len(set([1 2 2 3 3 3])))` print?
 
 > **Answer**
 >
@@ -557,17 +557,17 @@ The kiwi doesn't appear. Keep the result: `stock2 = put(stock, "kiwi", 5)`.
 class?
 
 ```rythme norun
-piano = set(["Ada", "Léa", "Tom"])
-dance = set(["Léa", "Sam", "Tom"])
+piano = set(["Ada" "Léa" "Tom"])
+dance = set(["Léa" "Sam" "Tom"])
 ```
 
 > **Answer**
 >
-> `intersection(piano, dance)`, which is `set("Léa", "Tom")`.
+> `intersection(piano dance)`, which is `set("Léa", "Tom")`.
 
 ## Summary
 
-- `dict([[key, value], ...])` creates a dictionary; keys can be texts,
+- `dict([[key value] ...])` creates a dictionary; keys can be texts,
   numbers, symbols, lists...
 - `d[key]` reads a value that is sure to exist, `get(d, key)` one that may
   be missing, `has(d, key)` checks.

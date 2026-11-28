@@ -56,7 +56,7 @@ Escribe una función `paridad(n)` que dé `"par"` o `"impar"`.
 > ```rythme
 > fn paridad(n) = if n % 2 == 0 then "par" else "impar"
 >
-> print(paridad(4), paridad(7), paridad(0))
+> print(paridad(4) paridad(7) paridad(0))
 > ```
 >
 > ```sortie
@@ -104,7 +104,7 @@ casos y guardas.
 > fn precio(edad) if edad < 18 = 7
 > fn precio(_) = 10
 >
-> print(precio(8), precio(15), precio(40))
+> print(precio(8) precio(15) precio(40))
 > ```
 >
 > ```sortie
@@ -127,7 +127,7 @@ Escribe una función **recursiva** `suma(n)` que sume los números del 1 a
 > fn suma(0) = 0
 > fn suma(n) = n + suma(n - 1)
 >
-> print(suma(4), suma(100))
+> print(suma(4) suma(100))
 > print(sum(1..100))
 > ```
 >
@@ -144,7 +144,7 @@ Escribe una función **recursiva** `suma(n)` que sume los números del 1 a
 
 Nivel: ★☆☆
 
-Con la lista `notas = [12, 8, 15, 19, 10]`, muestra la media, la mejor nota
+Con la lista `notas = [12 8 15 19 10]`, muestra la media, la mejor nota
 y la lista de las notas menores que 10.
 
 > **Pista:** `sum`, `len`, `max` y `filter`. `/` da un número con
@@ -153,10 +153,10 @@ y la lista de las notas menores que 10.
 > **Solución**
 >
 > ```rythme
-> notas = [12, 8, 15, 19, 10]
-> print("Media:", sum(notas) / len(notas))
-> print("Mejor:", max(notas))
-> print("Menos de 10:", filter(notas, fn(n) = n < 10))
+> notas = [12 8 15 19 10]
+> print("Media:" sum(notas) / len(notas))
+> print("Mejor:" max(notas))
+> print("Menos de 10:" filter(notas fn(n) = n < 10))
 > ```
 >
 > ```sortie
@@ -172,15 +172,15 @@ Nivel: ★★☆
 Escribe `cumpleanos(persona)` que recibe un registro como
 `{nombre: "Ada", edad: 36}` y da un **nuevo** registro con un año más.
 
-> **Pista:** `{..p, edad: ...}` copia `p` cambiando un campo. Ver
+> **Pista:** `{..p edad: ...}` copia `p` cambiando un campo. Ver
 > [actualizar un registro](collections.md#actualizar-un-registro).
 
 > **Solución**
 >
 > ```rythme
-> fn cumpleanos(p) = {..p, edad: p.edad + 1}
+> fn cumpleanos(p) = {..p edad: p.edad + 1}
 >
-> ada = {nombre: "Ada", edad: 36}
+> ada = {nombre: "Ada" edad: 36}
 > mayor = cumpleanos(ada)
 > print(ada)
 > print(mayor)
@@ -217,7 +217,7 @@ bloque `{ |x| ... }`.
 >   .map { |x| x * x }
 >   .sum
 >
-> print(con_pipe, con_puntos)
+> print(con_pipe con_puntos)
 > ```
 >
 > ```sortie
@@ -249,7 +249,7 @@ Escribe `describir(bebida)` que dé un texto, con `match`.
 >   Zumo(f) -> "un zumo de {f}, 2 €"
 > end
 >
-> [Cafe, Zumo("manzana"), Te] |> each(fn(b) = print(describir(b)))
+> [Cafe Zumo("manzana") Te] |> each(fn(b) = print(describir(b)))
 > ```
 >
 > ```sortie
@@ -272,15 +272,15 @@ no está en la lista.
 > **Solución**
 >
 > ```rythme
-> alumnos = [{nombre: "Ada", nota: 17}, {nombre: "Alan", nota: 12}]
+> alumnos = [{nombre: "Ada" nota: 17} {nombre: "Alan" nota: 12}]
 >
-> fn nota_de(alumnos, nombre) = match find(alumnos, fn(a) = a.nombre == nombre)
+> fn nota_de(alumnos nombre) = match find(alumnos fn(a) = a.nombre == nombre)
 >   Some(a) -> "{nombre}: {a.nota}"
 >   None -> "{nombre}: desconocida"
 > end
 >
-> print(nota_de(alumnos, "Ada"))
-> print(nota_de(alumnos, "Eve"))
+> print(nota_de(alumnos "Ada"))
+> print(nota_de(alumnos "Eve"))
 > ```
 >
 > ```sortie
@@ -330,14 +330,14 @@ Un **palíndromo** se lee igual en los dos sentidos, como «kayak». Escribe
 espacios: «Anita lava la tina» es un palíndromo.
 
 > **Pista:** pasa a minúsculas con `lower`, quita los espacios con
-> `replace(texto, " ", "")` y luego compara con `reverse(texto)`. Ver
+> `replace(texto " " "")` y luego compara con `reverse(texto)`. Ver
 > [trabajar con texto](texte.md).
 
 > **Solución**
 >
 > ```rythme
 > fn palindromo?(frase)
->   limpia = frase |> lower |> replace(" ", "")
+>   limpia = frase |> lower |> replace(" " "")
 >   limpia == reverse(limpia)
 > end
 >

@@ -49,14 +49,14 @@ fn taille(t) = match t
   _ -> "petit"
 end
 
-paniers = [[12, 5], [30, 8], [8, 8, 8]]
+paniers = [[12 5] [30 8] [8 8 8]]
 
 totaux = paniers
   |> map(sum)
   |> sort
 
 print(totaux)
-print(map(totaux, taille))
+print(map(totaux taille))
 ```
 
 ```sortie
@@ -115,7 +115,7 @@ Un bon nom évite un commentaire. Comparez :
 ```rythme
 fn f(l) = if len(l) == 0 then 0 else sum(l) / len(l)
 
-print(f([12, 15, 9]))
+print(f([12 15 9]))
 ```
 
 ```sortie
@@ -126,7 +126,7 @@ print(f([12, 15, 9]))
 fn moyenne([]) = 0
 fn moyenne(notes) = sum(notes) / len(notes)
 
-print(moyenne([12, 15, 9]), moyenne([]))
+print(moyenne([12 15 9]) moyenne([]))
 ```
 
 ```sortie
@@ -149,8 +149,8 @@ ce qu'elle attend. Quelques règles :
 ```rythme
 fn majeur?(âge) = âge >= 18
 
-élève = {prénom: "Zoé", âge: 17}
-print(élève.prénom, majeur?(élève.âge))
+élève = {prénom: "Zoé" âge: 17}
+print(élève.prénom majeur?(élève.âge))
 ```
 
 ```sortie
@@ -163,8 +163,8 @@ Des appels imbriqués se lisent de l'intérieur vers l'extérieur, en comptant
 les parenthèses :
 
 ```rythme
-notes = [12, 7, 15, 9, 18]
-print(sum(map(filter(notes, fn(n) = n >= 10), fn(n) = n * 2)))
+notes = [12 7 15 9 18]
+print(sum(map(filter(notes fn(n) = n >= 10) fn(n) = n * 2)))
 ```
 
 ```sortie
@@ -175,7 +175,7 @@ Avec `|>`, le même calcul se lit de haut en bas, dans l'ordre où il se
 fait : garder les notes d'au moins 10, les doubler, faire la somme.
 
 ```rythme
-notes = [12, 7, 15, 9, 18]
+notes = [12 7 15 9 18]
 
 total = notes
   |> filter(fn(n) = n >= 10)
@@ -197,9 +197,9 @@ Dès qu'il y a plus de deux appels emboîtés, préférez l'enchaînement, une
 Rythme accepte trois façons d'écrire la même chose :
 
 ```rythme
-nombres = [1, 2, 3]
+nombres = [1 2 3]
 
-print(map(nombres, fn(x) = x * 2))
+print(map(nombres fn(x) = x * 2))
 print(nombres |> map(fn(x) = x * 2))
 print(nombres.map { |x| x * 2 })
 ```
@@ -223,15 +223,15 @@ morceaux :
 
 ```rythme
 fn bulletin(eleves)
-  lignes = map(eleves, fn(e) = do
+  lignes = map(eleves fn(e) = do
     m = sum(e.notes) / len(e.notes)
     mention = if m >= 16 then "très bien" else if m >= 12 then "bien" else "passable"
     "{e.nom} : {m} ({mention})"
   end)
-  join(lignes, "\n")
+  join(lignes "\n")
 end
 
-classe = [{nom: "Ada", notes: [16, 18]}, {nom: "Alan", notes: [11, 13]}]
+classe = [{nom: "Ada" notes: [16 18]} {nom: "Alan" notes: [11 13]}]
 print(bulletin(classe))
 ```
 
@@ -256,7 +256,7 @@ fn ligne(eleve)
   "{eleve.nom} : {m} ({mention(m)})"
 end
 
-classe = [{nom: "Ada", notes: [16, 18]}, {nom: "Alan", notes: [11, 13]}]
+classe = [{nom: "Ada" notes: [16 18]} {nom: "Alan" notes: [11 13]}]
 classe |> map(ligne) |> each(print)
 ```
 
@@ -278,7 +278,7 @@ par une ligne vide, décrivent le fichier entier :
 ## Calculs sur un panier d'achats.
 
 ## Le prix d'une ligne du panier : le prix unitaire fois la quantité.
-fn prix_ligne({prix, quantité}) = prix * quantité
+fn prix_ligne({prix quantité}) = prix * quantité
 
 ## Le total du panier, en centimes. Voir aussi `prix_ligne`.
 fn total(panier) = panier |> map(prix_ligne) |> sum
@@ -329,10 +329,10 @@ fn mention(m) if m >= 16 = "très bien"
 fn mention(m) if m >= 12 = "bien"
 fn mention(_) = "passable"
 
-test "moyenne de deux notes" = assert_eq(moyenne([10, 20]), 15.0)
-test "mention bien" = assert_eq(mention(12.5), "bien")
+test "moyenne de deux notes" = assert_eq(moyenne([10 20]) 15.0)
+test "mention bien" = assert_eq(mention(12.5) "bien")
 
-print(mention(moyenne([16, 18])))
+print(mention(moyenne([16 18])))
 ```
 
 ```sortie
@@ -434,13 +434,13 @@ programme ?
 > la ligne. Il vérifie que le programme reste le même, sinon il laisse le
 > fichier tel quel.
 
-**Question 2 :** réécrivez `print(len(filter(mots, fn(m) = len(m) > 3)))`
+**Question 2 :** réécrivez `print(len(filter(mots fn(m) = len(m) > 3)))`
 avec des enchaînements.
 
 > **Réponse**
 >
 > ```rythme
-> mots = ["un", "chat", "dort", "ici"]
+> mots = ["un" "chat" "dort" "ici"]
 >
 > mots
 >   |> filter(fn(m) = len(m) > 3)

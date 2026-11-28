@@ -19,7 +19,7 @@ nombre, `=` y luego el valor:
 ```rythme
 nombre = "Ada"
 nacimiento = 1815
-print(nombre, nacimiento)
+print(nombre nacimiento)
 ```
 
 ```sortie
@@ -30,7 +30,7 @@ Línea por línea:
 
 - `nombre = "Ada"` guarda el texto `"Ada"` bajo el nombre `nombre`;
 - `nacimiento = 1815` hace lo mismo con el número 1815;
-- `print(nombre, nacimiento)` encuentra los dos valores gracias a sus
+- `print(nombre nacimiento)` encuentra los dos valores gracias a sus
   nombres y luego los muestra.
 
 Imagina una etiqueta pegada en una caja: `nombre` es la etiqueta, `"Ada"` es
@@ -53,7 +53,7 @@ valor, para siempre. Si quieres otro valor, dale un nombre nuevo:
 ```rythme
 total = 10
 total2 = total + 5
-print(total, total2)
+print(total total2)
 ```
 
 ```sortie
@@ -83,7 +83,7 @@ luego el nombre `manzanas2` a `manzanas` más 3, y que muestre los dos.
 > ```rythme
 > manzanas = 4
 > manzanas2 = manzanas + 3
-> print(manzanas, manzanas2)
+> print(manzanas manzanas2)
 > ```
 >
 > ```sortie
@@ -112,7 +112,7 @@ decimales se escribe con un **punto**: `3.14`, no `3,14`.
 `type_of` da el tipo de un valor:
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of("hola"), type_of(true))
+print(type_of(42) type_of(3.14) type_of("hola") type_of(true))
 ```
 
 ```sortie
@@ -142,7 +142,7 @@ Estos son los **operadores** de cálculo:
 
 ```rythme
 print(2 + 3 * 4, (2 + 3) * 4)
-print(7 / 2, 6 / 3, 7 // 2, 7 % 3, 2 ** 10)
+print(7 / 2 6 / 3 7 // 2 7 % 3 2 ** 10)
 ```
 
 ```sortie
@@ -176,14 +176,14 @@ print(2 ** 100)
 Para redondear o convertir un número:
 
 ```rythme
-print(round(3.7), round(3.14159, 2), int(3.9), float(2))
+print(round(3.7) round(3.14159 2) int(3.9) float(2))
 ```
 
 ```sortie
 4 3.14 3 2.0
 ```
 
-`round(x)` redondea al entero más cercano, `round(x, 2)` conserva dos
+`round(x)` redondea al entero más cercano, `round(x 2)` conserva dos
 decimales, `int` corta los decimales, `float` da un número con decimales.
 
 **Te toca:** se reparten 17 caramelos entre 5 amigos. Escribe un programa
@@ -194,7 +194,7 @@ que muestre cuántos recibe cada uno y luego cuántos sobran.
 > ```rythme
 > caramelos = 17
 > amigos = 5
-> print(caramelos // amigos, caramelos % amigos)
+> print(caramelos // amigos caramelos % amigos)
 > ```
 >
 > ```sortie
@@ -247,7 +247,7 @@ número en silencio: `"edad: " + 36` es un error. Escribe `"edad: {36}"`, o
 convierte primero el número en texto con `text(36)`.
 
 ```rythme
-print("Ho" + "la", "edad: " + text(36))
+print("Ho" + "la" "edad: " + text(36))
 ```
 
 ```sortie
@@ -258,7 +258,7 @@ Algunas funciones útiles para los textos (la página
 [trabajar con texto](texte.md) muestra muchas más):
 
 ```rythme
-print(upper("hola"), len("café"), trim("  ok  "), "a,b,c" |> split(","))
+print(upper("hola") len("café") trim("  ok  ") "a,b,c" |> split(","))
 ```
 
 ```sortie
@@ -294,7 +294,7 @@ principio de una línea, incluso puedes olvidarte de los paréntesis:
 ```rythme
 print("con paréntesis")
 puts "sin paréntesis"
-puts "dos valores:", 1 + 1
+puts "dos valores:" 1 + 1
 ```
 
 ```sortie
@@ -385,6 +385,7 @@ error[E011]: `total` ya está definido
   | ----- definido por primera vez aquí
   |
   = ayuda: los valores nunca cambian en Rythme: da un nombre nuevo al valor nuevo, como `total2 = total + 1`
+  = ayuda: aquí: `nuevo_total = ...`, y luego usa `nuevo_total`; para repetir un paso, usa `fold`, `map` o una función recursiva
   = más sobre este error: `rythme explain E011`
 ```
 
@@ -406,6 +407,7 @@ error[E011]: los valores no se pueden cambiar en Rythme
   |        ^^
   |
   = ayuda: los valores nunca cambian en Rythme: da un nombre nuevo al valor nuevo, como `total2 = total + 1`
+  = ayuda: aquí: `nuevo_puntos = puntos + 10`, y luego usa `nuevo_puntos`; para sumar una lista, usa `sum(lista)` o `fold`
   = más sobre este error: `rythme explain E011`
 ```
 

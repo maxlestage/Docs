@@ -202,8 +202,8 @@ B
 In Rythme, `char_code` and `char` do the same job:
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
@@ -351,7 +351,7 @@ error[E023]: `char_code` needs a single character, but "AB" has 2
 ```
 
 A number matches **one** character. For a whole word, split it first:
-`map(chars("AB"), char_code)` gives `[65, 66]`.
+`map(chars("AB") char_code)` gives `[65, 66]`.
 
 ### Being in the wrong folder
 

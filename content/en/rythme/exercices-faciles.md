@@ -200,7 +200,7 @@ adult minor adult
 >
 > ```rythme
 > fn status(age) = if age >= 18 then "adult" else "minor"
-> print(status(20), status(12), status(18))
+> print(status(20) status(12) status(18))
 > ```
 >
 > ```sortie
@@ -228,8 +228,8 @@ numbers. Expected result for `(3, 8)`, `(10, 2)` and `(5, 5)`:
 > **Solution**
 >
 > ```rythme
-> fn bigger(a, b) = if a > b then a else b
-> print(bigger(3, 8), bigger(10, 2), bigger(5, 5))
+> fn bigger(a b) = if a > b then a else b
+> print(bigger(3 8) bigger(10 2) bigger(5 5))
 > ```
 >
 > ```sortie
@@ -238,7 +238,7 @@ numbers. Expected result for `(3, 8)`, `(10, 2)` and `(5, 5)`:
 >
 > Why it works: when both are equal, the condition is false and
 > you get `b`, which is also 5. Rythme already has a function for this:
-> `max([a, b])`.
+> `max([a b])`.
 
 ### Exercise 8: The traffic light
 
@@ -298,15 +298,15 @@ then rounded to one digit after the decimal point:
 > **Hint:** the average is the sum divided by the number of grades:
 > `sum` and `len`.
 
-> **Hint:** `round(x, 1)` keeps one digit after the decimal point.
+> **Hint:** `round(x 1)` keeps one digit after the decimal point.
 
 > **Solution**
 >
 > ```rythme
-> grades = [12, 15, 10]
+> grades = [12 15 10]
 > average = sum(grades) / len(grades)
 > print(average)
-> print(round(average, 1))
+> print(round(average 1))
 > ```
 >
 > ```sortie
@@ -404,7 +404,7 @@ of items and the list numbered from 1:
 3. eggs
 ```
 
-> **Hint:** `push(shopping, "eggs")` gives a **new** list:
+> **Hint:** `push(shopping "eggs")` gives a **new** list:
 > give it a new name.
 
 > **Hint:** `each_with_index` gives the item and its position, which
@@ -413,10 +413,10 @@ of items and the list numbered from 1:
 > **Solution**
 >
 > ```rythme
-> shopping = ["bread", "milk"]
-> shopping2 = push(shopping, "eggs")
+> shopping = ["bread" "milk"]
+> shopping2 = push(shopping "eggs")
 > print("{len(shopping2)} items")
-> shopping2.each_with_index do |item, i|
+> shopping2.each_with_index do |item i|
 >   print("{i + 1}. {item}")
 > end
 > ```
@@ -447,16 +447,16 @@ The Little Prince, by Saint-Exupéry (96 pages)
 > **Hint:** a record is written `{title: "...", author: "...", pages: 96}`
 > and you read a field with a dot: `book.title`.
 
-> **Hint:** `{..book, pages: 120}` copies the card while changing a single
+> **Hint:** `{..book pages: 120}` copies the card while changing a single
 > field.
 
 > **Solution**
 >
 > ```rythme
-> book = {title: "The Little Prince", author: "Saint-Exupéry", pages: 96}
+> book = {title: "The Little Prince" author: "Saint-Exupéry" pages: 96}
 > print("{book.title}, by {book.author} ({book.pages} pages)")
-> book2 = {..book, pages: 120}
-> print(book.pages, book2.pages)
+> book2 = {..book pages: 120}
+> print(book.pages book2.pages)
 > ```
 >
 > ```sortie
@@ -465,7 +465,7 @@ The Little Prince, by Saint-Exupéry (96 pages)
 > ```
 >
 > Why it works: `book.pages = 120` would be an error, because nothing can be
-> changed. `{..book, pages: 120}` builds a copy, and the original keeps
+> changed. `{..book pages: 120}` builds a copy, and the original keeps
 > its 96 pages.
 
 ### Exercise 14: The capitals
@@ -480,7 +480,7 @@ Rome
 unknown
 ```
 
-> **Hint:** `dict([["France", "Paris"], ["Italy", "Rome"], ...])`, then
+> **Hint:** `dict([["France" "Paris"] ["Italy" "Rome"] ...])`, then
 > `capitals["Italy"]`.
 
 > **Hint:** `capitals["Peru"]` would stop the program. `get` gives
@@ -489,9 +489,9 @@ unknown
 > **Solution**
 >
 > ```rythme
-> capitals = dict([["France", "Paris"], ["Italy", "Rome"], ["Japan", "Tokyo"]])
+> capitals = dict([["France" "Paris"] ["Italy" "Rome"] ["Japan" "Tokyo"]])
 > print(capitals["Italy"])
-> print(get(capitals, "Peru") |> unwrap_or("unknown"))
+> print(get(capitals "Peru") |> unwrap_or("unknown"))
 > ```
 >
 > ```sortie
@@ -522,7 +522,7 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > word = "abracadabra"
 > letters = set(chars(word))
-> print(letters, len(letters))
+> print(letters len(letters))
 > ```
 >
 > ```sortie

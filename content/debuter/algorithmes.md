@@ -284,10 +284,10 @@ actuel et un nombre, garder le plus grand »), puis on l'applique à toute la
 liste avec `fold` :
 
 ```rythme
-fn garder_le_plus_grand(plus_grand, nombre) = if nombre > plus_grand then nombre else plus_grand
+fn garder_le_plus_grand(plus_grand nombre) = if nombre > plus_grand then nombre else plus_grand
 
-nombres = [4, 17, 9, 12]
-print(fold(nombres, nombres[0], garder_le_plus_grand))
+nombres = [4 17 9 12]
+print(fold(nombres nombres[0] garder_le_plus_grand))
 ```
 
 ```sortie
@@ -336,7 +336,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie

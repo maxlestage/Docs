@@ -33,8 +33,8 @@ miras si está llena o vacía. Rythme no te deja olvidarte de mirar.
 elemento que cumple la condición... si lo hay:
 
 ```rythme
-print(first([10, 20]), first([]))
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
+print(first([10 20]) first([]))
+print(find([1 4 7] is_even) find([1 3] is_even))
 ```
 
 ```sortie
@@ -52,7 +52,7 @@ fn describir(lista) = match first(lista)
   None -> "lista vacía"
 end
 
-print(describir([5, 6]), "/", describir([]))
+print(describir([5 6]) "/" describir([]))
 ```
 
 ```sortie
@@ -65,7 +65,7 @@ empieza por 5 / lista vacía
 por eso da un `Result`, `Ok(número)` o `Err(mensaje)`.
 
 ```rythme
-print(parse_int("42"), parse_int("cuarenta"))
+print(parse_int("42") parse_int("cuarenta"))
 ```
 
 ```sortie
@@ -77,15 +77,15 @@ Ok(42) Err("\"cuarenta\" no es un número entero")
 Tus funciones también pueden devolver un `Result`:
 
 ```rythme
-fn dividir(a, b) = if b == 0 then Err("división por cero") else Ok(a / b)
+fn dividir(a b) = if b == 0 then Err("división por cero") else Ok(a / b)
 
 fn mostrar(resultado) = match resultado
   Ok(v) -> "resultado: {v}"
   Err(e) -> "error: {e}"
 end
 
-print(mostrar(dividir(10, 4)))
-print(mostrar(dividir(1, 0)))
+print(mostrar(dividir(10 4)))
+print(mostrar(dividir(1 0)))
 ```
 
 ```sortie
@@ -99,9 +99,9 @@ error: división por cero
 vacía o contiene un error:
 
 ```rythme
-notas = dict([["Ada", 19]])
-print(unwrap_or(get(notas, "Ada"), 0), unwrap_or(get(notas, "Eve"), 0))
-print(parse_int("12") |> unwrap_or(0), parse_int("??") |> unwrap_or(0))
+notas = dict([["Ada" 19]])
+print(unwrap_or(get(notas "Ada") 0) unwrap_or(get(notas "Eve") 0))
+print(parse_int("12") |> unwrap_or(0) parse_int("??") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -120,14 +120,14 @@ Dentro de una función, `?` después de un valor quiere decir:
 - si es `Err(...)` o `None`, **detén la función** y devuelve ese valor.
 
 ```rythme
-fn sumar(a, b)
+fn sumar(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(sumar("1", "2"))
-print(sumar("1", "dos"))
+print(sumar("1" "2"))
+print(sumar("1" "dos"))
 ```
 
 ```sortie
@@ -158,8 +158,8 @@ cual:
 ```rythme
 fn positivo(n) = if n > 0 then Ok(n) else Err("no es positivo")
 
-print(Some(3) |> map(fn(x) = x * 10), None |> map(fn(x) = x * 10))
-print(parse_int("8") |> and_then(positivo), parse_int("-2") |> and_then(positivo))
+print(Some(3) |> map(fn(x) = x * 10) None |> map(fn(x) = x * 10))
+print(parse_int("8") |> and_then(positivo) parse_int("-2") |> and_then(positivo))
 print(first([]) |> ok_or("lista vacía"))
 print(parse_int("x") |> map_err(fn(e) = "entrada incorrecta"))
 ```
@@ -184,8 +184,8 @@ función con un mensaje claro.
 | `fail(mensaje)` | detiene el programa con un mensaje |
 
 ```rythme
-print(is_some(first([1, 2])), is_none(first([])))
-print(is_ok(parse_int("7")), is_err(parse_int("x")))
+print(is_some(first([1 2])) is_none(first([])))
+print(is_ok(parse_int("7")) is_err(parse_int("x")))
 ```
 
 ```sortie
@@ -287,7 +287,7 @@ ahí.
 ### Calcular con una Option sin abrirla
 
 ```rythme norun
-notas = [12, 15]
+notas = [12 15]
 print(first(notas) + 1)
 ```
 
@@ -302,7 +302,7 @@ error[E005]: no se puede usar `+` con Option y Int
 ```
 
 `first(notas)` es la caja `Some(12)`, no el número 12. Ábrela:
-`unwrap_or(first(notas), 0) + 1`, o con `match`.
+`unwrap_or(first(notas) 0) + 1`, o con `match`.
 
 ### Usar ? fuera de una función
 
@@ -347,7 +347,7 @@ caso de fallo: `parse_int("doce") |> unwrap_or(0)`.
 
 ## Ponte a prueba
 
-**Pregunta 1:** ¿qué dan `get([1, 2], 5)` y `get([1, 2], 0)`?
+**Pregunta 1:** ¿qué dan `get([1 2] 5)` y `get([1 2] 0)`?
 
 > **Respuesta**
 >
@@ -360,7 +360,7 @@ caso de fallo: `parse_int("doce") |> unwrap_or(0)`.
 > Cuando quieres decir **por qué** ha fallado: `Err("archivo
 > no encontrado")` lleva un mensaje, `None` no dice nada.
 
-**Pregunta 3:** ¿qué devuelve `sumar("5", "x")`, con la función `sumar` de
+**Pregunta 3:** ¿qué devuelve `sumar("5" "x")`, con la función `sumar` de
 esta página?
 
 > **Respuesta**

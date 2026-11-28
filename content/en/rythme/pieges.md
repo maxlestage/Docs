@@ -51,6 +51,7 @@ error[E011]: `total` is already defined
   | ----- first defined here
   |
   = help: values never change in Rythme: give the new value a new name, like `total2 = total + 1`
+  = help: here: `new_total = ...`, then use `new_total`; to repeat a step, use `fold`, `map` or a recursive function
   = more about this error: `rythme explain E011`
 ```
 
@@ -68,7 +69,7 @@ a label stuck for good on a box.
 ```rythme
 total = 1
 total2 = total + 1
-print(total, total2)
+print(total total2)
 ```
 
 ```sortie
@@ -82,11 +83,11 @@ program before it even runs it.
 
 ### 2. push and put change nothing
 
-**You expect:** `push(shopping, "eggs")` adds the eggs to the list.
+**You expect:** `push(shopping "eggs")` adds the eggs to the list.
 
 ```rythme
-shopping = ["bread", "milk"]
-push(shopping, "eggs")
+shopping = ["bread" "milk"]
+push(shopping "eggs")
 print(shopping)
 ```
 
@@ -114,8 +115,8 @@ lost. The same goes for `put` on a
 **The fix:** keep the result under a new name.
 
 ```rythme
-shopping = ["bread", "milk"]
-shopping2 = push(shopping, "eggs")
+shopping = ["bread" "milk"]
+shopping2 = push(shopping "eggs")
 print(shopping)
 print(shopping2)
 ```
@@ -132,7 +133,7 @@ A field of a [record](../debuter/glossaire.md#record) cannot be
 changed either:
 
 ```rythme norun
-ada = {name: "Ada", age: 36}
+ada = {name: "Ada" age: 36}
 ada.age = 37
 ```
 
@@ -153,9 +154,9 @@ error[E001]: cannot give a value to this
 You build a copy with one field changed:
 
 ```rythme
-ada = {name: "Ada", age: 36}
-ada2 = {..ada, age: 37}
-print(ada, ada2)
+ada = {name: "Ada" age: 36}
+ada2 = {..ada age: 37}
+print(ada ada2)
 ```
 
 ```sortie
@@ -171,7 +172,7 @@ print(ada, ada2)
 repeat.
 
 ```rythme norun
-for x in [1, 2]
+for x in [1 2]
   print(x)
 end
 ```
@@ -180,12 +181,12 @@ end
 error[E001]: `for` is not used in Rythme
  --> main.ry:1:1
   |
-1 | for x in [1, 2]
+1 | for x in [1 2]
   | ^^^ comes from another language
   |
   = help: Rythme has no loops. Work on the whole list instead:
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       or write a recursive function. See `rythme help functional`.
   = more about this error: `rythme explain E001`
 ```
@@ -197,8 +198,8 @@ Rythme. Instead, you say "do this for the whole list".
 **compute** a new list.
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print("element {x}"))
-doubles = [1, 2, 3] |> map(fn(x) = x * 2)
+[1 2 3] |> each(fn(x) = print("element {x}"))
+doubles = [1 2 3] |> map(fn(x) = x * 2)
 print(doubles)
 ```
 
@@ -248,7 +249,7 @@ many crashes. Instead, Rythme puts the value in a box, an
 something, `None` when the box is empty.
 
 ```rythme
-print(first(["a", "b"]), first([]))
+print(first(["a" "b"]) first([]))
 ```
 
 ```sortie
@@ -260,8 +261,8 @@ open it with `unwrap_or`, giving a fallback value:
 
 ```rythme
 nothing = first([]) |> unwrap_or(0)
-something = first([5, 6]) |> unwrap_or(0)
-print(nothing + 1, something + 1)
+something = first([5 6]) |> unwrap_or(0)
+print(nothing + 1 something + 1)
 ```
 
 ```sortie
@@ -280,7 +281,7 @@ Options are explained in detail in [handling errors](erreurs.md).
 **You expect:** `6 / 3` is `2`.
 
 ```rythme
-print(6 / 3, 7 / 2, 7 // 2)
+print(6 / 3 7 / 2 7 // 2)
 ```
 
 ```sortie
@@ -295,7 +296,7 @@ use integer division `//`.
 The trap appears when you use the result as a position:
 
 ```rythme norun
-grades = [12, 15, 9, 18]
+grades = [12 15 9 18]
 middle = len(grades) / 2
 print(grades[middle])
 ```
@@ -313,9 +314,9 @@ error[E005]: an index must be a whole number (Int), but got a value of type Floa
 **The fix:** `//` gives an integer.
 
 ```rythme
-grades = [12, 15, 9, 18]
+grades = [12 15 9 18]
 middle = len(grades) // 2
-print(middle, grades[middle])
+print(middle grades[middle])
 ```
 
 ```sortie
@@ -330,7 +331,7 @@ Try it: print `type_of(4 / 2)` then `type_of(4 // 2)`. You read `Float` then
 **You expect:** `0.1 + 0.2 == 0.3` is `true`.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -346,7 +347,7 @@ Python, JavaScript and Ruby do the same.
 dollars).
 
 ```rythme
-print(round(0.1 + 0.2, 2) == 0.3, 10 + 20 == 30)
+print(round(0.1 + 0.2 2) == 0.3 10 + 20 == 30)
 ```
 
 ```sortie
@@ -379,7 +380,7 @@ choosing silently, it refuses. For the same reason, a text is never equal to
 a number:
 
 ```rythme
-print("1" == 1, 1 == 1.0)
+print("1" == 1 1 == 1.0)
 ```
 
 ```sortie
@@ -390,7 +391,7 @@ false true
 
 ```rythme
 age = 36
-print("age: {age}", "age: " + text(age))
+print("age: {age}" "age: " + text(age))
 ```
 
 ```sortie
@@ -401,7 +402,7 @@ The other way round, `parse_int` reads a number from a text. But it gives a
 box `Ok(42)`, not `42`, because the text may not be a number:
 
 ```rythme
-print(parse_int("42"), parse_int("hello"))
+print(parse_int("42") parse_int("hello"))
 n = parse_int("42") |> unwrap_or(0)
 print(n + 1)
 ```
@@ -433,11 +434,12 @@ error[E019]: this `if` has no `else`
 2 | if x > 0 then print("positive")
   | ^^ every `if` must have an `else`
   |
-3 | 
+3 |
   | - expected `else` here
   |
   = help: in Rythme, `if` always gives a value, so it needs both cases:
         if age >= 18 then "adult" else "minor"
+  = help: when there is nothing to do otherwise, give the unit value: `if x > 0 then print(x) else ()`
   = more about this error: `rythme explain E019`
 ```
 
@@ -582,8 +584,8 @@ variants (see [your own types](types.md)). Write `total = 3`.
 **You expect:** the first element is at position 1.
 
 ```rythme
-grades = [12, 15, 9]
-print(grades[0], grades[2], grades[-1])
+grades = [12 15 9]
+print(grades[0] grades[2] grades[-1])
 ```
 
 ```sortie
@@ -599,7 +601,7 @@ print(grades[0], grades[2], grades[-1])
 So the last element of a list of 3 is at position 2, not 3:
 
 ```rythme norun
-fruits = ["apple", "pear", "kiwi"]
+fruits = ["apple" "pear" "kiwi"]
 print(fruits[3])
 ```
 
@@ -615,7 +617,7 @@ error[E007]: index 3 is out of range: the list has 3 element(s)
   = more about this error: `rythme explain E007`
 ```
 
-**The fix:** `fruits[-1]` for the last one, or `get(fruits, 3)` which gives
+**The fix:** `fruits[-1]` for the last one, or `get(fruits 3)` which gives
 `None` instead of stopping.
 
 ### 12. A line that starts with - is a new line of code
@@ -712,15 +714,15 @@ The last line of a function is its result: simply write `x * 2`.
 
 ```rythme norun
 x = 3
-print(if x = 3 then "three" else "other")
+if x = 3 then print("three") else print("other")
 ```
 
 ```text
 error[E001]: expected `then`, found `=`
- --> main.ry:2:12
+ --> main.ry:2:6
   |
-2 | print(if x = 3 then "three" else "other")
-  |            ^ expected `then` here
+2 | if x = 3 then print("three") else print("other")
+  |      ^ expected `then` here
   |
   = help: to compare two values, use `==`
   = help: an `if` is written: `if condition then value else other_value`
@@ -735,15 +737,15 @@ error[E001]: expected `then`, found `=`
 how do you keep it?
 
 ```rythme norun
-xs = [1, 2]
-push(xs, 3)
+xs = [1 2]
+push(xs 3)
 print(xs)
 ```
 
 > **Answer**
 >
 > `push` does not change `xs`: it makes a new list, lost here because it has
-> no name. Write `xs2 = push(xs, 3)` then `print(xs2)`.
+> no name. Write `xs2 = push(xs 3)` then `print(xs2)`.
 
 **Question 2:** what are `9 / 3` and `9 // 3`?
 
@@ -760,7 +762,7 @@ print(xs)
 
 ## Summary
 
-- Nothing changes: `push`, `put` and `{..r, field: v}` give a new value, to
+- Nothing changes: `push`, `put` and `{..r field: v}` give a new value, to
   store under a new name.
 - No loops and no `null`: `each`, `map` and recursion on one side, `Some(x)`
   and `None` on the other.

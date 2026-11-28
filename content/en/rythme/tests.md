@@ -27,7 +27,7 @@ A test starts with the word `test`, then its **name** between quotes, then
 ```rythme
 fn double(x) = x * 2
 
-test "double of 21 is 42" = assert_eq(double(21), 42)
+test "double of 21 is 42" = assert_eq(double(21) 42)
 
 print(double(5))
 ```
@@ -55,9 +55,9 @@ It can then contain several checks:
 fn double(x) = x * 2
 
 test "double keeps the sign"
-  assert(double(-3) < 0, "double of -3 should be negative")
-  assert_eq(double(0), 0)
-  assert_eq(double(4), 8)
+  assert(double(-3) < 0 "double of -3 should be negative")
+  assert_eq(double(0) 0)
+  assert_eq(double(4) 8)
 end
 
 print(double(-3))
@@ -87,14 +87,14 @@ fn double(x) = x * 2
 
 fn average(grades) = sum(grades) / len(grades)
 
-test "double of 21 is 42" = assert_eq(double(21), 42)
+test "double of 21 is 42" = assert_eq(double(21) 42)
 
 test "double keeps the sign"
-  assert(double(-3) < 0, "double of -3 should be negative")
-  assert_eq(double(0), 0)
+  assert(double(-3) < 0 "double of -3 should be negative")
+  assert_eq(double(0) 0)
 end
 
-test "average of 10, 12 and 14" = assert_eq(average([10, 12, 14]), 12.0)
+test "average of 10, 12 and 14" = assert_eq(average([10 12 14]) 12.0)
 
 print(double(5))
 ```
@@ -128,7 +128,7 @@ During `rythme test`, the top-level lines like `print(double(5))` are
 Let's add a wrong test to `calculations.ry`, on purpose:
 
 ```rythme norun
-test "a deliberate mistake" = assert_eq(double(3), 7)
+test "a deliberate mistake" = assert_eq(double(3) 7)
 ```
 
 ```text
@@ -166,8 +166,8 @@ should have checked `not adult?(17)`.
 ```rythme norun
 fn adult?(age) = age >= 18
 
-test "18 years old is an adult" = assert(adult?(18), "18 years old should be an adult")
-test "17 years old is a minor" = assert(adult?(17), "17 years old should be a minor")
+test "18 years old is an adult" = assert(adult?(18) "18 years old should be an adult")
+test "17 years old is a minor" = assert(adult?(17) "17 years old should be a minor")
 ```
 
 ```text
@@ -230,19 +230,19 @@ A function that can fail returns a `Result` (see
 writing the expected `Ok(...)` or `Err(...)`:
 
 ```rythme
-fn divide(a, b) = if b == 0 then Err("division by zero") else Ok(a / b)
+fn divide(a b) = if b == 0 then Err("division by zero") else Ok(a / b)
 
-test "divide 10 by 4" = assert_eq(divide(10, 4), Ok(2.5))
+test "divide 10 by 4" = assert_eq(divide(10 4) Ok(2.5))
 
-test "dividing by zero gives an error" = assert_eq(divide(1, 0), Err("division by zero"))
+test "dividing by zero gives an error" = assert_eq(divide(1 0) Err("division by zero"))
 
 test "two divisions in a row"
-  half = divide(100, 2)?
-  tenth = divide(half, 5)?
-  assert_eq(tenth, 10.0)
+  half = divide(100 2)?
+  tenth = divide(half 5)?
+  assert_eq(tenth 10.0)
 end
 
-print(divide(10, 4), divide(1, 0))
+print(divide(10 4) divide(1 0))
 ```
 
 ```sortie
@@ -255,8 +255,8 @@ line 13 of the file `bank.ry`:
 
 ```rythme norun
 test "a failed division"
-  x = divide(100, 0)?
-  assert_eq(x, 1)
+  x = divide(100 0)?
+  assert_eq(x 1)
 end
 ```
 
@@ -288,9 +288,9 @@ also write the tests in another file, which uses it with `use`. Here is
 ```rythme norun
 use geometry
 
-test "area of a 2 by 3 rectangle" = assert_eq(geometry.rectangle_area(2, 3), 6)
+test "area of a 2 by 3 rectangle" = assert_eq(geometry.rectangle_area(2 3) 6)
 
-test "area of a square with side 4" = assert_eq(geometry.square_area(4), 16)
+test "area of a square with side 4" = assert_eq(geometry.square_area(4) 16)
 ```
 
 **A whole folder at once.** `rythme test .` runs the tests of all the `.ry`
@@ -322,17 +322,17 @@ and a plain `rythme test` runs them (see
 ```rythme norun
 fn double(x) = x * 2
 
-test double = assert_eq(double(21), 42)
+test double = assert_eq(double(21) 42)
 ```
 
 ```text
 error[E001]: expected the name of the test, as a text, found the name `double`
  --> calculations.ry:3:6
   |
-3 | test double = assert_eq(double(21), 42)
+3 | test double = assert_eq(double(21) 42)
   |      ^^^^^^ expected the name of the test, as a text here
   |
-  = help: example: `test "addition works" = assert_eq(1 + 1, 2)`
+  = help: example: `test "addition works" = assert_eq(1 + 1 2)`
   = more about this error: `rythme explain E001`
 ```
 
@@ -342,7 +342,7 @@ Fix: the name is a text, `test "double of 21" = ...`.
 
 ```rythme norun
 fn double(x)
-  test "double" = assert_eq(x * 2, 42)
+  test "double" = assert_eq(x * 2 42)
   x * 2
 end
 ```
@@ -351,7 +351,7 @@ end
 error[E001]: `test` can only be used at the top level of a file
  --> calculations.ry:2:3
   |
-2 |   test "double" = assert_eq(x * 2, 42)
+2 |   test "double" = assert_eq(x * 2 42)
   |   ^^^^
   |
   = help: move it outside of the function or block
@@ -359,7 +359,7 @@ error[E001]: `test` can only be used at the top level of a file
 ```
 
 Fix: write the test **after** the function, at the top level, without
-indentation: `test "double of 21" = assert_eq(double(21), 42)`.
+indentation: `test "double of 21" = assert_eq(double(21) 42)`.
 
 ### Comparing with == instead of assert_eq
 
@@ -386,7 +386,7 @@ error[E015]: the test returned `false`
 1 test(s): 0 passed, 1 failed (0 ms)
 ```
 
-Fix: `test "double of 3" = assert_eq(double(3), 6)`. If it fails,
+Fix: `test "double of 3" = assert_eq(double(3) 6)`. If it fails,
 `assert_eq` shows the actual value and the expected value.
 
 ## Test yourself
@@ -404,7 +404,7 @@ Fix: `test "double of 3" = assert_eq(double(3), 6)`. If it fails,
 > **Answer**
 >
 > ```rythme
-> test "upper capitalizes" = assert_eq(upper("rythme"), "RYTHME")
+> test "upper capitalizes" = assert_eq(upper("rythme") "RYTHME")
 > ```
 
 3. How do you run only the tests whose name contains "average"?
@@ -415,7 +415,7 @@ Fix: `test "double of 3" = assert_eq(double(3), 6)`. If it fails,
 
 ## Summary
 
-- `test "name" = assert_eq(actual, expected)` writes a test on one line;
+- `test "name" = assert_eq(actual expected)` writes a test on one line;
   `test "name"` ... `end` writes one of several lines.
 - `assert_eq` compares two values, `assert(condition, message)` checks a
   condition.

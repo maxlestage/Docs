@@ -23,7 +23,7 @@ y de las variantes empiezan por mayúscula:
 type Semaforo = Rojo | Naranja | Verde
 
 luz = Naranja
-print(luz, type_of(luz))
+print(luz type_of(luz))
 ```
 
 ```sortie
@@ -37,11 +37,11 @@ Una variante puede llevar **campos**: entonces se usa como una función que
 fabrica un valor. Un campo se lee con un punto, como en un registro:
 
 ```rythme
-type Forma = Circulo(radio) | Rect(ancho, alto)
+type Forma = Circulo(radio) | Rect(ancho alto)
 
 c = Circulo(2)
-r = Rect(3, 4)
-print(c, r, r.ancho)
+r = Rect(3 4)
+print(c r r.ancho)
 ```
 
 ```sortie
@@ -56,39 +56,39 @@ casilla, `radio`, el modelo «rectángulo» tiene dos, `ancho` y `alto`.
 `match` reconoce cada variante, y da un nombre a sus campos:
 
 ```rythme
-type Forma = Circulo(radio) | Rect(ancho, alto)
+type Forma = Circulo(radio) | Rect(ancho alto)
 
 fn area(forma) = match forma
   Circulo(r) -> 3 * r * r
-  Rect(a, h) -> a * h
+  Rect(a h) -> a * h
 end
 
-print(area(Circulo(2)), area(Rect(3, 4)))
+print(area(Circulo(2)) area(Rect(3 4)))
 ```
 
 ```sortie
 12 12
 ```
 
-En el caso `Rect(a, h)`, `a` recibe el ancho y `h` el alto: tú eliges los
+En el caso `Rect(a h)`, `a` recibe el ancho y `h` el alto: tú eliges los
 nombres.
 
 También puedes escribir una definición por casos, sin `match`:
 
 ```rythme
-type Forma = Circulo(radio) | Rect(ancho, alto)
+type Forma = Circulo(radio) | Rect(ancho alto)
 
 fn perimetro(Circulo(r)) = 2 * pi * r
-fn perimetro(Rect(a, h)) = 2 * (a + h)
+fn perimetro(Rect(a h)) = 2 * (a + h)
 
-print(round(perimetro(Circulo(1)), 2), perimetro(Rect(3, 4)))
+print(round(perimetro(Circulo(1)) 2) perimetro(Rect(3 4)))
 ```
 
 ```sortie
 6.28 14
 ```
 
-`pi` es la constante 3.14159..., y `round(x, 2)` conserva dos decimales.
+`pi` es la constante 3.14159..., y `round(x 2)` conserva dos decimales.
 
 ## El verificador detecta los casos olvidados
 
@@ -128,20 +128,20 @@ Basta con añadir la línea `Naranja -> Rojo`. Es una gran ventaja de un
 
 Un **patrón** describe la forma de un valor. Un patrón puede describir una
 lista: `[]` para la lista vacía, `[x]` para un solo elemento,
-`[primero, ..resto]` para «al menos un elemento».
+`[primero ..resto]` para «al menos un elemento».
 
 ```rythme
 fn describir(lista) = match lista
   [] -> "vacía"
   [x] -> "solo {x}"
-  [a, b] -> "{a} y luego {b}"
-  [primero, ..resto] -> "{primero}, y {len(resto)} más"
+  [a b] -> "{a} y luego {b}"
+  [primero ..resto] -> "{primero}, y {len(resto)} más"
 end
 
 print(describir([]))
 print(describir([1]))
-print(describir([1, 2]))
-print(describir([1, 2, 3, 4]))
+print(describir([1 2]))
+print(describir([1 2 3 4]))
 ```
 
 ```sortie
@@ -158,14 +158,14 @@ solo 1
 
 ```rythme
 fn saludar(persona) = match persona
-  {nombre, edad: 0} -> "¡Bienvenida al mundo, {nombre}!"
-  {nombre, ciudad} -> "Hola {nombre}, de {ciudad}."
+  {nombre edad: 0} -> "¡Bienvenida al mundo, {nombre}!"
+  {nombre ciudad} -> "Hola {nombre}, de {ciudad}."
   {nombre} -> "Hola {nombre}."
 end
 
-print(saludar({nombre: "Léa", edad: 0}))
-print(saludar({nombre: "Ada", ciudad: "Londres", edad: 36}))
-print(saludar({nombre: "Alan", edad: 41}))
+print(saludar({nombre: "Léa" edad: 0}))
+print(saludar({nombre: "Ada" ciudad: "Londres" edad: 36}))
+print(saludar({nombre: "Alan" edad: 41}))
 ```
 
 ```sortie
@@ -189,7 +189,7 @@ fn clasificar(n) = match n
   _ -> "impar"
 end
 
-print([0, -4, 6, 7] |> map(clasificar))
+print([0 -4 6 7] |> map(clasificar))
 ```
 
 ```sortie
@@ -206,7 +206,7 @@ fn indicacion(luz) = match luz
   Verde -> "adelante"
 end
 
-print(indicacion(Naranja), indicacion(Verde))
+print(indicacion(Naranja) indicacion(Verde))
 ```
 
 ```sortie
@@ -226,8 +226,8 @@ fn etiqueta(estado) = match estado
   _ -> "desconocido"
 end
 
-pedido = {numero: 12, estado: :en_espera}
-print(pedido.estado, etiqueta(pedido.estado), etiqueta(:perdido))
+pedido = {numero: 12 estado: :en_espera}
+print(pedido.estado etiqueta(pedido.estado) etiqueta(:perdido))
 ```
 
 ```sortie
@@ -301,7 +301,7 @@ programa se detiene. No dejes ninguna advertencia W002: añade
 ### Olvidar un campo de una variante
 
 ```rythme norun
-type Forma = Circulo(radio) | Rect(ancho, alto)
+type Forma = Circulo(radio) | Rect(ancho alto)
 r = Rect(3)
 ```
 
@@ -312,15 +312,15 @@ error[E004]: `Rect` espera 2 argumentos, pero recibió 1
 2 | r = Rect(3)
   |     ^^^^^^^ 1 argumento(s) aquí
   |
-1 | type Forma = Circulo(radio) | Rect(ancho, alto)
-  |                               ----------------- definida aquí
+1 | type Forma = Circulo(radio) | Rect(ancho alto)
+  |                               ---------------- definida aquí
   |
   = ayuda: uso: `Rect(ancho, alto)`
   = más sobre este error: `rythme explain E004`
 ```
 
 Una variante con campos es como una función: da un valor por campo,
-`Rect(3, 4)`.
+`Rect(3 4)`.
 
 ### Poner _ primero
 
@@ -361,14 +361,14 @@ El programa muestra `otro`: `_` lo atrapa todo, incluso el 0. Pon siempre
 ```rythme norun
 fn cabeza(lista) = match lista
   [] -> "nada"
-  [x, ..] -> "empieza por {x}"
+  [x ..] -> "empieza por {x}"
 end
-print(cabeza([7, 8, 9]), cabeza([]))
+print(cabeza([7 8 9]) cabeza([]))
 ```
 
 > **Respuesta**
 >
-> `empieza por 7 nada`. `[x, ..]` reconoce una lista de al menos un
+> `empieza por 7 nada`. `[x ..]` reconoce una lista de al menos un
 > elemento, y llama `x` al primero.
 
 **Pregunta 3:** ¿por qué un `type` es más seguro que un símbolo para
@@ -386,7 +386,7 @@ describir el estado de un pedido?
 - Una variante puede llevar campos: `Circulo(radio)`, que se leen con un punto.
 - `match` trata cada variante, en orden, y nombra sus campos; `_` va al
   final.
-- Los patrones también reconocen listas (`[primero, ..resto]`) y registros
+- Los patrones también reconocen listas (`[primero ..resto]`) y registros
   (`{nombre}`); una guarda `if` añade una condición.
 - `rythme check` señala los casos olvidados en un `match`.
 

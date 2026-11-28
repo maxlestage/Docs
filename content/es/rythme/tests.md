@@ -27,7 +27,7 @@ comillas, luego `=` y la comprobación:
 ```rythme
 fn doble(x) = x * 2
 
-test "el doble de 21 es 42" = assert_eq(doble(21), 42)
+test "el doble de 21 es 42" = assert_eq(doble(21) 42)
 
 print(doble(5))
 ```
@@ -56,9 +56,9 @@ Una prueba se puede escribir en varias líneas, sin `=`, y termina con
 fn doble(x) = x * 2
 
 test "el doble conserva el signo"
-  assert(doble(-3) < 0, "el doble de -3 debe ser negativo")
-  assert_eq(doble(0), 0)
-  assert_eq(doble(4), 8)
+  assert(doble(-3) < 0 "el doble de -3 debe ser negativo")
+  assert_eq(doble(0) 0)
+  assert_eq(doble(4) 8)
 end
 
 print(doble(-3))
@@ -88,14 +88,14 @@ fn doble(x) = x * 2
 
 fn promedio(notas) = sum(notas) / len(notas)
 
-test "el doble de 21 es 42" = assert_eq(doble(21), 42)
+test "el doble de 21 es 42" = assert_eq(doble(21) 42)
 
 test "el doble conserva el signo"
-  assert(doble(-3) < 0, "el doble de -3 debe ser negativo")
-  assert_eq(doble(0), 0)
+  assert(doble(-3) < 0 "el doble de -3 debe ser negativo")
+  assert_eq(doble(0) 0)
 end
 
-test "el promedio de 10, 12 y 14" = assert_eq(promedio([10, 12, 14]), 12.0)
+test "el promedio de 10, 12 y 14" = assert_eq(promedio([10 12 14]) 12.0)
 
 print(doble(5))
 ```
@@ -129,7 +129,7 @@ se **saltan**: solo se ejecutan las pruebas.
 Añadamos a `calculos.ry` una prueba incorrecta, a propósito:
 
 ```rythme norun
-test "un error a propósito" = assert_eq(doble(3), 7)
+test "un error a propósito" = assert_eq(doble(3) 7)
 ```
 
 ```text
@@ -167,8 +167,8 @@ equivoca: debería haber comprobado `not mayor?(17)`.
 ```rythme norun
 fn mayor?(edad) = edad >= 18
 
-test "con 18 años es mayor" = assert(mayor?(18), "con 18 años debería ser mayor")
-test "con 17 años es menor" = assert(mayor?(17), "con 17 años debería ser menor")
+test "con 18 años es mayor" = assert(mayor?(18) "con 18 años debería ser mayor")
+test "con 17 años es menor" = assert(mayor?(17) "con 17 años debería ser menor")
 ```
 
 ```text
@@ -231,19 +231,19 @@ Una función que puede fallar devuelve un `Result` (ver
 `assert_eq`, escribiendo el `Ok(...)` o el `Err(...)` esperado:
 
 ```rythme
-fn dividir(a, b) = if b == 0 then Err("división por cero") else Ok(a / b)
+fn dividir(a b) = if b == 0 then Err("división por cero") else Ok(a / b)
 
-test "dividir 10 entre 4" = assert_eq(dividir(10, 4), Ok(2.5))
+test "dividir 10 entre 4" = assert_eq(dividir(10 4) Ok(2.5))
 
-test "dividir entre cero da un error" = assert_eq(dividir(1, 0), Err("división por cero"))
+test "dividir entre cero da un error" = assert_eq(dividir(1 0) Err("división por cero"))
 
 test "dos divisiones seguidas"
-  mitad = dividir(100, 2)?
-  decimo = dividir(mitad, 5)?
-  assert_eq(decimo, 10.0)
+  mitad = dividir(100 2)?
+  decimo = dividir(mitad 5)?
+  assert_eq(decimo 10.0)
 end
 
-print(dividir(10, 4), dividir(1, 0))
+print(dividir(10 4) dividir(1 0))
 ```
 
 ```sortie
@@ -256,8 +256,8 @@ prueba, en la línea 13 del archivo `banco.ry`:
 
 ```rythme norun
 test "una división fallida"
-  x = dividir(100, 0)?
-  assert_eq(x, 1)
+  x = dividir(100 0)?
+  assert_eq(x 1)
 end
 ```
 
@@ -289,9 +289,9 @@ también se pueden escribir las pruebas en otro archivo, que lo usa con
 ```rythme norun
 use geometria
 
-test "el área de un rectángulo de 2 por 3" = assert_eq(geometria.area_rectangulo(2, 3), 6)
+test "el área de un rectángulo de 2 por 3" = assert_eq(geometria.area_rectangulo(2 3) 6)
 
-test "el área de un cuadrado de lado 4" = assert_eq(geometria.area_cuadrado(4), 16)
+test "el área de un cuadrado de lado 4" = assert_eq(geometria.area_cuadrado(4) 16)
 ```
 
 **Toda una carpeta de una vez.** `rythme test .` ejecuta las pruebas de
@@ -323,17 +323,17 @@ En un proyecto creado con `rythme new`, las pruebas van en la carpeta
 ```rythme norun
 fn doble(x) = x * 2
 
-test doble = assert_eq(doble(21), 42)
+test doble = assert_eq(doble(21) 42)
 ```
 
 ```text
 error[E001]: se esperaba el nombre de la prueba, como texto, pero se encontró el nombre `doble`
  --> calculos.ry:3:6
   |
-3 | test doble = assert_eq(doble(21), 42)
+3 | test doble = assert_eq(doble(21) 42)
   |      ^^^^^ se esperaba el nombre de la prueba, como texto aquí
   |
-  = ayuda: ejemplo: `test "la suma funciona" = assert_eq(1 + 1, 2)`
+  = ayuda: ejemplo: `test "la suma funciona" = assert_eq(1 + 1 2)`
   = más sobre este error: `rythme explain E001`
 ```
 
@@ -343,7 +343,7 @@ Corrección: el nombre es un texto, `test "el doble de 21" = ...`.
 
 ```rythme norun
 fn doble(x)
-  test "el doble" = assert_eq(x * 2, 42)
+  test "el doble" = assert_eq(x * 2 42)
   x * 2
 end
 ```
@@ -352,7 +352,7 @@ end
 error[E001]: `test` solo se puede usar en el nivel superior de un archivo
  --> calculos.ry:2:3
   |
-2 |   test "el doble" = assert_eq(x * 2, 42)
+2 |   test "el doble" = assert_eq(x * 2 42)
   |   ^^^^
   |
   = ayuda: sácalo de la función o del bloque
@@ -360,7 +360,7 @@ error[E001]: `test` solo se puede usar en el nivel superior de un archivo
 ```
 
 Corrección: escribe la prueba **después** de la función, en el nivel
-superior, sin sangría: `test "el doble de 21" = assert_eq(doble(21), 42)`.
+superior, sin sangría: `test "el doble de 21" = assert_eq(doble(21) 42)`.
 
 ### Comparar con == en lugar de assert_eq
 
@@ -387,7 +387,7 @@ error[E015]: la prueba devolvió `false`
 1 prueba(s): 0 pasada(s), 1 fallida(s) (0 ms)
 ```
 
-Corrección: `test "el doble de 3" = assert_eq(doble(3), 6)`. Si falla,
+Corrección: `test "el doble de 3" = assert_eq(doble(3) 6)`. Si falla,
 `assert_eq` muestra el valor obtenido y el valor esperado.
 
 ## Ponte a prueba
@@ -405,7 +405,7 @@ Corrección: `test "el doble de 3" = assert_eq(doble(3), 6)`. Si falla,
 > **Respuesta**
 >
 > ```rythme
-> test "upper pone en mayúsculas" = assert_eq(upper("rythme"), "RYTHME")
+> test "upper pone en mayúsculas" = assert_eq(upper("rythme") "RYTHME")
 > ```
 
 3. ¿Cómo ejecutar solo las pruebas cuyo nombre contiene «promedio»?
@@ -416,7 +416,7 @@ Corrección: `test "el doble de 3" = assert_eq(doble(3), 6)`. Si falla,
 
 ## En resumen
 
-- `test "nombre" = assert_eq(obtenido, esperado)` escribe una prueba en una
+- `test "nombre" = assert_eq(obtenido esperado)` escribe una prueba en una
   línea; `test "nombre"` ... `end` escribe una de varias líneas.
 - `assert_eq` compara dos valores, `assert(condición, mensaje)` comprueba
   una condición.

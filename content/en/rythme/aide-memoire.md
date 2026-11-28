@@ -16,7 +16,7 @@ All of Rythme at a glance: the syntax, the most useful functions, the commands, 
 ```rythme
 name = "Ada"
 age = 36
-puts "#{name} is {age} years old", type_of(age)
+puts "#{name} is {age} years old" type_of(age)
 ```
 
 ```sortie
@@ -74,7 +74,7 @@ fn sign(n) if n < 0 = "negative"
 fn sign(_) = "positive or zero"
 
 triple = fn(x) = x * 3
-print(double(4), introduce("Ada"), fact(5), sign(-2), triple(2))
+print(double(4) introduce("Ada") fact(5) sign(-2) triple(2))
 ```
 
 ```sortie
@@ -89,18 +89,18 @@ See [functions](fonctions.md).
 |----------|---------|--------|
 | `len`, `upper`, `lower` | `upper("café")` | `"CAFÉ"` |
 | `capitalize`, `trim` | `trim("  ok ")` | `"ok"` |
-| `split`, `join` | `split("a,b", ",")` | `["a", "b"]` |
-| `contains`, `starts_with` | `contains("hello", "ell")` | `true` |
-| `replace` | `replace("a-b", "-", "+")` | `"a+b"` |
+| `split`, `join` | `split("a,b" ",")` | `["a", "b"]` |
+| `contains`, `starts_with` | `contains("hello" "ell")` | `true` |
+| `replace` | `replace("a-b" "-" "+")` | `"a+b"` |
 | `chars`, `lines` | `chars("ab")` | `["a", "b"]` |
-| `repeat`, `pad_left` | `pad_left("7", 3, "0")` | `"007"` |
+| `repeat`, `pad_left` | `pad_left("7" 3 "0")` | `"007"` |
 | `parse_int`, `parse_float` | `parse_int("42")` | `Ok(42)` |
-| `format_number` | `format_number(1234.5, 1, "en")` | `"1,234.5"` |
-| `matches`, `find_all`, `replace_all` | `find_all("a1b22", "\\d+")` | `["1", "22"]` |
+| `format_number` | `format_number(1234.5 1 "en")` | `"1,234.5"` |
+| `matches`, `find_all`, `replace_all` | `find_all("a1b22" "\\d+")` | `["1", "22"]` |
 
 ```rythme
 titles = "the cat sleeps" |> split |> map(capitalize)
-print(join(titles, " "), len(titles), parse_int("x") |> unwrap_or(0))
+print(join(titles " ") len(titles) parse_int("x") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -114,11 +114,11 @@ See [working with text](texte.md).
 | Write | Gives |
 |-------|-------|
 | `[1, 2, 3]`, `xs[0]`, `xs[-1]` | a list, its first element, its last one |
-| `[..xs, 4]`, `xs + [4]`, `push(xs, 4)` | a new list with 4 added |
+| `[..xs 4]`, `xs + [4]`, `push(xs 4)` | a new list with 4 added |
 | `{name: "Ada", age: 36}`, `r.name` | a record, a field |
-| `{..r, age: 37}` | a copy with one field changed |
-| `dict([["a", 1]])`, `d["a"]`, `put(d, "b", 2)` | a dictionary |
-| `set([1, 2, 2])` | a set: `set(1, 2)` |
+| `{..r age: 37}` | a copy with one field changed |
+| `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | a dictionary |
+| `set([1 2 2])` | a set: `set(1, 2)` |
 
 See [lists, records and dictionaries](collections.md).
 
@@ -126,34 +126,34 @@ See [lists, records and dictionaries](collections.md).
 
 | Function | Example | Result |
 |----------|---------|--------|
-| `map` | `map([1, 2], fn(x) = x * 10)` | `[10, 20]` |
-| `filter`, `reject` | `filter(1..6, is_even)` | `[2, 4, 6]` |
-| `fold` | `fold([1, 2, 3], 0, fn(a, x) = a + x)` | `6` |
-| `each` | `each(xs, print)` | prints each element |
-| `sum`, `len`, `max`, `min` | `sum([1, 2, 3])` | `6` |
-| `sort`, `reverse`, `unique` | `sort([3, 1, 2])` | `[1, 2, 3]` |
-| `sort_by`, `max_by` | `sort_by(["ccc", "a"], len)` | `["a", "ccc"]` |
+| `map` | `map([1 2] fn(x) = x * 10)` | `[10, 20]` |
+| `filter`, `reject` | `filter(1..6 is_even)` | `[2, 4, 6]` |
+| `fold` | `fold([1 2 3] 0 fn(a x) = a + x)` | `6` |
+| `each` | `each(xs print)` | prints each element |
+| `sum`, `len`, `max`, `min` | `sum([1 2 3])` | `6` |
+| `sort`, `reverse`, `unique` | `sort([3 1 2])` | `[1, 2, 3]` |
+| `sort_by`, `max_by` | `sort_by(["ccc" "a"] len)` | `["a", "ccc"]` |
 | `first`, `find`, `get` | `first([])` | `None` |
-| `take`, `drop` | `take([1, 2, 3], 2)` | `[1, 2]` |
-| `join`, `split` | `join(["a", "b"], "-")` | `"a-b"` |
+| `take`, `drop` | `take([1 2 3] 2)` | `[1, 2]` |
+| `join`, `split` | `join(["a" "b"] "-")` | `"a-b"` |
 
 ## Functional style and blocks
 
 ```rythme
-total = [1, 2, 3, 4, 5, 6]
+total = [1 2 3 4 5 6]
   |> filter(is_even)
   |> map(fn(x) = x * x)
   |> sum
 
-same = [1, 2, 3, 4, 5, 6]
+same = [1 2 3 4 5 6]
   .select(even?)
   .map { |x| x * x }
   .sum
 
-[1, 2].each do |x|
+[1 2].each do |x|
   puts "element #{x}"
 end
-print(total, same)
+print(total same)
 ```
 
 ```sortie
@@ -170,14 +170,14 @@ See [thinking functionally](fonctionnel.md).
 type Shape = Circle(radius) | Square(side)
 
 fn area(shape) = match shape
-  Circle(r) -> round(pi * r * r, 2)
+  Circle(r) -> round(pi * r * r 2)
   Square(s) -> s * s
 end
 
 fn describe([]) = "empty"
-fn describe([x, ..others]) = "{x} then {len(others)} more"
+fn describe([x ..others]) = "{x} then {len(others)} more"
 
-print(area(Circle(1)), area(Square(3)), describe([7, 8, 9]))
+print(area(Circle(1)) area(Square(3)) describe([7 8 9]))
 ```
 
 ```sortie
@@ -197,13 +197,13 @@ See [your own types and match](types.md).
 | `rythme explain E005` | explain an error code |
 
 ```rythme
-fn add_texts(a, b)
+fn add_texts(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(add_texts("2", "3"), add_texts("2", "three") |> is_err)
+print(add_texts("2" "3") add_texts("2" "three") |> is_err)
 print(first([]) |> unwrap_or(0))
 ```
 
@@ -227,10 +227,10 @@ See [handling errors](erreurs.md).
 | `to_json(value)`, `parse_json(content)` | JSON, and back (a Result) |
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk")
-append_file("shopping.txt", "\neggs")
+write_file("shopping.txt" "bread\nmilk")
+append_file("shopping.txt" "\neggs")
 content = read_file("shopping.txt") |> unwrap_or("")
-print(lines(content), file_exists("shopping.txt"))
+print(lines(content) file_exists("shopping.txt"))
 ```
 
 ```sortie
@@ -261,7 +261,7 @@ See [modules](modules.md).
 
 | Write | To |
 |-------|----|
-| `test "name" = assert_eq(actual, expected)` | a test on one line |
+| `test "name" = assert_eq(actual expected)` | a test on one line |
 | `test "name"` ... `end` | a test on several lines |
 | `assert(condition, message)` | check that a condition is true |
 | `rythme test f.ry` | run the tests (`rythme run` skips them) |
@@ -272,11 +272,11 @@ See [modules](modules.md).
 ```rythme
 fn square(x) = x * x
 
-test "square of 3" = assert_eq(square(3), 9)
+test "square of 3" = assert_eq(square(3) 9)
 
 test "several checks"
-  assert(square(-2) > 0, "a square is positive")
-  assert_eq(parse_int("12")?, 12)
+  assert(square(-2) > 0 "a square is positive")
+  assert_eq(parse_int("12")? 12)
 end
 
 print(square(12))
@@ -317,8 +317,8 @@ A test fails if it stops on an error, or if it ends with `false`,
 | `if x then a end` | `if x then a else b` (the `else` is required) |
 | `case x when 1 then ... end` | `match x` then `1 -> ...`, closed by `end` |
 | `for x in xs` | `xs.each do \|x\| ... end` |
-| `class Point` | `{x: 1, y: 2}` or `type Point = Point(x, y)` |
-| `{ada: 36}` (a hash) | `dict([[:ada, 36]])` or `{ada: 36}` (a record) |
+| `class Point` | `{x: 1, y: 2}` or `type Point = Point(x y)` |
+| `{ada: 36}` (a hash) | `dict([[:ada 36]])` or `{ada: 36}` (a record) |
 | `return x` | the last line is the result |
 | `x = len xs` | `x = len(xs)` (parentheses inside an expression) |
 | `xs.map { \|x\| x * 2 }` | the same |

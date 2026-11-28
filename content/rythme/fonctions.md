@@ -21,9 +21,9 @@ On l'écrit avec le mot-clé `fn`, le nom, les paramètres entre parenthèses,
 
 ```rythme
 fn double(x) = x * 2
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 
-print(double(21), aire(3, 4))
+print(double(21) aire(3 4))
 ```
 
 ```sortie
@@ -34,9 +34,9 @@ Ligne par ligne :
 
 - `fn double(x) = x * 2` crée une fonction nommée `double`. Rien ne s'affiche encore :
   vous avez seulement écrit la recette ;
-- `fn aire(largeur, hauteur) = …` crée une deuxième fonction, avec deux paramètres ;
-- `print(double(21), aire(3, 4))` appelle les deux fonctions : `x` reçoit 21, donc
-  `double(21)` vaut 42 ; `largeur` reçoit 3 et `hauteur` reçoit 4, donc `aire(3, 4)`
+- `fn aire(largeur hauteur) = …` crée une deuxième fonction, avec deux paramètres ;
+- `print(double(21) aire(3 4))` appelle les deux fonctions : `x` reçoit 21, donc
+  `double(21)` vaut 42 ; `largeur` reçoit 3 et `hauteur` reçoit 4, donc `aire(3 4)`
   vaut 12 ;
 - `print` affiche les deux résultats, séparés par une espace.
 
@@ -44,14 +44,14 @@ Il n'y a pas de `return` : ce qui suit `=` **est** le résultat.
 
 **À vous :** écrivez un programme qui définit une fonction `perimetre`, qui reçoit la
 largeur et la hauteur d'un rectangle et donne son périmètre (deux fois la somme des
-deux), puis affiche `perimetre(3, 4)`.
+deux), puis affiche `perimetre(3 4)`.
 
 > **Solution**
 >
 > ```rythme
-> fn perimetre(largeur, hauteur) = 2 * (largeur + hauteur)
+> fn perimetre(largeur hauteur) = 2 * (largeur + hauteur)
 >
-> print(perimetre(3, 4))
+> print(perimetre(3 4))
 > ```
 >
 > ```sortie
@@ -66,9 +66,9 @@ formulaire : les cases sont toujours les mêmes, mais chacun y écrit ses propre
 Deux mots reviennent sans cesse :
 
 - un [paramètre](../debuter/glossaire.md#parametre) est le nom écrit dans
-  la définition : `largeur` et `hauteur` dans `fn aire(largeur, hauteur)` ;
+  la définition : `largeur` et `hauteur` dans `fn aire(largeur hauteur)` ;
 - un [argument](../debuter/glossaire.md#argument) est la valeur donnée à
-  l'appel : `3` et `4` dans `aire(3, 4)`.
+  l'appel : `3` et `4` dans `aire(3 4)`.
 
 À l'appel, `largeur` reçoit 3 et `hauteur` reçoit 4, dans l'ordre. Il faut
 donner exactement un argument par paramètre.
@@ -86,12 +86,12 @@ Quand il faut plusieurs lignes, on enlève le `=` et on ferme avec `end`.
 **La dernière ligne donne le résultat** :
 
 ```rythme
-fn presenter(nom, age)
+fn presenter(nom age)
   annee = 2024 - age
   "{nom} est né(e) vers {annee}."
 end
 
-print(presenter("Ada", 36))
+print(presenter("Ada" 36))
 ```
 
 ```sortie
@@ -100,9 +100,9 @@ Ada est né(e) vers 1988.
 
 Ligne par ligne :
 
-- `fn presenter(nom, age)` ouvre le bloc, et `end` le ferme : tout ce qui est entre les
+- `fn presenter(nom age)` ouvre le bloc, et `end` le ferme : tout ce qui est entre les
   deux fait partie de la fonction ;
-- `print(presenter("Ada", 36))` appelle la fonction : `nom` reçoit `"Ada"` et `age`
+- `print(presenter("Ada" 36))` appelle la fonction : `nom` reçoit `"Ada"` et `age`
   reçoit 36 ;
 - dans la fonction, `annee = 2024 - age` calcule 1988 et le range dans `annee` ;
 - la ligne de texte est la dernière du bloc : c'est le résultat, et `print` l'affiche.
@@ -177,7 +177,7 @@ fn decrire([]) = "une liste vide"
 fn decrire([x]) = "un seul élément : {x}"
 fn decrire(liste) = "{len(liste)} éléments"
 
-print(decrire([]), "/", decrire([7]), "/", decrire([1, 2, 3]))
+print(decrire([]) "/" decrire([7]) "/" decrire([1 2 3]))
 ```
 
 ```sortie
@@ -199,7 +199,7 @@ fn categorie(age) if age < 13 = "enfant"
 fn categorie(age) if age < 18 = "adolescent"
 fn categorie(_) = "adulte"
 
-print(categorie(8), categorie(15), categorie(40))
+print(categorie(8) categorie(15) categorie(40))
 ```
 
 ```sortie
@@ -230,7 +230,7 @@ elle donne « froid » sous 10 degrés, « doux » sous 25, et « chaud » sinon
 > fn meteo(degres) if degres < 25 = "doux"
 > fn meteo(_) = "chaud"
 >
-> print(meteo(5), meteo(18), meteo(30))
+> print(meteo(5) meteo(18) meteo(30))
 > ```
 >
 > ```sortie
@@ -245,10 +245,10 @@ Au début d'une ligne, vous pouvez appeler une fonction sans parenthèses,
 comme en Ruby :
 
 ```rythme
-fn saluer(nom, salut) = print("#{salut}, #{nom} !")
+fn saluer(nom salut) = print("#{salut}, #{nom} !")
 
-saluer "Ada", "Bonjour"
-saluer("Alan", "Salut")
+saluer "Ada" "Bonjour"
+saluer("Alan" "Salut")
 ```
 
 ```sortie
@@ -270,7 +270,7 @@ devant le point devient le premier argument. Sans autres arguments, les
 parenthèses sont facultatives :
 
 ```rythme
-print("salut".upper(), [3, 1, 2].sort, 10.max(20))
+print("salut".upper() [3 1 2].sort 10.max(20))
 ```
 
 ```sortie
@@ -297,8 +297,8 @@ Une fonction qui répond par oui ou non peut finir par `?`, comme en Ruby :
 ```rythme
 fn majeur?(personne) = personne.age >= 18
 
-ada = {nom: "Ada", age: 36}
-print(majeur?(ada), ada.majeur?, even?(4))
+ada = {nom: "Ada" age: 36}
+print(majeur?(ada) ada.majeur? even?(4))
 ```
 
 ```sortie
@@ -320,7 +320,7 @@ fonction.
 ```rythme
 triple = fn(x) = x * 3
 print(triple(5))
-print([1, 2, 3] |> map(fn(x) = x + 10))
+print([1 2 3] |> map(fn(x) = x + 10))
 ```
 
 ```sortie
@@ -333,7 +333,7 @@ Ligne par ligne :
 - `triple = fn(x) = x * 3` range une fonction sans nom dans `triple` ; rien n'est encore
   calculé ;
 - `triple(5)` l'appelle comme une fonction ordinaire : `x` reçoit 5, le résultat est 15 ;
-- `[1, 2, 3] |> map(fn(x) = x + 10)` donne la liste à `map`, avec une fonction écrite
+- `[1 2 3] |> map(fn(x) = x + 10)` donne la liste à `map`, avec une fonction écrite
   sur place ; `map` l'appelle sur 1, puis 2, puis 3, et range 11, 12 et 13 dans une
   nouvelle liste.
 
@@ -346,7 +346,7 @@ une fonction anonyme quand elle ne sert qu'une fois, à cet endroit.
 > **Solution**
 >
 > ```rythme
-> print([10, 20, 30] |> map(fn(prix) = prix + 5))
+> print([10 20 30] |> map(fn(prix) = prix + 5))
 > ```
 >
 > ```sortie
@@ -362,7 +362,7 @@ Une fonction anonyme peut utiliser les noms écrits avant elle :
 
 ```rythme
 taux = 3
-print([1, 2, 3] |> map(fn(x) = x * taux))
+print([1 2 3] |> map(fn(x) = x * taux))
 ```
 
 ```sortie
@@ -377,7 +377,7 @@ fn ajouteur(n) = fn(x) = x + n
 
 plus10 = ajouteur(10)
 plus1 = ajouteur(1)
-print(plus10(5), plus1(5))
+print(plus10(5) plus1(5))
 ```
 
 ```sortie
@@ -400,9 +400,9 @@ nom, **sans parenthèses** :
 
 ```rythme
 fn carre(x) = x * x
-fn appliquer_deux_fois(f, x) = f(f(x))
+fn appliquer_deux_fois(f x) = f(f(x))
 
-print(appliquer_deux_fois(carre, 3), map([1, 2, 3], carre))
+print(appliquer_deux_fois(carre 3) map([1 2 3] carre))
 ```
 
 ```sortie
@@ -414,8 +414,8 @@ Ligne par ligne :
 - `carre` donne le carré d'un nombre ;
 - `appliquer_deux_fois(f, x)` reçoit une fonction `f` et l'appelle deux fois :
   `f(f(x))` ;
-- `appliquer_deux_fois(carre, 3)` : `carre(3)` vaut 9, puis `carre(9)` vaut 81 ;
-- `map([1, 2, 3], carre)` applique `carre` à chaque élément : `[1, 4, 9]`.
+- `appliquer_deux_fois(carre 3)` : `carre(3)` vaut 9, puis `carre(9)` vaut 81 ;
+- `map([1 2 3] carre)` applique `carre` à chaque élément : `[1, 4, 9]`.
 
 `carre` est la fonction elle-même ; `carre(3)` est son résultat, 9.
 
@@ -448,7 +448,7 @@ Enlevez `return` : la dernière ligne, `x * 2`, est déjà le résultat. Ou
 ### Oublier un argument
 
 ```rythme norun
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 print(aire(3))
 ```
 
@@ -459,7 +459,7 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 2 | print(aire(3))
   |       ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteur
+1 | fn aire(largeur hauteur) = largeur * hauteur
   |    ---- définie ici
   |
   = aide: utilisation : `aire(largeur, hauteur)`
@@ -467,7 +467,7 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 ```
 
 Rythme n'a pas de valeurs par défaut : donnez un argument par paramètre,
-`aire(3, 4)`.
+`aire(3 4)`.
 
 ### Oublier les parenthèses d'une fonction sans paramètre
 
@@ -517,8 +517,8 @@ ligne.
 
 ## Testez-vous
 
-**Question 1 :** dans `fn prix(quantite, unitaire) = quantite * unitaire`
-et l'appel `prix(3, 2)`, quels sont les paramètres et les arguments ?
+**Question 1 :** dans `fn prix(quantite unitaire) = quantite * unitaire`
+et l'appel `prix(3 2)`, quels sont les paramètres et les arguments ?
 
 > **Réponse**
 >
@@ -531,7 +531,7 @@ et l'appel `prix(3, 2)`, quels sont les paramètres et les arguments ?
 fn signe(n) if n < 0 = "négatif"
 fn signe(0) = "zéro"
 fn signe(_) = "positif"
-print(signe(0), signe(-2), signe(5))
+print(signe(0) signe(-2) signe(5))
 ```
 
 > **Réponse**

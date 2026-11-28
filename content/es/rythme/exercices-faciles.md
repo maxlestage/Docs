@@ -201,7 +201,7 @@ mayor menor mayor
 >
 > ```rythme
 > fn estado(edad) = if edad >= 18 then "mayor" else "menor"
-> print(estado(20), estado(12), estado(18))
+> print(estado(20) estado(12) estado(18))
 > ```
 >
 > ```sortie
@@ -229,8 +229,8 @@ números. Resultado esperado para `(3, 8)`, `(10, 2)` y `(5, 5)`:
 > **Solución**
 >
 > ```rythme
-> fn mas_grande(a, b) = if a > b then a else b
-> print(mas_grande(3, 8), mas_grande(10, 2), mas_grande(5, 5))
+> fn mas_grande(a b) = if a > b then a else b
+> print(mas_grande(3 8) mas_grande(10 2) mas_grande(5 5))
 > ```
 >
 > ```sortie
@@ -239,7 +239,7 @@ números. Resultado esperado para `(3, 8)`, `(10, 2)` y `(5, 5)`:
 >
 > Por qué funciona: cuando los dos son iguales, la condición es falsa y
 > se da `b`, que también vale 5. Rythme ya tiene una función para esto:
-> `max([a, b])`.
+> `max([a b])`.
 
 ### Ejercicio 8: El semáforo
 
@@ -299,15 +299,15 @@ y luego redondeada a una cifra decimal:
 > **Pista:** la media es la suma dividida por el número de notas:
 > `sum` y `len`.
 
-> **Pista:** `round(x, 1)` deja una cifra decimal.
+> **Pista:** `round(x 1)` deja una cifra decimal.
 
 > **Solución**
 >
 > ```rythme
-> notas = [12, 15, 10]
+> notas = [12 15 10]
 > media = sum(notas) / len(notas)
 > print(media)
-> print(round(media, 1))
+> print(round(media 1))
 > ```
 >
 > ```sortie
@@ -405,7 +405,7 @@ de artículos y la lista numerada a partir de 1:
 3. huevos
 ```
 
-> **Pista:** `push(compras, "huevos")` da una lista **nueva**:
+> **Pista:** `push(compras "huevos")` da una lista **nueva**:
 > dale un nombre nuevo.
 
 > **Pista:** `each_with_index` da el artículo y su posición, que
@@ -414,10 +414,10 @@ de artículos y la lista numerada a partir de 1:
 > **Solución**
 >
 > ```rythme
-> compras = ["pan", "leche"]
-> compras2 = push(compras, "huevos")
+> compras = ["pan" "leche"]
+> compras2 = push(compras "huevos")
 > print("{len(compras2)} artículos")
-> compras2.each_with_index do |articulo, i|
+> compras2.each_with_index do |articulo i|
 >   print("{i + 1}. {articulo}")
 > end
 > ```
@@ -448,16 +448,16 @@ El principito, de Saint-Exupéry (96 páginas)
 > **Pista:** un registro se escribe `{titulo: "...", autor: "...", paginas: 96}`
 > y un campo se lee con un punto: `libro.titulo`.
 
-> **Pista:** `{..libro, paginas: 120}` copia la ficha cambiando un solo
+> **Pista:** `{..libro paginas: 120}` copia la ficha cambiando un solo
 > campo.
 
 > **Solución**
 >
 > ```rythme
-> libro = {titulo: "El principito", autor: "Saint-Exupéry", paginas: 96}
+> libro = {titulo: "El principito" autor: "Saint-Exupéry" paginas: 96}
 > print("{libro.titulo}, de {libro.autor} ({libro.paginas} páginas)")
-> libro2 = {..libro, paginas: 120}
-> print(libro.paginas, libro2.paginas)
+> libro2 = {..libro paginas: 120}
+> print(libro.paginas libro2.paginas)
 > ```
 >
 > ```sortie
@@ -466,7 +466,7 @@ El principito, de Saint-Exupéry (96 páginas)
 > ```
 >
 > Por qué funciona: `libro.paginas = 120` sería un error, porque nada se
-> modifica. `{..libro, paginas: 120}` fabrica una copia, y el original conserva
+> modifica. `{..libro paginas: 120}` fabrica una copia, y el original conserva
 > sus 96 páginas.
 
 ### Ejercicio 14: Las capitales
@@ -481,7 +481,7 @@ Roma
 desconocida
 ```
 
-> **Pista:** `dict([["Francia", "París"], ["Italia", "Roma"], ...])`, y luego
+> **Pista:** `dict([["Francia" "París"] ["Italia" "Roma"] ...])`, y luego
 > `capitales["Italia"]`.
 
 > **Pista:** `capitales["Perú"]` detendría el programa. `get` da
@@ -490,9 +490,9 @@ desconocida
 > **Solución**
 >
 > ```rythme
-> capitales = dict([["Francia", "París"], ["Italia", "Roma"], ["Japón", "Tokio"]])
+> capitales = dict([["Francia" "París"] ["Italia" "Roma"] ["Japón" "Tokio"]])
 > print(capitales["Italia"])
-> print(get(capitales, "Perú") |> unwrap_or("desconocida"))
+> print(get(capitales "Perú") |> unwrap_or("desconocida"))
 > ```
 >
 > ```sortie
@@ -523,7 +523,7 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > palabra = "abracadabra"
 > letras = set(chars(palabra))
-> print(letras, len(letras))
+> print(letras len(letras))
 > ```
 >
 > ```sortie

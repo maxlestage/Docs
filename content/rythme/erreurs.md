@@ -34,8 +34,8 @@ oublier de regarder.
 donne le premier élément qui convient... s'il y en a un :
 
 ```rythme
-print(first([10, 20]), first([]))
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
+print(first([10 20]) first([]))
+print(find([1 4 7] is_even) find([1 3] is_even))
 ```
 
 ```sortie
@@ -53,7 +53,7 @@ fn decrire(liste) = match first(liste)
   None -> "liste vide"
 end
 
-print(decrire([5, 6]), "/", decrire([]))
+print(decrire([5 6]) "/" decrire([]))
 ```
 
 ```sortie
@@ -66,7 +66,7 @@ commence par 5 / liste vide
 nombre : il donne donc un `Result`, `Ok(nombre)` ou `Err(message)`.
 
 ```rythme
-print(parse_int("42"), parse_int("quarante"))
+print(parse_int("42") parse_int("quarante"))
 ```
 
 ```sortie
@@ -79,15 +79,15 @@ Ok(42) Err("\"quarante\" n'est pas un nombre entier")
 Vos fonctions peuvent aussi renvoyer un `Result` :
 
 ```rythme
-fn diviser(a, b) = if b == 0 then Err("division par zéro") else Ok(a / b)
+fn diviser(a b) = if b == 0 then Err("division par zéro") else Ok(a / b)
 
 fn montrer(resultat) = match resultat
   Ok(v) -> "résultat : {v}"
   Err(e) -> "erreur : {e}"
 end
 
-print(montrer(diviser(10, 4)))
-print(montrer(diviser(1, 0)))
+print(montrer(diviser(10 4)))
+print(montrer(diviser(1 0)))
 ```
 
 ```sortie
@@ -101,9 +101,9 @@ erreur : division par zéro
 est vide ou contient une erreur :
 
 ```rythme
-notes = dict([["Ada", 19]])
-print(unwrap_or(get(notes, "Ada"), 0), unwrap_or(get(notes, "Eve"), 0))
-print(parse_int("12") |> unwrap_or(0), parse_int("??") |> unwrap_or(0))
+notes = dict([["Ada" 19]])
+print(unwrap_or(get(notes "Ada") 0) unwrap_or(get(notes "Eve") 0))
+print(parse_int("12") |> unwrap_or(0) parse_int("??") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -123,14 +123,14 @@ Dans une fonction, `?` après une valeur veut dire :
   valeur.
 
 ```rythme
-fn additionner(a, b)
+fn additionner(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(additionner("1", "2"))
-print(additionner("1", "deux"))
+print(additionner("1" "2"))
+print(additionner("1" "deux"))
 ```
 
 ```sortie
@@ -161,8 +161,8 @@ quels :
 ```rythme
 fn positif(n) = if n > 0 then Ok(n) else Err("pas positif")
 
-print(Some(3) |> map(fn(x) = x * 10), None |> map(fn(x) = x * 10))
-print(parse_int("8") |> and_then(positif), parse_int("-2") |> and_then(positif))
+print(Some(3) |> map(fn(x) = x * 10) None |> map(fn(x) = x * 10))
+print(parse_int("8") |> and_then(positif) parse_int("-2") |> and_then(positif))
 print(first([]) |> ok_or("liste vide"))
 print(parse_int("x") |> map_err(fn(e) = "mauvaise saisie"))
 ```
@@ -187,8 +187,8 @@ la fonction avec un message clair.
 | `fail(message)` | arrête le programme avec un message |
 
 ```rythme
-print(is_some(first([1, 2])), is_none(first([])))
-print(is_ok(parse_int("7")), is_err(parse_int("x")))
+print(is_some(first([1 2])) is_none(first([])))
+print(is_ok(parse_int("7")) is_err(parse_int("x")))
 ```
 
 ```sortie
@@ -291,7 +291,7 @@ là.
 ### Calculer avec une Option sans l'ouvrir
 
 ```rythme norun
-notes = [12, 15]
+notes = [12 15]
 print(first(notes) + 1)
 ```
 
@@ -306,7 +306,7 @@ erreur[E005]: impossible d'utiliser `+` avec Option et Int
 ```
 
 `first(notes)` est la boîte `Some(12)`, pas le nombre 12. Ouvrez-la :
-`unwrap_or(first(notes), 0) + 1`, ou avec `match`.
+`unwrap_or(first(notes) 0) + 1`, ou avec `match`.
 
 ### Utiliser ? hors d'une fonction
 
@@ -351,7 +351,7 @@ le cas d'échec : `parse_int("douze") |> unwrap_or(0)`.
 
 ## Testez-vous
 
-**Question 1 :** que donnent `get([1, 2], 5)` et `get([1, 2], 0)` ?
+**Question 1 :** que donnent `get([1 2] 5)` et `get([1 2] 0)` ?
 
 > **Réponse**
 >
@@ -364,7 +364,7 @@ le cas d'échec : `parse_int("douze") |> unwrap_or(0)`.
 > Quand on veut dire **pourquoi** ça a échoué : `Err("fichier
 > introuvable")` porte un message, `None` ne dit rien.
 
-**Question 3 :** que renvoie `additionner("5", "x")`, avec la fonction
+**Question 3 :** que renvoie `additionner("5" "x")`, avec la fonction
 `additionner` de cette page ?
 
 > **Réponse**

@@ -148,8 +148,8 @@ the next, the **accumulator** (`acc`), like a basket you fill as you
 walk through a shop.
 
 ```rythme
-purchases = [4, 10, 3, 7]
-total = fold(purchases, 0, fn(acc, x) = acc + x)
+purchases = [4 10 3 7]
+total = fold(purchases 0 fn(acc x) = acc + x)
 print("Total: {total}")
 ```
 
@@ -183,8 +183,8 @@ but gives **all** the intermediate results, in other words your
 last column:
 
 ```rythme
-purchases = [4, 10, 3, 7]
-print(scan(purchases, 0, fn(acc, x) = acc + x))
+purchases = [4 10 3 7]
+print(scan(purchases 0 fn(acc x) = acc + x))
 ```
 
 ```sortie
@@ -205,7 +205,7 @@ fn with_tax(net) = net + net * 20 // 100
 
 book = with_tax(15)
 pen = with_tax(5)
-print(book, pen, book + pen)
+print(book pen book + pen)
 ```
 
 **Before running it, guess what it prints.** `with_tax` adds 20% to a price.
@@ -261,12 +261,12 @@ that is 14.
 We count the students who passed (a grade of 10 or more):
 
 ```rythme
-grades = [12, 7, 15, 9, 10]
+grades = [12 7 15 9 10]
 
-fn add_if_passed(tally, grade) =
+fn add_if_passed(tally grade) =
   if grade >= 10 then tally + 1 else tally
 
-passed = fold(grades, 0, add_if_passed)
+passed = fold(grades 0 add_if_passed)
 print("{passed} passed out of {len(grades)}")
 ```
 
@@ -295,8 +295,8 @@ Once you understand the table, here is the short version. `count` does
 the same job in one line:
 
 ```rythme
-grades = [12, 7, 15, 9, 10]
-print(count(grades, fn(g) = g >= 10))
+grades = [12 7 15 9 10]
+print(count(grades fn(g) = g >= 10))
 ```
 
 ```sortie
@@ -318,10 +318,10 @@ itself, on a shorter list, until the empty list (see
 [recursion](recursion.md)). Here is an addition done by hand:
 
 ```rythme
-fn add_up([], total) = total
-fn add_up([x, ..rest], total) = add_up(rest, total + x)
+fn add_up([] total) = total
+fn add_up([x ..rest] total) = add_up(rest total + x)
 
-print(add_up([4, 10, 3, 7], 0))
+print(add_up([4 10 3 7] 0))
 ```
 
 **Before running it, guess what it prints.**
@@ -331,10 +331,10 @@ of the parameters:
 
 | Call | List received | total received | Chosen definition | x | rest | Next call |
 |------|---------------|----------------|-------------------|---|------|-----------|
-| 1 | `[4, 10, 3, 7]` | 0 | `[x, ..rest]` | 4 | `[10, 3, 7]` | `add_up([10, 3, 7], 4)` |
-| 2 | `[10, 3, 7]` | 4 | `[x, ..rest]` | 10 | `[3, 7]` | `add_up([3, 7], 14)` |
-| 3 | `[3, 7]` | 14 | `[x, ..rest]` | 3 | `[7]` | `add_up([7], 17)` |
-| 4 | `[7]` | 17 | `[x, ..rest]` | 7 | `[]` | `add_up([], 24)` |
+| 1 | `[4, 10, 3, 7]` | 0 | `[x ..rest]` | 4 | `[10, 3, 7]` | `add_up([10 3 7] 4)` |
+| 2 | `[10, 3, 7]` | 4 | `[x ..rest]` | 10 | `[3, 7]` | `add_up([3 7] 14)` |
+| 3 | `[3, 7]` | 14 | `[x ..rest]` | 3 | `[7]` | `add_up([7] 17)` |
+| 4 | `[7]` | 17 | `[x ..rest]` | 7 | `[]` | `add_up([] 24)` |
 | 5 | `[]` | 24 | `[]`: we stop | | | result: 24 |
 
 ```sortie
@@ -345,14 +345,14 @@ Compare with program 3: the `total` column is exactly the `acc` column
 of the `fold`. A `fold` is this recursion, already written for you.
 
 ```text
- add_up([4, 10, 3, 7], 0)
-   └─► add_up([10, 3, 7], 4)
-         └─► add_up([3, 7], 14)
-               └─► add_up([7], 17)
-                     └─► add_up([], 24)  ──►  24
+ add_up([4 10 3 7] 0)
+   └─► add_up([10 3 7] 4)
+         └─► add_up([3 7] 14)
+               └─► add_up([7] 17)
+                     └─► add_up([] 24)  ──►  24
 ```
 
-Try it: call `add_up([], 0)`. The table has only one row: the
+Try it: call `add_up([] 0)`. The table has only one row: the
 first definition is chosen right away, and the program prints `0`.
 
 > **Remember:** for a recursion, one row per call. Write down which
@@ -371,8 +371,8 @@ a `do ... end` block lets you print, then give the new
 accumulator (the last line of the block):
 
 ```rythme
-grades = [12, 7, 15]
-passed = fold(grades, 0, fn(tally, grade) = do
+grades = [12 7 15]
+passed = fold(grades 0 fn(tally grade) = do
   updated = if grade >= 10 then tally + 1 else tally
   print("tally = {tally}, grade = {grade} -> {updated}")
   updated
@@ -424,8 +424,8 @@ You saw it in program 3: replace `fold` with `scan`, and you
 get the last column of your table, all at once.
 
 ```rythme
-grades = [12, 7, 15, 9, 10]
-print(scan(grades, 0, fn(t, g) = if g >= 10 then t + 1 else t))
+grades = [12 7 15 9 10]
+print(scan(grades 0 fn(t g) = if g >= 10 then t + 1 else t))
 ```
 
 ```sortie
@@ -468,12 +468,12 @@ operation done. For a single expression, give it between quotes.
 With program 6 in `add_up.ry`:
 
 ```text
-$ rythme steps add_up.ry "add_up([4, 10, 3, 7], 0)"
-add_up([4, 10, 3, 7], 0)
-  → add_up([10, 3, 7], 4)
-  → add_up([3, 7], 14)
-  → add_up([7], 17)
-  → add_up([], 24)
+$ rythme steps add_up.ry "add_up([4 10 3 7] 0)"
+add_up([4 10 3 7] 0)
+  → add_up([10 3 7] 4)
+  → add_up([3 7] 14)
+  → add_up([7] 17)
+  → add_up([] 24)
   → 24
 ```
 
@@ -504,7 +504,7 @@ You think "at each round, `total` goes up", like a box you
 fill:
 
 ```rythme norun
-purchases = [4, 10, 3]
+purchases = [4 10 3]
 total = 0
 purchases.each do |x|
   total = total + x
@@ -528,7 +528,7 @@ The program prints `0`. Inside the block, `total = total + x` creates a
 **new** `total`, which disappears at the end of the block. The outside `total`
 is still 0. In the table, the `total` cell of line 2 never
 changes. To carry a value from one round to the next, use `fold`:
-`total = fold(purchases, 0, fn(acc, x) = acc + x)`.
+`total = fold(purchases 0 fn(acc x) = acc + x)`.
 
 ### Going back to the starting value instead of the last one
 
@@ -536,8 +536,8 @@ In a `fold`, people often pick the wrong column: they start again from the
 starting value instead of the one from the round before.
 
 ```rythme
-purchases = [4, 10, 3, 7]
-print(fold(purchases, 0, fn(acc, x) = 0 + x))
+purchases = [4 10 3 7]
+print(fold(purchases 0 fn(acc x) = 0 + x))
 ```
 
 ```sortie
@@ -550,12 +550,12 @@ result is the last element. The table shows it right away: the
 
 ### Forgetting a round, or counting one too many
 
-`1..5` contains **5** numbers: 1 and 5 included. But `slice(list, 1, 3)`
+`1..5` contains **5** numbers: 1 and 5 included. But `slice(list 1 3)`
 stops **before** position 3, and positions start at 0.
 
 ```rythme
-print(len(1..5), 1..5)
-print(slice([10, 20, 30, 40], 1, 3))
+print(len(1..5) 1..5)
+print(slice([10 20 30 40] 1 3))
 ```
 
 ```sortie
@@ -606,7 +606,7 @@ print(a + b + c)
 >
 > It prints `20`: 5 + 10 + 5.
 
-**Question 2:** what is `fold([2, 3, 4], 1, fn(acc, x) = acc * x)`?
+**Question 2:** what is `fold([2 3 4] 1 fn(acc x) = acc * x)`?
 Make the table of the rounds.
 
 > **Answer**

@@ -22,7 +22,7 @@ one".
 
 ```rythme
 answer = :yes
-print(answer, type_of(answer))
+print(answer type_of(answer))
 ```
 
 ```sortie
@@ -40,7 +40,7 @@ Read the first line as: "the name `answer` refers to the symbol `:yes`".
 or `Text`.
 
 ```rythme
-print(type_of(:yes), type_of("yes"), type_of(1))
+print(type_of(:yes) type_of("yes") type_of(1))
 ```
 
 ```sortie
@@ -59,7 +59,7 @@ A symbol follows the same rules as a name: letters, digits and `_`, and
 accents are allowed.
 
 ```rythme
-print(:done, :to_do, :café, :step2)
+print(:done :to_do :café :step2)
 ```
 
 ```sortie
@@ -81,7 +81,7 @@ Two symbols are equal when they have the same name. You compare them with
 
 ```rythme
 answer = :yes
-print(answer == :yes, answer == :no, answer != :no)
+print(answer == :yes answer == :no answer != :no)
 ```
 
 ```sortie
@@ -97,7 +97,7 @@ true false true
 Symbols can also be sorted in the alphabetical order of their names:
 
 ```rythme
-print(sort([:pear, :apricot, :kiwi]), :apricot < :kiwi)
+print(sort([:pear :apricot :kiwi]) :apricot < :kiwi)
 ```
 
 ```sortie
@@ -134,7 +134,7 @@ To put a symbol in a text, the `{...}` insertion and `text` both work. The
 symbol keeps its colon:
 
 ```rythme
-print("answer: {:yes}", text(:yes), len(text(:yes)))
+print("answer: {:yes}" text(:yes) len(text(:yes)))
 ```
 
 ```sortie
@@ -147,7 +147,7 @@ When you write [JSON](../debuter/glossaire.md#json) with `to_json`, a
 symbol becomes an ordinary text, without the colon:
 
 ```rythme
-print(to_json({state: :done, count: 2}))
+print(to_json({state: :done count: 2}))
 ```
 
 ```sortie
@@ -169,7 +169,7 @@ fn icon(state) = match state
   _ -> "[ ]"
 end
 
-print(icon(:done), icon(:in_progress), icon(:to_do))
+print(icon(:done) icon(:in_progress) icon(:to_do))
 ```
 
 ```sortie
@@ -193,7 +193,7 @@ fn translate(:yes) = "oui"
 fn translate(:no) = "non"
 fn translate(_) = "?"
 
-print(translate(:yes), translate(:no), translate(:meh))
+print(translate(:yes) translate(:no) translate(:meh))
 ```
 
 ```sortie
@@ -209,9 +209,9 @@ A symbol is ideal to describe the **state** of something: a task done or
 not, an order pending or delivered.
 
 ```rythme
-task = {name: "shopping", state: :to_do}
-task2 = {..task, state: :done}
-print(task.state, task2.state)
+task = {name: "shopping" state: :to_do}
+task2 = {..task state: :done}
+print(task.state task2.state)
 ```
 
 ```sortie
@@ -232,10 +232,10 @@ With a list of tasks, you can filter by state:
 
 ```rythme
 tasks = [
-  {name: "shopping", state: :done},
-  {name: "cleaning", state: :to_do},
-  {name: "homework", state: :in_progress},
-  {name: "dishes", state: :done},
+  {name: "shopping" state: :done}
+  {name: "cleaning" state: :to_do}
+  {name: "homework" state: :in_progress}
+  {name: "dishes" state: :done}
 ]
 fn icon(:done) = "[x]"
 fn icon(:in_progress) = "[~]"
@@ -263,9 +263,9 @@ A symbol also makes a good
 [dictionaries and sets](dictionnaires.md)):
 
 ```rythme
-stock = dict([[:apple, 3], [:pear, 0], [:kiwi, 5]])
+stock = dict([[:apple 3] [:pear 0] [:kiwi 5]])
 print(stock[:kiwi])
-print(get(stock, :banana) |> unwrap_or(0))
+print(get(stock :banana) |> unwrap_or(0))
 print(keys(stock))
 ```
 
@@ -280,7 +280,7 @@ The dictionary is sorted in the order of the symbols' names: `apple`,
 
 > **Note:** if you come from Ruby, `{apple: 3}` in Rythme is not a
 > dictionary with the key `:apple`. It is a record with a field `apple`.
-> For symbol keys, write `dict([[:apple, 3]])`.
+> For symbol keys, write `dict([[:apple 3]])`.
 
 ## An example: moving on a grid
 
@@ -288,16 +288,16 @@ Symbols describe a **direction** well. Here is a pawn that starts on the
 square `{x: 0, y: 0}`:
 
 ```rythme
-fn move(p, :up) = {..p, y: p.y - 1}
-fn move(p, :down) = {..p, y: p.y + 1}
-fn move(p, :left) = {..p, x: p.x - 1}
-fn move(p, :right) = {..p, x: p.x + 1}
+fn move(p, :up) = {..p y: p.y - 1}
+fn move(p, :down) = {..p y: p.y + 1}
+fn move(p, :left) = {..p x: p.x - 1}
+fn move(p, :right) = {..p x: p.x + 1}
 
-start = {x: 0, y: 0}
-p1 = move(start, :right)
-p2 = move(p1, :right)
-p3 = move(p2, :down)
-print(start, p1, p2, p3)
+start = {x: 0 y: 0}
+p1 = move(start :right)
+p2 = move(p1 :right)
+p3 = move(p2 :down)
+print(start p1 p2 p3)
 ```
 
 ```sortie
@@ -315,13 +315,13 @@ Since the path is a list of symbols, `fold` can take all the steps at once
 (see [thinking functionally](fonctionnel.md)):
 
 ```rythme
-fn move(p, :up) = {..p, y: p.y - 1}
-fn move(p, :down) = {..p, y: p.y + 1}
-fn move(p, :left) = {..p, x: p.x - 1}
-fn move(p, :right) = {..p, x: p.x + 1}
+fn move(p, :up) = {..p y: p.y - 1}
+fn move(p, :down) = {..p y: p.y + 1}
+fn move(p, :left) = {..p x: p.x - 1}
+fn move(p, :right) = {..p x: p.x + 1}
 
-path = [:right, :right, :down]
-print(fold(path, {x: 0, y: 0}, move))
+path = [:right :right :down]
+print(fold(path {x: 0 y: 0} move))
 ```
 
 ```sortie
@@ -339,7 +339,7 @@ fn to_answer("yes") = Some(:yes)
 fn to_answer("no") = Some(:no)
 fn to_answer(_) = None
 
-print(map(["yes", "no", "meh"], to_answer))
+print(map(["yes" "no" "meh"] to_answer))
 ```
 
 ```sortie
@@ -367,7 +367,7 @@ fn icon(:done) = "[x]"
 fn icon(:in_progress) = "[~]"
 fn icon(_) = "[ ]"
 
-task = {name: "homework", state: :in_progres}
+task = {name: "homework" state: :in_progres}
 print(icon(task.state))
 ```
 
@@ -390,7 +390,7 @@ fn icon(s) = match s
   Done -> "[x]"
 end
 
-print(icon(InProgress), icon(Done))
+print(icon(InProgress) icon(Done))
 ```
 
 ```sortie
@@ -437,7 +437,7 @@ error[E003]: unknown name `finished`
 1 | task = {state:finished}
   |               ^^^^^^^^ not defined
   |
-  = help: define it before using it: `finished = ...` or `fn finished(...) = ...`
+  = help: did you mean `finite?`?
   = more about this error: `rythme explain E003`
 ```
 
@@ -509,7 +509,7 @@ you don't calculate with it. For a text, go through `text(:apple)`.
 fn signal(:green) = "go"
 fn signal(:red) = "stop"
 fn signal(_) = "careful"
-print(signal(:red), signal(:orange))
+print(signal(:red) signal(:orange))
 ```
 
 > **Answer**

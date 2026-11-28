@@ -28,7 +28,7 @@ function call there:
 
 ```rythme
 name = "Ada"
-fruits = ["apple", "pear"]
+fruits = ["apple" "pear"]
 print("Hello {name}!")
 print("{name} has {len(fruits)} fruits.")
 print("Twice 21 is {21 * 2}.")
@@ -98,7 +98,7 @@ everything in lowercase, and `capitalize` only the first letter:
 ```rythme
 word = "élise"
 print(len(word))
-print(upper(word), lower("HELLO"), capitalize(word))
+print(upper(word) lower("HELLO") capitalize(word))
 ```
 
 ```sortie
@@ -143,7 +143,7 @@ from `start` included to `end` excluded:
 
 ```rythme
 word = "sunshine"
-print(word[0], word[-1], slice(word, 0, 3), slice(word, 3, 8))
+print(word[0] word[-1] slice(word 0 3) slice(word 3 8))
 ```
 
 ```sortie
@@ -182,10 +182,10 @@ separator.
 ```rythme
 sentence = "the cat sleeps"
 pieces = split(sentence)
-print(pieces, len(pieces))
+print(pieces len(pieces))
 
-print(split("red;green;blue", ";"))
-print(join(["red", "green", "blue"], ", "))
+print(split("red;green;blue" ";"))
+print(join(["red" "green" "blue"] ", "))
 ```
 
 ```sortie
@@ -198,8 +198,8 @@ Line by line:
 
 - `split(sentence)` cuts `"the cat sleeps"` at the spaces: `pieces` is
   `["the", "cat", "sleeps"]`, a list of 3 texts;
-- `split("red;green;blue", ";")` cuts at each `;`;
-- `join(…, ", ")` goes the other way: it glues the three words together, putting
+- `split("red;green;blue" ";")` cuts at each `;`;
+- `join(… ", ")` goes the other way: it glues the three words together, putting
   `", "` between them.
 
 With `|>`, you chain the steps: split, transform each word, join.
@@ -223,9 +223,9 @@ them.
 > **Solution**
 >
 > ```rythme
-> shopping = split("bread,milk,eggs", ",")
+> shopping = split("bread,milk,eggs" ",")
 > print(len(shopping))
-> print(join(shopping, " - "))
+> print(join(shopping " - "))
 > ```
 >
 > ```sortie
@@ -246,9 +246,9 @@ Three questions, three `true` or `false` answers:
 
 ```rythme
 file = "holidays.jpg"
-print(contains(file, "liday"))
-print(starts_with(file, "hol"), ends_with(file, ".jpg"))
-print(ends_with(file, ".png"))
+print(contains(file "liday"))
+print(starts_with(file "hol") ends_with(file ".jpg"))
+print(ends_with(file ".png"))
 ```
 
 ```sortie
@@ -264,14 +264,14 @@ Line by line:
 - the name does start with `"hol"` and end with `".jpg"`: `true true`;
 - it doesn't end with `".png"`: `false`.
 
-> **Warning:** case matters: `contains("Hello", "hel")` is `false`. Put the
+> **Warning:** case matters: `contains("Hello" "hel")` is `false`. Put the
 > text in lowercase first with `lower` if needed.
 
 To compare two whole texts, `==` works too, and case matters just the same.
 `equals_ignore_case` compares without taking it into account:
 
 ```rythme
-print("abc" == "abc", "Abc" == "abc", equals_ignore_case("Été", "ÉTÉ"))
+print("abc" == "abc" "Abc" == "abc" equals_ignore_case("Été" "ÉTÉ"))
 ```
 
 ```sortie
@@ -286,8 +286,8 @@ change a separator.
 `replace(text, old, new)` replaces **every** occurrence of `old`:
 
 ```rythme
-print(replace("the cat and the dog", "the", "a"))
-print(replace("2024-05-17", "-", "/"))
+print(replace("the cat and the dog" "the" "a"))
+print(replace("2024-05-17" "-" "/"))
 ```
 
 ```sortie
@@ -305,7 +305,7 @@ shows this file name with `_` instead of the spaces.
 >
 > ```rythme
 > file_name = "my class notes.txt"
-> print(replace(file_name, " ", "_"))
+> print(replace(file_name " " "_"))
 > ```
 >
 > ```sortie
@@ -325,7 +325,7 @@ print(chars("abc"))
 
 poem = "One\nTwo\nThree"
 print(lines(poem))
-print(len(lines(poem)), "lines")
+print(len(lines(poem)) "lines")
 ```
 
 ```sortie
@@ -346,7 +346,7 @@ counting the vowels:
 
 ```rythme
 vowels = chars("aeiouy")
-how_many = chars("programming") |> filter(fn(c) = contains(vowels, c)) |> len
+how_many = chars("programming") |> filter(fn(c) = contains(vowels c)) |> len
 print(how_many)
 ```
 
@@ -361,8 +361,8 @@ print(how_many)
 `repeat(text, n)` repeats a text `n` times. Handy for a line:
 
 ```rythme
-print(repeat("-", 20))
-print(repeat("ha", 3))
+print(repeat("-" 20))
+print(repeat("ha" 3))
 ```
 
 ```sortie
@@ -375,13 +375,13 @@ and `pad_right` **on the right**. This aligns columns:
 
 ```rythme
 products = [
-  {name: "apple", price: 3},
-  {name: "kiwi", price: 12},
-  {name: "pineapple", price: 150},
+  {name: "apple" price: 3}
+  {name: "kiwi" price: 12}
+  {name: "pineapple" price: 150}
 ]
 
 products.each do |p|
-  print(pad_right(p.name, 10) + pad_left(text(p.price), 5) + " €")
+  print(pad_right(p.name 10) + pad_left(text(p.price) 5) + " €")
 end
 ```
 
@@ -394,7 +394,7 @@ pineapple   150 €
 A third argument chooses the fill character:
 
 ```rythme
-print(pad_left("7", 3, "0"), pad_left("42", 3, "0"))
+print(pad_left("7" 3 "0") pad_left("42" 3 "0"))
 ```
 
 ```sortie
@@ -409,7 +409,7 @@ and `parse_float` (decimal number) read it. The text might not be a number,
 so they give a `Result`: `Ok(number)` or `Err(message)`.
 
 ```rythme
-print(parse_int("42"), parse_int(" 7 "))
+print(parse_int("42") parse_int(" 7 "))
 print(parse_float("3.5"))
 print(parse_int("twelve"))
 ```
@@ -477,9 +477,9 @@ calculating 25 from the number it read.
 rounds. With `"fr"`, it writes the number the French way:
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
-print(text(3.14159, 2))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
+print(text(3.14159 2))
 ```
 
 ```sortie
@@ -518,9 +518,9 @@ Three functions to get started:
 - `replace_all(text, regex, new)`: replaces all those pieces.
 
 ```rythme
-print(matches("2024", "\\d+"), matches("8pm24", "\\d+"))
-print(find_all("3 apples and 12 pears", "\\d+"))
-print(replace_all("My code: 1234", "\\d", "*"))
+print(matches("2024" "\\d+") matches("8pm24" "\\d+"))
+print(find_all("3 apples and 12 pears" "\\d+"))
+print(replace_all("My code: 1234" "\\d" "*"))
 ```
 
 ```sortie
@@ -531,7 +531,7 @@ My code: ****
 
 Line by line:
 
-- `matches("2024", "\\d+")`: the whole text is made only of digits, so `true`; in
+- `matches("2024" "\\d+")`: the whole text is made only of digits, so `true`; in
   `"8pm24"`, `p` and `m` aren't digits, so `false`;
 - `find_all` looks for every group of digits and gives `["3", "12"]`;
 - `replace_all` replaces each digit (`\\d`, one at a time) with `*`.
@@ -540,7 +540,7 @@ For example, adding up all the numbers in a sentence:
 
 ```rythme
 sentence = "I have 3 apples, 12 pears and 5 kiwis."
-total = find_all(sentence, "\\d+")
+total = find_all(sentence "\\d+")
   |> map(fn(t) = parse_int(t) |> unwrap_or(0))
   |> sum
 print(total)
@@ -561,7 +561,7 @@ Write a function `initials` that gives the initials of a name, in
 uppercase: `initials("ada lovelace")` gives `"AL"`.
 
 > **Hint:** split with `split`, take the first character of each word with
-> `w[0]`, then join with `join(list, "")`.
+> `w[0]`, then join with `join(list "")`.
 
 > **Solution**
 >
@@ -597,7 +597,7 @@ Write a function `frame` that prints a word surrounded by stars, as below.
 >
 > ```rythme
 > fn frame(word)
->   line = repeat("*", len(word) + 4)
+>   line = repeat("*" len(word) + 4)
 >   print(line)
 >   print("* {word} *")
 >   print(line)
@@ -660,15 +660,15 @@ It's a warning: the program runs, but prints `ada`. `upper` makes a
 ### A single backslash in a regex
 
 ```rythme norun
-print(matches("2024", "\d+"))
+print(matches("2024" "\d+"))
 ```
 
 ```text
 error[E018]: unknown escape sequence in text
- --> main.ry:1:24
+ --> main.ry:1:23
   |
-1 | print(matches("2024", "\d+"))
-  |                        ^^
+1 | print(matches("2024" "\d+"))
+  |                       ^^
   |
   = help: in a regex, write the backslash twice: "\\d" is the text \d
   = help: valid escapes: \n (new line), \t (tab), \r (carriage return), \0 (null character), \\ (backslash),
@@ -688,7 +688,7 @@ In a text, `\` starts a special character. For the regex `\d+`, write
 > `"hello"`: `trim` removes the spaces around it, then `lower` puts it in
 > lowercase.
 
-**Question 2:** what does `split("12/05/2024", "/")` give?
+**Question 2:** what does `split("12/05/2024" "/")` give?
 
 > **Answer**
 >

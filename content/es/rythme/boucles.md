@@ -43,7 +43,7 @@ Lo mismo, al estilo de Ruby, con un **bloque** `do |nombre| ... end`:
 `|nombre|` da un nombre al elemento actual.
 
 ```rythme
-["Ada", "Alan"].each do |nombre|
+["Ada" "Alan"].each do |nombre|
   puts "¡Hola, #{nombre}!"
 end
 ```
@@ -59,7 +59,7 @@ la lista `["pan", "leche", "arroz"]`, con `each`.
 > **Solución**
 >
 > ```rythme
-> ["pan", "leche", "arroz"] |> each(fn(producto) = print("Para comprar: {producto}"))
+> ["pan" "leche" "arroz"] |> each(fn(producto) = print("Para comprar: {producto}"))
 > ```
 >
 > ```sortie
@@ -99,7 +99,7 @@ la compra numerada.
 por 0:
 
 ```rythme
-["pan", "leche", "huevos"].each_with_index do |producto, i|
+["pan" "leche" "huevos"].each_with_index do |producto i|
   print("{i + 1}. {producto}")
 end
 ```
@@ -205,7 +205,7 @@ veces y luego «¡Bravo!». Llama a `aplaudir(3)`.
 ### Escribir un bucle for
 
 ```rythme norun
-numeros = [1, 2, 3]
+numeros = [1 2 3]
 for n in numeros
   print(n)
 end
@@ -220,7 +220,7 @@ error[E001]: `for` no se usa en Rythme
   |
   = ayuda: Rythme no tiene bucles. Trabaja con la lista entera en su lugar:
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       o escribe una función recursiva. Consulta `rythme help functional`.
   = más sobre este error: `rythme explain E001`
 ```
@@ -259,7 +259,7 @@ error[E005]: `map` espera una lista, un conjunto, una Option o un Result como ar
 > Por ejemplo `2..10 |> step_by(2) |> each(fn(n) = print(n))`, o
 > `2..10 |> filter(is_even) |> each(fn(n) = print(n))`.
 
-**Pregunta 2:** ¿qué hace `["a", "b"] |> map(fn(x) = x + "!")`, y en qué se diferencia de `each`?
+**Pregunta 2:** ¿qué hace `["a" "b"] |> map(fn(x) = x + "!")`, y en qué se diferencia de `each`?
 
 > **Respuesta**
 >

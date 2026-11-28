@@ -56,7 +56,7 @@ Write a function `parity(n)` that gives `"even"` or `"odd"`.
 > ```rythme
 > fn parity(n) = if n % 2 == 0 then "even" else "odd"
 >
-> print(parity(4), parity(7), parity(0))
+> print(parity(4) parity(7) parity(0))
 > ```
 >
 > ```sortie
@@ -103,7 +103,7 @@ else. Write `price(age)` with a definition by cases and guards.
 > fn price(age) if age < 18 = 7
 > fn price(_) = 10
 >
-> print(price(8), price(15), price(40))
+> print(price(8) price(15) price(40))
 > ```
 >
 > ```sortie
@@ -126,7 +126,7 @@ Write a **recursive** function `total(n)` that adds the numbers from 1 to
 > fn total(0) = 0
 > fn total(n) = n + total(n - 1)
 >
-> print(total(4), total(100))
+> print(total(4) total(100))
 > print(sum(1..100))
 > ```
 >
@@ -143,7 +143,7 @@ Write a **recursive** function `total(n)` that adds the numbers from 1 to
 
 Level: ★☆☆
 
-With the list `grades = [12, 8, 15, 19, 10]`, print the average, the best
+With the list `grades = [12 8 15 19 10]`, print the average, the best
 grade and the list of grades below 10.
 
 > **Hint:** `sum`, `len`, `max` and `filter`. `/` gives a decimal
@@ -152,10 +152,10 @@ grade and the list of grades below 10.
 > **Solution**
 >
 > ```rythme
-> grades = [12, 8, 15, 19, 10]
-> print("Average:", sum(grades) / len(grades))
-> print("Best:", max(grades))
-> print("Below 10:", filter(grades, fn(g) = g < 10))
+> grades = [12 8 15 19 10]
+> print("Average:" sum(grades) / len(grades))
+> print("Best:" max(grades))
+> print("Below 10:" filter(grades fn(g) = g < 10))
 > ```
 >
 > ```sortie
@@ -172,15 +172,15 @@ Write `birthday(person)` that receives a record like
 `{name: "Ada", age: 36}` and gives a **new** record that is one year
 older.
 
-> **Hint:** `{..p, age: ...}` copies `p` and changes one field. See
+> **Hint:** `{..p age: ...}` copies `p` and changes one field. See
 > [updating a record](collections.md#updating-a-record).
 
 > **Solution**
 >
 > ```rythme
-> fn birthday(p) = {..p, age: p.age + 1}
+> fn birthday(p) = {..p age: p.age + 1}
 >
-> ada = {name: "Ada", age: 36}
+> ada = {name: "Ada" age: 36}
 > older = birthday(ada)
 > print(ada)
 > print(older)
@@ -217,7 +217,7 @@ chaining the steps with `|>`. Do it a second time with dots and a
 >   .map { |x| x * x }
 >   .sum
 >
-> print(with_pipe, with_dots)
+> print(with_pipe with_dots)
 > ```
 >
 > ```sortie
@@ -249,7 +249,7 @@ Create a type `Drink` with three variants: `Coffee`, `Tea` and
 >   Juice(f) -> "{f} juice, 2 €"
 > end
 >
-> [Coffee, Juice("apple"), Tea] |> each(fn(d) = print(describe(d)))
+> [Coffee Juice("apple") Tea] |> each(fn(d) = print(describe(d)))
 > ```
 >
 > ```sortie
@@ -272,15 +272,15 @@ is not in the list.
 > **Solution**
 >
 > ```rythme
-> students = [{name: "Ada", grade: 17}, {name: "Alan", grade: 12}]
+> students = [{name: "Ada" grade: 17} {name: "Alan" grade: 12}]
 >
-> fn grade_of(students, name) = match find(students, fn(s) = s.name == name)
+> fn grade_of(students name) = match find(students fn(s) = s.name == name)
 >   Some(s) -> "{name}: {s.grade}"
 >   None -> "{name}: unknown"
 > end
 >
-> print(grade_of(students, "Ada"))
-> print(grade_of(students, "Eve"))
+> print(grade_of(students "Ada"))
+> print(grade_of(students "Eve"))
 > ```
 >
 > ```sortie
@@ -330,14 +330,14 @@ A **palindrome** reads the same both ways, like "kayak". Write
 "Never odd or even" is a palindrome.
 
 > **Hint:** convert to lowercase with `lower`, remove the spaces with
-> `replace(text, " ", "")`, then compare with `reverse(text)`. See
+> `replace(text " " "")`, then compare with `reverse(text)`. See
 > [working with text](texte.md).
 
 > **Solution**
 >
 > ```rythme
 > fn palindrome?(sentence)
->   clean = sentence |> lower |> replace(" ", "")
+>   clean = sentence |> lower |> replace(" " "")
 >   clean == reverse(clean)
 > end
 >

@@ -148,8 +148,8 @@ l'autre, l'**accumulateur** (`acc`), comme un panier qu'on remplit en
 avançant dans un magasin.
 
 ```rythme
-achats = [4, 10, 3, 7]
-total = fold(achats, 0, fn(acc, x) = acc + x)
+achats = [4 10 3 7]
+total = fold(achats 0 fn(acc x) = acc + x)
 print("Total : {total}")
 ```
 
@@ -183,8 +183,8 @@ mais donne **tous** les résultats intermédiaires, c'est-à-dire votre
 dernière colonne :
 
 ```rythme
-achats = [4, 10, 3, 7]
-print(scan(achats, 0, fn(acc, x) = acc + x))
+achats = [4 10 3 7]
+print(scan(achats 0 fn(acc x) = acc + x))
 ```
 
 ```sortie
@@ -205,7 +205,7 @@ fn ttc(ht) = ht + ht * 20 // 100
 
 livre = ttc(15)
 stylo = ttc(5)
-print(livre, stylo, livre + stylo)
+print(livre stylo livre + stylo)
 ```
 
 **Avant de lancer, devinez ce qui s'affiche.** `ttc` ajoute 20 % à un prix.
@@ -261,12 +261,12 @@ soit 14.
 On compte les élèves reçus (note de 10 ou plus) :
 
 ```rythme
-notes = [12, 7, 15, 9, 10]
+notes = [12 7 15 9 10]
 
-fn compter_si_recu(compte, note) =
+fn compter_si_recu(compte note) =
   if note >= 10 then compte + 1 else compte
 
-recus = fold(notes, 0, compter_si_recu)
+recus = fold(notes 0 compter_si_recu)
 print("{recus} reçus sur {len(notes)}")
 ```
 
@@ -295,8 +295,8 @@ Quand vous avez compris le tableau, voici la version courte. `count` fait
 le même travail en une ligne :
 
 ```rythme
-notes = [12, 7, 15, 9, 10]
-print(count(notes, fn(n) = n >= 10))
+notes = [12 7 15 9 10]
+print(count(notes fn(n) = n >= 10))
 ```
 
 ```sortie
@@ -318,10 +318,10 @@ elle-même, sur une liste plus courte, jusqu'à la liste vide (voir
 [la récursion](recursion.md)). Voici une addition faite à la main :
 
 ```rythme
-fn additionner([], total) = total
-fn additionner([x, ..reste], total) = additionner(reste, total + x)
+fn additionner([] total) = total
+fn additionner([x ..reste] total) = additionner(reste total + x)
 
-print(additionner([4, 10, 3, 7], 0))
+print(additionner([4 10 3 7] 0))
 ```
 
 **Avant de lancer, devinez ce qui s'affiche.**
@@ -331,10 +331,10 @@ des paramètres :
 
 | Appel | Liste reçue | total reçu | Définition choisie | x | reste | Appel suivant |
 |-------|-------------|------------|--------------------|---|-------|---------------|
-| 1 | `[4, 10, 3, 7]` | 0 | `[x, ..reste]` | 4 | `[10, 3, 7]` | `additionner([10, 3, 7], 4)` |
-| 2 | `[10, 3, 7]` | 4 | `[x, ..reste]` | 10 | `[3, 7]` | `additionner([3, 7], 14)` |
-| 3 | `[3, 7]` | 14 | `[x, ..reste]` | 3 | `[7]` | `additionner([7], 17)` |
-| 4 | `[7]` | 17 | `[x, ..reste]` | 7 | `[]` | `additionner([], 24)` |
+| 1 | `[4, 10, 3, 7]` | 0 | `[x ..reste]` | 4 | `[10, 3, 7]` | `additionner([10 3 7] 4)` |
+| 2 | `[10, 3, 7]` | 4 | `[x ..reste]` | 10 | `[3, 7]` | `additionner([3 7] 14)` |
+| 3 | `[3, 7]` | 14 | `[x ..reste]` | 3 | `[7]` | `additionner([7] 17)` |
+| 4 | `[7]` | 17 | `[x ..reste]` | 7 | `[]` | `additionner([] 24)` |
 | 5 | `[]` | 24 | `[]` : on s'arrête | | | résultat : 24 |
 
 ```sortie
@@ -345,14 +345,14 @@ Comparez avec le programme 3 : la colonne `total` est exactement la colonne
 `acc` du `fold`. Un `fold`, c'est cette récursion déjà écrite pour vous.
 
 ```text
- additionner([4, 10, 3, 7], 0)
-   └─► additionner([10, 3, 7], 4)
-         └─► additionner([3, 7], 14)
-               └─► additionner([7], 17)
-                     └─► additionner([], 24)  ──►  24
+ additionner([4 10 3 7] 0)
+   └─► additionner([10 3 7] 4)
+         └─► additionner([3 7] 14)
+               └─► additionner([7] 17)
+                     └─► additionner([] 24)  ──►  24
 ```
 
-Essayez : appelez `additionner([], 0)`. Le tableau n'a qu'une ligne : la
+Essayez : appelez `additionner([] 0)`. Le tableau n'a qu'une ligne : la
 première définition est choisie tout de suite, et le programme affiche `0`.
 
 > **À retenir :** pour une récursion, une ligne par appel. Notez quelle
@@ -371,8 +371,8 @@ un bloc `do ... end` permet d'afficher, puis de donner le nouvel
 accumulateur (la dernière ligne du bloc) :
 
 ```rythme
-notes = [12, 7, 15]
-recus = fold(notes, 0, fn(compte, note) = do
+notes = [12 7 15]
+recus = fold(notes 0 fn(compte note) = do
   nouveau = if note >= 10 then compte + 1 else compte
   print("compte = {compte}, note = {note} -> {nouveau}")
   nouveau
@@ -424,8 +424,8 @@ Vous l'avez vu au programme 3 : remplacez `fold` par `scan`, et vous
 obtenez la dernière colonne de votre tableau, d'un coup.
 
 ```rythme
-notes = [12, 7, 15, 9, 10]
-print(scan(notes, 0, fn(c, n) = if n >= 10 then c + 1 else c))
+notes = [12 7 15 9 10]
+print(scan(notes 0 fn(c n) = if n >= 10 then c + 1 else c))
 ```
 
 ```sortie
@@ -468,12 +468,12 @@ opération faite. Pour une seule expression, donnez-la entre guillemets.
 Avec le programme 6 dans `addition.ry` :
 
 ```text
-$ rythme etapes addition.ry "additionner([4, 10, 3, 7], 0)"
-additionner([4, 10, 3, 7], 0)
-  → additionner([10, 3, 7], 4)
-  → additionner([3, 7], 14)
-  → additionner([7], 17)
-  → additionner([], 24)
+$ rythme etapes addition.ry "additionner([4 10 3 7] 0)"
+additionner([4 10 3 7] 0)
+  → additionner([10 3 7] 4)
+  → additionner([3 7] 14)
+  → additionner([7] 17)
+  → additionner([] 24)
   → 24
 ```
 
@@ -504,7 +504,7 @@ On pense « à chaque tour, `total` augmente », comme une boîte qu'on
 remplit :
 
 ```rythme norun
-achats = [4, 10, 3]
+achats = [4 10 3]
 total = 0
 achats.each do |x|
   total = total + x
@@ -528,7 +528,7 @@ Le programme affiche `0`. Dans le bloc, `total = total + x` crée un
 **nouveau** `total`, qui disparaît à la fin du bloc. Le `total` du dehors
 vaut toujours 0. Dans le tableau, la case `total` de la ligne 2 ne change
 jamais. Pour porter une valeur d'un tour à l'autre, utilisez `fold` :
-`total = fold(achats, 0, fn(acc, x) = acc + x)`.
+`total = fold(achats 0 fn(acc x) = acc + x)`.
 
 ### Reprendre la valeur de départ au lieu de la dernière
 
@@ -536,8 +536,8 @@ Dans un `fold`, on se trompe souvent de colonne : on recommence avec la
 valeur de départ au lieu de celle du tour d'avant.
 
 ```rythme
-achats = [4, 10, 3, 7]
-print(fold(achats, 0, fn(acc, x) = 0 + x))
+achats = [4 10 3 7]
+print(fold(achats 0 fn(acc x) = 0 + x))
 ```
 
 ```sortie
@@ -550,12 +550,12 @@ colonne « acc (reçu) » ne sert jamais. Écrivez `acc + x`.
 
 ### Oublier un tour, ou en compter un de trop
 
-`1..5` contient **5** nombres : 1 et 5 compris. Mais `slice(liste, 1, 3)`
+`1..5` contient **5** nombres : 1 et 5 compris. Mais `slice(liste 1 3)`
 s'arrête **avant** la position 3, et les positions commencent à 0.
 
 ```rythme
-print(len(1..5), 1..5)
-print(slice([10, 20, 30, 40], 1, 3))
+print(len(1..5) 1..5)
+print(slice([10 20 30 40] 1 3))
 ```
 
 ```sortie
@@ -606,7 +606,7 @@ print(a + b + c)
 >
 > Il affiche `20` : 5 + 10 + 5.
 
-**Question 2 :** que vaut `fold([2, 3, 4], 1, fn(acc, x) = acc * x)` ?
+**Question 2 :** que vaut `fold([2 3 4] 1 fn(acc x) = acc * x)` ?
 Faites le tableau des tours.
 
 > **Réponse**

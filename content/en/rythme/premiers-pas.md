@@ -19,7 +19,7 @@ name, `=`, then the value:
 ```rythme
 name = "Ada"
 birth_year = 1815
-print(name, birth_year)
+print(name birth_year)
 ```
 
 ```sortie
@@ -30,7 +30,7 @@ Line by line:
 
 - `name = "Ada"` stores the text `"Ada"` under the name `name`;
 - `birth_year = 1815` does the same with the number 1815;
-- `print(name, birth_year)` finds both values through their names, then
+- `print(name birth_year)` finds both values through their names, then
   displays them.
 
 Picture a label stuck on a box: `name` is the label, `"Ada"` is what's
@@ -52,7 +52,7 @@ value, forever. If you want another value, give it a new name:
 ```rythme
 total = 10
 total2 = total + 5
-print(total, total2)
+print(total total2)
 ```
 
 ```sortie
@@ -81,7 +81,7 @@ then the name `apples2` to `apples` plus 3, and prints both.
 > ```rythme
 > apples = 4
 > apples2 = apples + 3
-> print(apples, apples2)
+> print(apples apples2)
 > ```
 >
 > ```sortie
@@ -110,7 +110,7 @@ number is written with a **point**: `3.14`, not `3,14`.
 `type_of` gives the kind of a value:
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of("hi"), type_of(true))
+print(type_of(42) type_of(3.14) type_of("hi") type_of(true))
 ```
 
 ```sortie
@@ -139,7 +139,7 @@ Here are the calculation **operators**:
 
 ```rythme
 print(2 + 3 * 4, (2 + 3) * 4)
-print(7 / 2, 6 / 3, 7 // 2, 7 % 3, 2 ** 10)
+print(7 / 2 6 / 3 7 // 2 7 % 3 2 ** 10)
 ```
 
 ```sortie
@@ -173,14 +173,14 @@ print(2 ** 100)
 To round or convert a number:
 
 ```rythme
-print(round(3.7), round(3.14159, 2), int(3.9), float(2))
+print(round(3.7) round(3.14159 2) int(3.9) float(2))
 ```
 
 ```sortie
 4 3.14 3 2.0
 ```
 
-`round(x)` rounds to the nearest whole number, `round(x, 2)` keeps two
+`round(x)` rounds to the nearest whole number, `round(x 2)` keeps two
 decimals, `int` cuts off the decimals, `float` gives a decimal number.
 
 **Your turn:** 17 candies are shared between 5 children. Write a program
@@ -191,7 +191,7 @@ that prints how many each child gets, then how many are left over.
 > ```rythme
 > candies = 17
 > children = 5
-> print(candies // children, candies % children)
+> print(candies // children candies % children)
 > ```
 >
 > ```sortie
@@ -244,7 +244,7 @@ silently: `"age: " + 36` is an error. Write `"age: {36}"`, or first convert
 the number into a text with `text(36)`.
 
 ```rythme
-print("Hel" + "lo", "age: " + text(36))
+print("Hel" + "lo" "age: " + text(36))
 ```
 
 ```sortie
@@ -255,7 +255,7 @@ A few useful functions on texts (the page
 [working with text](texte.md) shows many more):
 
 ```rythme
-print(upper("hi"), len("été"), trim("  ok  "), "a,b,c" |> split(","))
+print(upper("hi") len("été") trim("  ok  ") "a,b,c" |> split(","))
 ```
 
 ```sortie
@@ -291,7 +291,7 @@ start of a line, you can even leave out the parentheses:
 ```rythme
 print("with parentheses")
 puts "without parentheses"
-puts "two values:", 1 + 1
+puts "two values:" 1 + 1
 ```
 
 ```sortie
@@ -382,6 +382,7 @@ error[E011]: `total` is already defined
   | ----- first defined here
   |
   = help: values never change in Rythme: give the new value a new name, like `total2 = total + 1`
+  = help: here: `new_total = ...`, then use `new_total`; to repeat a step, use `fold`, `map` or a recursive function
   = more about this error: `rythme explain E011`
 ```
 
@@ -403,6 +404,7 @@ error[E011]: values cannot be changed in Rythme
   |       ^^
   |
   = help: values never change in Rythme: give the new value a new name, like `total2 = total + 1`
+  = help: here: `new_score = score + 10`, then use `new_score`; to add up a list, use `sum(list)` or `fold`
   = more about this error: `rythme explain E011`
 ```
 

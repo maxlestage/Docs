@@ -51,6 +51,7 @@ erreur[E011]: `total` est déjà défini
   | ----- défini une première fois ici
   |
   = aide: les valeurs ne changent jamais en Rythme : donnez un nouveau nom à la nouvelle valeur, comme `total2 = total + 1`
+  = aide: ici : `nouveau_total = ...`, puis utilisez `nouveau_total` ; pour répéter une étape, utilisez `fold`, `map` ou une fonction récursive
   = en savoir plus : `rythme explain E011`
 ```
 
@@ -68,7 +69,7 @@ est une étiquette collée pour de bon sur une boîte.
 ```rythme
 total = 1
 total2 = total + 1
-print(total, total2)
+print(total total2)
 ```
 
 ```sortie
@@ -82,11 +83,11 @@ refuse le programme avant même de le lancer.
 
 ### 2. push et put ne modifient rien
 
-**Vous attendez :** `push(courses, "œufs")` ajoute les œufs à la liste.
+**Vous attendez :** `push(courses "œufs")` ajoute les œufs à la liste.
 
 ```rythme
-courses = ["pain", "lait"]
-push(courses, "œufs")
+courses = ["pain" "lait"]
+push(courses "œufs")
 print(courses)
 ```
 
@@ -115,8 +116,8 @@ donne de nom, elle est perdue. C'est pareil pour `put` sur un
 **La correction :** gardez le résultat sous un nouveau nom.
 
 ```rythme
-courses = ["pain", "lait"]
-courses2 = push(courses, "œufs")
+courses = ["pain" "lait"]
+courses2 = push(courses "œufs")
 print(courses)
 print(courses2)
 ```
@@ -133,7 +134,7 @@ Un champ d'[enregistrement](../debuter/glossaire.md#enregistrement) ne se
 modifie pas non plus :
 
 ```rythme norun
-ada = {nom: "Ada", age: 36}
+ada = {nom: "Ada" age: 36}
 ada.age = 37
 ```
 
@@ -154,9 +155,9 @@ erreur[E001]: impossible de donner une valeur à ceci
 On construit une copie avec un champ changé :
 
 ```rythme
-ada = {nom: "Ada", age: 36}
-ada2 = {..ada, age: 37}
-print(ada, ada2)
+ada = {nom: "Ada" age: 36}
+ada2 = {..ada age: 37}
+print(ada ada2)
 ```
 
 ```sortie
@@ -172,7 +173,7 @@ print(ada, ada2)
 répéter.
 
 ```rythme norun
-for x in [1, 2]
+for x in [1 2]
   print(x)
 end
 ```
@@ -181,12 +182,12 @@ end
 erreur[E001]: `for` n'est pas utilisé en Rythme
  --> main.ry:1:1
   |
-1 | for x in [1, 2]
+1 | for x in [1 2]
   | ^^^ vient d'un autre langage
   |
   = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       ou écrivez une fonction récursive. Voir `rythme help functional`.
   = en savoir plus : `rythme explain E001`
 ```
@@ -198,8 +199,8 @@ change en Rythme. On dit plutôt « fais ceci pour toute la liste ».
 `map` pour **calculer** une nouvelle liste.
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print("élément {x}"))
-doubles = [1, 2, 3] |> map(fn(x) = x * 2)
+[1 2 3] |> each(fn(x) = print("élément {x}"))
+doubles = [1 2 3] |> map(fn(x) = x * 2)
 print(doubles)
 ```
 
@@ -249,7 +250,7 @@ de nombreux plantages. Rythme range plutôt la valeur dans une boîte, une
 quelque chose, `None` quand la boîte est vide.
 
 ```rythme
-print(first(["a", "b"]), first([]))
+print(first(["a" "b"]) first([]))
 ```
 
 ```sortie
@@ -261,8 +262,8 @@ erreur. On l'ouvre avec `unwrap_or`, en donnant une valeur de secours :
 
 ```rythme
 vide = first([]) |> unwrap_or(0)
-plein = first([5, 6]) |> unwrap_or(0)
-print(vide + 1, plein + 1)
+plein = first([5 6]) |> unwrap_or(0)
+print(vide + 1 plein + 1)
 ```
 
 ```sortie
@@ -281,7 +282,7 @@ Les options sont expliquées en détail dans [gérer les erreurs](erreurs.md).
 **Vous attendez :** `6 / 3` vaut `2`.
 
 ```rythme
-print(6 / 3, 7 / 2, 7 // 2)
+print(6 / 3 7 / 2 7 // 2)
 ```
 
 ```sortie
@@ -296,7 +297,7 @@ division tombe juste. Pour un [entier](../debuter/glossaire.md#entier)
 Le piège arrive quand on se sert du résultat comme position :
 
 ```rythme norun
-notes = [12, 15, 9, 18]
+notes = [12 15 9 18]
 milieu = len(notes) / 2
 print(notes[milieu])
 ```
@@ -314,9 +315,9 @@ erreur[E005]: un indice doit être un nombre entier (Int), mais a reçu une vale
 **La correction :** `//` donne un entier.
 
 ```rythme
-notes = [12, 15, 9, 18]
+notes = [12 15 9 18]
 milieu = len(notes) // 2
-print(milieu, notes[milieu])
+print(milieu notes[milieu])
 ```
 
 ```sortie
@@ -331,7 +332,7 @@ Essayez : affichez `type_of(4 / 2)` puis `type_of(4 // 2)`. Vous lisez
 **Vous attendez :** `0.1 + 0.2 == 0.3` vaut `true`.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -347,7 +348,7 @@ Rythme : Python, JavaScript et Ruby font pareil.
 (des centimes au lieu des euros).
 
 ```rythme
-print(round(0.1 + 0.2, 2) == 0.3, 10 + 20 == 30)
+print(round(0.1 + 0.2 2) == 0.3 10 + 20 == 30)
 ```
 
 ```sortie
@@ -380,7 +381,7 @@ Plutôt que de choisir en silence, il refuse. Pour la même raison, un texte
 n'est jamais égal à un nombre :
 
 ```rythme
-print("1" == 1, 1 == 1.0)
+print("1" == 1 1 == 1.0)
 ```
 
 ```sortie
@@ -392,7 +393,7 @@ avec `text`.
 
 ```rythme
 age = 36
-print("âge : {age}", "âge : " + text(age))
+print("âge : {age}" "âge : " + text(age))
 ```
 
 ```sortie
@@ -403,7 +404,7 @@ Dans l'autre sens, `parse_int` lit un nombre dans un texte. Mais il donne
 une boîte `Ok(42)`, pas `42`, car le texte n'est peut-être pas un nombre :
 
 ```rythme
-print(parse_int("42"), parse_int("bonjour"))
+print(parse_int("42") parse_int("bonjour"))
 n = parse_int("42") |> unwrap_or(0)
 print(n + 1)
 ```
@@ -436,11 +437,12 @@ erreur[E019]: ce `if` n'a pas de `else`
 2 | if x > 0 then print("positif")
   | ^^ chaque `if` doit avoir un `else`
   |
-3 | 
+3 |
   | - `else` attendu ici
   |
   = aide: en Rythme, `if` donne toujours une valeur, il lui faut donc les deux cas :
         if age >= 18 then "majeur" else "mineur"
+  = aide: quand il n'y a rien à faire sinon, donnez la valeur unité : `if x > 0 then print(x) else ()`
   = en savoir plus : `rythme explain E019`
 ```
 
@@ -584,8 +586,8 @@ variantes (voir [vos propres types](types.md)). Écrivez `total = 3`.
 **Vous attendez :** le premier élément est à la position 1.
 
 ```rythme
-notes = [12, 15, 9]
-print(notes[0], notes[2], notes[-1])
+notes = [12 15 9]
+print(notes[0] notes[2] notes[-1])
 ```
 
 ```sortie
@@ -601,7 +603,7 @@ print(notes[0], notes[2], notes[-1])
 Le dernier élément d'une liste de 3 est donc à la position 2, pas 3 :
 
 ```rythme norun
-fruits = ["pomme", "poire", "kiwi"]
+fruits = ["pomme" "poire" "kiwi"]
 print(fruits[3])
 ```
 
@@ -617,7 +619,7 @@ erreur[E007]: l'indice 3 est hors limites : la liste a 3 élément(s)
   = en savoir plus : `rythme explain E007`
 ```
 
-**La correction :** `fruits[-1]` pour le dernier, ou `get(fruits, 3)` qui
+**La correction :** `fruits[-1]` pour le dernier, ou `get(fruits 3)` qui
 donne `None` au lieu de s'arrêter.
 
 ### 12. Une ligne qui commence par - est une nouvelle ligne de code
@@ -715,15 +717,15 @@ La dernière ligne d'une fonction est son résultat : écrivez simplement
 
 ```rythme norun
 x = 3
-print(if x = 3 then "trois" else "autre")
+if x = 3 then print("trois") else print("autre")
 ```
 
 ```text
 erreur[E001]: `then` attendu, mais trouvé `=`
- --> main.ry:2:12
+ --> main.ry:2:6
   |
-2 | print(if x = 3 then "trois" else "autre")
-  |            ^ `then` attendu ici
+2 | if x = 3 then print("trois") else print("autre")
+  |      ^ `then` attendu ici
   |
   = aide: pour comparer deux valeurs, utilisez `==`
   = aide: un `if` s'écrit : `if condition then valeur else autre_valeur`
@@ -738,15 +740,15 @@ erreur[E001]: `then` attendu, mais trouvé `=`
 pas, et comment le garder ?
 
 ```rythme norun
-xs = [1, 2]
-push(xs, 3)
+xs = [1 2]
+push(xs 3)
 print(xs)
 ```
 
 > **Réponse**
 >
 > `push` ne modifie pas `xs` : il fabrique une nouvelle liste, perdue ici
-> car elle n'a pas de nom. Écrivez `xs2 = push(xs, 3)` puis `print(xs2)`.
+> car elle n'a pas de nom. Écrivez `xs2 = push(xs 3)` puis `print(xs2)`.
 
 **Question 2 :** que valent `9 / 3` et `9 // 3` ?
 
@@ -765,7 +767,7 @@ print(xs)
 
 ## En résumé
 
-- Rien ne se modifie : `push`, `put` et `{..r, champ: v}` donnent une
+- Rien ne se modifie : `push`, `put` et `{..r champ: v}` donnent une
   nouvelle valeur, à ranger sous un nouveau nom.
 - Pas de boucles ni de `null` : `each`, `map` et la récursion d'un côté,
   `Some(x)` et `None` de l'autre.

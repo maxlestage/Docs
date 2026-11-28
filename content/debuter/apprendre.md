@@ -76,25 +76,27 @@ Enlevez exprès un morceau, et lisez le message d'erreur. En Rythme,
 enlevons la dernière parenthèse :
 
 ```rythme norun
-each(1..3, fn(n) = print("3 x {n} = {3 * n}")
+each(1..3 fn(n) = print("3 x {n} = {3 * n}")
 ```
 
 ```text
 erreur[E001]: `,` ou `)` attendu, mais trouvé la fin du code
  --> main.ry:2:1
   |
-2 | 
+2 |
   | ^ `,` ou `)` attendu ici
   |
-1 | each(1..3, fn(n) = print("3 x {n} = {3 * n}")
+1 | each(1..3 fn(n) = print("3 x {n} = {3 * n}")
   |     - ouvert ici
+  |
+  = en savoir plus : `rythme explain E001`
 ```
 
 Le jour où vous ferez cette erreur sans le vouloir, vous reconnaîtrez le
 message tout de suite. Voici la version réparée :
 
 ```rythme
-each(1..3, fn(n) = print("3 x {n} = {3 * n}"))
+each(1..3 fn(n) = print("3 x {n} = {3 * n}"))
 ```
 
 ```sortie

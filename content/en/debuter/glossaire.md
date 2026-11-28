@@ -557,7 +557,7 @@ programs: `{"name": "Ada", "age": 36}`. The keys are always in
 double quotes.
 
 ```rythme
-print(to_json({name: "Ada", age: 36}))
+print(to_json({name: "Ada" age: 36}))
 ```
 
 ```sortie
@@ -763,7 +763,7 @@ Rust and Rythme use it instead of [null](#null): the program must
 handle both cases.
 
 ```rythme
-print(first([5, 8]), first([]))
+print(first([5 8]) first([]))
 ```
 
 ```sortie
@@ -885,7 +885,7 @@ In Rythme, a value that groups named fields together:
 `{name: "Ada", age: 36}`. You read a field with a dot.
 
 ```rythme
-person = {name: "Ada", age: 36}
+person = {name: "Ada" age: 36}
 print(person.name)
 ```
 
@@ -916,7 +916,7 @@ shape of a text, in order to search for it, split it or replace it.
 [regex in Ruby](../ruby/regex.md) and [in Rythme](../rythme/regex.md).
 
 ```rythme
-print(find_all("Tel: 06 12, landline: 01 45", "[0-9]+"))
+print(find_all("Tel: 06 12, landline: 01 45" "[0-9]+"))
 ```
 
 ```sortie
@@ -945,7 +945,7 @@ success, `Err(error)` on failure. Rust and Rythme use it instead
 of [exceptions](#exception).
 
 ```rythme
-print(parse_int("42"), parse_int("abc") |> is_err)
+print(parse_int("42") parse_int("abc") |> is_err)
 ```
 
 ```sortie
@@ -978,7 +978,7 @@ A collection **without duplicates**, where the order of arrival doesn't matter. 
 element is in it, or it isn't.
 
 ```rythme
-print(set([3, 1, 3, 2]))
+print(set([3 1 3 2]))
 ```
 
 ```sortie
@@ -1125,7 +1125,7 @@ in the world, emojis included: `é` is 233, `€` is 8364. It is most
 often stored as **UTF-8**.
 
 ```rythme
-print(char_code("é"), char(8364))
+print(char_code("é") char(8364))
 ```
 
 ```sortie

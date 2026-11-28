@@ -28,7 +28,7 @@ llamada a una función:
 
 ```rythme
 nombre = "Ada"
-frutas = ["manzana", "pera"]
+frutas = ["manzana" "pera"]
 print("¡Hola, {nombre}!")
 print("{nombre} tiene {len(frutas)} frutas.")
 print("El doble de 21 es {21 * 2}.")
@@ -99,7 +99,7 @@ todo en minúsculas, y `capitalize` solo la primera letra:
 ```rythme
 palabra = "ángela"
 print(len(palabra))
-print(upper(palabra), lower("HOLA"), capitalize(palabra))
+print(upper(palabra) lower("HOLA") capitalize(palabra))
 ```
 
 ```sortie
@@ -144,7 +144,7 @@ toma un trozo, desde `inicio` incluido hasta `fin` no incluido:
 
 ```rythme
 palabra = "girasol"
-print(palabra[0], palabra[-1], slice(palabra, 0, 4), slice(palabra, 4, 7))
+print(palabra[0] palabra[-1] slice(palabra 0 4) slice(palabra 4 7))
 ```
 
 ```sortie
@@ -183,10 +183,10 @@ separador.
 ```rythme
 frase = "el gato duerme"
 palabras = split(frase)
-print(palabras, len(palabras))
+print(palabras len(palabras))
 
-print(split("rojo;verde;azul", ";"))
-print(join(["rojo", "verde", "azul"], ", "))
+print(split("rojo;verde;azul" ";"))
+print(join(["rojo" "verde" "azul"] ", "))
 ```
 
 ```sortie
@@ -199,8 +199,8 @@ Línea por línea:
 
 - `split(frase)` corta `"el gato duerme"` en los espacios: `palabras` vale
   `["el", "gato", "duerme"]`, una lista de 3 textos;
-- `split("rojo;verde;azul", ";")` corta en cada `;`;
-- `join(…, ", ")` hace el camino inverso: pega las tres palabras poniendo `", "`
+- `split("rojo;verde;azul" ";")` corta en cada `;`;
+- `join(… ", ")` hace el camino inverso: pega las tres palabras poniendo `", "`
   entre ellas.
 
 Con `|>`, se encadenan los pasos: se divide, se transforma cada palabra, se
@@ -225,9 +225,9 @@ a unir con `" - "` entre ellos.
 > **Solución**
 >
 > ```rythme
-> compras = split("pan,leche,huevos", ",")
+> compras = split("pan,leche,huevos" ",")
 > print(len(compras))
-> print(join(compras, " - "))
+> print(join(compras " - "))
 > ```
 >
 > ```sortie
@@ -248,9 +248,9 @@ Tres preguntas, tres respuestas `true` o `false`:
 
 ```rythme
 archivo = "vacaciones.jpg"
-print(contains(archivo, "cacio"))
-print(starts_with(archivo, "vac"), ends_with(archivo, ".jpg"))
-print(ends_with(archivo, ".png"))
+print(contains(archivo "cacio"))
+print(starts_with(archivo "vac") ends_with(archivo ".jpg"))
+print(ends_with(archivo ".png"))
 ```
 
 ```sortie
@@ -266,14 +266,14 @@ Línea por línea:
 - el nombre sí empieza por `"vac"` y termina por `".jpg"`: `true true`;
 - no termina por `".png"`: `false`.
 
-> **Atención:** las mayúsculas cuentan: `contains("Hola", "hol")` vale
+> **Atención:** las mayúsculas cuentan: `contains("Hola" "hol")` vale
 > `false`. Si hace falta, pasa antes el texto a minúsculas con `lower`.
 
 Para comparar dos textos enteros, `==` también funciona, y las mayúsculas
 cuentan igual. `equals_ignore_case` compara sin tenerlas en cuenta:
 
 ```rythme
-print("abc" == "abc", "Abc" == "abc", equals_ignore_case("Árbol", "ÁRBOL"))
+print("abc" == "abc" "Abc" == "abc" equals_ignore_case("Árbol" "ÁRBOL"))
 ```
 
 ```sortie
@@ -288,8 +288,8 @@ palabra en todas partes, o cambiar un separador.
 `replace(texto, viejo, nuevo)` reemplaza **cada** aparición de `viejo`:
 
 ```rythme
-print(replace("el gato y el perro", "el", "un"))
-print(replace("2024-05-17", "-", "/"))
+print(replace("el gato y el perro" "el" "un"))
+print(replace("2024-05-17" "-" "/"))
 ```
 
 ```sortie
@@ -307,7 +307,7 @@ variable, y luego muestre ese nombre de archivo con `_` en lugar de los espacios
 >
 > ```rythme
 > nombre_archivo = "mis apuntes de clase.txt"
-> print(replace(nombre_archivo, " ", "_"))
+> print(replace(nombre_archivo " " "_"))
 > ```
 >
 > ```sortie
@@ -327,7 +327,7 @@ print(chars("abc"))
 
 poema = "Uno\nDos\nTres"
 print(lines(poema))
-print(len(lines(poema)), "líneas")
+print(len(lines(poema)) "líneas")
 ```
 
 ```sortie
@@ -348,7 +348,7 @@ ejemplo, contar las vocales:
 
 ```rythme
 vocales = chars("aeiou")
-cantidad = chars("ordenador") |> filter(fn(c) = contains(vocales, c)) |> len
+cantidad = chars("ordenador") |> filter(fn(c) = contains(vocales c)) |> len
 print(cantidad)
 ```
 
@@ -363,8 +363,8 @@ print(cantidad)
 `repeat(texto, n)` repite un texto `n` veces. Práctico para una raya:
 
 ```rythme
-print(repeat("-", 20))
-print(repeat("ja", 3))
+print(repeat("-" 20))
+print(repeat("ja" 3))
 ```
 
 ```sortie
@@ -377,13 +377,13 @@ deseado, y `pad_right` **a la derecha**. Así se alinean columnas:
 
 ```rythme
 productos = [
-  {nombre: "manzana", precio: 3},
-  {nombre: "kiwi", precio: 12},
-  {nombre: "piña", precio: 150},
+  {nombre: "manzana" precio: 3}
+  {nombre: "kiwi" precio: 12}
+  {nombre: "piña" precio: 150}
 ]
 
 productos.each do |p|
-  print(pad_right(p.nombre, 8) + pad_left(text(p.precio), 5) + " €")
+  print(pad_right(p.nombre 8) + pad_left(text(p.precio) 5) + " €")
 end
 ```
 
@@ -396,7 +396,7 @@ piña      150 €
 Un tercer argumento elige el carácter de relleno:
 
 ```rythme
-print(pad_left("7", 3, "0"), pad_left("42", 3, "0"))
+print(pad_left("7" 3 "0") pad_left("42" 3 "0"))
 ```
 
 ```sortie
@@ -411,7 +411,7 @@ entero) y `parse_float` (número decimal) lo leen. El texto puede no ser un
 número, así que dan un `Result`: `Ok(número)` o `Err(mensaje)`.
 
 ```rythme
-print(parse_int("42"), parse_int(" 7 "))
+print(parse_int("42") parse_int(" 7 "))
 print(parse_float("3.5"))
 print(parse_int("doce"))
 ```
@@ -479,9 +479,9 @@ calculando 25 a partir del número leído.
 `"es"`, escribe el número a la española:
 
 ```rythme
-print(format_number(1234567.891, 2, "es"))
-print(format_number(1234567.891, 2))
-print(text(3.14159, 2))
+print(format_number(1234567.891 2 "es"))
+print(format_number(1234567.891 2))
+print(text(3.14159 2))
 ```
 
 ```sortie
@@ -520,9 +520,9 @@ Tres funciones para empezar:
 - `replace_all(texto, regex, nuevo)`: reemplaza todos esos trozos.
 
 ```rythme
-print(matches("2024", "\\d+"), matches("20h24", "\\d+"))
-print(find_all("3 manzanas y 12 peras", "\\d+"))
-print(replace_all("Mi código: 1234", "\\d", "*"))
+print(matches("2024" "\\d+") matches("20h24" "\\d+"))
+print(find_all("3 manzanas y 12 peras" "\\d+"))
+print(replace_all("Mi código: 1234" "\\d" "*"))
 ```
 
 ```sortie
@@ -533,7 +533,7 @@ Mi código: ****
 
 Línea por línea:
 
-- `matches("2024", "\\d+")`: el texto entero está hecho solo de cifras, así que
+- `matches("2024" "\\d+")`: el texto entero está hecho solo de cifras, así que
   `true`; en `"20h24"`, la `h` no es una cifra, así que `false`;
 - `find_all` busca todos los grupos de cifras y da `["3", "12"]`;
 - `replace_all` reemplaza cada cifra (`\\d`, una sola cada vez) por `*`.
@@ -542,7 +542,7 @@ Por ejemplo, sumar todos los números de una frase:
 
 ```rythme
 frase = "Tengo 3 manzanas, 12 peras y 5 kiwis."
-total = find_all(frase, "\\d+")
+total = find_all(frase "\\d+")
   |> map(fn(t) = parse_int(t) |> unwrap_or(0))
   |> sum
 print(total)
@@ -563,7 +563,7 @@ Escribe una función `iniciales` que dé las iniciales de un nombre, en
 mayúsculas: `iniciales("ada lovelace")` da `"AL"`.
 
 > **Pista:** divide con `split`, toma el primer carácter de cada palabra con
-> `p[0]`, y vuelve a unir con `join(lista, "")`.
+> `p[0]`, y vuelve a unir con `join(lista "")`.
 
 > **Solución**
 >
@@ -600,7 +600,7 @@ como abajo.
 >
 > ```rythme
 > fn marco(palabra)
->   linea = repeat("*", len(palabra) + 4)
+>   linea = repeat("*" len(palabra) + 4)
 >   print(linea)
 >   print("* {palabra} *")
 >   print(linea)
@@ -663,15 +663,15 @@ fabrica un texto **nuevo**. Guárdalo: `nombre_may = upper(nombre)`.
 ### Una sola barra invertida en una regex
 
 ```rythme norun
-print(matches("2024", "\d+"))
+print(matches("2024" "\d+"))
 ```
 
 ```text
 error[E018]: secuencia de escape desconocida en el texto
- --> main.ry:1:24
+ --> main.ry:1:23
   |
-1 | print(matches("2024", "\d+"))
-  |                        ^^
+1 | print(matches("2024" "\d+"))
+  |                       ^^
   |
   = ayuda: en una regex, escribe la barra invertida dos veces: "\\d" es el texto \d
   = ayuda: escapes válidos: \n (nueva línea), \t (tabulador), \r (retorno de carro), \0 (carácter nulo), \\ (barra invertida),
@@ -691,7 +691,7 @@ En un texto, `\` empieza un carácter especial. Para la regex `\d+`, escribe
 > `"hola"`: `trim` quita los espacios de alrededor, y luego `lower` lo pasa
 > a minúsculas.
 
-**Pregunta 2:** ¿qué da `split("12/05/2024", "/")`?
+**Pregunta 2:** ¿qué da `split("12/05/2024" "/")`?
 
 > **Respuesta**
 >

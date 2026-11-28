@@ -243,7 +243,7 @@ Rust veut connaître le type du résultat : `i32`, un nombre entier.
 ### En Rythme
 
 ```rythme
-nombres = [4, 8, 15, 16, 23, 42]
+nombres = [4 8 15 16 23 42]
 print(sum(nombres))
 ```
 
@@ -366,7 +366,7 @@ disent rien dans ce cas.
 ### Écrire une boucle for en Rythme
 
 ```rythme norun
-nombres = [1, 2, 3]
+nombres = [1 2 3]
 for n in nombres
   print(n)
 end
@@ -381,7 +381,7 @@ erreur[E001]: `for` n'est pas utilisé en Rythme
   |
   = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       ou écrivez une fonction récursive. Voir `rythme help functional`.
   = en savoir plus : `rythme explain E001`
 ```

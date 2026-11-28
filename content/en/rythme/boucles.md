@@ -43,7 +43,7 @@ The same thing, Ruby style, with a `do |name| ... end` **block**: `|name|`
 gives a name to the current element.
 
 ```rythme
-["Ada", "Alan"].each do |name|
+["Ada" "Alan"].each do |name|
   puts "Hello, #{name}!"
 end
 ```
@@ -59,7 +59,7 @@ Hello, Alan!
 > **Solution**
 >
 > ```rythme
-> ["bread", "milk", "rice"] |> each(fn(item) = print("To buy: {item}"))
+> ["bread" "milk" "rice"] |> each(fn(item) = print("To buy: {item}"))
 > ```
 >
 > ```sortie
@@ -98,7 +98,7 @@ numbered shopping list.
 starting from 0:
 
 ```rythme
-["bread", "milk", "eggs"].each_with_index do |item, i|
+["bread" "milk" "eggs"].each_with_index do |item i|
   print("{i + 1}. {item}")
 end
 ```
@@ -204,7 +204,7 @@ then "Bravo!". Call `applaud(3)`.
 ### Writing a for loop
 
 ```rythme norun
-numbers = [1, 2, 3]
+numbers = [1 2 3]
 for n in numbers
   print(n)
 end
@@ -219,7 +219,7 @@ error[E001]: `for` is not used in Rythme
   |
   = help: Rythme has no loops. Work on the whole list instead:
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       or write a recursive function. See `rythme help functional`.
   = more about this error: `rythme explain E001`
 ```
@@ -259,7 +259,7 @@ loop?
 > For example `2..10 |> step_by(2) |> each(fn(n) = print(n))`, or
 > `2..10 |> filter(is_even) |> each(fn(n) = print(n))`.
 
-**Question 2:** what does `["a", "b"] |> map(fn(x) = x + "!")` do, and how is it different from `each`?
+**Question 2:** what does `["a" "b"] |> map(fn(x) = x + "!")` do, and how is it different from `each`?
 
 > **Answer**
 >

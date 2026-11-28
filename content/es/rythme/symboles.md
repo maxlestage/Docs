@@ -21,7 +21,7 @@ para ser reconocida. Un símbolo es igual: solo sirve para decir «es este».
 
 ```rythme
 respuesta = :sí
-print(respuesta, type_of(respuesta))
+print(respuesta type_of(respuesta))
 ```
 
 ```sortie
@@ -39,7 +39,7 @@ Lee la primera línea así: «el nombre `respuesta` designa el símbolo `:sí`»
 `Text`.
 
 ```rythme
-print(type_of(:sí), type_of("sí"), type_of(1))
+print(type_of(:sí) type_of("sí") type_of(1))
 ```
 
 ```sortie
@@ -58,7 +58,7 @@ Un símbolo sigue las mismas reglas que un nombre: letras, cifras y `_`, y
 se permiten los acentos.
 
 ```rythme
-print(:hecho, :por_hacer, :año, :paso2)
+print(:hecho :por_hacer :año :paso2)
 ```
 
 ```sortie
@@ -80,7 +80,7 @@ Dos símbolos son iguales cuando tienen el mismo nombre. Se comparan con
 
 ```rythme
 respuesta = :sí
-print(respuesta == :sí, respuesta == :no, respuesta != :no)
+print(respuesta == :sí respuesta == :no respuesta != :no)
 ```
 
 ```sortie
@@ -96,7 +96,7 @@ true false true
 Los símbolos también se ordenan por orden alfabético de sus nombres:
 
 ```rythme
-print(sort([:pera, :albaricoque, :kiwi]), :albaricoque < :kiwi)
+print(sort([:pera :albaricoque :kiwi]) :albaricoque < :kiwi)
 ```
 
 ```sortie
@@ -133,7 +133,7 @@ Para poner un símbolo en un texto, funcionan la inserción `{...}` y `text`.
 El símbolo conserva sus dos puntos:
 
 ```rythme
-print("respuesta: {:sí}", text(:sí), len(text(:sí)))
+print("respuesta: {:sí}" text(:sí) len(text(:sí)))
 ```
 
 ```sortie
@@ -146,7 +146,7 @@ Cuando se escribe [JSON](../debuter/glossaire.md#json) con `to_json`, un
 símbolo se convierte en un texto normal, sin los dos puntos:
 
 ```rythme
-print(to_json({estado: :hecho, numero: 2}))
+print(to_json({estado: :hecho numero: 2}))
 ```
 
 ```sortie
@@ -168,7 +168,7 @@ fn icono(estado) = match estado
   _ -> "[ ]"
 end
 
-print(icono(:hecho), icono(:en_curso), icono(:por_hacer))
+print(icono(:hecho) icono(:en_curso) icono(:por_hacer))
 ```
 
 ```sortie
@@ -192,7 +192,7 @@ fn traducir(:sí) = "yes"
 fn traducir(:no) = "no"
 fn traducir(_) = "?"
 
-print(traducir(:sí), traducir(:no), traducir(:bah))
+print(traducir(:sí) traducir(:no) traducir(:bah))
 ```
 
 ```sortie
@@ -208,9 +208,9 @@ Un símbolo es ideal para describir el **estado** de algo: una tarea hecha o
 no, un pedido pendiente o entregado.
 
 ```rythme
-tarea = {nombre: "compras", estado: :por_hacer}
-tarea2 = {..tarea, estado: :hecho}
-print(tarea.estado, tarea2.estado)
+tarea = {nombre: "compras" estado: :por_hacer}
+tarea2 = {..tarea estado: :hecho}
+print(tarea.estado tarea2.estado)
 ```
 
 ```sortie
@@ -231,10 +231,10 @@ Con una lista de tareas, se puede filtrar según el estado:
 
 ```rythme
 tareas = [
-  {nombre: "compras", estado: :hecho},
-  {nombre: "limpieza", estado: :por_hacer},
-  {nombre: "deberes", estado: :en_curso},
-  {nombre: "platos", estado: :hecho},
+  {nombre: "compras" estado: :hecho}
+  {nombre: "limpieza" estado: :por_hacer}
+  {nombre: "deberes" estado: :en_curso}
+  {nombre: "platos" estado: :hecho}
 ]
 fn icono(:hecho) = "[x]"
 fn icono(:en_curso) = "[~]"
@@ -262,9 +262,9 @@ Un símbolo también es una buena clave de
 [diccionarios y conjuntos](dictionnaires.md)):
 
 ```rythme
-existencias = dict([[:manzana, 3], [:pera, 0], [:kiwi, 5]])
+existencias = dict([[:manzana 3] [:pera 0] [:kiwi 5]])
 print(existencias[:kiwi])
-print(get(existencias, :platano) |> unwrap_or(0))
+print(get(existencias :platano) |> unwrap_or(0))
 print(keys(existencias))
 ```
 
@@ -279,7 +279,7 @@ El diccionario está ordenado según los nombres de los símbolos: `kiwi`,
 
 > **Nota:** si vienes de Ruby, `{manzana: 3}` en Rythme no es un
 > diccionario con la clave `:manzana`. Es un registro con un campo
-> `manzana`. Para claves símbolo, escribe `dict([[:manzana, 3]])`.
+> `manzana`. Para claves símbolo, escribe `dict([[:manzana 3]])`.
 
 ## Un ejemplo: moverse por una cuadrícula
 
@@ -287,16 +287,16 @@ Los símbolos describen bien una **dirección**. Aquí tienes una ficha que
 parte de la casilla `{x: 0, y: 0}`:
 
 ```rythme
-fn mover(p, :arriba) = {..p, y: p.y - 1}
-fn mover(p, :abajo) = {..p, y: p.y + 1}
-fn mover(p, :izquierda) = {..p, x: p.x - 1}
-fn mover(p, :derecha) = {..p, x: p.x + 1}
+fn mover(p, :arriba) = {..p y: p.y - 1}
+fn mover(p, :abajo) = {..p y: p.y + 1}
+fn mover(p, :izquierda) = {..p x: p.x - 1}
+fn mover(p, :derecha) = {..p x: p.x + 1}
 
-inicio = {x: 0, y: 0}
-p1 = mover(inicio, :derecha)
-p2 = mover(p1, :derecha)
-p3 = mover(p2, :abajo)
-print(inicio, p1, p2, p3)
+inicio = {x: 0 y: 0}
+p1 = mover(inicio :derecha)
+p2 = mover(p1 :derecha)
+p3 = mover(p2 :abajo)
+print(inicio p1 p2 p3)
 ```
 
 ```sortie
@@ -314,13 +314,13 @@ Como el camino es una lista de símbolos, `fold` puede dar todos los pasos
 de una vez (ver [pensar en funcional](fonctionnel.md)):
 
 ```rythme
-fn mover(p, :arriba) = {..p, y: p.y - 1}
-fn mover(p, :abajo) = {..p, y: p.y + 1}
-fn mover(p, :izquierda) = {..p, x: p.x - 1}
-fn mover(p, :derecha) = {..p, x: p.x + 1}
+fn mover(p, :arriba) = {..p y: p.y - 1}
+fn mover(p, :abajo) = {..p y: p.y + 1}
+fn mover(p, :izquierda) = {..p x: p.x - 1}
+fn mover(p, :derecha) = {..p x: p.x + 1}
 
-camino = [:derecha, :derecha, :abajo]
-print(fold(camino, {x: 0, y: 0}, mover))
+camino = [:derecha :derecha :abajo]
+print(fold(camino {x: 0 y: 0} mover))
 ```
 
 ```sortie
@@ -339,7 +339,7 @@ fn a_respuesta("sí") = Some(:sí)
 fn a_respuesta("no") = Some(:no)
 fn a_respuesta(_) = None
 
-print(map(["sí", "no", "bah"], a_respuesta))
+print(map(["sí" "no" "bah"] a_respuesta))
 ```
 
 ```sortie
@@ -367,7 +367,7 @@ fn icono(:hecho) = "[x]"
 fn icono(:en_curso) = "[~]"
 fn icono(_) = "[ ]"
 
-tarea = {nombre: "deberes", estado: :en_curs}
+tarea = {nombre: "deberes" estado: :en_curs}
 print(icono(tarea.estado))
 ```
 
@@ -390,7 +390,7 @@ fn icono(e) = match e
   Hecho -> "[x]"
 end
 
-print(icono(EnCurso), icono(Hecho))
+print(icono(EnCurso) icono(Hecho))
 ```
 
 ```sortie
@@ -509,7 +509,7 @@ calcula con él. Para un texto, pasa por `text(:manzana)`.
 fn senal(:verde) = "pase"
 fn senal(:rojo) = "alto"
 fn senal(_) = "precaución"
-print(senal(:rojo), senal(:naranja))
+print(senal(:rojo) senal(:naranja))
 ```
 
 > **Respuesta**

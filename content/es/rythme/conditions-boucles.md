@@ -35,7 +35,7 @@ Para combinar condiciones, se usan palabras:
 
 ```rythme
 x = 7
-print(x > 0 and x < 10, x < 0 or x == 7, not (x == 7))
+print(x > 0 and x < 10 x < 0 or x == 7 not (x == 7))
 ```
 
 ```sortie
@@ -100,7 +100,7 @@ fn clasificar(n) =
     "grande"
   end else "pequeño"
 
-print(clasificar(500), clasificar(3))
+print(clasificar(500) clasificar(3))
 ```
 
 ```sortie
@@ -122,7 +122,7 @@ fn signo(n) =
   else if n == 0 then "cero"
   else "positivo"
 
-print(signo(-3), signo(0), signo(8))
+print(signo(-3) signo(0) signo(8))
 ```
 
 ```sortie
@@ -195,7 +195,7 @@ fn dia(n) = match n
   _ -> "un día entre semana"
 end
 
-print(dia(6), dia(2))
+print(dia(6) dia(2))
 ```
 
 ```sortie
@@ -225,7 +225,7 @@ fn calificacion(nota) = match nota
   _ -> "a repasar"
 end
 
-print(calificacion(17), calificacion(13), calificacion(10), calificacion(8))
+print(calificacion(17) calificacion(13) calificacion(10) calificacion(8))
 ```
 
 ```sortie
@@ -238,7 +238,7 @@ Un patrón incluso puede reconocer el principio de un texto:
 fn saludar("Dra. " + nombre) = "Hola, doctora {nombre}"
 fn saludar(nombre) = "Hola, {nombre}"
 
-print(saludar("Dra. Grace"), "/", saludar("Ada"))
+print(saludar("Dra. Grace") "/" saludar("Ada"))
 ```
 
 ```sortie
@@ -261,7 +261,7 @@ Hola, doctora Grace / Hola, Ada
 >   _ -> "otoño"
 > end
 >
-> print(estacion(1), estacion(7), estacion(10))
+> print(estacion(1) estacion(7) estacion(10))
 > ```
 >
 > ```sortie
@@ -289,6 +289,7 @@ error[E019]: este `if` no tiene `else`
   |
   = ayuda: en Rythme, `if` siempre da un valor, así que necesita los dos casos:
         if edad >= 18 then "adulto" else "menor"
+  = ayuda: cuando no hay nada que hacer en el otro caso, da el valor unidad: `if x > 0 then print(x) else ()`
   = más sobre este error: `rythme explain E019`
 ```
 
@@ -354,7 +355,7 @@ fn tamano(n) = match n
   1..9 -> "pequeño"
   _ -> "grande"
 end
-print(tamano(0), tamano(7), tamano(42))
+print(tamano(0) tamano(7) tamano(42))
 ```
 
 > **Respuesta**

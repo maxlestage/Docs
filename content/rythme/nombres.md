@@ -25,8 +25,8 @@ Rythme connaît deux sortes de nombres :
 `type_of` dit de quelle sorte est un nombre :
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of(2.0))
-print(1_000_000, 0xFF, 0b1010)
+print(type_of(42) type_of(3.14) type_of(2.0))
+print(1_000_000 0xFF 0b1010)
 ```
 
 ```sortie
@@ -74,7 +74,7 @@ Tous les chiffres sont exacts. Les Floats, eux, sont des valeurs
 **approchées** : ils gardent environ 16 chiffres.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -95,8 +95,8 @@ calculs.
 Int ; dès qu'il y a un Float, le résultat est un Float :
 
 ```rythme
-print(7 + 2, 7 - 2, 7 * 2)
-print(7 + 2.0, 3 * 1.0)
+print(7 + 2 7 - 2 7 * 2)
+print(7 + 2.0 3 * 1.0)
 ```
 
 ```sortie
@@ -107,7 +107,7 @@ print(7 + 2.0, 3 * 1.0)
 La division `/` donne **toujours un Float**, même quand elle tombe juste :
 
 ```rythme
-print(7 / 2, 6 / 3, 1 / 3)
+print(7 / 2 6 / 3 1 / 3)
 ```
 
 ```sortie
@@ -142,8 +142,8 @@ Pour partager des objets entiers, on veut souvent le **quotient** et le
 reste 2.
 
 ```rythme
-print(17 // 5, 17 % 5)
-print(2 ** 10, 2 ** -1, 9 ** 0.5)
+print(17 // 5 17 % 5)
+print(2 ** 10 2 ** -1 9 ** 0.5)
 ```
 
 ```sortie
@@ -182,7 +182,7 @@ affiche le nombre de boîtes pleines, puis le nombre d'œufs qui restent.
 >
 > ```rythme
 > oeufs = 23
-> print(oeufs // 6, oeufs % 6)
+> print(oeufs // 6 oeufs % 6)
 > ```
 >
 > ```sortie
@@ -195,8 +195,8 @@ Savoir si un nombre est pair sert plus souvent qu'on ne le croit : colorier
 une ligne sur deux d'un tableau, former des équipes de deux.
 
 ```rythme
-print(is_even(4), is_odd(4), is_odd(7))
-print(filter(1..10, is_even))
+print(is_even(4) is_odd(4) is_odd(7))
+print(filter(1..10 is_even))
 ```
 
 ```sortie
@@ -216,10 +216,10 @@ fonctions toutes prêtes, comme les touches spéciales d'une calculatrice.
 Rythme fournit les fonctions mathématiques courantes, sans rien importer :
 
 ```rythme
-print(abs(-5), abs(-2.5))
-print(min(3, 7), max(3, 7.5), max([2, 9, 4]))
-print(sqrt(16), sqrt(2))
-print(pow(2, 8), pow(2.0, 0.5))
+print(abs(-5) abs(-2.5))
+print(min(3 7) max(3 7.5) max([2 9 4]))
+print(sqrt(16) sqrt(2))
+print(pow(2 8) pow(2.0 0.5))
 ```
 
 ```sortie
@@ -244,10 +244,10 @@ Arrondir, c'est ce que vous faites à la caisse quand vous dites « environ
 Quatre fonctions transforment un Float en Int :
 
 ```rythme
-print(round(2.5), round(2.4), round(-2.5))
-print(floor(2.7), floor(-2.5), ceil(2.1))
-print(int(3.99), int(-3.99))
-print(round(3.14159, 2), round(0.1 + 0.2, 2) == 0.3)
+print(round(2.5) round(2.4) round(-2.5))
+print(floor(2.7) floor(-2.5) ceil(2.1))
+print(int(3.99) int(-3.99))
+print(round(3.14159 2) round(0.1 + 0.2 2) == 0.3)
 ```
 
 ```sortie
@@ -274,7 +274,7 @@ au-dessous.
 >
 > ```rythme
 > prix_repas = 12.3
-> print(round(prix_repas), ceil(prix_repas), floor(prix_repas))
+> print(round(prix_repas) ceil(prix_repas) floor(prix_repas))
 > ```
 >
 > ```sortie
@@ -291,8 +291,8 @@ Rythme ne convertit **jamais** une valeur en silence. `int` et `float`
 convertissent quand vous le demandez :
 
 ```rythme
-print(int("42") + 1, float("2.5") * 2, float(3), int(true))
-print(parse_int("42"), parse_int("douze"))
+print(int("42") + 1 float("2.5") * 2 float(3) int(true))
+print(parse_int("42") parse_int("douze"))
 ```
 
 ```sortie
@@ -314,10 +314,10 @@ passent toutes les 4 et toutes les 6 minutes repassent ensemble toutes les
 plus petit commun multiple (PPCM) :
 
 ```rythme
-print(gcd(12, 18), lcm(4, 6))
+print(gcd(12 18) lcm(4 6))
 numerateur = 18
 denominateur = 24
-d = gcd(numerateur, denominateur)
+d = gcd(numerateur denominateur)
 print("{numerateur}/{denominateur} = {numerateur // d}/{denominateur // d}")
 ```
 
@@ -348,8 +348,8 @@ une aire, dessiner, faire tourner un objet dans un jeu.
 ```rythme
 print(pi)
 angle = 30 * pi / 180
-print(sin(angle), round(sin(angle), 2))
-print(cos(0), round(cos(60 * pi / 180), 2))
+print(sin(angle) round(sin(angle) 2))
+print(cos(0) round(cos(60 * pi / 180) 2))
 rayon = 2
 print("aire du disque : {round(pi * rayon ** 2, 2)}")
 ```
@@ -385,8 +385,8 @@ tirer une carte.
 hasard. Le résultat change à chaque exécution :
 
 ```rythme norun
-print(random(1, 6))
-print(random(["pile", "face"]))
+print(random(1 6))
+print(random(["pile" "face"]))
 ```
 
 ```text
@@ -397,8 +397,8 @@ face
 Ce qu'on peut vérifier, c'est que le dé reste entre 1 et 6 :
 
 ```rythme
-de = random(1, 6)
-print(de >= 1 and de <= 6, contains(1..6, de))
+de = random(1 6)
+print(de >= 1 and de <= 6 contains(1..6 de))
 ```
 
 ```sortie
@@ -415,7 +415,7 @@ milliers.
 décimales. C'est parfait pour des prix :
 
 ```rythme
-print(text(3.14159, 2), text(5, 2), text(1 / 3, 3))
+print(text(3.14159 2) text(5 2) text(1 / 3 3))
 prix = 4.5
 print("Total : {text(prix * 3, 2)} €")
 ```
@@ -427,10 +427,10 @@ Total : 13.50 €
 
 Ligne par ligne :
 
-- `text(3.14159, 2)` garde deux décimales : `3.14`. `text(5, 2)` en ajoute :
+- `text(3.14159 2)` garde deux décimales : `3.14`. `text(5 2)` en ajoute :
   `5.00` ;
 - `prix` reçoit 4.5 ;
-- `prix * 3` vaut 13.5, et `text(…, 2)` l'écrit `13.50`. Les accolades le
+- `prix * 3` vaut 13.5, et `text(… 2)` l'écrit `13.50`. Les accolades le
   placent dans le texte.
 
 **À vous :** un cahier coûte `2.5` €. Écrivez un programme qui affiche
@@ -453,9 +453,9 @@ Ligne par ligne :
 virgule pour les décimales.
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
-print(format_number(-42000, 0, "fr"), format_number(0.5, 2, "fr"))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
+print(format_number(-42000 0 "fr") format_number(0.5 2 "fr"))
 ```
 
 ```sortie
@@ -494,7 +494,7 @@ erreur[E005]: impossible d'utiliser `+` avec Text et Int
 ### Utiliser le résultat de / comme position
 
 ```rythme norun
-xs = ["a", "b", "c", "d"]
+xs = ["a" "b" "c" "d"]
 milieu = len(xs) / 2
 print(xs[milieu])
 ```
@@ -554,7 +554,7 @@ Une liste vide a 0 élément. Testez-la d'abord :
 
 > **Réponse**
 >
-> `format_number(1234.5, 2, "fr")` : deux décimales, écriture française.
+> `format_number(1234.5 2 "fr")` : deux décimales, écriture française.
 
 ## En résumé
 
@@ -566,7 +566,7 @@ Une liste vide a 0 élément. Testez-la d'abord :
   `parse_int` convertissent.
 - `abs`, `min`, `max`, `sqrt`, `pow`, `gcd`, `lcm`, `pi`, `sin`, `cos`
   sont toujours disponibles.
-- `text(x, 2)` et `format_number(x, 2, "fr")` affichent un nombre
+- `text(x 2)` et `format_number(x 2 "fr")` affichent un nombre
   joliment.
 
 Suite : [Conditions et répétition](conditions-boucles.md)

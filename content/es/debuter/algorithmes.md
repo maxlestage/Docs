@@ -284,10 +284,10 @@ actual y un número, quedarse con el más grande») y luego aplicarlo a toda la
 lista con `fold`:
 
 ```rythme
-fn quedarse_con_el_mayor(mayor, numero) = if numero > mayor then numero else mayor
+fn quedarse_con_el_mayor(mayor numero) = if numero > mayor then numero else mayor
 
-numeros = [4, 17, 9, 12]
-print(fold(numeros, numeros[0], quedarse_con_el_mayor))
+numeros = [4 17 9 12]
+print(fold(numeros numeros[0] quedarse_con_el_mayor))
 ```
 
 ```sortie
@@ -336,7 +336,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie

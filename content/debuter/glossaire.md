@@ -354,7 +354,7 @@ En Rythme, une valeur qui regroupe des champs nommés :
 `{nom: "Ada", age: 36}`. On lit un champ avec un point.
 
 ```rythme
-personne = {nom: "Ada", age: 36}
+personne = {nom: "Ada" age: 36}
 print(personne.nom)
 ```
 
@@ -368,7 +368,7 @@ Une collection **sans doublons**, où l'ordre d'arrivée ne compte pas. Un
 élément y est, ou n'y est pas. En anglais : *set*.
 
 ```rythme
-print(set([3, 1, 3, 2]))
+print(set([3 1 3 2]))
 ```
 
 ```sortie
@@ -642,7 +642,7 @@ programmes : `{"nom": "Ada", "age": 36}`. Les clés sont toujours entre
 guillemets doubles.
 
 ```rythme
-print(to_json({nom: "Ada", age: 36}))
+print(to_json({nom: "Ada" age: 36}))
 ```
 
 ```sortie
@@ -793,7 +793,7 @@ Rust et Rythme l'utilisent à la place de [null](#null) : le programme doit
 prévoir les deux cas.
 
 ```rythme
-print(first([5, 8]), first([]))
+print(first([5 8]) first([]))
 ```
 
 ```sortie
@@ -926,7 +926,7 @@ forme d'un texte, afin de le chercher, de le découper ou de le remplacer.
 [les regex en Ruby](../ruby/regex.md) et [en Rythme](../rythme/regex.md).
 
 ```rythme
-print(find_all("Tél : 06 12, fixe : 01 45", "[0-9]+"))
+print(find_all("Tél : 06 12, fixe : 01 45" "[0-9]+"))
 ```
 
 ```sortie
@@ -946,7 +946,7 @@ succès, `Err(erreur)` en cas d'échec. Rust et Rythme l'utilisent à la place
 des [exceptions](#exception).
 
 ```rythme
-print(parse_int("42"), parse_int("abc") |> is_err)
+print(parse_int("42") parse_int("abc") |> is_err)
 ```
 
 ```sortie
@@ -1132,7 +1132,7 @@ du monde, émojis compris : `é` vaut 233, `€` vaut 8364. On le range le plus
 souvent en **UTF-8**.
 
 ```rythme
-print(char_code("é"), char(8364))
+print(char_code("é") char(8364))
 ```
 
 ```sortie

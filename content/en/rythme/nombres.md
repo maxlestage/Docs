@@ -24,8 +24,8 @@ Rythme knows two kinds of numbers:
 `type_of` tells you what kind a number is:
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of(2.0))
-print(1_000_000, 0xFF, 0b1010)
+print(type_of(42) type_of(3.14) type_of(2.0))
+print(1_000_000 0xFF 0b1010)
 ```
 
 ```sortie
@@ -73,7 +73,7 @@ All the digits are exact. Floats, on the other hand, are **approximate**
 values: they keep about 16 digits.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -93,8 +93,8 @@ calculations.
 Int; as soon as there is a Float, the result is a Float:
 
 ```rythme
-print(7 + 2, 7 - 2, 7 * 2)
-print(7 + 2.0, 3 * 1.0)
+print(7 + 2 7 - 2 7 * 2)
+print(7 + 2.0 3 * 1.0)
 ```
 
 ```sortie
@@ -105,7 +105,7 @@ print(7 + 2.0, 3 * 1.0)
 Division `/` **always gives a Float**, even when it divides evenly:
 
 ```rythme
-print(7 / 2, 6 / 3, 1 / 3)
+print(7 / 2 6 / 3 1 / 3)
 ```
 
 ```sortie
@@ -140,8 +140,8 @@ To share whole objects, you often want the **quotient** and the
 over.
 
 ```rythme
-print(17 // 5, 17 % 5)
-print(2 ** 10, 2 ** -1, 9 ** 0.5)
+print(17 // 5 17 % 5)
+print(2 ** 10 2 ** -1 9 ** 0.5)
 ```
 
 ```sortie
@@ -180,7 +180,7 @@ the number of full boxes, then the number of eggs left over.
 >
 > ```rythme
 > eggs = 23
-> print(eggs // 6, eggs % 6)
+> print(eggs // 6 eggs % 6)
 > ```
 >
 > ```sortie
@@ -193,8 +193,8 @@ Knowing whether a number is even is useful more often than you might think:
 coloring every other row of a table, making teams of two.
 
 ```rythme
-print(is_even(4), is_odd(4), is_odd(7))
-print(filter(1..10, is_even))
+print(is_even(4) is_odd(4) is_odd(7))
+print(filter(1..10 is_even))
 ```
 
 ```sortie
@@ -214,10 +214,10 @@ functions, like the special keys of a calculator.
 Rythme provides the usual math functions, without importing anything:
 
 ```rythme
-print(abs(-5), abs(-2.5))
-print(min(3, 7), max(3, 7.5), max([2, 9, 4]))
-print(sqrt(16), sqrt(2))
-print(pow(2, 8), pow(2.0, 0.5))
+print(abs(-5) abs(-2.5))
+print(min(3 7) max(3 7.5) max([2 9 4]))
+print(sqrt(16) sqrt(2))
+print(pow(2 8) pow(2.0 0.5))
 ```
 
 ```sortie
@@ -241,10 +241,10 @@ what you do at the checkout when you say "about 13 euros".
 Four functions turn a Float into an Int:
 
 ```rythme
-print(round(2.5), round(2.4), round(-2.5))
-print(floor(2.7), floor(-2.5), ceil(2.1))
-print(int(3.99), int(-3.99))
-print(round(3.14159, 2), round(0.1 + 0.2, 2) == 0.3)
+print(round(2.5) round(2.4) round(-2.5))
+print(floor(2.7) floor(-2.5) ceil(2.1))
+print(int(3.99) int(-3.99))
+print(round(3.14159 2) round(0.1 + 0.2 2) == 0.3)
 ```
 
 ```sortie
@@ -271,7 +271,7 @@ euro below.
 >
 > ```rythme
 > meal_price = 12.3
-> print(round(meal_price), ceil(meal_price), floor(meal_price))
+> print(round(meal_price) ceil(meal_price) floor(meal_price))
 > ```
 >
 > ```sortie
@@ -287,8 +287,8 @@ Rythme **never** converts a value silently. `int` and `float` convert when
 you ask them to:
 
 ```rythme
-print(int("42") + 1, float("2.5") * 2, float(3), int(true))
-print(parse_int("42"), parse_int("twelve"))
+print(int("42") + 1 float("2.5") * 2 float(3) int(true))
+print(parse_int("42") parse_int("twelve"))
 ```
 
 ```sortie
@@ -309,10 +309,10 @@ buses that come every 4 and every 6 minutes come together every 12 minutes.
 least common multiple (LCM):
 
 ```rythme
-print(gcd(12, 18), lcm(4, 6))
+print(gcd(12 18) lcm(4 6))
 numerator = 18
 denominator = 24
-d = gcd(numerator, denominator)
+d = gcd(numerator denominator)
 print("{numerator}/{denominator} = {numerator // d}/{denominator // d}")
 ```
 
@@ -343,8 +343,8 @@ calculating an area, drawing, turning an object in a game.
 ```rythme
 print(pi)
 angle = 30 * pi / 180
-print(sin(angle), round(sin(angle), 2))
-print(cos(0), round(cos(60 * pi / 180), 2))
+print(sin(angle) round(sin(angle) 2))
+print(cos(0) round(cos(60 * pi / 180) 2))
 radius = 2
 print("area of the disc: {round(pi * radius ** 2, 2)}")
 ```
@@ -380,8 +380,8 @@ a card.
 element. The result changes every time you run the program:
 
 ```rythme norun
-print(random(1, 6))
-print(random(["heads", "tails"]))
+print(random(1 6))
+print(random(["heads" "tails"]))
 ```
 
 ```text
@@ -392,8 +392,8 @@ tails
 What you can check is that the die stays between 1 and 6:
 
 ```rythme
-die = random(1, 6)
-print(die >= 1 and die <= 6, contains(1..6, die))
+die = random(1 6)
+print(die >= 1 and die <= 6 contains(1..6 die))
 ```
 
 ```sortie
@@ -409,7 +409,7 @@ read, you choose its number of decimals and how the thousands are written.
 It's perfect for prices:
 
 ```rythme
-print(text(3.14159, 2), text(5, 2), text(1 / 3, 3))
+print(text(3.14159 2) text(5 2) text(1 / 3 3))
 price = 4.5
 print("Total: {text(price * 3, 2)} €")
 ```
@@ -421,10 +421,10 @@ Total: 13.50 €
 
 Line by line:
 
-- `text(3.14159, 2)` keeps two decimals: `3.14`. `text(5, 2)` adds some:
+- `text(3.14159 2)` keeps two decimals: `3.14`. `text(5 2)` adds some:
   `5.00`;
 - `price` gets 4.5;
-- `price * 3` is 13.5, and `text(…, 2)` writes it `13.50`. The braces put
+- `price * 3` is 13.5, and `text(… 2)` writes it `13.50`. The braces put
   it inside the text.
 
 **Your turn:** a notebook costs `2.5` €. Write a program that prints
@@ -447,9 +447,9 @@ Line by line:
 decimals.
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
-print(format_number(-42000, 0, "fr"), format_number(0.5, 2, "fr"))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
+print(format_number(-42000 0 "fr") format_number(0.5 2 "fr"))
 ```
 
 ```sortie
@@ -487,7 +487,7 @@ error[E005]: cannot use `+` with Text and Int
 ### Using the result of / as a position
 
 ```rythme norun
-xs = ["a", "b", "c", "d"]
+xs = ["a" "b" "c" "d"]
 middle = len(xs) / 2
 print(xs[middle])
 ```
@@ -547,7 +547,7 @@ An empty list has 0 elements. Test it first:
 
 > **Answer**
 >
-> `format_number(1234.5, 2, "fr")`: two decimals, French style.
+> `format_number(1234.5 2 "fr")`: two decimals, French style.
 
 ## Summary
 
@@ -559,6 +559,6 @@ An empty list has 0 elements. Test it first:
   convert.
 - `abs`, `min`, `max`, `sqrt`, `pow`, `gcd`, `lcm`, `pi`, `sin`, `cos` are
   always available.
-- `text(x, 2)` and `format_number(x, 2, "fr")` print a number nicely.
+- `text(x 2)` and `format_number(x 2 "fr")` print a number nicely.
 
 Next: [conditions and repetition](conditions-boucles.md)

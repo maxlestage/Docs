@@ -279,10 +279,10 @@ number, keep the larger one"), then apply it to the whole list with
 `fold`:
 
 ```rythme
-fn keep_the_largest(largest, number) = if number > largest then number else largest
+fn keep_the_largest(largest number) = if number > largest then number else largest
 
-numbers = [4, 17, 9, 12]
-print(fold(numbers, numbers[0], keep_the_largest))
+numbers = [4 17 9 12]
+print(fold(numbers numbers[0] keep_the_largest))
 ```
 
 ```sortie
@@ -331,7 +331,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie

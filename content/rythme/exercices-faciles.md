@@ -201,7 +201,7 @@ majeur mineur majeur
 >
 > ```rythme
 > fn statut(age) = if age >= 18 then "majeur" else "mineur"
-> print(statut(20), statut(12), statut(18))
+> print(statut(20) statut(12) statut(18))
 > ```
 >
 > ```sortie
@@ -229,8 +229,8 @@ nombres. Résultat attendu pour `(3, 8)`, `(10, 2)` et `(5, 5)` :
 > **Solution**
 >
 > ```rythme
-> fn plus_grand(a, b) = if a > b then a else b
-> print(plus_grand(3, 8), plus_grand(10, 2), plus_grand(5, 5))
+> fn plus_grand(a b) = if a > b then a else b
+> print(plus_grand(3 8) plus_grand(10 2) plus_grand(5 5))
 > ```
 >
 > ```sortie
@@ -239,7 +239,7 @@ nombres. Résultat attendu pour `(3, 8)`, `(10, 2)` et `(5, 5)` :
 >
 > Pourquoi ça marche : quand les deux sont égaux, la condition est fausse et
 > on donne `b`, qui vaut aussi 5. Rythme a déjà une fonction pour cela :
-> `max([a, b])`.
+> `max([a b])`.
 
 ### Exercice 8 : Le feu tricolore
 
@@ -299,15 +299,15 @@ puis arrondie à un chiffre après la virgule :
 > **Indice :** la moyenne, c'est la somme divisée par le nombre de notes :
 > `sum` et `len`.
 
-> **Indice :** `round(x, 1)` garde un chiffre après la virgule.
+> **Indice :** `round(x 1)` garde un chiffre après la virgule.
 
 > **Solution**
 >
 > ```rythme
-> notes = [12, 15, 10]
+> notes = [12 15 10]
 > moyenne = sum(notes) / len(notes)
 > print(moyenne)
-> print(round(moyenne, 1))
+> print(round(moyenne 1))
 > ```
 >
 > ```sortie
@@ -405,7 +405,7 @@ d'articles et la liste numérotée à partir de 1 :
 3. œufs
 ```
 
-> **Indice :** `push(courses, "œufs")` donne une **nouvelle** liste :
+> **Indice :** `push(courses "œufs")` donne une **nouvelle** liste :
 > donnez-lui un nouveau nom.
 
 > **Indice :** `each_with_index` donne l'article et sa position, qui
@@ -414,10 +414,10 @@ d'articles et la liste numérotée à partir de 1 :
 > **Solution**
 >
 > ```rythme
-> courses = ["pain", "lait"]
-> courses2 = push(courses, "œufs")
+> courses = ["pain" "lait"]
+> courses2 = push(courses "œufs")
 > print("{len(courses2)} articles")
-> courses2.each_with_index do |article, i|
+> courses2.each_with_index do |article i|
 >   print("{i + 1}. {article}")
 > end
 > ```
@@ -448,16 +448,16 @@ Le Petit Prince, de Saint-Exupéry (96 pages)
 > **Indice :** un enregistrement s'écrit `{titre: "...", auteur: "...", pages: 96}`
 > et un champ se lit avec un point : `livre.titre`.
 
-> **Indice :** `{..livre, pages: 120}` copie la fiche en changeant un seul
+> **Indice :** `{..livre pages: 120}` copie la fiche en changeant un seul
 > champ.
 
 > **Solution**
 >
 > ```rythme
-> livre = {titre: "Le Petit Prince", auteur: "Saint-Exupéry", pages: 96}
+> livre = {titre: "Le Petit Prince" auteur: "Saint-Exupéry" pages: 96}
 > print("{livre.titre}, de {livre.auteur} ({livre.pages} pages)")
-> livre2 = {..livre, pages: 120}
-> print(livre.pages, livre2.pages)
+> livre2 = {..livre pages: 120}
+> print(livre.pages livre2.pages)
 > ```
 >
 > ```sortie
@@ -466,7 +466,7 @@ Le Petit Prince, de Saint-Exupéry (96 pages)
 > ```
 >
 > Pourquoi ça marche : `livre.pages = 120` serait une erreur, car rien ne se
-> modifie. `{..livre, pages: 120}` fabrique une copie, et l'original garde
+> modifie. `{..livre pages: 120}` fabrique une copie, et l'original garde
 > ses 96 pages.
 
 ### Exercice 14 : Les capitales
@@ -481,7 +481,7 @@ Rome
 inconnue
 ```
 
-> **Indice :** `dict([["France", "Paris"], ["Italie", "Rome"], ...])`, puis
+> **Indice :** `dict([["France" "Paris"] ["Italie" "Rome"] ...])`, puis
 > `capitales["Italie"]`.
 
 > **Indice :** `capitales["Pérou"]` arrêterait le programme. `get` donne
@@ -490,9 +490,9 @@ inconnue
 > **Solution**
 >
 > ```rythme
-> capitales = dict([["France", "Paris"], ["Italie", "Rome"], ["Japon", "Tokyo"]])
+> capitales = dict([["France" "Paris"] ["Italie" "Rome"] ["Japon" "Tokyo"]])
 > print(capitales["Italie"])
-> print(get(capitales, "Pérou") |> unwrap_or("inconnue"))
+> print(get(capitales "Pérou") |> unwrap_or("inconnue"))
 > ```
 >
 > ```sortie
@@ -523,7 +523,7 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > mot = "abracadabra"
 > lettres = set(chars(mot))
-> print(lettres, len(lettres))
+> print(lettres len(lettres))
 > ```
 >
 > ```sortie

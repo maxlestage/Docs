@@ -92,7 +92,7 @@ là quand le programme s'arrête. Le programme le retrouve par son
 donc la réponse est un `Result` : `Ok(())` si tout va bien.
 
 ```rythme
-resultat = write_file("courses.txt", "pain\nlait\nœufs")
+resultat = write_file("courses.txt" "pain\nlait\nœufs")
 print(resultat)
 ```
 
@@ -112,7 +112,7 @@ programme. `\n` passe à la ligne : le fichier a trois lignes.
 `Ok(texte)`, ou `Err(message)` si le fichier n'existe pas.
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 print(read_file("courses.txt"))
 print(read_file("oubli.txt"))
@@ -126,7 +126,7 @@ Err("fichier introuvable : oubli.txt")
 On traite les deux cas avec `match` :
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 match read_file("courses.txt")
   Ok(texte) -> print(texte)
@@ -152,7 +152,7 @@ fn nombre_de_lignes(chemin)
   Ok(len(lines(texte)))
 end
 
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 print(nombre_de_lignes("courses.txt"))
 print(nombre_de_lignes("oubli.txt"))
 ```
@@ -171,9 +171,9 @@ Err("fichier introuvable : oubli.txt")
 le fichier s'il n'existe pas encore. C'est pratique pour un journal :
 
 ```rythme
-append_file("journal.txt", "lundi : 5 km\n")
-append_file("journal.txt", "mardi : repos\n")
-append_file("journal.txt", "mercredi : 8 km\n")
+append_file("journal.txt" "lundi : 5 km\n")
+append_file("journal.txt" "mardi : repos\n")
+append_file("journal.txt" "mercredi : 8 km\n")
 
 print(read_file("journal.txt") |> unwrap_or(""))
 ```
@@ -191,9 +191,9 @@ N'oubliez pas le `\n` à la fin de chaque ligne ajoutée.
 `file_exists(chemin)` répond simplement `true` ou `false` :
 
 ```rythme
-write_file("notes.txt", "17")
+write_file("notes.txt" "17")
 
-print(file_exists("notes.txt"), file_exists("absent.txt"))
+print(file_exists("notes.txt") file_exists("absent.txt"))
 message = if file_exists("reglages.txt") then "réglages trouvés" else "réglages par défaut"
 print(message)
 ```
@@ -209,10 +209,10 @@ Souvent, on lit le fichier, on le découpe en lignes avec `lines`, puis on
 travaille sur la liste avec `map`, `filter` ou `each` :
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 texte = read_file("courses.txt") |> unwrap_or("")
-lines(texte) |> each_with_index(fn(article, i) = print("{i + 1}. {article}"))
+lines(texte) |> each_with_index(fn(article i) = print("{i + 1}. {article}"))
 ```
 
 ```sortie
@@ -226,15 +226,15 @@ lines(texte) |> each_with_index(fn(article, i) = print("{i + 1}. {article}"))
 ## Un petit fichier CSV
 
 Un fichier **CSV** est un tableau écrit en texte : une ligne par rangée, des
-virgules entre les colonnes. On le lit avec `lines`, puis `split(ligne, ",")`
+virgules entre les colonnes. On le lit avec `lines`, puis `split(ligne ",")`
 pour chaque ligne :
 
 ```rythme
-write_file("notes.csv", "Ada,17\nAlan,12\nGrace,19")
+write_file("notes.csv" "Ada,17\nAlan,12\nGrace,19")
 
 fn lire_eleve(ligne)
-  [nom, note] = split(ligne, ",")
-  {nom: nom, note: parse_int(note) |> unwrap_or(0)}
+  [nom note] = split(ligne ",")
+  {nom: nom note: parse_int(note) |> unwrap_or(0)}
 end
 
 eleves = read_file("notes.csv")
@@ -245,7 +245,7 @@ eleves = read_file("notes.csv")
 eleves.each do |e|
   print("{e.nom} : {e.note}")
 end
-print("Moyenne :", sum(map(eleves, fn(e) = e.note)) / len(eleves))
+print("Moyenne :" sum(map(eleves fn(e) = e.note)) / len(eleves))
 ```
 
 ```sortie
@@ -255,7 +255,7 @@ Grace : 19
 Moyenne : 16.0
 ```
 
-`[nom, note] = split(...)` donne un nom à chacun des deux morceaux (voir
+`[nom note] = split(...)` donne un nom à chacun des deux morceaux (voir
 [décomposer une valeur](collections.md#decomposer-une-valeur)).
 
 ## Le format JSON
@@ -265,7 +265,7 @@ Moyenne : 16.0
 texte. Les enregistrements deviennent des objets JSON, et inversement.
 
 ```rythme
-ada = {nom: "Ada", notes: [17, 19]}
+ada = {nom: "Ada" notes: [17 19]}
 print(to_json(ada))
 ```
 
@@ -278,14 +278,14 @@ fichier, puis on le relit. `parse_json` donne un `Result`, car le texte peut
 ne pas être du JSON correct :
 
 ```rythme
-fn sauver(chemin, valeur) = write_file(chemin, to_json(valeur))
+fn sauver(chemin valeur) = write_file(chemin to_json(valeur))
 
 fn charger(chemin)
   texte = read_file(chemin)?
   parse_json(texte)
 end
 
-sauver("ada.json", {nom: "Ada", notes: [17, 19]})
+sauver("ada.json" {nom: "Ada" notes: [17 19]})
 
 match charger("ada.json")
   Ok(eleve) -> print("{eleve.nom} a {len(eleve.notes)} notes.")
@@ -299,7 +299,7 @@ Ada a 2 notes.
 true
 ```
 
-> **Astuce :** `to_json(valeur, 2)` écrit un élément par ligne, décalé de
+> **Astuce :** `to_json(valeur 2)` écrit un élément par ligne, décalé de
 > 2 espaces : le fichier est plus facile à lire pour un humain.
 
 ## Erreurs fréquentes
@@ -330,7 +330,7 @@ L'erreur est trouvée avant même de poser la question.
 ### Oublier que read_file donne un Result
 
 ```rythme norun
-write_file("courses.txt", "pain\nlait")
+write_file("courses.txt" "pain\nlait")
 texte = read_file("courses.txt")
 print(lines(texte))
 ```
@@ -354,16 +354,16 @@ une fonction.
 
 ```rythme norun
 ligne = "Ada;17"
-[nom, note] = split(ligne, ",")
-print(nom, note)
+[nom note] = split(ligne ",")
+print(nom note)
 ```
 
 ```text
 erreur[E006]: la valeur List ["Ada;17"] ne correspond pas à ce motif
  --> main.ry:2:1
   |
-2 | [nom, note] = split(ligne, ",")
-  | ^^^^^^^^^^^
+2 | [nom note] = split(ligne ",")
+  | ^^^^^^^^^^
   |
   = aide: utilisez `match` pour traiter les différentes formes possibles d'une valeur
   = en savoir plus : `rythme explain E006`
@@ -371,7 +371,7 @@ erreur[E006]: la valeur List ["Ada;17"] ne correspond pas à ce motif
 
 La ligne est séparée par des `;`, pas des `,` : `split` donne un seul
 morceau, et `[nom, note]` en attend deux. Regardez votre fichier et
-écrivez `split(ligne, ";")`.
+écrivez `split(ligne ";")`.
 
 ## Testez-vous
 

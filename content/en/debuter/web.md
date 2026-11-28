@@ -191,7 +191,7 @@ fn meaning(200) = "all good"
 fn meaning(404) = "page not found"
 fn meaning(_) = "other response"
 
-each([200, 404, 418], fn(code) = print("{code}: {meaning(code)}"))
+each([200 404 418] fn(code) = print("{code}: {meaning(code)}"))
 ```
 
 ```sortie
@@ -269,12 +269,12 @@ puts read_back["servings"] + 1
 In Rythme, `to_json` and `parse_json` are already there:
 
 ```rythme
-recipe = {name: "Crêpes", servings: 4, vegetarian: true}
+recipe = {name: "Crêpes" servings: 4 vegetarian: true}
 text = to_json(recipe)
 print(text)
 match parse_json(text)
   Ok(r) -> print(r.servings + 1)
-  Err(e) -> print("Invalid JSON:", e)
+  Err(e) -> print("Invalid JSON:" e)
 end
 ```
 
@@ -365,10 +365,10 @@ in the browser.
 A program can also **build** a page. In Rythme:
 
 ```rythme
-dishes = ["Crêpes", "Waffles", "Apple pie"]
-lines = map(dishes, fn(d) = "  <li>{d}</li>")
-page = "<h1>My recipes</h1>\n<ul>\n" + join(lines, "\n") + "\n</ul>"
-write_file("recipes.html", page)
+dishes = ["Crêpes" "Waffles" "Apple pie"]
+lines = map(dishes fn(d) = "  <li>{d}</li>")
+page = "<h1>My recipes</h1>\n<ul>\n" + join(lines "\n") + "\n</ul>"
+write_file("recipes.html" page)
 print(unwrap(read_file("recipes.html")))
 ```
 
