@@ -66,7 +66,9 @@ print(map(totaux taille))
 
 Le programme fait **exactement** la même chose : `rythme fmt` ne change que
 la disposition (les espaces, les lignes vides, les retours à la ligne). Il
-relit son résultat, et laisse le fichier tel quel s'il y a le moindre doute.
+retire aussi les `;` et les virgules dont le code n'a pas besoin :
+`[[12,5],[30,8],[8,8,8]]` est devenu `[[12 5] [30 8] [8 8 8]]`. Il relit son
+résultat, et laisse le fichier tel quel s'il y a le moindre doute.
 
 Les commandes à connaître :
 
@@ -83,7 +85,8 @@ $ rythme fmt --check brouillon.ry
 
 - `rythme fmt fichier.ry` réécrit le fichier ; `rythme fmt .` traite tout
   le dossier ;
-- `--check` ne change rien : il dit seulement ce qui serait changé ;
+- `--check` ne change rien : il dit seulement quels fichiers seraient
+  changés ;
 - `rythme help fmt` résume le style.
 
 > **Astuce :** un [éditeur](../debuter/editeur.md) configuré pour Rythme
@@ -98,15 +101,49 @@ Voici ce qu'applique `rythme fmt`, d'après `rythme help fmt` :
 |-------|---------|
 | deux espaces par niveau d'indentation | `  _ -> "petit"` |
 | des espaces autour des opérateurs, de `=`, `->` et `\|>` | `x = a + b * 2` |
-| pas d'espace dans les parenthèses et crochets, ni autour de `..` | `f(x)`, `[1, 2]`, `1..10` |
+| pas d'espace dans les parenthèses et crochets, ni autour de `..` | `f(x)`, `[1 2]`, `1..10` |
+| pas de virgule entre les éléments, sauf là où elle change le sens | `[1 2]`, `f(a b)`, `[x, -1]` |
 | un enchaînement sur plusieurs lignes : une étape par ligne | `\|> map(sum)` |
 | une instruction par ligne, pas de `;` | `print(totaux)` |
 | `end` sur sa propre ligne | `end` |
 | une ligne vide autour d'une définition de plusieurs lignes | |
-| une liste sur plusieurs lignes finit par une virgule | `  "Ada",` |
 
 `rythme fmt` garde vos commentaires, et vos retours à la ligne là où le
 langage laisse le choix.
+
+### Sans virgules
+
+En Rythme, un espace suffit pour séparer les éléments d'une liste, les
+arguments d'un appel, les paramètres d'une fonction ou les champs d'un
+enregistrement. Un programme écrit avec des virgules marche toujours, mais
+`rythme fmt` les retire : `print(a, b)` devient `print(a b)`, et
+`{nom: "Ada", âge: 36}` devient `{nom: "Ada" âge: 36}`.
+
+Il garde une virgule à un seul endroit : là où, sans elle, l'élément
+suivant **continuerait** le précédent.
+
+```rythme
+x = 5
+restes = [2 3]
+
+print([x, -1])
+print([0, ..restes])
+print([restes, [0]])
+```
+
+```sortie
+[5, -1]
+[0, 2, 3]
+[[2, 3], [0]]
+```
+
+Sans virgule, `[x -1]` serait la soustraction `x - 1`, `[0 ..restes]`
+l'intervalle `0..restes`, et `[restes [0]]` l'élément 0 de `restes`. Vous
+n'avez pas à y penser : écrivez la virgule en cas de doute, `rythme fmt`
+retire celles qui ne servent pas.
+
+> **À retenir :** les valeurs **affichées** gardent leurs virgules :
+> `print([1 2])` affiche `[1, 2]`.
 
 ## Des noms qui disent ce qu'ils contiennent
 
@@ -298,7 +335,7 @@ Calculs sur un panier d'achats.
 ### prix_ligne
 
 ~~~rythme
-fn prix_ligne({prix, quantité})
+fn prix_ligne({prix quantité})
 ~~~
 
 Le prix d'une ligne du panier : le prix unitaire fois la quantité.
@@ -431,8 +468,8 @@ programme ?
 > **Réponse**
 >
 > Non. Il ne change que la disposition : espaces, lignes vides, retours à
-> la ligne. Il vérifie que le programme reste le même, sinon il laisse le
-> fichier tel quel.
+> la ligne, virgules inutiles. Il vérifie que le programme reste le même,
+> sinon il laisse le fichier tel quel.
 
 **Question 2 :** réécrivez `print(len(filter(mots fn(m) = len(m) > 3)))`
 avec des enchaînements.
@@ -461,8 +498,8 @@ avec des enchaînements.
 
 ## En résumé
 
-- `rythme fmt` applique le style officiel ; `--check` vérifie sans rien
-  changer.
+- `rythme fmt` applique le style officiel, sans virgules entre les
+  éléments ; `--check` vérifie sans rien changer.
 - Des noms clairs, en minuscules avec `_`, en français et avec accents si
   vous voulez ; les majuscules sont pour les types.
 - Préférez `|>`, une étape par ligne, aux appels imbriqués, et gardez une

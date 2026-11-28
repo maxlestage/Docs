@@ -8,6 +8,7 @@ Avant d'exécuter la moindre ligne, Rythme relit tout votre programme pour y che
 > - vous saurez lire un message : où, pourquoi, comment corriger ;
 > - vous saurez faire la différence entre une erreur (`E…`) et un avertissement (`W…`) ;
 > - vous saurez obtenir l'explication d'un code avec `rythme explain` ;
+> - vous saurez laisser `rythme fix` appliquer les corrections sûres ;
 > - vous saurez reconnaître les fautes de frappe et les habitudes venues d'autres langages.
 
 ## Vérifier avant d'exécuter
@@ -54,10 +55,10 @@ prix = 12
 ```text
 $ rythme check main.ry
 erreur[E003]: nom inconnu `hauteru`
- --> main.ry:1:39
+ --> main.ry:1:38
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
-  |                                       ^^^^^^^ non défini
+1 | fn aire(largeur hauteur) = largeur * hauteru
+  |                                      ^^^^^^^ non défini
   |
   = aide: vouliez-vous dire `hauteur` ?
   = en savoir plus : `rythme explain E003`
@@ -68,7 +69,7 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 4 |   total = aire(2)
   |           ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
+1 | fn aire(largeur hauteur) = largeur * hauteru
   |    ---- définie ici
   |
   = aide: utilisation : `aire(largeur, hauteur)`
@@ -140,7 +141,7 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 4 |   total = aire(2)
   |           ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
+1 | fn aire(largeur hauteur) = largeur * hauteru
   |    ---- définie ici
   |
   = aide: utilisation : `aire(largeur, hauteur)`
@@ -195,6 +196,35 @@ oubli : ici, un calcul qui ne sert à rien. Prenez l'habitude de corriger
 aussi les avertissements. Si un nom inutilisé est voulu, commencez-le par
 `_` : `_inutile`.
 
+## Vérifier tout un dossier
+
+`rythme check` accepte aussi un dossier : il vérifie chaque fichier `.ry`
+qu'il contient, sous-dossiers compris. Ici, le dossier contient `ok.ry` et
+`moitie.ry`, et `.` veut dire « le dossier où je suis » :
+
+```text
+$ rythme check .
+avertissement[W001]: `inutile` n'est jamais utilisé
+ --> ./moitie.ry:2:3
+  |
+2 |   inutile = x + 1
+  |   ^^^^^^^
+  |
+  = aide: supprimez-le, ou nommez-le `_inutile` si c'est voulu
+
+✓ ./moitie.ry : aucune erreur, 1 avertissement(s)
+✓ ./ok.ry : aucun problème trouvé
+```
+
+Chaque fichier a sa ligne de bilan. Un fichier qui n'a que des
+avertissements garde son `✓` : seule une erreur donne un `✗`. Dans le
+dossier d'un projet, `rythme check` tout court vérifie les fichiers du
+projet (voir [organiser un projet](projet.md)).
+
+> **Note :** avec `--format json`, `rythme check` donne les mêmes problèmes
+> en JSON (voir [les formats](formats.md)). Ce n'est pas fait pour être lu
+> à l'écran, mais par les outils et les assistants IA.
+
 ## Les fautes de frappe
 
 Quand un nom est inconnu, Rythme cherche le nom existant le plus proche :
@@ -235,12 +265,12 @@ Chacun reçoit un message qui explique quoi écrire à la place.
 erreur[E001]: `for` n'est pas utilisé en Rythme
  --> main.ry:1:1
   |
-1 | for x in [1, 2, 3]
+1 | for x in [1 2 3]
   | ^^^ vient d'un autre langage
   |
   = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
         1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
+        [1 2 3] |> map(fn(x) = x * 2)
       ou écrivez une fonction récursive. Voir `rythme help functional`.
   = en savoir plus : `rythme explain E001`
 ```
@@ -295,22 +325,81 @@ erreur[E011]: les valeurs ne peuvent pas être modifiées en Rythme
   |       ^^
   |
   = aide: les valeurs ne changent jamais en Rythme : donnez un nouveau nom à la nouvelle valeur, comme `total2 = total + 1`
+  = aide: ici : `nouveau_total = total + 5`, puis utilisez `nouveau_total` ; pour additionner une liste, utilisez `sum(liste)` ou `fold`
   = en savoir plus : `rythme explain E011`
 ```
 
+La seconde aide donne la ligne à écrire, avec vos propres noms :
+
 ```rythme
 total = 0
-total_final = total + 5
+nouveau_total = total + 5
 
-print(total_final)
+print(nouveau_total)
 ```
 
 ```sortie
 5
 ```
 
-De même, `&&` reçoit l'aide « utilisez `and` », et `'bonjour'` l'aide
-« les textes s'écrivent entre guillemets droits ».
+De même, `&&` reçoit l'aide « utilisez `and` pour combiner des
+conditions », et `'bonjour'` l'aide « les textes s'écrivent entre guillemets
+droits ».
+
+## Laisser Rythme corriger : rythme fix
+
+Pour beaucoup de ces problèmes, Rythme connaît la correction exacte.
+`rythme fix` l'écrit dans le fichier à votre place. Voici `courses.ry`, avec
+deux fautes : un `&&` et une faute de frappe.
+
+```rythme norun
+prix = [3 5 12]
+total = sum(prix)
+cher = total > 10 && len(prix) > 2
+
+pirnt(total cher)
+```
+
+Avec `--dry-run`, rien n'est modifié : vous voyez seulement ce qui
+changerait. Une ligne qui commence par `-` serait retirée, une ligne qui
+commence par `+` la remplacerait :
+
+```text
+$ rythme fix --dry-run courses.ry
+--- courses.ry
++++ courses.ry
+@@ -1,5 +1,5 @@
+ prix = [3 5 12]
+ total = sum(prix)
+-cher = total > 10 && len(prix) > 2
++cher = total > 10 and len(prix) > 2
+ 
+ pirnt(total cher)
+courses.ry : 1 correction(s) à appliquer ; il reste 1 erreur(s) et 0 avertissement(s) : `rythme check courses.ry`
+```
+
+La dernière ligne prévient : après cette correction, il restera une erreur,
+celle de `pirnt`.
+
+Sans `--dry-run`, le fichier est réécrit. `rythme fix` n'applique que les
+corrections **sûres** : `&&` ne peut vouloir dire que `and`. Pour `pirnt`,
+Rythme suppose seulement que vous vouliez écrire `print`. Une supposition
+n'est appliquée qu'avec `--all` :
+
+```text
+$ rythme fix courses.ry
+  ✓ Remplacer par `and`
+courses.ry : 1 correction(s) appliquée(s) ; il reste 1 erreur(s) et 0 avertissement(s) : `rythme check courses.ry`
+$ rythme fix --all courses.ry
+  ✓ Remplacer par `print`
+courses.ry : 1 correction(s) appliquée(s)
+$ rythme courses.ry
+20 true
+```
+
+> **Attention :** `--all` peut se tromper : le nom le plus proche n'est pas
+> toujours celui que vous vouliez. Regardez d'abord avec
+> `rythme fix --dry-run --all`, et relisez votre fichier ensuite.
 
 ## Le vérificateur devine ce que veulent vos fonctions
 
@@ -361,8 +450,10 @@ dans les appels qui donnent à une fonction ce qu'elle ne peut pas utiliser :
 `aire("grand")` quand `aire(cote)` calcule `cote * cote`.
 ```
 
-`rythme explain` sans code liste tous les codes, et `rythme help E005` fait
-la même chose. Les codes les plus fréquents :
+`rythme explain` sans code liste tous les codes, et `rythme help E005`
+donne la même explication que `rythme explain E005`. Il y a 27 codes
+d'erreur (E001 à E027) et 11 codes d'avertissement (W001 à W011). Les plus
+fréquents :
 
 | Code | En une ligne |
 |------|--------------|
@@ -381,11 +472,13 @@ la même chose. Les codes les plus fréquents :
 | E019 | `if` sans `else` |
 | E020 | il manque un `end` |
 | E024 | une ligne calcule une valeur dont rien ne se sert |
+| E027 | un type écrit dans le code ne correspond pas à la valeur (`total: Float = 0`) |
 | W001 | un nom local jamais utilisé |
 | W002 | un cas oublié dans un `match` ou une fonction |
 | W003 | une définition cache une fonction intégrée (`len = 3`) |
 | W005 | `valeur.nom()` alors qu'aucune fonction ne s'appelle `nom` |
-| W008 | le résultat d'une fonction est perdu (`push(liste, x)` seul sur sa ligne) |
+| W008 | le résultat d'une fonction est perdu (`push(liste 4)` seul sur sa ligne) |
+| W011 | un appel sans parenthèses lu comme une soustraction (`montre -1`) ou un indice (`montre [1]`) |
 
 ## Erreurs fréquentes
 
@@ -495,5 +588,7 @@ message. Que faites-vous ?
 - Les fautes de frappe et les mots d'autres langages (`for`, `return`,
   `null`, `+=`) reçoivent une suggestion.
 - `rythme explain CODE` explique chaque code, avec des exemples.
+- `rythme fix fichier.ry` applique les corrections sûres ; `--dry-run` les
+  montre sans rien changer, `--all` applique aussi les suppositions.
 
 Suite : [comprendre un calcul étape par étape](etapes.md).

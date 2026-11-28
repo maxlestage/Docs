@@ -141,8 +141,8 @@ Ejecutando 4 prueba(s)
 error[E015]: aserción fallida: los valores son distintos
   --> calculos.ry:16:31
    |
-16 | test "un error a propósito" = assert_eq(doble(3), 7)
-   |                               ^^^^^^^^^^^^^^^^^^^^^^
+16 | test "un error a propósito" = assert_eq(doble(3) 7)
+   |                               ^^^^^^^^^^^^^^^^^^^^^
    |
    = note: obtenido: 6
        esperado: 7
@@ -178,8 +178,8 @@ Ejecutando 2 prueba(s)
 error[E015]: aserción fallida: con 17 años debería ser menor
  --> edad.ry:4:31
   |
-4 | test "con 17 años es menor" = assert(mayor?(17), "con 17 años debería ser menor")
-  |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ esta condición es falsa
+4 | test "con 17 años es menor" = assert(mayor?(17) "con 17 años debería ser menor")
+  |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ esta condición es falsa
   |
   = más sobre este error: `rythme explain E015`
 

@@ -140,8 +140,8 @@ Running 4 test(s)
 error[E015]: assertion failed: the values are different
   --> calculations.ry:16:31
    |
-16 | test "a deliberate mistake" = assert_eq(double(3), 7)
-   |                               ^^^^^^^^^^^^^^^^^^^^^^^
+16 | test "a deliberate mistake" = assert_eq(double(3) 7)
+   |                               ^^^^^^^^^^^^^^^^^^^^^^
    |
    = note: got:      6
        expected: 7
@@ -177,8 +177,8 @@ Running 2 test(s)
 error[E015]: assertion failed: 17 years old should be a minor
  --> age.ry:4:34
   |
-4 | test "17 years old is a minor" = assert(adult?(17), "17 years old should be a minor")
-  |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this condition is false
+4 | test "17 years old is a minor" = assert(adult?(17) "17 years old should be a minor")
+  |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this condition is false
   |
   = more about this error: `rythme explain E015`
 

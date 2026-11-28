@@ -140,8 +140,8 @@ Exécution de 4 test(s)
 erreur[E015]: assertion échouée : les valeurs sont différentes
   --> calculs.ry:16:32
    |
-16 | test "une erreur volontaire" = assert_eq(double(3), 7)
-   |                                ^^^^^^^^^^^^^^^^^^^^^^^
+16 | test "une erreur volontaire" = assert_eq(double(3) 7)
+   |                                ^^^^^^^^^^^^^^^^^^^^^^
    |
    = note: obtenu :  6
        attendu : 7
@@ -177,8 +177,8 @@ Exécution de 2 test(s)
 erreur[E015]: assertion échouée : 17 ans devrait être mineur
  --> age.ry:4:31
   |
-4 | test "17 ans, c'est mineur" = assert(majeur?(17), "17 ans devrait être mineur")
-  |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cette condition est fausse
+4 | test "17 ans, c'est mineur" = assert(majeur?(17) "17 ans devrait être mineur")
+  |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cette condition est fausse
   |
   = en savoir plus : `rythme explain E015`
 
