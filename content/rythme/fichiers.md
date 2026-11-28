@@ -140,6 +140,11 @@ lait
 œufs
 ```
 
+> **Note :** `read(source)` est un second mot pour la même lecture :
+> `read("courses.txt")` lit un fichier comme `read_file`, et
+> `read("https://...")` lit une page du web (voir
+> [Rythme et le web](web.md)).
+
 ## Transmettre l'erreur avec ?
 
 Dans une fonction, `?` évite un `match` à chaque étape : si la lecture
@@ -257,6 +262,11 @@ Moyenne : 16.0
 
 `[nom note] = split(...)` donne un nom à chacun des deux morceaux (voir
 [décomposer une valeur](collections.md#decomposer-une-valeur)).
+
+> **Astuce :** un vrai fichier CSV a souvent des guillemets autour des
+> textes, ou des points-virgules entre les colonnes. `csv_records` s'en
+> charge et donne un enregistrement par ligne : voir
+> [analyser des données](donnees.md).
 
 ## Le format JSON
 

@@ -379,5 +379,4 @@ from this page?
 - Every error message says where, why and how to fix it;
   `rythme explain CODE` tells you more.
 
-Next: [organizing your code in modules](modules.md). Compare with errors in
-[Ruby](../ruby/erreurs.md) and in [Rust](../rust/erreurs.md).
+Next: [Écrire les types dans le code](annotations.md)

@@ -113,9 +113,10 @@ Ver [trabajar con texto](texte.md).
 
 | Escribir | Da |
 |----------|----|
-| `[1, 2, 3]`, `xs[0]`, `xs[-1]` | una lista, su primer elemento, el último |
+| `[1 2 3]`, `xs[0]`, `xs[-1]` | una lista, su primer elemento, el último |
+| `[4, -2]`, `[0, ..xs]`, `[a, [0]]` | una coma se queda delante de `-`, `..`, `[` y `(`; en lo demás basta un espacio |
 | `[..xs 4]`, `xs + [4]`, `push(xs 4)` | una lista nueva con 4 añadido |
-| `{nombre: "Ada", edad: 36}`, `r.nombre` | un registro, un campo |
+| `{nombre: "Ada" edad: 36}`, `r.nombre` | un registro, un campo |
 | `{..r edad: 37}` | una copia con un campo cambiado |
 | `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | un diccionario |
 | `set([1 2 2])` | un conjunto: `set(1, 2)` |
@@ -186,6 +187,27 @@ print(area(Circulo(1)) area(Cuadrado(3)) describir([7 8 9]))
 
 Ver [tus propios tipos y match](types.md).
 
+## Tipos escritos en el código
+
+Los tipos son opcionales. Escritos, documentan el código, y
+`rythme check` señala un valor que seguro tiene otro tipo (E027).
+
+```rythme
+fn area(ancho: Int alto: Int) -> Int = ancho * alto
+
+type Forma = Circulo(radio: Float) | Cuadrado(lado: Float)
+
+precio: Float = 9.5
+notas: List(Int) = [12 15 9]
+print(area(3 4) precio sum(notas))
+```
+
+```sortie
+12 9.5 36
+```
+
+Ver [escribir los tipos en el código](annotations.md).
+
 ## Errores
 
 | Escribir | Significado |
@@ -223,8 +245,10 @@ Ver [gestionar los errores](erreurs.md).
 | `write_file(ruta, texto)` | `Ok(())`: reemplaza el contenido |
 | `append_file(ruta, texto)` | `Ok(())`: añade al final |
 | `read_file(ruta)` | `Ok(texto)` o `Err(mensaje)` |
+| `read(source)` | lo mismo, para un archivo o una dirección web (`"https://..."`) |
 | `file_exists(ruta)` | `true` o `false` |
 | `to_json(valor)`, `parse_json(texto)` | JSON, y la vuelta (un Result) |
+| `csv_records(texto)`, `csv_format(filas)` | una tabla CSV en registros (un Result), y la vuelta |
 
 ```rythme
 write_file("compras.txt" "pan\nleche")
@@ -238,6 +262,34 @@ print(lines(texto) file_exists("compras.txt"))
 ```
 
 Ver [leer y escribir: teclado y archivos](fichiers.md).
+
+## Tareas
+
+| Escribir | Para |
+|----------|------|
+| `async fn f(x) = ...` | una función que arranca al llamarla y da una tarea |
+| `await tarea` | esperar una tarea y obtener su resultado |
+| `await_all(tareas)` | los resultados de una lista de tareas, en orden |
+
+```rythme
+async fn cuadrado(n) = n * n
+
+fn cuadrados(numeros)
+  tareas = map(numeros cuadrado)
+  await_all(tareas)
+end
+
+print(await cuadrado(7))
+print(cuadrados([1 2 3]))
+```
+
+```sortie
+49
+[1, 4, 9]
+```
+
+Lanza las tareas desde una función, todas primero, y luego espéralas.
+Ver [hacer varias cosas a la vez](taches.md).
 
 ## Módulos
 
@@ -297,14 +349,18 @@ Una prueba falla si se detiene en un error, o si termina con `false`,
 | `rythme` | el modo interactivo |
 | `rythme run f.ry` | ejecutar un programa |
 | `rythme check f.ry` | comprobar sin ejecutar |
+| `rythme fix f.ry` | aplicar las correcciones seguras |
 | `rythme test f.ry` | ejecutar las pruebas |
+| `rythme steps f.ry "expresión"` | mostrar un cálculo paso a paso |
+| `rythme debug f.ry` | el depurador: pausas, valores, llamadas en curso |
 | `rythme fmt f.ry` | dar formato al código |
 | `rythme doc f.ry` | escribir la documentación |
 | `rythme new nombre` | crear un proyecto |
+| `rythme add nombre` | añadir un paquete del índice al proyecto |
 | `rythme help tema` | la ayuda (`rythme help builtins`: todas las funciones) |
 | `rythme explain E005` | explicar un error |
 | `rythme learn` | la visita guiada |
-| `rythme exercise` | los 30 ejercicios |
+| `rythme exercise` | los 36 ejercicios |
 
 ## Si vienes de Ruby
 
@@ -317,7 +373,7 @@ Una prueba falla si se detiene en un error, o si termina con `false`,
 | `if x then a end` | `if x then a else b` (el `else` es obligatorio) |
 | `case x when 1 then ... end` | `match x` y luego `1 -> ...`, cerrado con `end` |
 | `for x in xs` | `xs.each do \|x\| ... end` |
-| `class Point` | `{x: 1, y: 2}` o `type Point = Point(x y)` |
+| `class Point` | `{x: 1 y: 2}` o `type Point = Point(x y)` |
 | `{ada: 36}` (un hash) | `dict([[:ada 36]])` o `{ada: 36}` (un registro) |
 | `return x` | la última línea es el resultado |
 | `x = len xs` | `x = len(xs)` (paréntesis dentro de una expresión) |

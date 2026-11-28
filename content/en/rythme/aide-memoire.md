@@ -113,9 +113,10 @@ See [working with text](texte.md).
 
 | Write | Gives |
 |-------|-------|
-| `[1, 2, 3]`, `xs[0]`, `xs[-1]` | a list, its first element, its last one |
+| `[1 2 3]`, `xs[0]`, `xs[-1]` | a list, its first element, its last one |
+| `[4, -2]`, `[0, ..xs]`, `[a, [0]]` | a comma stays before `-`, `..`, `[` and `(`; elsewhere a space is enough |
 | `[..xs 4]`, `xs + [4]`, `push(xs 4)` | a new list with 4 added |
-| `{name: "Ada", age: 36}`, `r.name` | a record, a field |
+| `{name: "Ada" age: 36}`, `r.name` | a record, a field |
 | `{..r age: 37}` | a copy with one field changed |
 | `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | a dictionary |
 | `set([1 2 2])` | a set: `set(1, 2)` |
@@ -186,6 +187,27 @@ print(area(Circle(1)) area(Square(3)) describe([7 8 9]))
 
 See [your own types and match](types.md).
 
+## Types written in the code
+
+Types are optional. Once written, they document the code, and
+`rythme check` reports a value that surely has another type (E027).
+
+```rythme
+fn area(width: Int height: Int) -> Int = width * height
+
+type Shape = Circle(radius: Float) | Square(side: Float)
+
+price: Float = 9.5
+grades: List(Int) = [12 15 9]
+print(area(3 4) price sum(grades))
+```
+
+```sortie
+12 9.5 36
+```
+
+See [writing types in the code](annotations.md).
+
 ## Errors
 
 | Write | Meaning |
@@ -223,8 +245,10 @@ See [handling errors](erreurs.md).
 | `write_file(path, content)` | `Ok(())`: replaces the content |
 | `append_file(path, content)` | `Ok(())`: adds at the end |
 | `read_file(path)` | `Ok(content)` or `Err(message)` |
+| `read(source)` | the same, for a file or a web address (`"https://..."`) |
 | `file_exists(path)` | `true` or `false` |
 | `to_json(value)`, `parse_json(content)` | JSON, and back (a Result) |
+| `csv_records(content)`, `csv_format(rows)` | a CSV table as records (a Result), and back |
 
 ```rythme
 write_file("shopping.txt" "bread\nmilk")
@@ -238,6 +262,34 @@ print(lines(content) file_exists("shopping.txt"))
 ```
 
 See [reading and writing: keyboard and files](fichiers.md).
+
+## Tasks
+
+| Write | To |
+|-------|-----|
+| `async fn f(x) = ...` | a function that starts when called and gives a task |
+| `await task` | wait for a task and get its result |
+| `await_all(tasks)` | the results of a list of tasks, in order |
+
+```rythme
+async fn square(n) = n * n
+
+fn squares(numbers)
+  tasks = map(numbers square)
+  await_all(tasks)
+end
+
+print(await square(7))
+print(squares([1 2 3]))
+```
+
+```sortie
+49
+[1, 4, 9]
+```
+
+Start the tasks from a function, all of them first, then wait for them.
+See [doing several things at once](taches.md).
 
 ## Modules
 
@@ -297,14 +349,18 @@ A test fails if it stops on an error, or if it ends with `false`,
 | `rythme` | the interactive mode |
 | `rythme run f.ry` | run a program |
 | `rythme check f.ry` | check without running |
+| `rythme fix f.ry` | apply the safe fixes |
 | `rythme test f.ry` | run the tests |
+| `rythme steps f.ry "expression"` | show a calculation step by step |
+| `rythme debug f.ry` | the debugger: pauses, values, calls in progress |
 | `rythme fmt f.ry` | format the code |
 | `rythme doc f.ry` | write the documentation |
 | `rythme new name` | create a project |
+| `rythme add name` | add a package of the index to the project |
 | `rythme help topic` | the help (`rythme help builtins`: all the functions) |
 | `rythme explain E005` | explain an error |
 | `rythme learn` | the guided tour |
-| `rythme exercise` | the 30 exercises |
+| `rythme exercise` | the 36 exercises |
 
 ## If you come from Ruby
 
@@ -317,7 +373,7 @@ A test fails if it stops on an error, or if it ends with `false`,
 | `if x then a end` | `if x then a else b` (the `else` is required) |
 | `case x when 1 then ... end` | `match x` then `1 -> ...`, closed by `end` |
 | `for x in xs` | `xs.each do \|x\| ... end` |
-| `class Point` | `{x: 1, y: 2}` or `type Point = Point(x y)` |
+| `class Point` | `{x: 1 y: 2}` or `type Point = Point(x y)` |
 | `{ada: 36}` (a hash) | `dict([[:ada 36]])` or `{ada: 36}` (a record) |
 | `return x` | the last line is the result |
 | `x = len xs` | `x = len(xs)` (parentheses inside an expression) |

@@ -443,4 +443,4 @@ explique votre fonction `moyenne` ?
 - Le mode interactif (`rythme`) essaie du code ligne par ligne ; `:etapes`,
   `:doc` et `help(x)` y sont disponibles, et `##` documente vos fonctions.
 
-Suite : [Tester son code](tests.md)
+Suite : [Déboguer en Rythme](debogage.md)

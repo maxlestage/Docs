@@ -106,6 +106,14 @@ jour la liste ci-dessous, puis publie.
 ### Rythme
 - [x] `symboles` — Les symboles et quand les utiliser
 - [x] `textes-avances` — format_number, colonnes, rapports
+- [x] `annotations` — Écrire les types dans le code (`rythme check`, E027)
+- [x] `donnees` — Analyser des données (CSV, `stats`, `tally`, graphiques en texte)
+- [x] `web` — Rythme et le web (`parse_url`, `read`, `http_get`, JSON d'une API)
+- [x] `taches` — Faire plusieurs choses à la fois (`async fn`, `await`, `await_all`)
+- [x] `debogage` — Déboguer en Rythme (`rythme debug`)
+- [ ] Quand Rythme change : `ruby tools/messages.rb` (les messages cités), puis relire
+  les sorties d'outils des blocs ` ```text ` (`rythme steps`, `fmt`, `doc`, `fix`,
+  `debug`), que rien ne vérifie encore
 
 ### Débuter
 - [x] `bases-de-donnees` — Qu'est-ce qu'une base de données
@@ -140,6 +148,9 @@ l'ordre des parcours (une ligne par lot de 3 à 5 pages, dans les deux langues) 
   `asynchrone` ; TypeScript `types-avances`, `modules`, `asynchrone` ; Go `generiques`, `modules`,
   `concurrence` ; Ruby `types`, `heritage`, `modules` ; Rust `pattern-matching`, `generiques`,
   `traits-standard` ; Rythme `pattern-matching`, `modules`, `fichiers`
+- [ ] Rythme, chapitres du 2026-11-28 : `annotations`, `donnees`, `web`, `taches`, `debogage` ; et les
+  pages mises à jour ce jour-là qui n'ont pas encore de traduction (`verificateur`, `etapes`, `style`,
+  `venir-de-ruby`, `projet`, `ligne-de-commande`)
 - [ ] Puis le reste de chaque parcours, dans l'ordre de `src/catalog.rs` (3 pages par langage et par passage)
 
 ### Pour tous
@@ -155,7 +166,8 @@ l'ordre des parcours (une ligne par lot de 3 à 5 pages, dans les deux langues) 
 - [ ] Étape 2, suite : découper les chapitres de base encore trop longs (plus de 650 lignes,
   ou plus de 12 notions) en deux pages, et mettre à jour leurs traductions
 - [ ] Un outil qui signale les blocs `norun` d'erreur (tracebacks) dont le code ne
-  correspond plus à la page traduite (ils ne sont pas vérifiés aujourd'hui)
+  correspond plus à la page traduite (ils ne sont pas vérifiés aujourd'hui). Fait pour
+  Rythme : `tools/messages.rb` ; reste à faire pour les six autres langages
 - [x] La page Comparer : 5 idées de plus (bases de données, classes, itération, …)
 
 ## Journal
@@ -179,3 +191,4 @@ l'ordre des parcours (une ligne par lot de 3 à 5 pages, dans les deux langues) 
 - 2026-10-19 — Traductions EN et ES : `pas-a-pas` et `exercices-2` des sept langages, et les 24 chapitres écrits par la session principale (Python `sqlite`, `collections-avancees`, `logging`, `donnees` ; JavaScript `tableaux-avances`, `node-http`, `canvas`, `stockage` ; TypeScript `nombres`, `dates`, `ligne-de-commande`, `decorateurs` ; Go `templates`, `context`, `sync`, `base-de-donnees` ; Ruby `base-de-donnees`, `rails`, `gems` ; Rust `traits-objets`, `base-de-donnees`, `wasm` ; Rythme `symboles`, `textes-avances`) : 76 pages, 824 exemples vérifiés.
 - 2026-10-20 — Traductions EN et ES, suite (1) : 3 chapitres de plus par langage (21 pages, 42 fichiers, 456 exemples vérifiés). Le test `tests/site.rs` prend `rust/unsafe` comme page pas encore traduite.
 - 2026-10-20 — Traductions EN et ES, suite (2) : 3 chapitres de plus par langage (21 pages, 42 fichiers, 406 exemples vérifiés).
+- 2026-11-28 — Rythme a évolué depuis 1.0, le parcours le suit. Le code s'écrit sans virgules, comme `rythme fmt` (1 042 blocs en FR, EN et ES, le code cité dans les phrases, la page Comparer) ; 99 messages d'erreur cités réécrits d'après les vrais, avec un nouvel outil, `tools/messages.rb`, lancé par la CI ; les sorties de `rythme steps`, `fmt`, `doc`, `check`, `test` et `new` refaites. Cinq chapitres : `annotations`, `donnees`, `web`, `taches`, `debogage`. Pages complétées : `introduction` (huit langues), `premiers-pas`, `collections`, `pieges` (un treizième : `[4 -2]`), `fichiers` (`read`), `aide-memoire` (FR, EN, ES) ; `verificateur` (`rythme fix`), `style`, `projet` (l'index des paquets), `ligne-de-commande`, `venir-de-ruby` (JavaScript, REBOL). 1 652 exemples et 294 messages vérifiés sur Rythme et Débuter.

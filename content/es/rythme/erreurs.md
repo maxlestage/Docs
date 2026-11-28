@@ -378,5 +378,4 @@ esta página?
 - Cada mensaje de error dice dónde, por qué y cómo corregirlo;
   `rythme explain CODE` dice más.
 
-Siguiente: [organizar el código en módulos](modules.md). Compara con los
-errores en [Ruby](../ruby/erreurs.md) y en [Rust](../rust/erreurs.md).
+Siguiente: [Écrire les types dans le code](annotations.md)

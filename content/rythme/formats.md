@@ -42,6 +42,9 @@ Il n'y a que six sortes de valeurs :
 
 Dans un objet JSON, les noms des champs sont toujours entre guillemets.
 
+> **Note :** pour un tableau venu d'un tableur, le format habituel est
+> plutôt le CSV : voir [analyser des données](donnees.md).
+
 ## Écrire du JSON avec to_json
 
 `to_json(valeur)` donne le texte JSON d'une valeur, sur une seule ligne :
@@ -363,4 +366,4 @@ directement la valeur ?
   `{..defauts, ..choix}` complète une configuration.
 - Une erreur de JSON indique sa ligne et sa colonne.
 
-Suite : [Textes avancés : nombres, colonnes et rapports](textes-avances.md)
+Suite : [Analyser des données](donnees.md)

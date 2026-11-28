@@ -461,5 +461,4 @@ Les enregistrements ne se rangent pas avec `<`. Demandez plutôt
 - `today()` et `now()` changent à chaque lancement : passez la date du jour
   en paramètre pour garder des fonctions faciles à tester.
 
-Suite : [écrire un outil en ligne de commande](ligne-de-commande.md).
-Comparez avec les dates en [Ruby](../ruby/dates.md).
+Suite : [Faire plusieurs choses à la fois](taches.md)

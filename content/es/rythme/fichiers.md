@@ -140,6 +140,11 @@ leche
 huevos
 ```
 
+> **Nota:** `read(source)` es una segunda palabra para la misma lectura:
+> `read("compras.txt")` lee un archivo como `read_file`, y
+> `read("https://...")` lee una página de la web (ver
+> [Rythme y la web](web.md)).
+
 ## Pasar el error con ?
 
 En una función, `?` evita un `match` en cada paso: si la lectura
@@ -257,6 +262,11 @@ Media: 16.0
 
 `[nombre nota] = split(...)` da un nombre a cada uno de los dos trozos (ver
 [descomponer un valor](collections.md#descomponer-un-valor)).
+
+> **Consejo:** un archivo CSV de verdad suele llevar comillas alrededor de
+> los textos, o puntos y coma entre las columnas. `csv_records` se encarga
+> de eso y da un registro por línea: ver
+> [analizar datos](donnees.md).
 
 ## El formato JSON
 

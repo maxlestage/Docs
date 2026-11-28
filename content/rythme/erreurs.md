@@ -382,5 +382,4 @@ le cas d'échec : `parse_int("douze") |> unwrap_or(0)`.
 - Chaque message d'erreur dit où, pourquoi et comment corriger ;
   `rythme explain CODE` en dit plus.
 
-Suite : [organiser son code en modules](modules.md). Comparez avec les erreurs
-en [Ruby](../ruby/erreurs.md) et en [Rust](../rust/erreurs.md).
+Suite : [Écrire les types dans le code](annotations.md)

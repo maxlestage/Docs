@@ -140,6 +140,11 @@ milk
 eggs
 ```
 
+> **Note:** `read(source)` is a second word for the same reading:
+> `read("shopping.txt")` reads a file like `read_file`, and
+> `read("https://...")` reads a page of the web (see
+> [Rythme and the web](web.md)).
+
 ## Passing the error on with ?
 
 In a function, `?` saves you a `match` at each step: if reading
@@ -257,6 +262,10 @@ Average: 16.0
 
 `[name grade] = split(...)` gives a name to each of the two pieces (see
 [taking a value apart](collections.md#taking-a-value-apart)).
+
+> **Tip:** a real CSV file often has quotes around the texts, or semicolons
+> between the columns. `csv_records` takes care of that and gives one record
+> per line: see [analyzing data](donnees.md).
 
 ## The JSON format
 
