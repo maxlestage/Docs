@@ -25,8 +25,8 @@ Rythme connaît deux sortes de nombres :
 `type_of` dit de quelle sorte est un nombre :
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of(2.0))
-print(1_000_000, 0xFF, 0b1010)
+print(type_of(42) type_of(3.14) type_of(2.0))
+print(1_000_000 0xFF 0b1010)
 ```
 
 ```sortie
@@ -50,8 +50,7 @@ nécessaire, comme un ruban qu'on déroule sans fin :
 ```rythme
 print(2 ** 100)
 print(1_000_000 * 1_000_000)
-fn factorielle(n) = if n == 0 then 1 else n * factorielle(n - 1)
-print(factorielle(30))
+print(product(1..30))
 ```
 
 ```sortie
@@ -65,16 +64,14 @@ Ligne par ligne :
 - `print(2 ** 100)` calcule 2 multiplié par lui-même 100 fois : un nombre
   de 31 chiffres ;
 - la deuxième ligne multiplie un million par un million : mille milliards ;
-- `fn factorielle(n) = …` définit une fonction. La factorielle de `n`, c'est
-  1 × 2 × 3 × … × `n` ;
-- `factorielle(30)` multiplie donc tous les nombres de 1 à 30 : le résultat
-  a 33 chiffres, tous justes.
+- `1..30` est la liste des nombres de 1 à 30, et `product` les multiplie
+  tous : 1 × 2 × 3 × … × 30. Le résultat a 33 chiffres, tous justes.
 
 Tous les chiffres sont exacts. Les Floats, eux, sont des valeurs
 **approchées** : ils gardent environ 16 chiffres.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -95,8 +92,8 @@ calculs.
 Int ; dès qu'il y a un Float, le résultat est un Float :
 
 ```rythme
-print(7 + 2, 7 - 2, 7 * 2)
-print(7 + 2.0, 3 * 1.0)
+print(7 + 2 7 - 2 7 * 2)
+print(7 + 2.0 3 * 1.0)
 ```
 
 ```sortie
@@ -107,7 +104,7 @@ print(7 + 2.0, 3 * 1.0)
 La division `/` donne **toujours un Float**, même quand elle tombe juste :
 
 ```rythme
-print(7 / 2, 6 / 3, 1 / 3)
+print(7 / 2 6 / 3 1 / 3)
 ```
 
 ```sortie
@@ -142,8 +139,8 @@ Pour partager des objets entiers, on veut souvent le **quotient** et le
 reste 2.
 
 ```rythme
-print(17 // 5, 17 % 5)
-print(2 ** 10, 2 ** -1, 9 ** 0.5)
+print(17 // 5 17 % 5)
+print(2 ** 10 2 ** -1 9 ** 0.5)
 ```
 
 ```sortie
@@ -163,7 +160,7 @@ Les priorités sont celles des mathématiques : `**` d'abord, puis `*`, `/`,
 `//`, `%`, puis `+` et `-`. Les parenthèses changent l'ordre :
 
 ```rythme
-print(2 + 3 * 4, (2 + 3) * 4, -2 ** 2)
+print(2 + 3 * 4 (2 + 3) * 4 -2 ** 2)
 ```
 
 ```sortie
@@ -182,7 +179,7 @@ affiche le nombre de boîtes pleines, puis le nombre d'œufs qui restent.
 >
 > ```rythme
 > oeufs = 23
-> print(oeufs // 6, oeufs % 6)
+> print(oeufs // 6 oeufs % 6)
 > ```
 >
 > ```sortie
@@ -195,17 +192,18 @@ Savoir si un nombre est pair sert plus souvent qu'on ne le croit : colorier
 une ligne sur deux d'un tableau, former des équipes de deux.
 
 ```rythme
-print(is_even(4), is_odd(4), is_odd(7))
-print(filter(1..10, is_even))
+print(is_even(4) is_odd(4) is_odd(7))
+print(filter(1..10 is_even))
 ```
 
 ```sortie
 true false true
-[2, 4, 6, 8, 10]
+[2 4 6 8 10]
 ```
 
-`is_even` et `is_odd` sont des fonctions comme les autres : on peut les
-donner à `filter` ou à `count`.
+`filter` parcourt une liste et garde seulement les éléments pour lesquels la
+fonction répond `true` : ici, les nombres pairs de 1 à 10. Vous la retrouverez
+dans [les boucles](boucles.md).
 
 ## Les fonctions de calcul
 
@@ -216,10 +214,10 @@ fonctions toutes prêtes, comme les touches spéciales d'une calculatrice.
 Rythme fournit les fonctions mathématiques courantes, sans rien importer :
 
 ```rythme
-print(abs(-5), abs(-2.5))
-print(min(3, 7), max(3, 7.5), max([2, 9, 4]))
-print(sqrt(16), sqrt(2))
-print(pow(2, 8), pow(2.0, 0.5))
+print(abs(-5) abs(-2.5))
+print(min(3 7) max(3 7.5) max([2 9 4]))
+print(sqrt(16) sqrt(2))
+print(pow(2 8) pow(2.0 0.5))
 ```
 
 ```sortie
@@ -233,7 +231,7 @@ print(pow(2, 8), pow(2.0, 0.5))
 - `min` et `max` : le plus petit ou le plus grand, de plusieurs valeurs
   ou d'une liste ;
 - `sqrt(x)` : la racine carrée, toujours un Float ;
-- `pow(x, n)` : la puissance, comme `x ** n`.
+- `pow(x n)` : la puissance, comme `x ** n`.
 
 ## Arrondir
 
@@ -244,10 +242,10 @@ Arrondir, c'est ce que vous faites à la caisse quand vous dites « environ
 Quatre fonctions transforment un Float en Int :
 
 ```rythme
-print(round(2.5), round(2.4), round(-2.5))
-print(floor(2.7), floor(-2.5), ceil(2.1))
-print(int(3.99), int(-3.99))
-print(round(3.14159, 2), round(0.1 + 0.2, 2) == 0.3)
+print(round(2.5) round(2.4) round(-2.5))
+print(floor(2.7) floor(-2.5) ceil(2.1))
+print(int(3.99) int(-3.99))
+print(round(3.14159 2) round(0.1 + 0.2 2) == 0.3)
 ```
 
 ```sortie
@@ -264,7 +262,7 @@ print(round(3.14159, 2), round(0.1 + 0.2, 2) == 0.3)
 | `ceil(x)` | vers le haut, le « plafond » | `3` | `-2` |
 | `int(x)` | coupe les décimales | `2` | `-2` |
 
-`round(x, chiffres)` garde ce nombre de décimales et donne un Float.
+`round(x chiffres)` garde ce nombre de décimales et donne un Float.
 
 **À vous :** un repas coûte `12.3` €. Écrivez un programme qui affiche ce
 prix arrondi à l'euro le plus proche, puis à l'euro au-dessus, puis à l'euro
@@ -274,7 +272,7 @@ au-dessous.
 >
 > ```rythme
 > prix_repas = 12.3
-> print(round(prix_repas), ceil(prix_repas), floor(prix_repas))
+> print(round(prix_repas) ceil(prix_repas) floor(prix_repas))
 > ```
 >
 > ```sortie
@@ -287,12 +285,12 @@ Ce que l'utilisateur tape au clavier arrive sous forme de texte : `"42"`
 n'est pas encore le nombre 42. Pour calculer avec, il faut d'abord le
 convertir.
 
-Rythme ne convertit **jamais** une valeur en silence. `int` et `float`
-convertissent quand vous le demandez :
+Rythme ne transforme **jamais** un texte en nombre tout seul. `int` et
+`float` le font quand vous le demandez :
 
 ```rythme
-print(int("42") + 1, float("2.5") * 2, float(3), int(true))
-print(parse_int("42"), parse_int("douze"))
+print(int("42") + 1 float("2.5") * 2 float(3) int(true))
+print(parse_int("42") parse_int("douze"))
 ```
 
 ```sortie
@@ -310,14 +308,14 @@ Ces deux calculs servent pour partager ou pour se retrouver : deux bus qui
 passent toutes les 4 et toutes les 6 minutes repassent ensemble toutes les
 12 minutes.
 
-`gcd(a, b)` donne le plus grand commun diviseur (PGCD), et `lcm(a, b)` le
+`gcd(a b)` donne le plus grand commun diviseur (PGCD), et `lcm(a b)` le
 plus petit commun multiple (PPCM) :
 
 ```rythme
-print(gcd(12, 18), lcm(4, 6))
+print(gcd(12 18) lcm(4 6))
 numerateur = 18
 denominateur = 24
-d = gcd(numerateur, denominateur)
+d = gcd(numerateur denominateur)
 print("{numerateur}/{denominateur} = {numerateur // d}/{denominateur // d}")
 ```
 
@@ -348,10 +346,10 @@ une aire, dessiner, faire tourner un objet dans un jeu.
 ```rythme
 print(pi)
 angle = 30 * pi / 180
-print(sin(angle), round(sin(angle), 2))
-print(cos(0), round(cos(60 * pi / 180), 2))
+print(sin(angle) round(sin(angle) 2))
+print(cos(0) round(cos(60 * pi / 180) 2))
 rayon = 2
-print("aire du disque : {round(pi * rayon ** 2, 2)}")
+print("aire du disque : {round(pi * rayon ** 2 2)}")
 ```
 
 ```sortie
@@ -380,13 +378,13 @@ et `round` remet les choses au propre.
 Le hasard sert surtout dans les jeux : lancer un dé, choisir qui commence,
 tirer une carte.
 
-`random(a, b)` tire un entier de `a` à `b`, inclus, comme un dé.
+`random(a b)` tire un entier de `a` à `b`, inclus, comme un dé.
 `random()` donne un Float entre 0 et 1, et `random(liste)` un élément au
 hasard. Le résultat change à chaque exécution :
 
 ```rythme norun
-print(random(1, 6))
-print(random(["pile", "face"]))
+print(random(1 6))
+print(random(["pile" "face"]))
 ```
 
 ```text
@@ -397,8 +395,8 @@ face
 Ce qu'on peut vérifier, c'est que le dé reste entre 1 et 6 :
 
 ```rythme
-de = random(1, 6)
-print(de >= 1 and de <= 6, contains(1..6, de))
+de = random(1 6)
+print(de >= 1 and de <= 6 contains(1..6 de))
 ```
 
 ```sortie
@@ -411,13 +409,13 @@ Un prix s'écrit `13.50 €`, pas `13.5 €`. Pour qu'un nombre soit agréable �
 lire, vous choisissez son nombre de décimales et la façon d'écrire les
 milliers.
 
-`text(x, decimales)` écrit un nombre avec **exactement** ce nombre de
+`text(x decimales)` écrit un nombre avec **exactement** ce nombre de
 décimales. C'est parfait pour des prix :
 
 ```rythme
-print(text(3.14159, 2), text(5, 2), text(1 / 3, 3))
+print(text(3.14159 2) text(5 2) text(1 / 3 3))
 prix = 4.5
-print("Total : {text(prix * 3, 2)} €")
+print("Total : {text(prix * 3 2)} €")
 ```
 
 ```sortie
@@ -427,11 +425,11 @@ Total : 13.50 €
 
 Ligne par ligne :
 
-- `text(3.14159, 2)` garde deux décimales : `3.14`. `text(5, 2)` en ajoute :
+- `text(3.14159 2)` garde deux décimales : `3.14`. `text(5 2)` en ajoute :
   `5.00` ;
 - `prix` reçoit 4.5 ;
-- `prix * 3` vaut 13.5, et `text(…, 2)` l'écrit `13.50`. Les accolades le
-  placent dans le texte.
+- `prix * 3` vaut 13.5, et `text(prix * 3 2)` l'écrit `13.50`. Les accolades
+  le placent dans le texte.
 
 **À vous :** un cahier coûte `2.5` €. Écrivez un programme qui affiche
 `4 cahiers : 10.00 €`, en calculant le prix avec `text`.
@@ -441,21 +439,21 @@ Ligne par ligne :
 > ```rythme
 > prix_cahier = 2.5
 > nombre = 4
-> print("{nombre} cahiers : {text(prix_cahier * nombre, 2)} €")
+> print("{nombre} cahiers : {text(prix_cahier * nombre 2)} €")
 > ```
 >
 > ```sortie
 > 4 cahiers : 10.00 €
 > ```
 
-`format_number(x, decimales, langue)` sépare aussi les milliers. Avec
+`format_number(x decimales langue)` sépare aussi les milliers. Avec
 `"fr"`, on obtient l'écriture française : une espace pour les milliers, une
 virgule pour les décimales.
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
-print(format_number(-42000, 0, "fr"), format_number(0.5, 2, "fr"))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
+print(format_number(-42000 0 "fr") format_number(0.5 2 "fr"))
 ```
 
 ```sortie
@@ -469,32 +467,36 @@ un point pour les décimales.
 
 ## Erreurs fréquentes
 
-### Ajouter un nombre à un texte
+### Calculer avec un nombre entre guillemets
 
 ```rythme norun
 age = "36"
-print(age + 1)
+print(age * 2)
 ```
 
 ```text
-erreur[E005]: impossible d'utiliser `+` avec Text et Int
+erreur[E005]: impossible d'utiliser `*` avec Text et Int
  --> main.ry:2:11
   |
-2 | print(age + 1)
-  |           ^ Text + Int 1
+2 | print(age * 2)
+  |           ^ Text * Int 2
   |
-  = aide: pour construire un texte contenant une valeur, utilisez des accolades : "total : {x}"
-      ou convertissez d'abord la valeur : text(x)
+  = aide: convertissez d'abord le texte en nombre, avec `int(t)` ou `float(t)`
+  = aide: pour répéter un texte ou une liste, utilisez `repeat(x n)`
   = en savoir plus : `rythme explain E005`
 ```
 
-`"36"` est un texte, pas un nombre. Convertissez-le : `int(age) + 1` vaut
-`37`.
+`"36"` est un texte, pas un nombre. Convertissez-le : `int(age) * 2` vaut
+`72`.
+
+> **Attention :** avec `+`, il n'y a pas d'erreur, mais une surprise :
+> `"36" + 1` donne le texte `361`, car `+` colle le nombre à la fin du texte.
+> `int("36") + 1` donne bien `37`.
 
 ### Utiliser le résultat de / comme position
 
 ```rythme norun
-xs = ["a", "b", "c", "d"]
+xs = ["a" "b" "c" "d"]
 milieu = len(xs) / 2
 print(xs[milieu])
 ```
@@ -506,11 +508,14 @@ erreur[E005]: un indice doit être un nombre entier (Int), mais a reçu une vale
 3 | print(xs[milieu])
   |          ^^^^^^
   |
+  = aide: `/` donne toujours un Float : pour un nombre entier, divisez avec `//`, comme `(a + b) // 2`, ou coupez les décimales : `int(milieu)`
   = en savoir plus : `rythme explain E005`
 ```
 
-`/` donne toujours un Float : `4 / 2` vaut `2.0`. Pour une position,
-utilisez la division entière : `milieu = len(xs) // 2`.
+`xs[milieu]` lit l'élément de la liste `xs` à la position `milieu` (la première
+position est 0). Mais `/` donne toujours un Float : `4 / 2` vaut `2.0`, et la
+position `2.0` n'existe pas. Pour une position, utilisez la division entière :
+`milieu = len(xs) // 2`.
 
 ### Diviser par zéro
 
@@ -554,7 +559,7 @@ Une liste vide a 0 élément. Testez-la d'abord :
 
 > **Réponse**
 >
-> `format_number(1234.5, 2, "fr")` : deux décimales, écriture française.
+> `format_number(1234.5 2 "fr")` : deux décimales, écriture française.
 
 ## En résumé
 
@@ -566,7 +571,7 @@ Une liste vide a 0 élément. Testez-la d'abord :
   `parse_int` convertissent.
 - `abs`, `min`, `max`, `sqrt`, `pow`, `gcd`, `lcm`, `pi`, `sin`, `cos`
   sont toujours disponibles.
-- `text(x, 2)` et `format_number(x, 2, "fr")` affichent un nombre
+- `text(x 2)` et `format_number(x 2 "fr")` affichent un nombre
   joliment.
 
-Suite : [Conditions et répétition](conditions-boucles.md)
+Suite : [les conditions](conditions-boucles.md).

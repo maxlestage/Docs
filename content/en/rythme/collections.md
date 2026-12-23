@@ -17,16 +17,16 @@ basket), one variable per value would quickly become unmanageable. A list keeps 
 all under a single name.
 
 A [list](../debuter/glossaire.md#list) is a sequence of values, in a precise
-order, like a shopping list. You write it between square brackets, with commas
-between the elements.
+order, like a shopping list. You write it between square brackets, with a space
+between the elements (commas are allowed, but not needed).
 
 Each element has a **position**, its
 [index](../debuter/glossaire.md#index). Positions start at 0, and `-1` means
 the last element:
 
 ```rythme
-fruits = ["apple", "pear", "fig"]
-print(fruits[0], fruits[-1], len(fruits))
+fruits = ["apple" "pear" "fig"]
+print(fruits[0] fruits[-1] len(fruits))
 ```
 
 ```sortie
@@ -41,32 +41,34 @@ of elements.
 Your data grows: one more item in the basket, one more student in the class. So you
 need to know how to make a list longer.
 
-A list never changes. To "add" an element, you build a **new** list, and the
+A list never changes in place. To "add" an element, you build a **new** list, and the
 old one stays as it is:
 
 ```rythme
-fruits = ["apple", "pear"]
-more = push(fruits, "kiwi")
+fruits = ["apple" "pear"]
+more = push(fruits "kiwi")
 print(fruits)
 print(more)
-print(fruits + ["melon"], [..fruits, "plum"], ["cherry", ..fruits])
+print(fruits + ["melon"] [..fruits "plum"] ["cherry" ..fruits])
 ```
 
 ```sortie
-["apple", "pear"]
-["apple", "pear", "kiwi"]
-["apple", "pear", "melon"] ["apple", "pear", "plum"] ["cherry", "apple", "pear"]
+["apple" "pear"]
+["apple" "pear" "kiwi"]
+["apple" "pear" "melon"] ["apple" "pear" "plum"] ["cherry" "apple" "pear"]
 ```
 
 Line by line:
 
-- `fruits = ["apple", "pear"]` stores a list of two fruits under the name `fruits`;
-- `push(fruits, "kiwi")` builds a new list of three fruits, named `more`;
+- `fruits = ["apple" "pear"]` stores a list of two fruits under the name `fruits`;
+- `push(fruits "kiwi")` builds a new list of three fruits, named `more`;
 - the next two `print` calls prove it: `fruits` still has two elements, `more` has
   three;
 - the last line builds three other lists, without ever touching `fruits`.
 
-- `push(list, x)` gives the list with `x` at the end;
+Three ways of writing to remember:
+
+- `push(list x)` gives the list with `x` at the end;
 - `+` puts two lists end to end;
 - `..fruits` between square brackets inserts all the elements of `fruits`, at
   the start, in the middle or at the end.
@@ -74,20 +76,38 @@ Line by line:
 It's like photocopying the shopping list and writing on the copy: the
 original doesn't move.
 
-**Your turn:** write a program that stores `["bread", "milk"]` under the name
-`shopping`, builds a new list with `"butter"` at the end, then prints this new list and
-its number of elements.
+Most of the time, you no longer need the old list. Then give the **same name** to the
+new one, with `=`:
+
+```rythme
+fruits = ["apple" "pear"]
+fruits = push(fruits "kiwi")
+fruits = set_at(fruits 0 "melon")
+print(fruits)
+```
+
+```sortie
+["melon" "pear" "kiwi"]
+```
+
+Read the second line as: "`fruits` now means this list, with the kiwi added". On the
+third one, `set_at(fruits 0 "melon")` gives a list where the element at position 0 is
+replaced by `"melon"`.
+
+**Your turn:** write a program that stores `["bread" "milk"]` under the name
+`shopping`, adds `"butter"` at the end while keeping the same name, then prints the list
+and its number of elements.
 
 > **Solution**
 >
 > ```rythme
-> shopping = ["bread", "milk"]
-> longer = push(shopping, "butter")
-> print(longer, len(longer))
+> shopping = ["bread" "milk"]
+> shopping = push(shopping "butter")
+> print(shopping len(shopping))
 > ```
 >
 > ```sortie
-> ["bread", "milk", "butter"] 3
+> ["bread" "milk" "butter"] 3
 > ```
 
 ## Reading safely with get
@@ -97,8 +117,8 @@ give an `Option` instead: `Some(value)` if there is a value, `None`
 otherwise.
 
 ```rythme
-fruits = ["apple", "pear"]
-print(get(fruits, 1), get(fruits, 10), first(fruits), first([]))
+fruits = ["apple" "pear"]
+print(get(fruits 1) get(fruits 10) first(fruits) first([]))
 ```
 
 ```sortie
@@ -108,8 +128,8 @@ Some("pear") None Some("apple") None
 To get the value, give a default value with `unwrap_or`:
 
 ```rythme
-fruits = ["apple", "pear"]
-print(get(fruits, 10) |> unwrap_or("nothing"))
+fruits = ["apple" "pear"]
+print(get(fruits 10) |> unwrap_or("nothing"))
 ```
 
 ```sortie
@@ -120,19 +140,19 @@ Options are explained in [handling errors](erreurs.md).
 
 ## Ranges
 
-Writing `[1, 2, 3, ..., 100]` by hand would take a long time. A range builds a
+Writing `[1 2 3 ... 100]` by hand would take a long time. A range builds a
 sequence of numbers in one go, like the page numbers of a book.
 
 `a..b` is the list of whole numbers from `a` to `b`, both included:
 
 ```rythme
-print(1..5, len(1..100), 5..1)
-print(0..20 |> step_by(5), reverse(1..3))
+print(1..5 len(1..100) 5..1)
+print(0..20 |> step_by(5) reverse(1..3))
 ```
 
 ```sortie
-[1, 2, 3, 4, 5] 100 []
-[0, 5, 10, 15, 20] [3, 2, 1]
+[1 2 3 4 5] 100 []
+[0 5 10 15 20] [3 2 1]
 ```
 
 `5..1` is empty. To count in steps, use `step_by`; to count backwards,
@@ -144,46 +164,46 @@ Sorting, adding up, keeping some elements: these tasks come up all the time. Ryt
 gives you ready-made functions, like tools stored in a toolbox.
 
 ```rythme
-numbers = [3, 1, 4, 1, 5, 9, 2, 6]
-print(sort(numbers), reverse(numbers), unique(numbers))
-print(sum(numbers), max(numbers), min(numbers))
-print(take(numbers, 3), drop(numbers, 5), contains(numbers, 9))
-print(filter(numbers, is_even), map(numbers, fn(x) = x * 10))
+numbers = [3 1 4 1 5 9 2 6]
+print(sort(numbers) reverse(numbers) unique(numbers))
+print(sum(numbers) max(numbers) min(numbers))
+print(take(numbers 3) drop(numbers 5) contains(numbers 9))
+print(filter(numbers is_even) map(numbers fn(x) = x * 10))
 ```
 
 ```sortie
-[1, 1, 2, 3, 4, 5, 6, 9] [6, 2, 9, 5, 1, 4, 1, 3] [3, 1, 4, 5, 9, 2, 6]
+[1 1 2 3 4 5 6 9] [6 2 9 5 1 4 1 3] [3 1 4 5 9 2 6]
 31 9 1
-[3, 1, 4] [9, 2, 6] true
-[4, 2, 6] [30, 10, 40, 10, 50, 90, 20, 60]
+[3 1 4] [9 2 6] true
+[4 2 6] [30 10 40 10 50 90 20 60]
 ```
 
 | Function | What it gives |
 |----------|---------------|
 | `sort`, `reverse`, `unique` | the list sorted, reversed, without duplicates |
 | `sum`, `max`, `min` | the sum, the largest, the smallest |
-| `take(xs, n)`, `drop(xs, n)` | the first `n`, or everything except the first `n` |
-| `contains(xs, x)` | `true` if `x` is in the list |
-| `filter(xs, f)` | the elements for which `f` answers `true` |
-| `map(xs, f)` | the result of `f` for each element |
+| `take(xs n)`, `drop(xs n)` | the first `n`, or everything except the first `n` |
+| `contains(xs x)` | `true` if `x` is in the list |
+| `filter(xs f)` | the elements for which `f` answers `true` |
+| `map(xs f)` | the result of `f` for each element |
 | `is_empty(xs)` | `true` if the list is empty |
 
 > **Tip:** `rythme help lists` lists all the list functions, and
 > `rythme help sort_by` explains one of them.
 
-**Your turn:** write a program that stores the grades `[12, 8, 15, 10]` under
+**Your turn:** write a program that stores the grades `[12 8 15 10]` under
 the name `grades`, then prints the best grade, the sum of the grades and the sorted
 grades.
 
 > **Solution**
 >
 > ```rythme
-> grades = [12, 8, 15, 10]
-> print(max(grades), sum(grades), sort(grades))
+> grades = [12 8 15 10]
+> print(max(grades) sum(grades) sort(grades))
 > ```
 >
 > ```sortie
-> 15 45 [8, 10, 12, 15]
+> 15 45 [8 10 12 15]
 > ```
 
 ## Records
@@ -196,14 +216,14 @@ a "born" box... You write it between curly braces, and you read a field with a
 dot:
 
 ```rythme
-ada = {name: "Ada", born: 1815, city: "London"}
-print(ada.name, ada.born)
+ada = {name: "Ada" born: 1815 city: "London"}
+print(ada.name ada.born)
 print(ada)
 ```
 
 ```sortie
 Ada 1815
-{name: "Ada", born: 1815, city: "London"}
+{name: "Ada" born: 1815 city: "London"}
 ```
 
 Line by line:
@@ -213,16 +233,16 @@ Line by line:
 - `print(ada)` prints the whole card, with all its fields.
 
 Rythme has no classes: a record is enough to describe a person, a product or a
-point. `keys` gives the names of the fields, `has` tells whether a field
+point. `keys` gives the names of the fields, `contains` tells whether a field
 exists, and `get` reads a field that may be missing:
 
 ```rythme
-ada = {name: "Ada", age: 36}
-print(keys(ada), has(ada, "age"), get(ada, "city"))
+ada = {name: "Ada" age: 36}
+print(keys(ada) contains(ada "age") get(ada "city"))
 ```
 
 ```sortie
-["name", "age"] true None
+["name" "age"] true None
 ```
 
 ## Updating a record
@@ -230,22 +250,22 @@ print(keys(ada), has(ada, "age"), get(ada, "city"))
 A piece of information changes: an address, an age, a corrected grade. You then
 need an up-to-date version of the card.
 
-You don't change a record: you build a new one. `{..ada, born: 1816}` copies
-all the fields of `ada`, then replaces `born`:
+You don't change a record in place: you build a new one. `{..ada born: 1816}`
+copies all the fields of `ada`, then replaces `born`:
 
 ```rythme
-ada = {name: "Ada", born: 1815}
-fixed = {..ada, born: 1816}
-with_city = {..ada, city: "London"}
+ada = {name: "Ada" born: 1815}
+fixed = {..ada born: 1816}
+with_city = {..ada city: "London"}
 print(ada)
 print(fixed)
 print(with_city)
 ```
 
 ```sortie
-{name: "Ada", born: 1815}
-{name: "Ada", born: 1816}
-{name: "Ada", born: 1815, city: "London"}
+{name: "Ada" born: 1815}
+{name: "Ada" born: 1816}
+{name: "Ada" born: 1815 city: "London"}
 ```
 
 `ada` has not changed.
@@ -257,6 +277,9 @@ Line by line:
 - `with_city` copies `ada` and adds a `city` field;
 - the three `print` calls show three different cards: the first one has not moved.
 
+If you no longer need the old card, give its name to the new one:
+`ada = {..ada born: 1816}`.
+
 **Your turn:** write a program that creates a record `book` with the fields
 `title` (`"The Little Prince"`) and `pages` (96), builds a version with 300 pages, then
 prints both.
@@ -264,15 +287,15 @@ prints both.
 > **Solution**
 >
 > ```rythme
-> book = {title: "The Little Prince", pages: 96}
-> thick = {..book, pages: 300}
+> book = {title: "The Little Prince" pages: 96}
+> thick = {..book pages: 300}
 > print(book)
 > print(thick)
 > ```
 >
 > ```sortie
-> {title: "The Little Prince", pages: 96}
-> {title: "The Little Prince", pages: 300}
+> {title: "The Little Prince" pages: 96}
+> {title: "The Little Prince" pages: 300}
 > ```
 
 ## Taking a value apart
@@ -282,17 +305,17 @@ prints both.
 You can name the pieces of a list or a record all at once:
 
 ```rythme
-[first_one, ..rest] = [10, 20, 30]
-{name, born} = {name: "Ada", born: 1815}
-print(first_one, rest, name, born)
+[first_one ..rest] = [10 20 30]
+{name born} = {name: "Ada" born: 1815}
+print(first_one rest name born)
 ```
 
 ```sortie
-10 [20, 30] Ada 1815
+10 [20 30] Ada 1815
 ```
 
-`[first_one, ..rest]` means "the first element, then all the rest".
-`{name, born}` takes the fields with those names. The same notation works as a
+`[first_one ..rest]` means "the first element, then all the rest".
+`{name born}` takes the fields with those names. The same notation works as a
 pattern in `match` (see [your own types](types.md)).
 
 ## A list of records
@@ -301,20 +324,21 @@ This is the most common shape of data, like the rows of a table:
 
 ```rythme
 students = [
-  {name: "Ada", grade: 17},
-  {name: "Alan", grade: 12},
-  {name: "Grace", grade: 19},
+  {name: "Ada" grade: 17}
+  {name: "Alan" grade: 12}
+  {name: "Grace" grade: 19}
 ]
-best = max_by(students, fn(s) = s.grade)
+
+best = max_by(students fn(s) = s.grade)
 print(best.name)
 print(students |> map(fn(s) = s.name))
-print(sort_by(students, fn(s) = s.grade) |> map(fn(s) = s.grade))
+print(sort_by(students fn(s) = s.grade) |> map(fn(s) = s.grade))
 ```
 
 ```sortie
 Grace
-["Ada", "Alan", "Grace"]
-[12, 17, 19]
+["Ada" "Alan" "Grace"]
+[12 17 19]
 ```
 
 Line by line:
@@ -329,6 +353,24 @@ Line by line:
 `max_by` and `sort_by` receive a function that says **what** to compare:
 here, each student's grade.
 
+To **do** something with each card, such as printing it, use a `for` loop (see
+[loops](boucles.md)):
+
+```rythme
+students = [{name: "Ada" grade: 17} {name: "Alan" grade: 12}]
+
+for s in students do
+  print("{s.name} got {s.grade}")
+end
+```
+
+```sortie
+Ada got 17
+Alan got 12
+```
+
+On the first round, `s` is Ada's card; on the second one, Alan's.
+
 ## Dictionaries
 
 A dictionary lets you quickly find a value from a name: a person's age, the price
@@ -337,46 +379,48 @@ of an item, like in a phone book.
 A [dictionary](../debuter/glossaire.md#dictionary) (`dict`) links a value to
 each **key**, just as a real dictionary links a definition to each word. Keys
 can be of any kind: text, numbers, symbols... You build it from a list of
-`[key, value]` pairs:
+`[key value]` pairs:
 
 ```rythme
-ages = dict([["Bob", 25], ["Ada", 36]])
-print(ages["Ada"], get(ages, "Eve"), len(ages))
-older = put(ages, "Bob", 26)
+ages = dict([["Bob" 25] ["Ada" 36]])
+print(ages["Ada"] get(ages "Eve") len(ages))
+older = put(ages "Bob" 26)
 print(older)
 print(ages)
 ```
 
 ```sortie
 36 None 2
-dict("Ada" => 36, "Bob" => 26)
-dict("Ada" => 36, "Bob" => 25)
+dict("Ada" => 36 "Bob" => 26)
+dict("Ada" => 36 "Bob" => 25)
 ```
 
 Line by line:
 
 - `dict(...)` builds the dictionary from two pairs: Bob is 25, Ada is 36;
-- `ages["Ada"]` looks up the key `"Ada"` and gives 36; `get(ages, "Eve")` gives
+- `ages["Ada"]` looks up the key `"Ada"` and gives 36; `get(ages "Eve")` gives
   `None`, because Eve isn't there;
-- `put(ages, "Bob", 26)` builds a new dictionary where Bob is 26;
+- `put(ages "Bob" 26)` builds a new dictionary where Bob is 26;
 - the last `print` shows that `ages` has not moved: Bob is still 25.
 
-`put` gives a **new** dictionary, and `ages` has not changed. A dictionary is
-always kept in the order of its keys.
+`put` gives a **new** dictionary, and `ages` has not changed. To keep the change under
+the same name, write `ages = put(ages "Bob" 26)`. A dictionary is always kept in the
+order of its keys.
 
-Keys are often **symbols**, names preceded by `:`. `each` gives the block the
-key and the value of each pair:
+Keys are often **symbols**, names preceded by `:`. To visit every pair, a `for` loop
+with two names gives the key and the value:
 
 ```rythme
-stock = dict([[:apple, 3], [:pear, 0]])
-print(stock[:apple], has(stock, :kiwi), keys(stock))
-stock.each do |fruit, n|
-  print(fruit, n)
+stock = dict([[:apple 3] [:pear 0]])
+print(stock[:apple] contains(stock :kiwi) keys(stock))
+
+for fruit n in stock do
+  print(fruit n)
 end
 ```
 
 ```sortie
-3 false [:apple, :pear]
+3 false [:apple :pear]
 :apple 3
 :pear 0
 ```
@@ -392,14 +436,14 @@ the apple costs 3.
 > **Solution**
 >
 > ```rythme
-> prices = dict([["apple", 2], ["bread", 1]])
+> prices = dict([["apple" 2] ["bread" 1]])
 > print(prices["bread"])
-> print(put(prices, "apple", 3))
+> print(put(prices "apple" 3))
 > ```
 >
 > ```sortie
 > 1
-> dict("apple" => 3, "bread" => 1)
+> dict("apple" => 3 "bread" => 1)
 > ```
 
 ## Sets
@@ -410,12 +454,12 @@ A **set** (`set`) keeps each value only once, like a stamp collection without
 duplicates:
 
 ```rythme
-seen = set([3, 1, 3, 2, 1])
-print(seen, len(seen), contains(seen, 2))
+seen = set([3 1 3 2 1])
+print(seen len(seen) contains(seen 2))
 ```
 
 ```sortie
-set(1, 2, 3) 3 true
+set(1 2 3) 3 true
 ```
 
 ## Which collection to choose
@@ -425,18 +469,18 @@ choose.
 
 | Need | Choice | Example |
 |------|--------|---------|
-| values in an order | list | `[1, 2, 3]` |
+| values in an order | list | `[1 2 3]` |
 | consecutive numbers | range | `1..10` |
-| a "card" with fixed fields | record | `{name: "Ada", age: 36}` |
-| finding a value by its key | dictionary | `dict([["Ada", 36]])` |
-| values without duplicates | set | `set([1, 2])` |
+| a "card" with fixed fields | record | `{name: "Ada" age: 36}` |
+| finding a value by its key | dictionary | `dict([["Ada" 36]])` |
+| values without duplicates | set | `set([1 2])` |
 
 ## Common mistakes
 
 ### Reading past the last element
 
 ```rythme norun
-fruits = ["apple", "pear", "fig"]
+fruits = ["apple" "pear" "fig"]
 print(fruits[3])
 ```
 
@@ -453,13 +497,13 @@ error[E007]: index 3 is out of range: the list has 3 element(s)
 ```
 
 Positions start at 0: with 3 elements, the last one is 2. Write `fruits[2]`,
-`fruits[-1]`, or `get(fruits, 3)` if the element may be missing.
+`fruits[-1]`, or `get(fruits 3)` if the element may be missing.
 
 ### Thinking that push changes the list
 
 ```rythme norun
-fruits = ["apple", "pear"]
-push(fruits, "kiwi")
+fruits = ["apple" "pear"]
+push(fruits "kiwi")
 print(fruits)
 ```
 
@@ -467,20 +511,21 @@ print(fruits)
 warning[W008]: the result of `push` is lost
  --> main.ry:2:1
   |
-2 | push(fruits, "kiwi")
-  | ^^^^^^^^^^^^^^^^^^^^ this value is lost
+2 | push(fruits "kiwi")
+  | ^^^^^^^^^^^^^^^^^^^ this value is lost
   |
-  = help: values never change: `push(list, x)` gives a new value, and changes nothing.
-      To keep it, give it a name: `new = push(list, x)`
+  = help: `push(list x)` gives a new value, and changes nothing: `fruits` stays as it is.
+      To change `fruits`, give it the new value:
+        fruits = push(fruits "kiwi")
 ```
 
-The program still prints `["apple", "pear"]`. Keep the new list:
-`fruits2 = push(fruits, "kiwi")`.
+The program still prints `["apple" "pear"]`. Give the name `fruits` to
+the new list: `fruits = push(fruits "kiwi")`.
 
 ### Changing a field with =
 
 ```rythme norun
-ada = {name: "Ada", age: 36}
+ada = {name: "Ada" age: 36}
 ada.age = 37
 ```
 
@@ -494,16 +539,18 @@ error[E001]: cannot give a value to this
 2 | ada.age = 37
   |         - `=` gives a name to a value
   |
-  = help: records cannot be changed; build a new one: `new = {..old, age: value}`
+  = help: a record is not changed in place: give its name a new record, the same with another `age`:
+        ada = {..ada age: 37}
   = more about this error: `rythme explain E001`
 ```
 
-Build a new record: `ada2 = {..ada, age: 37}`.
+Build a new record, under the same name: `ada = {..ada age: 37}`. In the same way,
+`xs[0] = 5` is an error for a list: write `xs = set_at(xs 0 5)`.
 
 ### Reading a field that doesn't exist
 
 ```rythme norun
-ada = {name: "Ada", age: 36}
+ada = {name: "Ada" age: 36}
 print(ada.city)
 ```
 
@@ -515,16 +562,16 @@ error[E010]: this record has no field `city`
   |           ^^^^ unknown field
   |
   = note: its fields are: `name`, `age`
-  = help: to get an Option instead of an error, use `get(record, "city")`
+  = help: to get an Option instead of an error, use `get(record "city")`
   = more about this error: `rythme explain E010`
 ```
 
-Check the spelling of the field, or use `get(ada, "city")` if the field may be
+Check the spelling of the field, or use `get(ada "city")` if the field may be
 missing.
 
 ## Test yourself
 
-**Question 1:** with `xs = [4, 8, 15, 16]`, what are `xs[1]`, `xs[-1]` and
+**Question 1:** with `xs = [4 8 15 16]`, what are `xs[1]`, `xs[-1]` and
 `len(xs)`?
 
 > **Answer**
@@ -533,10 +580,10 @@ missing.
 
 **Question 2:** what does this program print?
 
-```rythme norun
-p = {x: 1, y: 2}
-q = {..p, y: 5}
-print(p.y, q.y)
+```rythme
+p = {x: 1 y: 2}
+q = {..p y: 5}
+print(p.y q.y)
 ```
 
 > **Answer**
@@ -553,13 +600,13 @@ Which collection should you choose?
 
 ## Summary
 
-- A list is written `[1, 2, 3]`; `xs[0]` is the first element, `xs[-1]` the
+- A list is written `[1 2 3]`; `xs[0]` is the first element, `xs[-1]` the
   last one.
 - `get` and `first` give an `Option`, with no risk of stopping the program.
-- A record `{name: "Ada", age: 36}` groups fields, read with a dot:
+- A record `{name: "Ada" age: 36}` groups fields, read with a dot:
   `ada.name`.
 - A dictionary finds a value by its key; a set keeps each value only once.
-- No collection ever changes: `push`, `put` and `{..r, field: value}` build a
-  new value.
+- No collection changes in place: `push`, `put` and `{..r field: value}` build a
+  new value, which can take the same name again: `xs = push(xs 4)`.
 
 Next: [dictionaries and sets](dictionnaires.md)

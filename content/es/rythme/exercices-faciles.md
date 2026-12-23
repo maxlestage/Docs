@@ -86,7 +86,8 @@ muestra:
 > ```
 >
 > Por qué funciona: `total` recibe el resultado del cálculo y luego el texto
-> lo inserta. Cambia `cantidad`: el total se actualiza solo.
+> lo inserta. Cambia el valor de `cantidad` y vuelve a ejecutar: el total
+> cambia también.
 
 ### Ejercicio 3: Repartir caramelos
 
@@ -201,7 +202,7 @@ mayor menor mayor
 >
 > ```rythme
 > fn estado(edad) = if edad >= 18 then "mayor" else "menor"
-> print(estado(20), estado(12), estado(18))
+> print(estado(20) estado(12) estado(18))
 > ```
 >
 > ```sortie
@@ -215,8 +216,8 @@ mayor menor mayor
 
 Nivel: ★☆☆
 
-Escribe una función `mas_grande(a, b)` que da el más grande de los dos
-números. Resultado esperado para `(3, 8)`, `(10, 2)` y `(5, 5)`:
+Escribe una función `mas_grande(a b)` que da el más grande de los dos
+números. Resultado esperado para `(3 8)`, `(10 2)` y `(5 5)`:
 
 ```text
 8 10 5
@@ -229,8 +230,8 @@ números. Resultado esperado para `(3, 8)`, `(10, 2)` y `(5, 5)`:
 > **Solución**
 >
 > ```rythme
-> fn mas_grande(a, b) = if a > b then a else b
-> print(mas_grande(3, 8), mas_grande(10, 2), mas_grande(5, 5))
+> fn mas_grande(a b) = if a > b then a else b
+> print(mas_grande(3 8) mas_grande(10 2) mas_grande(5 5))
 > ```
 >
 > ```sortie
@@ -239,7 +240,7 @@ números. Resultado esperado para `(3, 8)`, `(10, 2)` y `(5, 5)`:
 >
 > Por qué funciona: cuando los dos son iguales, la condición es falsa y
 > se da `b`, que también vale 5. Rythme ya tiene una función para esto:
-> `max([a, b])`.
+> `max(a b)`.
 
 ### Ejercicio 8: El semáforo
 
@@ -270,6 +271,7 @@ color desconocido
 >   "rojo" -> "detente"
 >   _ -> "color desconocido"
 > end
+>
 > print(indicacion("rojo"))
 > print(indicacion("verde"))
 > print(indicacion("azul"))
@@ -288,7 +290,7 @@ color desconocido
 
 Nivel: ★☆☆
 
-Calcula la media de las notas `[12, 15, 10]`. Muéstrala tal cual,
+Calcula la media de las notas `[12 15 10]`. Muéstrala tal cual,
 y luego redondeada a una cifra decimal:
 
 ```text
@@ -299,15 +301,15 @@ y luego redondeada a una cifra decimal:
 > **Pista:** la media es la suma dividida por el número de notas:
 > `sum` y `len`.
 
-> **Pista:** `round(x, 1)` deja una cifra decimal.
+> **Pista:** `round(x 1)` deja una cifra decimal.
 
 > **Solución**
 >
 > ```rythme
-> notas = [12, 15, 10]
+> notas = [12 15 10]
 > media = sum(notas) / len(notas)
 > print(media)
-> print(round(media, 1))
+> print(round(media 1))
 > ```
 >
 > ```sortie
@@ -331,15 +333,18 @@ Muestra una cuenta atrás de 3 a 1, y luego `¡Ya!`:
 ¡Ya!
 ```
 
-> **Pista:** en Rythme no hay bucles. `reverse(1..3)` da `[3, 2, 1]`.
+> **Pista:** `reverse(1..3)` da `[3 2 1]`.
 
-> **Pista:** `each` llama a una función para cada elemento:
-> `each(fn(n) = print(n))`.
+> **Pista:** un bucle `for` hace lo mismo para cada elemento:
+> `for n in lista do`, luego lo que hay que hacer, luego `end`.
 
 > **Solución**
 >
 > ```rythme
-> reverse(1..3) |> each(fn(n) = print(n))
+> for n in reverse(1..3) do
+>   print(n)
+> end
+>
 > print("¡Ya!")
 > ```
 >
@@ -350,12 +355,12 @@ Muestra una cuenta atrás de 3 a 1, y luego `¡Ya!`:
 > ¡Ya!
 > ```
 >
-> Por qué funciona: `1..3` es la lista `[1, 2, 3]`, `reverse` le da la
-> vuelta y `each` muestra cada número. Atención: `3..1` sería una
-> lista vacía.
+> Por qué funciona: `1..3` es la lista `[1 2 3]`, `reverse` la invierte y el
+> bucle muestra cada número, uno por vuelta. `¡Ya!` viene después de `end`:
+> solo se muestra una vez. Atención: `3..1` sería una lista vacía.
 >
-> | Paso | n | Se muestra |
-> |------|---|------------|
+> | Vuelta | n | Se muestra |
+> |--------|---|------------|
 > | 1 | 3 | `3` |
 > | 2 | 2 | `2` |
 > | 3 | 1 | `1` |
@@ -371,7 +376,7 @@ Fabrica la lista de los cuadrados de los números del 1 al 6 (un cuadrado es un
 número multiplicado por sí mismo):
 
 ```text
-[1, 4, 9, 16, 25, 36]
+[1 4 9 16 25 36]
 ```
 
 > **Pista:** `1..6` da los números del 1 al 6.
@@ -385,7 +390,7 @@ número multiplicado por sí mismo):
 > ```
 >
 > ```sortie
-> [1, 4, 9, 16, 25, 36]
+> [1 4 9 16 25 36]
 > ```
 >
 > Por qué funciona: `map` aplica `x * x` a cada número y guarda los
@@ -395,7 +400,7 @@ número multiplicado por sí mismo):
 
 Nivel: ★☆☆
 
-Empieza con `["pan", "leche"]`. Añade `"huevos"` y luego muestra el número
+Empieza con `["pan" "leche"]`. Añade `"huevos"` y luego muestra el número
 de artículos y la lista numerada a partir de 1:
 
 ```text
@@ -405,19 +410,20 @@ de artículos y la lista numerada a partir de 1:
 3. huevos
 ```
 
-> **Pista:** `push(compras, "huevos")` da una lista **nueva**:
-> dale un nombre nuevo.
+> **Pista:** `push(compras "huevos")` da una lista **nueva**:
+> dásela al nombre `compras`, con `compras = ...`.
 
-> **Pista:** `each_with_index` da el artículo y su posición, que
-> empieza en 0: muestra `{i + 1}`.
+> **Pista:** `for [i articulo] in enumerate(compras) do` da en cada vuelta la
+> posición y el artículo. La posición empieza en 0: muestra `{i + 1}`.
 
 > **Solución**
 >
 > ```rythme
-> compras = ["pan", "leche"]
-> compras2 = push(compras, "huevos")
-> print("{len(compras2)} artículos")
-> compras2.each_with_index do |articulo, i|
+> compras = ["pan" "leche"]
+> compras = push(compras "huevos")
+> print("{len(compras)} artículos")
+>
+> for [i articulo] in enumerate(compras) do
 >   print("{i + 1}. {articulo}")
 > end
 > ```
@@ -429,8 +435,9 @@ de artículos y la lista numerada a partir de 1:
 > 3. huevos
 > ```
 >
-> Por qué funciona: `compras` no ha cambiado, `compras2` tiene tres
-> artículos. Las posiciones van de 0 a 2, de ahí el `+ 1` para un humano.
+> Por qué funciona: `push` no modifica la lista, fabrica una nueva, con tres
+> artículos. `compras = ...` se la da al nombre `compras`. Las posiciones van
+> de 0 a 2, de ahí el `+ 1` para un humano.
 
 ### Ejercicio 13: La ficha de un libro
 
@@ -445,19 +452,19 @@ El principito, de Saint-Exupéry (96 páginas)
 96 120
 ```
 
-> **Pista:** un registro se escribe `{titulo: "...", autor: "...", paginas: 96}`
+> **Pista:** un registro se escribe `{titulo: "..." autor: "..." paginas: 96}`
 > y un campo se lee con un punto: `libro.titulo`.
 
-> **Pista:** `{..libro, paginas: 120}` copia la ficha cambiando un solo
+> **Pista:** `{..libro paginas: 120}` copia la ficha cambiando un solo
 > campo.
 
 > **Solución**
 >
 > ```rythme
-> libro = {titulo: "El principito", autor: "Saint-Exupéry", paginas: 96}
+> libro = {titulo: "El principito" autor: "Saint-Exupéry" paginas: 96}
 > print("{libro.titulo}, de {libro.autor} ({libro.paginas} páginas)")
-> libro2 = {..libro, paginas: 120}
-> print(libro.paginas, libro2.paginas)
+> libro2 = {..libro paginas: 120}
+> print(libro.paginas libro2.paginas)
 > ```
 >
 > ```sortie
@@ -465,9 +472,9 @@ El principito, de Saint-Exupéry (96 páginas)
 > 96 120
 > ```
 >
-> Por qué funciona: `libro.paginas = 120` sería un error, porque nada se
-> modifica. `{..libro, paginas: 120}` fabrica una copia, y el original conserva
-> sus 96 páginas.
+> Por qué funciona: `libro.paginas = 120` sería un error, porque un registro
+> no se modifica. `{..libro paginas: 120}` fabrica una copia, y el original
+> conserva sus 96 páginas.
 
 ### Ejercicio 14: Las capitales
 
@@ -481,7 +488,7 @@ Roma
 desconocida
 ```
 
-> **Pista:** `dict([["Francia", "París"], ["Italia", "Roma"], ...])`, y luego
+> **Pista:** `dict([["Francia" "París"] ["Italia" "Roma"] ...])`, y luego
 > `capitales["Italia"]`.
 
 > **Pista:** `capitales["Perú"]` detendría el programa. `get` da
@@ -490,9 +497,9 @@ desconocida
 > **Solución**
 >
 > ```rythme
-> capitales = dict([["Francia", "París"], ["Italia", "Roma"], ["Japón", "Tokio"]])
+> capitales = dict([["Francia" "París"] ["Italia" "Roma"] ["Japón" "Tokio"]])
 > print(capitales["Italia"])
-> print(get(capitales, "Perú") |> unwrap_or("desconocida"))
+> print(get(capitales "Perú") |> unwrap_or("desconocida"))
 > ```
 >
 > ```sortie
@@ -511,7 +518,7 @@ Nivel: ★☆☆
 y luego cuántas son:
 
 ```text
-set("a", "b", "c", "d", "r") 5
+set("a" "b" "c" "d" "r") 5
 ```
 
 > **Pista:** `chars(palabra)` da la lista de los caracteres.
@@ -523,11 +530,11 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > palabra = "abracadabra"
 > letras = set(chars(palabra))
-> print(letras, len(letras))
+> print(letras len(letras))
 > ```
 >
 > ```sortie
-> set("a", "b", "c", "d", "r") 5
+> set("a" "b" "c" "d" "r") 5
 > ```
 >
 > Por qué funciona: `chars` da 11 caracteres, con repeticiones.
@@ -537,6 +544,6 @@ set("a", "b", "c", "d", "r") 5
 
 ¡Bravo si has llegado hasta aquí! Ejercicios más variados, de lo fácil
 a lo difícil, te esperan en [los ejercicios resueltos](exercices.md).
-`rythme exercise` también propone 30 ejercicios en el terminal.
+`rythme exercise` también propone 36 ejercicios en el terminal.
 
 Siguiente: [pensar de forma funcional](fonctionnel.md)

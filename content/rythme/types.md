@@ -23,7 +23,7 @@ et des variantes commencent par une majuscule :
 type Feu = Rouge | Orange | Vert
 
 feu = Orange
-print(feu, type_of(feu))
+print(feu type_of(feu))
 ```
 
 ```sortie
@@ -39,15 +39,15 @@ fonction qui fabrique une valeur. On lit un champ avec un point, comme dans
 un enregistrement :
 
 ```rythme
-type Forme = Cercle(rayon) | Rect(largeur, hauteur)
+type Forme = Cercle(rayon) | Rect(largeur hauteur)
 
 c = Cercle(2)
-r = Rect(3, 4)
-print(c, r, r.largeur)
+r = Rect(3 4)
+print(c r r.largeur)
 ```
 
 ```sortie
-Cercle(2) Rect(3, 4) 3
+Cercle(2) Rect(3 4) 3
 ```
 
 Pensez à un formulaire à plusieurs modèles : le modèle « cercle » a une
@@ -58,39 +58,39 @@ case `rayon`, le modèle « rectangle » deux cases, `largeur` et `hauteur`.
 `match` reconnaît chaque variante, et donne un nom à ses champs :
 
 ```rythme
-type Forme = Cercle(rayon) | Rect(largeur, hauteur)
+type Forme = Cercle(rayon) | Rect(largeur hauteur)
 
 fn aire(forme) = match forme
   Cercle(r) -> 3 * r * r
-  Rect(l, h) -> l * h
+  Rect(l h) -> l * h
 end
 
-print(aire(Cercle(2)), aire(Rect(3, 4)))
+print(aire(Cercle(2)) aire(Rect(3 4)))
 ```
 
 ```sortie
 12 12
 ```
 
-Dans le cas `Rect(l, h)`, `l` reçoit la largeur et `h` la hauteur : vous
+Dans le cas `Rect(l h)`, `l` reçoit la largeur et `h` la hauteur : vous
 choisissez les noms.
 
 On peut aussi écrire une définition par cas, sans `match` :
 
 ```rythme
-type Forme = Cercle(rayon) | Rect(largeur, hauteur)
+type Forme = Cercle(rayon) | Rect(largeur hauteur)
 
 fn perimetre(Cercle(r)) = 2 * pi * r
-fn perimetre(Rect(l, h)) = 2 * (l + h)
+fn perimetre(Rect(l h)) = 2 * (l + h)
 
-print(round(perimetre(Cercle(1)), 2), perimetre(Rect(3, 4)))
+print(round(perimetre(Cercle(1)) 2) perimetre(Rect(3 4)))
 ```
 
 ```sortie
 6.28 14
 ```
 
-`pi` est la constante 3.14159..., et `round(x, 2)` garde deux décimales.
+`pi` est la constante 3.14159..., et `round(x 2)` garde deux décimales.
 
 ## Le vérificateur repère les cas oubliés
 
@@ -119,8 +119,6 @@ avertissement[W002]: ce `match` ne traite pas tous les cas
   |
   = note: non traité : `Orange`
   = aide: ajoutez les cas manquants, comme `Orange -> ...`, ou un dernier cas `_ -> ...`
-
-✓ main.ry : aucune erreur, 1 avertissement(s)
 ```
 
 Il suffit d'ajouter la ligne `Orange -> Rouge`. C'est un grand avantage
@@ -130,21 +128,21 @@ avez oubliés.
 ## Les motifs de listes
 
 Un **motif** décrit la forme d'une valeur. Un motif peut décrire une liste :
-`[]` pour la liste vide, `[x]` pour un seul élément, `[premier, ..reste]`
+`[]` pour la liste vide, `[x]` pour un seul élément, `[premier ..reste]`
 pour « au moins un élément ».
 
 ```rythme
 fn decrire(liste) = match liste
   [] -> "vide"
   [x] -> "seulement {x}"
-  [a, b] -> "{a} puis {b}"
-  [premier, ..reste] -> "{premier}, et {len(reste)} autres"
+  [a b] -> "{a} puis {b}"
+  [premier ..reste] -> "{premier}, et {len(reste)} autres"
 end
 
 print(decrire([]))
 print(decrire([1]))
-print(decrire([1, 2]))
-print(decrire([1, 2, 3, 4]))
+print(decrire([1 2]))
+print(decrire([1 2 3 4]))
 ```
 
 ```sortie
@@ -161,14 +159,14 @@ seulement 1
 
 ```rythme
 fn saluer(personne) = match personne
-  {nom, age: 0} -> "Bienvenue au monde, {nom} !"
-  {nom, ville} -> "Bonjour {nom}, de {ville}."
+  {nom age: 0} -> "Bienvenue au monde, {nom} !"
+  {nom ville} -> "Bonjour {nom}, de {ville}."
   {nom} -> "Bonjour {nom}."
 end
 
-print(saluer({nom: "Léa", age: 0}))
-print(saluer({nom: "Ada", ville: "Londres", age: 36}))
-print(saluer({nom: "Alan", age: 41}))
+print(saluer({nom: "Léa" age: 0}))
+print(saluer({nom: "Ada" ville: "Londres" age: 36}))
+print(saluer({nom: "Alan" age: 41}))
 ```
 
 ```sortie
@@ -192,11 +190,11 @@ fn classer(n) = match n
   _ -> "impair"
 end
 
-print([0, -4, 6, 7] |> map(classer))
+print([0 -4 6 7] |> map(classer))
 ```
 
 ```sortie
-["zéro", "négatif", "pair", "impair"]
+["zéro" "négatif" "pair" "impair"]
 ```
 
 Plusieurs possibilités s'écrivent avec `|` :
@@ -209,7 +207,7 @@ fn consigne(feu) = match feu
   Vert -> "passez"
 end
 
-print(consigne(Orange), consigne(Vert))
+print(consigne(Orange) consigne(Vert))
 ```
 
 ```sortie
@@ -229,8 +227,8 @@ fn etiquette(etat) = match etat
   _ -> "inconnu"
 end
 
-commande = {numero: 12, etat: :en_attente}
-print(commande.etat, etiquette(commande.etat), etiquette(:perdu))
+commande = {numero: 12 etat: :en_attente}
+print(commande.etat etiquette(commande.etat) etiquette(:perdu))
 ```
 
 ```sortie
@@ -304,7 +302,7 @@ programme s'arrête. Ne laissez pas d'avertissement W002 : ajoutez
 ### Oublier un champ d'une variante
 
 ```rythme norun
-type Forme = Cercle(rayon) | Rect(largeur, hauteur)
+type Forme = Cercle(rayon) | Rect(largeur hauteur)
 r = Rect(3)
 ```
 
@@ -315,15 +313,15 @@ erreur[E004]: `Rect` attend 2 arguments, mais en a reçu 1
 2 | r = Rect(3)
   |     ^^^^^^^ 1 argument(s) ici
   |
-1 | type Forme = Cercle(rayon) | Rect(largeur, hauteur)
-  |                              ---------------------- définie ici
+1 | type Forme = Cercle(rayon) | Rect(largeur hauteur)
+  |                              --------------------- définie ici
   |
-  = aide: utilisation : `Rect(largeur, hauteur)`
+  = aide: utilisation : `Rect(largeur hauteur)`
   = en savoir plus : `rythme explain E004`
 ```
 
 Une variante avec champs est comme une fonction : donnez une valeur par
-champ, `Rect(3, 4)`.
+champ, `Rect(3 4)`.
 
 ### Mettre _ en premier
 
@@ -332,6 +330,7 @@ fn decrire(n) = match n
   _ -> "autre"
   0 -> "zéro"
 end
+
 print(decrire(0))
 ```
 
@@ -361,17 +360,18 @@ Le programme affiche `autre` : `_` attrape tout, même 0. Mettez toujours
 
 **Question 2 :** qu'affiche ce programme ?
 
-```rythme norun
+```rythme
 fn tete(liste) = match liste
   [] -> "rien"
-  [x, ..] -> "commence par {x}"
+  [x ..] -> "commence par {x}"
 end
-print(tete([7, 8, 9]), tete([]))
+
+print(tete([7 8 9]) tete([]))
 ```
 
 > **Réponse**
 >
-> `commence par 7 rien`. `[x, ..]` reconnaît une liste d'au moins un
+> `commence par 7 rien`. `[x ..]` reconnaît une liste d'au moins un
 > élément, et nomme le premier `x`.
 
 **Question 3 :** pourquoi un `type` est-il plus sûr qu'un symbole pour
@@ -389,7 +389,7 @@ décrire l'état d'une commande ?
 - Une variante peut porter des champs : `Cercle(rayon)`, lus avec un point.
 - `match` traite chaque variante, dans l'ordre, et nomme ses champs ; `_`
   va en dernier.
-- Les motifs reconnaissent aussi les listes (`[premier, ..reste]`) et les
+- Les motifs reconnaissent aussi les listes (`[premier ..reste]`) et les
   enregistrements (`{nom}`) ; une garde `if` ajoute une condition.
 - `rythme check` signale les cas oubliés dans un `match`.
 

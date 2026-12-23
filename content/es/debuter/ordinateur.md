@@ -147,9 +147,21 @@ println!("Un byte llega hasta {}", u8::MAX);
 Un byte llega hasta 255
 ```
 
-Rythme no tiene una función ya hecha para eso, pero se puede escribir
-con una [función recursiva](glossaire.md#recursion): se divide entre dos
-y se guarda el resto.
+En Rythme, `to_base(n 2)` escribe un número en base 2, es decir, en binario:
+
+```rythme
+print(to_base(65 2))
+print(to_base(5 2))
+```
+
+```sortie
+1000001
+101
+```
+
+También puedes escribir ese cálculo tú mismo, con una
+[función recursiva](glossaire.md#recursion): se divide entre dos y se guarda
+el resto.
 
 ```rythme
 fn binario(0) = "0"
@@ -206,13 +218,13 @@ B
 En Rythme, `char_code` y `char` hacen el mismo trabajo:
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
 65 B
-[65, 100, 97]
+[65 100 97]
 ```
 
 ### Unicode: todos los caracteres del mundo
@@ -356,7 +368,7 @@ error[E023]: `char_code` necesita un solo carácter, pero "AB" tiene 2
 ```
 
 Un número corresponde a **un** carácter. Para una palabra entera, divídela
-primero: `map(chars("AB"), char_code)` da `[65, 66]`.
+primero: `map(chars("AB") char_code)` da `[65 66]`.
 
 ### Equivocarse de carpeta
 

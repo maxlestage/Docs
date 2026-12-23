@@ -1,13 +1,13 @@
 # Suivre un programme pas à pas
 
-Cette page vous apprend à faire tourner un programme Rythme « dans votre tête », avec un tableau qui suit les valeurs à chaque étape, sur six petits programmes de plus en plus riches.
+Cette page vous apprend à faire tourner un programme Rythme « dans votre tête », avec un tableau qui suit les valeurs à chaque étape, sur sept petits programmes de plus en plus riches.
 
 > **Objectifs :**
 >
 > - vous saurez remplir un tableau de suivi, une ligne par étape ;
-> - vous saurez suivre une condition, un `fold`, un appel de fonction et une fonction récursive ;
+> - vous saurez suivre une condition, une boucle, un appel de fonction et une fonction récursive ;
 > - vous saurez deviner ce qu'un programme affiche **avant** de le lancer ;
-> - vous saurez faire afficher ses étapes à un programme, avec `print`, `debug`, `scan` et `rythme etapes`.
+> - vous saurez faire afficher ses étapes à un programme, avec `print`, `debug`, `rythme etapes` et `rythme debug`.
 
 ## Pourquoi suivre un programme à la main
 
@@ -40,19 +40,37 @@ Chaque exemple de cette page suit la même méthode :
 > justement là qu'on apprend : le tableau montre où votre idée et
 > l'ordinateur se séparent.
 
-## Une particularité de Rythme : les valeurs ne changent jamais
+## Un nom peut changer, une valeur ne change pas
 
-Dans beaucoup de langages, une [variable](../debuter/glossaire.md#variable)
-est une boîte dont on change le contenu. En Rythme, une
-[valeur](../debuter/glossaire.md#valeur) est
-[immuable](../debuter/glossaire.md#immuable) : un nom, une fois donné, garde
-sa valeur jusqu'au bout (voir [les pièges](pieges.md)).
+En Rythme, un nom peut recevoir une **nouvelle valeur** en cours de route :
 
-Bonne nouvelle pour le suivi : dans votre tableau, **chaque case se remplit
-une seule fois**. On n'efface jamais rien. Le tableau descend en escalier.
+```rythme
+total = 10
+total = total + 5
+total += 1
+print(total)
+```
 
-Et comme il n'y a pas de boucle, les répétitions se font avec `map`,
-`fold` ou une fonction récursive. On les suit avec une ligne par **tour**.
+```sortie
+16
+```
+
+À la deuxième ligne, l'ordinateur calcule **d'abord** à droite du `=`, avec
+l'ancienne valeur : `10 + 5`. Ensuite, il donne le résultat au nom : `total`
+vaut maintenant 15. `total += 1` est la façon courte d'écrire
+`total = total + 1`.
+
+Une [valeur](../debuter/glossaire.md#valeur), elle, est
+[immuable](../debuter/glossaire.md#immuable) : une liste ne change jamais sur
+place. `push(xs 4)` donne une **nouvelle** liste, et `xs = push(xs 4)` la
+donne au nom `xs` (voir [les pièges](pieges.md)).
+
+Dans votre tableau, n'effacez jamais rien : quand un nom reçoit une nouvelle
+valeur, écrivez-la **sur une nouvelle ligne**, dans la même colonne. La
+valeur d'un nom est toujours la dernière écrite dans sa colonne.
+
+Et quand le programme se répète, avec une boucle ou une fonction récursive,
+on écrit une ligne par **tour**.
 
 ## Programme 1 : des noms les uns après les autres
 
@@ -84,8 +102,8 @@ Le tableau de suivi, ligne par ligne :
 ```
 
 À la ligne 6, Rythme remplace `{a_payer}` par la valeur de la colonne
-`a_payer` : 18. Regardez l'escalier : chaque ligne ajoute **une** case, et
-les cases déjà remplies ne bougent plus.
+`a_payer` : 18. Regardez l'escalier : ici, chaque ligne donne une valeur à
+**un** nouveau nom, et les autres noms gardent la leur.
 
 Essayez : mettez `quantite = 5`. Remplissez d'abord le tableau : `total`
 vaut 40, `reduction` 10, et le programme affiche `À payer : 30 €`.
@@ -98,9 +116,11 @@ vaut 40, `reduction` 10, et le programme affiche `À payer : 30 €`.
 ```rythme
 temperature = 18
 pluie = true
+
 tenue = if temperature >= 25 then "un short"
   else if temperature >= 15 then "un pull"
   else "un manteau"
+
 accessoire = if pluie then " et un parapluie" else ""
 print("Aujourd'hui : {tenue}{accessoire}")
 ```
@@ -113,17 +133,18 @@ colonnes : la **question** posée, et la **réponse**, `true` ou `false`.
 | Ligne | Question | Réponse | Ce qui se passe | tenue | accessoire |
 |-------|----------|---------|-----------------|-------|------------|
 | 1-2 | | | `temperature` = 18, `pluie` = true | | |
-| 3 | `18 >= 25` ? | `false` | on passe au `else` | | |
-| 4 | `18 >= 15` ? | `true` | on prend `"un pull"` | `"un pull"` | |
-| 6 | `pluie` ? | `true` | on prend le texte du `then` | `"un pull"` | `" et un parapluie"` |
-| 7 | | | on colle les deux textes | `"un pull"` | `" et un parapluie"` |
+| 4 | `18 >= 25` ? | `false` | on passe au `else` | | |
+| 5 | `18 >= 15` ? | `true` | on prend `"un pull"` | `"un pull"` | |
+| 8 | `pluie` ? | `true` | on prend le texte du `then` | `"un pull"` | `" et un parapluie"` |
+| 9 | | | on colle les deux textes | `"un pull"` | `" et un parapluie"` |
 
 ```sortie
 Aujourd'hui : un pull et un parapluie
 ```
 
 Les questions sont posées **de haut en bas**, et la première réponse
-`true` gagne : la ligne 5 (`"un manteau"`) n'est jamais lue.
+`true` gagne : la ligne 6 (`"un manteau"`) n'est jamais lue. Les lignes
+vides comptent aussi, comme dans votre éditeur.
 
 ```text
  18 >= 25 ? ── non ──► 18 >= 15 ? ── oui ──► "un pull"   (on s'arrête là)
@@ -140,63 +161,69 @@ affiche `Aujourd'hui : un short` : la première question répond `true`, et
 > **À retenir :** pour une condition, écrivez la question et sa réponse
 > dans le tableau. Seule la branche choisie est calculée.
 
-## Programme 3 : additionner avec fold
+## Programme 3 : additionner avec une boucle
 
-En Rythme, une « boucle qui additionne » s'écrit avec
-[fold](fonctionnel.md#fold-et-reduce). `fold` porte une valeur d'un tour à
-l'autre, l'**accumulateur** (`acc`), comme un panier qu'on remplit en
-avançant dans un magasin.
+Une [boucle](../debuter/glossaire.md#boucle) `for` refait les mêmes lignes
+pour **chaque élément** d'une liste. Ici, `total` est comme un panier qu'on
+remplit en avançant dans un magasin.
 
 ```rythme
-achats = [4, 10, 3, 7]
-total = fold(achats, 0, fn(acc, x) = acc + x)
+achats = [4 10 3 7]
+total = 0
+
+for x in achats do
+  total += x
+end
+
 print("Total : {total}")
 ```
 
 **Avant de lancer, devinez ce qui s'affiche.**
 
-`fold` part de `0`, puis appelle la petite fonction une fois **par
-élément**. Chaque tour reçoit l'accumulateur du tour précédent :
+La boucle fait un tour **par élément**. À chaque tour, `x` prend l'élément
+suivant, et `total` reçoit une nouvelle valeur :
 
-| Tour | acc (reçu) | x | acc + x (donné au tour suivant) |
-|------|------------|---|---------------------------------|
+| Tour | total (avant) | x | total (après) |
+|------|---------------|---|---------------|
 | départ | | | 0 |
 | 1 | 0 | 4 | 4 |
 | 2 | 4 | 10 | 14 |
 | 3 | 14 | 3 | 17 |
 | 4 | 17 | 7 | 24 |
-| fin | | | `total` = 24 |
+| fin | | | 24 |
 
 ```sortie
 Total : 24
 ```
 
-Le secret d'un bon tableau pour `fold` : la colonne **acc (reçu)** d'un
-tour est la dernière colonne du tour **d'avant**. Suivez la flèche :
+Le secret d'un bon tableau de boucle : le **total (avant)** d'un tour est le
+**total (après)** du tour d'avant. Suivez la flèche :
 
 ```text
  0 ──(+4)──► 4 ──(+10)──► 14 ──(+3)──► 17 ──(+7)──► 24
 ```
 
-Rythme peut vérifier votre tableau. `scan` fait le même calcul que `fold`,
-mais donne **tous** les résultats intermédiaires, c'est-à-dire votre
-dernière colonne :
+Le `print` est après `end`, donc hors de la boucle : il ne se fait qu'une
+fois, à la fin.
+
+Quand vous avez compris le tableau, voici la version courte. `sum` fait la
+même addition en une ligne :
 
 ```rythme
-achats = [4, 10, 3, 7]
-print(scan(achats, 0, fn(acc, x) = acc + x))
+achats = [4 10 3 7]
+print(sum(achats))
 ```
 
 ```sortie
-[4, 14, 17, 24]
+24
 ```
 
-Essayez : remplacez `0` par `100` dans le `fold`, comme un porte-monnaie
+Essayez : remplacez `total = 0` par `total = 100`, comme un porte-monnaie
 qui contient déjà 100 €. Le tableau commence à 100, et le programme
 affiche `Total : 124`.
 
-> **À retenir :** pour `fold`, une ligne par élément ; l'accumulateur reçu
-> est toujours le résultat de la ligne d'au-dessus.
+> **À retenir :** pour une boucle `for`, une ligne par élément ; la valeur
+> de départ d'un tour est toujours le résultat de la ligne d'au-dessus.
 
 ## Programme 4 : une fonction appelée deux fois
 
@@ -205,7 +232,7 @@ fn ttc(ht) = ht + ht * 20 // 100
 
 livre = ttc(15)
 stylo = ttc(5)
-print(livre, stylo, livre + stylo)
+print(livre stylo livre + stylo)
 ```
 
 **Avant de lancer, devinez ce qui s'affiche.** `ttc` ajoute 20 % à un prix.
@@ -261,22 +288,24 @@ soit 14.
 On compte les élèves reçus (note de 10 ou plus) :
 
 ```rythme
-notes = [12, 7, 15, 9, 10]
+notes = [12 7 15 9 10]
+recus = 0
 
-fn compter_si_recu(compte, note) =
-  if note >= 10 then compte + 1 else compte
+for note in notes do
+  if note >= 10 then recus += 1
+end
 
-recus = fold(notes, 0, compter_si_recu)
 print("{recus} reçus sur {len(notes)}")
 ```
 
 **Avant de lancer, devinez ce qui s'affiche.** Attention à la note 10.
 
-C'est un `fold` (programme 3) avec une condition (programme 2) à chaque
-tour. Le tableau réunit les deux :
+C'est une boucle (programme 3) avec une condition (programme 2) à chaque
+tour. Ici, le `if` n'a pas de `else` : quand la réponse est `false`, il ne
+fait rien. Le tableau réunit les deux :
 
-| Tour | compte (reçu) | note | `note >= 10` ? | compte (donné) |
-|------|---------------|------|----------------|----------------|
+| Tour | recus (avant) | note | `note >= 10` ? | recus (après) |
+|------|---------------|------|----------------|---------------|
 | départ | | | | 0 |
 | 1 | 0 | 12 | `true` | 1 |
 | 2 | 1 | 7 | `false` | 1 |
@@ -295,34 +324,84 @@ Quand vous avez compris le tableau, voici la version courte. `count` fait
 le même travail en une ligne :
 
 ```rythme
-notes = [12, 7, 15, 9, 10]
-print(count(notes, fn(n) = n >= 10))
+notes = [12 7 15 9 10]
+print(count(notes fn(n) = n >= 10))
 ```
 
 ```sortie
 3
 ```
 
-Essayez : remplacez `>=` par `>` dans `compter_si_recu`. Seule la ligne du
-tour 5 change dans le tableau (`false`, compte reste 2), et le programme
+Essayez : remplacez `>=` par `>` dans la boucle. Seule la ligne du
+tour 5 change dans le tableau (`false`, `recus` reste à 2), et le programme
 affiche `2 reçus sur 5`.
 
-> **À retenir :** une condition dans un `fold` ajoute une colonne
-> « question ? » à chaque tour. Quand la réponse est `false`, l'accumulateur
-> passe tel quel.
+> **À retenir :** une condition dans une boucle ajoute une colonne
+> « question ? » à chaque tour. Quand la réponse est `false`, le compteur
+> garde sa valeur.
 
-## Programme 6 : une fonction récursive
+## Programme 6 : une boucle while
+
+Une boucle `while` répète ses lignes **tant que** sa condition est vraie.
+Vous mettez 30 € de côté chaque mois pour un vélo à 100 € :
+
+```rythme
+economies = 0
+mois = 0
+
+while economies < 100 do
+  economies += 30
+  mois += 1
+end
+
+print("{mois} mois, {economies} €")
+```
+
+**Avant de lancer, devinez ce qui s'affiche.**
+
+La question est posée **avant chaque tour**. Mettez-la en premier dans le
+tableau :
+
+| Tour | `economies < 100` ? | economies (après) | mois (après) |
+|------|---------------------|-------------------|--------------|
+| départ | | 0 | 0 |
+| 1 | `0 < 100` : `true` | 30 | 1 |
+| 2 | `30 < 100` : `true` | 60 | 2 |
+| 3 | `60 < 100` : `true` | 90 | 3 |
+| 4 | `90 < 100` : `true` | 120 | 4 |
+| fin | `120 < 100` : `false` | 120 | 4 |
+
+```sortie
+4 mois, 120 €
+```
+
+La question est posée 5 fois, mais il n'y a que 4 tours : la dernière
+réponse, `false`, arrête la boucle.
+
+Essayez : remplacez `economies = 0` par `economies = 100`. La première
+réponse est déjà `false` : la boucle ne fait aucun tour, et le programme
+affiche `0 mois, 100 €`.
+
+> **À retenir :** pour une boucle `while`, écrivez la question et sa réponse
+> à chaque tour, sans oublier la dernière, celle qui répond `false`.
+
+## Programme 7 : une fonction récursive
 
 Une fonction [récursive](../debuter/glossaire.md#recursion) s'appelle
 elle-même, sur une liste plus courte, jusqu'à la liste vide (voir
-[la récursion](recursion.md)). Voici une addition faite à la main :
+[la récursion](recursion.md)). C'est une autre façon de répéter. Voici
+l'addition du programme 3, écrite ainsi :
 
 ```rythme
-fn additionner([], total) = total
-fn additionner([x, ..reste], total) = additionner(reste, total + x)
+fn additionner([] total) = total
+fn additionner([x ..reste] total) = additionner(reste total + x)
 
-print(additionner([4, 10, 3, 7], 0))
+print(additionner([4 10 3 7] 0))
 ```
+
+La première définition sert pour `[]`, la liste vide. Dans la seconde,
+`[x ..reste]` veut dire : `x` est le premier élément, et `reste` est la liste
+de tous les autres.
 
 **Avant de lancer, devinez ce qui s'affiche.**
 
@@ -331,28 +410,29 @@ des paramètres :
 
 | Appel | Liste reçue | total reçu | Définition choisie | x | reste | Appel suivant |
 |-------|-------------|------------|--------------------|---|-------|---------------|
-| 1 | `[4, 10, 3, 7]` | 0 | `[x, ..reste]` | 4 | `[10, 3, 7]` | `additionner([10, 3, 7], 4)` |
-| 2 | `[10, 3, 7]` | 4 | `[x, ..reste]` | 10 | `[3, 7]` | `additionner([3, 7], 14)` |
-| 3 | `[3, 7]` | 14 | `[x, ..reste]` | 3 | `[7]` | `additionner([7], 17)` |
-| 4 | `[7]` | 17 | `[x, ..reste]` | 7 | `[]` | `additionner([], 24)` |
+| 1 | `[4 10 3 7]` | 0 | `[x ..reste]` | 4 | `[10 3 7]` | `additionner([10 3 7] 4)` |
+| 2 | `[10 3 7]` | 4 | `[x ..reste]` | 10 | `[3 7]` | `additionner([3 7] 14)` |
+| 3 | `[3 7]` | 14 | `[x ..reste]` | 3 | `[7]` | `additionner([7] 17)` |
+| 4 | `[7]` | 17 | `[x ..reste]` | 7 | `[]` | `additionner([] 24)` |
 | 5 | `[]` | 24 | `[]` : on s'arrête | | | résultat : 24 |
 
 ```sortie
 24
 ```
 
-Comparez avec le programme 3 : la colonne `total` est exactement la colonne
-`acc` du `fold`. Un `fold`, c'est cette récursion déjà écrite pour vous.
+Comparez avec le programme 3 : la colonne `total` contient exactement les
+mêmes nombres. La boucle donne une nouvelle valeur au nom `total` ; la
+récursion passe cette valeur à l'appel suivant.
 
 ```text
- additionner([4, 10, 3, 7], 0)
-   └─► additionner([10, 3, 7], 4)
-         └─► additionner([3, 7], 14)
-               └─► additionner([7], 17)
-                     └─► additionner([], 24)  ──►  24
+ additionner([4 10 3 7] 0)
+   └─► additionner([10 3 7] 4)
+         └─► additionner([3 7] 14)
+               └─► additionner([7] 17)
+                     └─► additionner([] 24)  ──►  24
 ```
 
-Essayez : appelez `additionner([], 0)`. Le tableau n'a qu'une ligne : la
+Essayez : appelez `additionner([] 0)`. Le tableau n'a qu'une ligne : la
 première définition est choisie tout de suite, et le programme affiche `0`.
 
 > **À retenir :** pour une récursion, une ligne par appel. Notez quelle
@@ -366,25 +446,27 @@ de montrer ses étapes.
 ### print, avec des étiquettes
 
 Ajoutez un `print` **avec une étiquette** : le nom de ce que vous
-affichez. Un nombre seul, au milieu d'autres, ne dit rien. Dans un `fold`,
-un bloc `do ... end` permet d'afficher, puis de donner le nouvel
-accumulateur (la dernière ligne du bloc) :
+affichez. Un nombre seul, au milieu d'autres, ne dit rien. Dans une boucle,
+mettez-le juste avant `end` : il montre les valeurs à la fin de chaque
+tour.
 
 ```rythme
-notes = [12, 7, 15]
-recus = fold(notes, 0, fn(compte, note) = do
-  nouveau = if note >= 10 then compte + 1 else compte
-  print("compte = {compte}, note = {note} -> {nouveau}")
-  nouveau
-end)
-print("recus = {recus}")
+notes = [12 7 15]
+recus = 0
+
+for note in notes do
+  if note >= 10 then recus += 1
+  print("note = {note}, recus = {recus}")
+end
+
+print("À la fin : recus = {recus}")
 ```
 
 ```sortie
-compte = 0, note = 12 -> 1
-compte = 1, note = 7 -> 1
-compte = 1, note = 15 -> 2
-recus = 2
+note = 12, recus = 1
+note = 7, recus = 1
+note = 15, recus = 2
+À la fin : recus = 2
 ```
 
 Chaque ligne affichée est une ligne de votre tableau. Comparez-les une par
@@ -417,20 +499,6 @@ Le programme affiche aussi, à part, la position du `debug` dans le fichier
 
 Ce message va sur la **sortie d'erreur**, un canal séparé de l'affichage
 normal : il ne se mélange pas aux résultats de votre programme.
-
-### scan : tous les tours d'un fold
-
-Vous l'avez vu au programme 3 : remplacez `fold` par `scan`, et vous
-obtenez la dernière colonne de votre tableau, d'un coup.
-
-```rythme
-notes = [12, 7, 15, 9, 10]
-print(scan(notes, 0, fn(c, n) = if n >= 10 then c + 1 else c))
-```
-
-```sortie
-[1, 1, 2, 2, 3]
-```
 
 ### rythme etapes : le calcul complet
 
@@ -465,32 +533,92 @@ print("À payer : {a_payer} €")
 
 Chaque `→` est une étape : un nom remplacé par sa valeur, ou une
 opération faite. Pour une seule expression, donnez-la entre guillemets.
-Avec le programme 6 dans `addition.ry` :
+Avec le programme 7 dans `addition.ry` :
 
 ```text
-$ rythme etapes addition.ry "additionner([4, 10, 3, 7], 0)"
-additionner([4, 10, 3, 7], 0)
-  → additionner([10, 3, 7], 4)
-  → additionner([3, 7], 14)
-  → additionner([7], 17)
-  → additionner([], 24)
+$ rythme etapes addition.ry "additionner([4 10 3 7] 0)"
+additionner([4 10 3 7] 0)
+  → additionner([10 3 7] 4)
+  → additionner([3 7] 14)
+  → additionner([7] 17)
+  → additionner([] 24)
   → 24
 ```
 
 C'est exactement la colonne « Appel suivant » de votre tableau.
 
-> **À retenir :** `print` avec étiquettes pour quelques valeurs, `debug`
-> au milieu d'un calcul, `scan` pour un `fold`, `rythme etapes` pour tout
-> voir.
+Une boucle, elle, est montrée en **une seule** étape : ses tours ne sont pas
+détaillés. Pour les voir, mettez un `print` dans la boucle, ou servez-vous
+du débogueur, juste après.
 
-### Et un débogueur ?
+Le bouton « Étapes » du playground et `:etapes` en mode interactif montrent
+les mêmes étapes. Le chapitre [comprendre un calcul étape par
+étape](etapes.md) explique toutes les options.
 
-Rythme n'a pas de débogueur qui arrête le programme ligne par ligne :
-comme les valeurs ne changent jamais, `rythme etapes` (ou le bouton
-« Étapes » du playground, ou `:etapes` en mode interactif) montre tout le
-calcul à la place. Le chapitre [comprendre un calcul étape par
-étape](etapes.md) explique toutes ses options, et
-[déboguer](../debuter/deboguer.md) donne une méthode pour chercher un bug.
+### rythme debug : le débogueur
+
+Un **débogueur** met le programme en pause où vous le demandez, pour regarder
+la valeur de chaque nom à ce moment-là. Avec le programme 3 dans
+`total.ry`, faisons une pause à la ligne 5, celle de `total += x` :
+
+```text
+$ rythme debug total.ry
+Débogage de total.ry. Faites une pause quelque part avec `break 12` ou `break fonction`, puis `run` ; `help` liste les commandes.
+(debug) break 5
+point d'arrêt 1 à total.ry:5
+(debug) run
+● point d'arrêt 1
+→ total.ry:5  niveau principal
+  5 |   total += x
+(debug) locals
+  x = 4
+  achats = [4 10 3 7]
+  total = 0
+(debug) continue
+● point d'arrêt 1
+→ total.ry:5  niveau principal
+  5 |   total += x
+(debug) locals
+  x = 10
+  achats = [4 10 3 7]
+  total = 4
+(debug) quit
+débogueur arrêté
+```
+
+Vous tapez ce qui suit `(debug)`. `break 5` choisit la ligne, `run` lance le
+programme, `locals` montre les noms et leurs valeurs, `continue` repart
+jusqu'à la pause suivante, `quit` arrête tout. À chaque pause, la ligne 5
+n'est **pas encore** faite : `x` et `total` sont les colonnes « x » et
+« total (avant) » de votre tableau.
+
+`rythme help debug` donne la liste des commandes, et
+[déboguer](../debuter/deboguer.md) une méthode pour chercher un bug.
+
+### scan : tous les tours d'un fold
+
+> **Note :** cette partie peut attendre. Lisez-la quand vous connaîtrez
+> [fold](fonctionnel.md).
+
+`fold` écrit la boucle du programme 3 en une seule expression : il part de
+0, et une petite fonction donne le nouveau total à chaque tour. Remplacez
+`fold` par `scan`, et vous obtenez **tous** les totaux, c'est-à-dire la
+dernière colonne de votre tableau :
+
+```rythme
+achats = [4 10 3 7]
+print(fold(achats 0 fn(total x) = total + x))
+print(scan(achats 0 fn(total x) = total + x))
+```
+
+```sortie
+24
+[4 14 17 24]
+```
+
+> **À retenir :** `print` avec étiquettes pour suivre une boucle, `debug`
+> au milieu d'un calcul, `rythme etapes` pour voir un calcul en entier,
+> `rythme debug` pour s'arrêter sur une ligne.
 
 ## Erreurs fréquentes
 
@@ -498,69 +626,82 @@ Ces erreurs se font **en remplissant le tableau**. Les programmes
 ci-dessous montrent ce qui se passe quand on écrit le code avec la même
 idée fausse.
 
-### Croire qu'un nom change à chaque tour
+### Calculer sans garder le résultat
 
-On pense « à chaque tour, `total` augmente », comme une boîte qu'on
-remplit :
+On pense « à chaque tour, j'ajoute `x` à `total` », et on écrit seulement le
+calcul :
 
 ```rythme norun
-achats = [4, 10, 3]
+achats = [4 10 3]
 total = 0
-achats.each do |x|
-  total = total + x
+
+for x in achats do
+  total + x
 end
+
 print(total)
 ```
 
 ```text
-avertissement[W001]: `total` n'est jamais utilisé
- --> main.ry:4:3
+erreur[E024]: cette ligne calcule une valeur mais n'en fait rien
+ --> main.ry:5:3
   |
-4 |   total = total + x
-  |   ^^^^^
+5 |   total + x
+  |   ^^^^^^^^^ cette valeur est perdue
   |
-  = aide: supprimez-le, ou nommez-le `_total` si c'est voulu
-
-0
+  = aide: pour changer `total`, écrivez `total += x`
+  = aide: pour garder la valeur, donnez-lui un nom : `resultat = ...` ; pour l'afficher : `print(...)`.
+      Les valeurs ne changent jamais : `x + 1` ne modifie pas `x`.
+  = en savoir plus : `rythme explain E024`
 ```
 
-Le programme affiche `0`. Dans le bloc, `total = total + x` crée un
-**nouveau** `total`, qui disparaît à la fin du bloc. Le `total` du dehors
-vaut toujours 0. Dans le tableau, la case `total` de la ligne 2 ne change
-jamais. Pour porter une valeur d'un tour à l'autre, utilisez `fold` :
-`total = fold(achats, 0, fn(acc, x) = acc + x)`.
+`total + x` calcule un nombre, mais ne le donne à personne. Dans le tableau,
+la colonne `total` resterait à 0. Seul un `=` remplit une case : écrivez
+`total = total + x`, ou plus court, `total += x`.
+
+C'est le sens de la dernière phrase du message : `x + 1` donne un nouveau
+nombre, et le nom `x` garde sa valeur tant qu'aucun `=` ne lui en donne une
+autre.
 
 ### Reprendre la valeur de départ au lieu de la dernière
 
-Dans un `fold`, on se trompe souvent de colonne : on recommence avec la
-valeur de départ au lieu de celle du tour d'avant.
+La valeur de départ se donne **avant** la boucle. Dans la boucle, elle
+revient à chaque tour :
 
 ```rythme
-achats = [4, 10, 3, 7]
-print(fold(achats, 0, fn(acc, x) = 0 + x))
+achats = [4 10 3 7]
+total = 0
+
+for x in achats do
+  total = 0
+  total += x
+end
+
+print(total)
 ```
 
 ```sortie
 7
 ```
 
-On voulait 24. Ici, chaque tour ignore `acc` et repart de `0` : le
+On voulait 24. Ici, chaque tour remet `total` à `0`, puis ajoute `x` : le
 résultat est le dernier élément. Le tableau le montre tout de suite : la
-colonne « acc (reçu) » ne sert jamais. Écrivez `acc + x`.
+colonne « total (avant) » ne sert jamais. Enlevez le `total = 0` de la
+boucle, et gardez celui d'avant.
 
 ### Oublier un tour, ou en compter un de trop
 
-`1..5` contient **5** nombres : 1 et 5 compris. Mais `slice(liste, 1, 3)`
+`1..5` contient **5** nombres : 1 et 5 compris. Mais `slice(liste 1 3)`
 s'arrête **avant** la position 3, et les positions commencent à 0.
 
 ```rythme
-print(len(1..5), 1..5)
-print(slice([10, 20, 30, 40], 1, 3))
+print(len(1..5) 1..5)
+print(slice([10 20 30 40] 1 3))
 ```
 
 ```sortie
-5 [1, 2, 3, 4, 5]
-[20, 30]
+5 [1 2 3 4 5]
+[20 30]
 ```
 
 Avant de remplir le tableau, écrivez la liste en entier, et numérotez ses
@@ -589,7 +730,7 @@ ce qui apparaît à l'écran.
 
 **Question 1 :** remplissez le tableau de ce programme. Qu'affiche-t-il ?
 
-```rythme norun
+```rythme
 a = 5
 b = a * 2
 c = b - a
@@ -606,18 +747,29 @@ print(a + b + c)
 >
 > Il affiche `20` : 5 + 10 + 5.
 
-**Question 2 :** que vaut `fold([2, 3, 4], 1, fn(acc, x) = acc * x)` ?
-Faites le tableau des tours.
+**Question 2 :** qu'affiche cette boucle ? Faites le tableau des tours.
+(`produit *= x` veut dire `produit = produit * x`.)
+
+```rythme
+produit = 1
+
+for x in [2 3 4] do
+  produit *= x
+end
+
+print(produit)
+```
 
 > **Réponse**
 >
-> | Tour | acc (reçu) | x | acc * x |
-> |------|------------|---|---------|
+> | Tour | produit (avant) | x | produit (après) |
+> |------|-----------------|---|-----------------|
+> | départ | | | 1 |
 > | 1 | 1 | 2 | 2 |
 > | 2 | 2 | 3 | 6 |
 > | 3 | 6 | 4 | 24 |
 >
-> Le résultat est `24`. On part de 1, pas de 0 : avec 0, tout serait
+> Elle affiche `24`. On part de 1, pas de 0 : avec 0, tout serait
 > multiplié par zéro.
 
 **Question 3 :** avec `fn f(n) = if n > 3 then n - 3 else n + 3`, que vaut
@@ -635,11 +787,13 @@ Faites le tableau des tours.
   ligne du tableau de suivi.
 - Devinez la sortie **avant** de lancer, puis comparez : l'écart montre ce
   qu'il reste à comprendre.
-- En Rythme, chaque case se remplit une seule fois : les valeurs ne changent
-  jamais.
-- Pour `fold` et la récursion, une ligne par tour ou par appel ; la valeur
-  reçue est celle de la ligne d'au-dessus.
-- `print` avec des étiquettes, `debug`, `scan` et `rythme etapes` font
-  afficher ses étapes au programme.
+- Quand un nom reçoit une nouvelle valeur (`total += x`), écrivez-la sur une
+  nouvelle ligne : la dernière valeur de la colonne est la bonne.
+- Pour une boucle ou une récursion, une ligne par tour ou par appel ; la
+  valeur de départ est celle de la ligne d'au-dessus.
+- Pour une boucle `while`, écrivez aussi la dernière question, celle qui
+  répond `false`.
+- `print` avec des étiquettes, `debug`, `rythme etapes` et `rythme debug`
+  montrent les étapes du programme.
 
 Suite : [les pièges du débutant en Rythme](pieges.md).

@@ -23,7 +23,7 @@ print(args())
 
 ```text
 $ rythme montrer.ry Ada 36 "deux mots"
-["Ada", "36", "deux mots"]
+["Ada" "36" "deux mots"]
 ```
 
 Trois remarques :
@@ -38,7 +38,7 @@ n'en reçoit pas. Un `match` sur la liste le fait proprement :
 
 ```rythme
 nom = match args()
-  [premier, ..] -> premier
+  [premier ..] -> premier
   [] -> "le monde"
 end
 
@@ -75,14 +75,14 @@ Des options peuvent être mal écrites. `options()` renvoie donc un
 `Err(message)`. Pour essayer sans terminal, donnez-lui une liste de mots :
 
 ```rythme
-print(options(["--majuscules", "--nom=Ada", "notes.txt", "-v"]))
+print(options(["--majuscules" "--nom=Ada" "notes.txt" "-v"]))
 print(options(["--dry-run"]))
-print(options(["--nom=Ada", "--nom=Bob"]))
+print(options(["--nom=Ada" "--nom=Bob"]))
 ```
 
 ```sortie
-Ok({args: ["notes.txt"], majuscules: true, nom: "Ada", v: true})
-Ok({args: [], dry_run: true})
+Ok({args: ["notes.txt"] majuscules: true nom: "Ada" v: true})
+Ok({args: [] dry_run: true})
 Err("l'option `nom` est donnée deux fois")
 ```
 
@@ -97,7 +97,7 @@ end
 
 ```text
 $ rythme options.ry --majuscules --nom=Ada notes.txt -v
-{args: ["notes.txt"], majuscules: true, nom: "Ada", v: true}
+{args: ["notes.txt"] majuscules: true nom: "Ada" v: true}
 $ rythme options.ry -abc
 Erreur : `-abc` n'est pas une option que Rythme comprend : écrivez `--abc` pour un nom long, ou `-a -b` pour plusieurs options d'une lettre
 ```
@@ -107,23 +107,23 @@ Erreur : `-abc` n'est pas une option que Rythme comprend : écrivez `--abc` pour
 Une option absente n'est pas un champ de l'enregistrement. Pour la lire
 sans risque :
 
-- `has(opts, "nom")` dit si elle est là (un Bool) ;
-- `get(opts, "nom")` donne une [Option](../debuter/glossaire.md#option) :
+- `contains(opts "nom")` dit si elle est là (un Bool) ;
+- `get(opts "nom")` donne une [Option](../debuter/glossaire.md#option) :
   `Some(valeur)` ou `None` ;
-- `unwrap_or(get(opts, "nom"), defaut)` donne sa valeur, ou une valeur par
+- `unwrap_or(get(opts "nom") defaut)` donne sa valeur, ou une valeur par
   défaut.
 
 ```rythme
 fn saluer(mots)
   opts = options(mots)?
-  nom = unwrap_or(get(opts, "nom"), "le monde")
+  nom = unwrap_or(get(opts "nom") "le monde")
   message = "Bonjour, {nom} !"
-  Ok(if has(opts, "majuscules") then upper(message) else message)
+  Ok(if contains(opts "majuscules") then upper(message) else message)
 end
 
 print(saluer([]))
 print(saluer(["--nom=Ada"]))
-print(saluer(["--nom=Ada", "--majuscules"]))
+print(saluer(["--nom=Ada" "--majuscules"]))
 ```
 
 ```sortie
@@ -199,16 +199,16 @@ lit **toutes** les lignes reçues ainsi, jusqu'à la fin, dans un `Result` :
 
 ```rythme norun
 match input_lines()
-  Ok(lignes) -> print(len(lignes), "ligne(s) lue(s) :", lignes)
+  Ok(lignes) -> print(len(lignes) "ligne(s) lue(s) :" lignes)
   Err(message) -> print("Erreur : {message}")
 end
 ```
 
 ```text
 $ rythme lignes.ry < noms.txt
-3 ligne(s) lue(s) : ["Ada", "Grace", "Alan"]
+3 ligne(s) lue(s) : ["Ada" "Grace" "Alan"]
 $ printf 'pomme\npoire\n' | rythme lignes.ry
-2 ligne(s) lue(s) : ["pomme", "poire"]
+2 ligne(s) lue(s) : ["pomme" "poire"]
 ```
 
 Lancé sans `<` ni `|`, le programme attend que vous tapiez des lignes ;
@@ -221,7 +221,7 @@ comme `HOME` (votre dossier personnel). `env(nom)` en lit une, sous forme
 d'Option, car elle peut ne pas exister :
 
 ```rythme
-couleur = unwrap_or(env("COULEUR"), "bleu")
+couleur = unwrap_or(env("COULEUR") "bleu")
 
 print("Couleur : {couleur}")
 ```
@@ -248,25 +248,17 @@ Pour que l'exemple tourne tel quel, il écrit d'abord son propre fichier,
 `poeme.txt`, et prend des mots par défaut quand `args()` est vide :
 
 ```rythme
-write_file("poeme.txt", "Le chat dort.\nLe chien dort aussi.\nLe soleil brille.")
+unwrap(write_file("poeme.txt" "Le chat dort.\nLe chien dort aussi.\nLe soleil brille."))
 
 ## Les lignes, les mots et les caractères d'un texte.
 fn compter(texte) = {
-  lignes: len(lines(texte)),
-  mots: len(words(texte)),
-  caracteres: len(texte),
+  lignes: len(lines(texte))
+  mots: len(words(texte))
+  caracteres: len(texte)
 }
 
 ## Les `n` mots les plus fréquents, avec leur nombre.
-fn frequents(texte, n)
-  words(texte)
-    |> map(lower)
-    |> group_by(fn(m) = m)
-    |> entries
-    |> map(fn([mot, liste]) = [mot, len(liste)])
-    |> sort_by(fn([mot, nombre]) = [-nombre, mot])
-    |> take(n)
-end
+fn frequents(texte n) = words(texte) |> map(lower) |> most_common(n)
 
 fn lancer(mots)
   opts = options(mots)?
@@ -274,13 +266,15 @@ fn lancer(mots)
   texte = read_file(chemin)?
   c = compter(texte)
   print("{chemin} : {c.lignes} ligne(s), {c.mots} mot(s), {c.caracteres} caractère(s)")
-  if has(opts, "frequents") then
-    frequents(texte, 3) |> each(fn([mot, nombre]) = print("  {mot} : {nombre}"))
-  else ()
+  if contains(opts "frequents") then
+    for [mot nombre] in frequents(texte 3) do
+      print("  {mot} : {nombre}")
+    end
+  end
   Ok(())
 end
 
-mots = if is_empty(args()) then ["--frequents", "poeme.txt"] else args()
+mots = if is_empty(args()) then ["--frequents" "poeme.txt"] else args()
 
 match lancer(mots)
   Ok(_) -> ()
@@ -295,13 +289,14 @@ end
 poeme.txt : 3 ligne(s), 10 mot(s), 52 caractère(s)
   le : 3
   dort : 2
-  aussi : 1
+  chat : 1
 ```
 
 Comment il est construit :
 
 1. `compter` et `frequents` ne font que calculer : elles ne savent rien du
-   terminal, et se testent facilement ;
+   terminal, et se testent facilement. `most_common` compte les mots et les
+   classe, du plus fréquent au moins fréquent ;
 2. `lancer` fait le travail avec le monde extérieur. Chaque étape qui peut
    échouer (les options, le nom du fichier, la lecture) est suivie de `?` :
    à la première erreur, `lancer` renvoie le `Err` ;
@@ -309,8 +304,9 @@ Comment il est construit :
    clair ;
 4. tout en bas, un seul `match` affiche l'erreur et sort avec le code 1.
 
-Dans la version de tous les jours, supprimez la ligne `write_file(...)` et
-donnez directement `args()` à `lancer` : `match lancer(args())`.
+Dans la version de tous les jours, supprimez la ligne
+`unwrap(write_file(...))` et donnez directement `args()` à `lancer` :
+`match lancer(args())`.
 
 ```text
 $ rythme compter.ry poeme.txt
@@ -359,7 +355,7 @@ erreur[E010]: aucune variante de `Result` n'a de champ `nom`
   |            ^^^ champ inconnu
   |
   = note: leurs champs sont : `value`, `error`
-  = aide: une valeur du type `Result` peut être une autre variante : utilisez `match` pour traiter chaque cas
+  = aide: un Result est `Ok(valeur)` ou `Err(raison)` : `unwrap_or(opts defaut)` prend la valeur, ou `defaut` après un échec (`match` traite les deux cas)
   = en savoir plus : `rythme explain E010`
 ```
 
@@ -387,11 +383,11 @@ et de petits nombres (1, 2...) pour les problèmes.
 
 ## Testez-vous
 
-**Question 1 :** que donne `options(["--verbose", "rapport.txt"])` ?
+**Question 1 :** que donne `options(["--verbose" "rapport.txt"])` ?
 
 > **Réponse**
 >
-> `Ok({args: ["rapport.txt"], verbose: true})`. `--verbose` devient un
+> `Ok({args: ["rapport.txt"] verbose: true})`. `--verbose` devient un
 > champ qui vaut `true`, et le mot qui n'est pas une option va dans `args`.
 
 **Question 2 :** pourquoi `env("HOME")` renvoie-t-il une Option ?
@@ -414,8 +410,8 @@ qui a réussi ?
 - `args()` donne la liste des mots écrits après le nom du fichier ; elle
   peut être vide.
 - `options()` range les `--nom=valeur` et les `--drapeau` dans un
-  enregistrement, dans un `Result` ; `get` et `has` lisent une option qui
-  peut manquer.
+  enregistrement, dans un `Result` ; `contains` et `get` lisent une option
+  qui peut manquer.
 - `input(invite)` lit une ligne au clavier, `input_lines()` tout ce qui
   arrive par `<` ou `|`, `env(nom)` une variable d'environnement.
 - `exit(code)` arrête le programme : 0 pour le succès, un autre code pour

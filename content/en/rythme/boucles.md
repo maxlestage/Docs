@@ -1,51 +1,52 @@
 # Loops
 
-This page shows how to repeat an action without a loop, with `each`, `each_with_index`, `map` and recursion.
+This page shows how to repeat an action with `for` and `while`, keep a total, and calculate a new list with `map`.
 
 > **Goals:**
 >
-> - you will know why Rythme has neither `for` nor `while`, and what to write instead;
-> - you will know how to repeat an action without a loop, with `each`, `each_with_index` and `map`;
-> - you will know how to write a "while" repetition with a recursive function.
+> - you will know how to repeat an action for each element of a list with `for`, and number the elements;
+> - you will know how to keep a total during a loop with `total += x`;
+> - you will know how to repeat "while" a condition is true with `while`;
+> - you will know how to calculate a new list with `map`, and choose between these tools.
 
-This chapter follows [conditions](conditions-boucles.md): you know how to choose a value with `if` and `match`, and now you will learn how to repeat an action.
+This chapter follows [conditions](conditions-boucles.md): you know how to choose with `if` and `match`, and now you will learn how to repeat an action.
 
-## No loops
-
-Rythme has neither `for` nor `while`. If you write one, Rythme explains
-what to do instead (see [common mistakes](#common-mistakes)).
-
-Instead of saying "for each element, do this", you say "do this to the
-whole list". It's like saying "wash all the plates" instead of "take plate
-1, wash it, take plate 2...". Here are the tools.
-
-## Doing something for each element with each
+## Repeating with for
 
 Imagine you are asked to print each item of a shopping list. Writing one `print` per
-item would be long and tedious. `each` does this work for you.
-
-`each` calls a function for each element. It replaces the loop that prints.
-Here, `1..3` is the **range** of numbers from 1 to 3, that is the list
-`[1, 2, 3]`, and `fn(i) = ...` is a small function without a name (see
-[functions](fonctions.md#anonymous-functions)):
+item would be long and tedious. A `for` **loop** does this work for you:
 
 ```rythme
-1..3 |> each(fn(i) = print("Round number {i}"))
+for item in ["bread" "milk" "rice"] do
+  print("To buy: {item}")
+end
+
+print("Done!")
 ```
 
 ```sortie
-Round number 1
-Round number 2
-Round number 3
+To buy: bread
+To buy: milk
+To buy: rice
+Done!
 ```
 
-The same thing, Ruby style, with a `do |name| ... end` **block**: `|name|`
-gives a name to the current element.
+Line by line:
+
+- `for item in [...] do` reads "for each item of the list, do this";
+- on the first round, `item` is `"bread"`; on the second, `"milk"`; on the third,
+  `"rice"`;
+- the indented line is the **body** of the loop: it runs on every round;
+- `end` closes the loop. `print("Done!")` comes after it: it runs only once.
+
+You choose the name that follows `for`. Pick a word that says what an element is:
+`item`, `grade`, `name`...
+
+When the body is a single instruction, write it on the same line, after `do`. Then
+there is no `end`:
 
 ```rythme
-["Ada", "Alan"].each do |name|
-  puts "Hello, #{name}!"
-end
+for name in ["Ada" "Alan"] do print("Hello, {name}!")
 ```
 
 ```sortie
@@ -53,52 +54,33 @@ Hello, Ada!
 Hello, Alan!
 ```
 
-**Your turn:** write a program that prints "To buy: …" for each item of the list
-`["bread", "milk", "rice"]`, using `each`.
+**Your turn:** write a program that prints "I like …" for each fruit of the list
+`["apples" "pears" "kiwis"]`.
 
 > **Solution**
 >
 > ```rythme
-> ["bread", "milk", "rice"] |> each(fn(item) = print("To buy: {item}"))
+> for fruit in ["apples" "pears" "kiwis"] do
+>   print("I like {fruit}")
+> end
 > ```
 >
 > ```sortie
-> To buy: bread
-> To buy: milk
-> To buy: rice
+> I like apples
+> I like pears
+> I like kiwis
 > ```
 
-## Counting by 2, or backwards
-
-> **Note:** this part can wait. Read it once the basics feel solid.
-
-`a..b` counts up by 1. `step_by(n)` keeps one element out of every `n`, and
-`reverse` turns the list around:
-
-```rythme
-print(0..10 |> step_by(2))
-print(reverse(1..5))
-print(5..1)
-```
-
-```sortie
-[0, 2, 4, 6, 8, 10]
-[5, 4, 3, 2, 1]
-[]
-```
-
-> **Warning:** `5..1` is empty. To count down, write `reverse(1..5)`.
-
-## Knowing the position with each_with_index
+## Numbering with enumerate
 
 Sometimes you want to number what you go through, like the steps of a recipe or a
 numbered shopping list.
 
-`each_with_index` gives the function the element **and** its position,
-starting from 0:
+`enumerate` gives each element with its position, starting from 0. The loop then
+receives two names, between square brackets: the position, then the element.
 
 ```rythme
-["bread", "milk", "eggs"].each_with_index do |item, i|
+for [i item] in enumerate(["bread" "milk" "eggs"]) do
   print("{i + 1}. {item}")
 end
 ```
@@ -111,10 +93,193 @@ end
 
 Line by line:
 
-- the list holds three items; `each_with_index` takes them one by one;
-- on the first round, `item` is `"bread"` and `i` is 0; on the second, `"milk"` and
-  1; on the third, `"eggs"` and 2;
+- on the first round, `i` is 0 and `item` is `"bread"`; on the second, 1 and
+  `"milk"`; on the third, 2 and `"eggs"`;
 - `print` shows `i + 1` so that the list starts at 1, the way people usually count.
+
+## Counting with a range
+
+To repeat a known number of times, go through a **range**. `1..3` is the list of the
+numbers from 1 to 3, both ends included: `[1 2 3]`.
+
+```rythme
+for i in 1..3 do
+  print("Round number {i}")
+end
+```
+
+```sortie
+Round number 1
+Round number 2
+Round number 3
+```
+
+**Your turn:** print the 5 times table, from `5 x 1 = 5` to `5 x 4 = 20`.
+
+> **Solution**
+>
+> ```rythme
+> for n in 1..4 do
+>   print("5 x {n} = {5 * n}")
+> end
+> ```
+>
+> ```sortie
+> 5 x 1 = 5
+> 5 x 2 = 10
+> 5 x 3 = 15
+> 5 x 4 = 20
+> ```
+
+### By 2, or backwards
+
+A range counts up by 1. `step_by(list n)` keeps one element out of every `n`, and
+`reverse(list)` turns the list around:
+
+```rythme
+print(step_by(0..10 2))
+print(reverse(1..5))
+for n in reverse(1..3) do print(n)
+print("Liftoff!")
+```
+
+```sortie
+[0 2 4 6 8 10]
+[5 4 3 2 1]
+3
+2
+1
+Liftoff!
+```
+
+> **Warning:** `5..1` is an empty list: the loop would not run even once, and Rythme
+> warns you about it. To count down, write `reverse(1..5)`.
+
+## Keeping a total
+
+At the checkout, the total starts at 0, and each item is added to it. A loop does the
+same: you give a first value to a name **before** the loop, then you add something to
+it on every round.
+
+```rythme
+prices = [4 10 6]
+total = 0
+
+for p in prices do
+  total += p
+end
+
+print("Total: {total} euros")
+```
+
+```sortie
+Total: 20 euros
+```
+
+Line by line:
+
+- `total = 0`: before the first item, there is nothing to pay;
+- `total += p` is the short form of `total = total + p` (see
+  [giving a new value to a name](premiers-pas.md#giving-a-new-value-to-a-name));
+- `total` is 4 after the first round, 14 after the second, 20 after the third;
+- `print` comes after the loop: it prints the total only once.
+
+With an `if` inside the loop, you can also count only some of the elements:
+
+```rythme
+grades = [12 8 15 9]
+passed = 0
+
+for grade in grades do
+  if grade >= 10 then passed += 1
+end
+
+print("{passed} grades of 10 or more")
+```
+
+```sortie
+2 grades of 10 or more
+```
+
+> **Tip:** for a simple addition, Rythme has a ready-made function: `sum(prices)`
+> gives 20 directly.
+
+**Your turn:** with a loop, calculate the sum of the numbers from 1 to 10.
+
+> **Solution**
+>
+> ```rythme
+> total = 0
+> for n in 1..10 do total += n
+> print(total)
+> ```
+>
+> ```sortie
+> 55
+> ```
+
+## Repeating with while
+
+`for` is right when you know what you are going through. Sometimes you don't know in
+advance how many rounds it will take: you stir the sauce **while** it isn't ready.
+
+`while condition do ... end` repeats its body as long as the condition is true. A video
+is seen by one person, and the number of views doubles every day. In how many days will
+it go past 1000 views?
+
+```rythme
+views = 1
+days = 0
+
+while views < 1000 do
+  views *= 2
+  days += 1
+end
+
+print("{days} days: {views} views")
+```
+
+```sortie
+10 days: 1024 views
+```
+
+Line by line:
+
+- before the loop, `views` is 1 and `days` is 0;
+- `while views < 1000 do` asks the question before each round. If the answer is
+  `true`, the body runs, then the question is asked again;
+- `views *= 2` doubles the views, and `days += 1` counts one more day;
+- when `views` is 1024, the condition is false: the loop stops, and the program goes
+  on after `end`.
+
+> **Warning:** something in the body must change what the condition reads. Otherwise it
+> stays true forever and the loop never stops. To stop such a program, press Ctrl+C in
+> the terminal.
+
+Rythme has neither `break` nor `continue`, words from other languages to leave a loop or
+skip a round. Say in the condition of the `while` when to go on, and put in an `if` what
+should not be done on every round.
+
+**Your turn:** you have 20 euros and you save 15 euros every week. Print the number of
+weeks it takes to have at least 100 euros.
+
+> **Solution**
+>
+> ```rythme
+> euros = 20
+> weeks = 0
+>
+> while euros < 100 do
+>   euros += 15
+>   weeks += 1
+> end
+>
+> print(weeks)
+> ```
+>
+> ```sortie
+> 6
+> ```
 
 ## Transforming each element with map
 
@@ -122,166 +287,198 @@ Sometimes you want to change a whole list at once: double every price, square ev
 number. It's like a machine where each object goes in on one side and comes out
 transformed on the other.
 
-`map` builds a **new** list, with the result of the function for each
-element. It replaces the loop that fills a list:
+`map(list function)` builds a **new** list, with the result of the function for each
+element:
 
 ```rythme
-squares = 1..5 |> map(fn(x) = x * x)
+numbers = [1 2 3 4 5]
+squares = map(numbers fn(x) = x * x)
 print(squares)
+print(numbers)
 ```
 
 ```sortie
-[1, 4, 9, 16, 25]
-```
-
-`each` is for **doing** something (printing); `map` is for **calculating**
-a new list.
-
-## Repeating with recursion
-
-Some repetitions have no ready-made list: you repeat "while" the job is not done,
-like a countdown that goes down to zero.
-
-For a "while" loop, write a function that calls itself: this is
-[recursion](../debuter/glossaire.md#recursion). There must always be a case
-where it stops, otherwise it never stops:
-
-```rythme
-fn countdown(0) = print("Liftoff!")
-fn countdown(n)
-  print(n)
-  countdown(n - 1)
-end
-
-countdown(3)
-```
-
-```sortie
-3
-2
-1
-Liftoff!
+[1 4 9 16 25]
+[1 2 3 4 5]
 ```
 
 Line by line:
 
-- `fn countdown(0) = ...`: if the number received is 0, the function prints
-  "Liftoff!" and stops there;
-- `fn countdown(n)`: for any other number, it prints `n`, then calls itself with
-  `n - 1`;
-- `countdown(3)` starts everything: 3 is printed, then the call goes on with 2, then
-  1, then 0, which prints "Liftoff!".
+- `fn(x) = x * x` is a small function without a name: it receives `x` and gives back
+  `x * x` (see [functions](fonctions.md#anonymous-functions));
+- `map` calls it with 1, then 2, then 3... and stores the results in a new list, which
+  gets the name `squares`;
+- `numbers` has not changed.
 
-Here, the function has two definitions: one for `0` (the stopping case),
-one for the other numbers. `countdown(3)` prints 3 then calls
-`countdown(2)`, and so on down to 0. See
-[functions](fonctions.md#defining-by-cases).
+You can also write `numbers |> map(fn(x) = x * x)`: `|>` gives what is on its left to the
+function that follows. `filter` works the same way, but keeps only some of the elements:
+`filter(numbers is_even)` gives `[2 4]`.
 
-**Your turn:** write a recursive function `applaud(n)` that prints "clap" `n` times,
-then "Bravo!". Call `applaud(3)`.
+**Your turn:** from the list of prices `[5 12 20]`, calculate the list of doubled prices
+with `map`, then print it.
 
 > **Solution**
 >
 > ```rythme
-> fn applaud(0) = print("Bravo!")
-> fn applaud(n)
->   print("clap")
->   applaud(n - 1)
-> end
->
-> applaud(3)
+> prices = [5 12 20]
+> doubled = map(prices fn(p) = p * 2)
+> print(doubled)
 > ```
 >
 > ```sortie
-> clap
-> clap
-> clap
-> Bravo!
+> [10 24 40]
 > ```
+
+## Which tool to choose
+
+First ask yourself: do I want to **do** something (print), or **calculate** a value (a
+list, a total)?
+
+| You want to | Write |
+|-------------|-------|
+| do something for each element | `for x in list do ... end` |
+| get the position too | `for [i x] in enumerate(list) do ... end` |
+| repeat 10 times | `for i in 1..10 do ... end` |
+| repeat without knowing how many times | `while condition do ... end` |
+| calculate a new list | `map(list function)` |
+| keep some of the elements | `filter(list function)` |
+| add up a list | `sum(list)` |
+
+> **Note:** a function can also repeat by calling itself. It is another tool, useful for
+> some problems: it has its own page, [recursion](recursion.md).
 
 ## Common mistakes
 
-### Writing a for loop
+### Forgetting do
 
 ```rythme norun
-numbers = [1, 2, 3]
+numbers = [1 2 3]
 for n in numbers
   print(n)
 end
 ```
 
 ```text
-error[E001]: `for` is not used in Rythme
- --> main.ry:2:1
+error[E001]: expected `do`, found the end of the line
+ --> main.ry:2:17
   |
 2 | for n in numbers
-  | ^^^ comes from another language
+  |                 ^ expected `do` here
   |
-  = help: Rythme has no loops. Work on the whole list instead:
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      or write a recursive function. See `rythme help functional`.
+  = help: a `for` loop is written:
+        for x in list do
+          print(x)
+        end
   = more about this error: `rythme explain E001`
 ```
 
-Write `numbers.each do |n| print(n) end`, or
-`numbers |> each(fn(n) = print(n))`. `while` gives the same error.
+`do` separates the list from the body of the loop: `for n in numbers do`. It is the same
+for `while`: `while n < 10 do`.
 
-### Using each instead of map
+### Forgetting the first value of the total
 
 ```rythme norun
-squares = 1..3 |> each(fn(x) = x * x)
-print(squares |> map(fn(x) = x + 1))
+for price in [4 10 6] do
+  total += price
+end
+print(total)
 ```
 
 ```text
-error[E005]: `map` expects a list, a set, an Option or a Result as argument 1, but got a value of type Unit
- --> main.ry:2:7
+error[E003]: `total` has no value yet
+ --> main.ry:2:3
   |
-2 | print(squares |> map(fn(x) = x + 1))
-  |       ^^^^^^^ wrong kind of value
+2 |   total += price
+  |   ^^^^^ used here
   |
-  = help: usage: `map(list, f)`
-  = more about this error: `rythme explain E005`
+  = help: give it a first value before this line, for example:
+        total = 0
+  = more about this error: `rythme explain E003`
 ```
 
-`each` does something for each element, but does not build a list: it gives the
-empty value `()`, of type `Unit`. To calculate a new list, use `map`:
-`squares = 1..3 |> map(fn(x) = x * x)`.
+On the first round, `total` has no value to add 4 to. Write `total = 0` **before** the
+loop. Inside the loop, it would be another mistake: `total` would start again from 0 on
+every round.
+
+### A while loop that never stops
+
+```rythme norun
+n = 3
+while n > 0 do
+  print(n)
+end
+```
+
+There is no error message: the program prints `3` forever, because `n` is always the
+same. Stop it with Ctrl+C, then add `n -= 1` after the `print`.
+
+### Expecting a list from a for loop
+
+```rythme norun
+squares = for x in 1..3 do x * x
+print(squares)
+```
+
+```text
+error[E024]: this line computes a value but does nothing with it
+ --> main.ry:1:28
+  |
+1 | squares = for x in 1..3 do x * x
+  |                            ^^^^^ this value is lost
+  |
+  = help: to change `x`, write `x *= x`
+  = help: to keep the value, give it a name: `result = ...`; to show it: `print(...)`.
+      Values never change: `x + 1` does not change `x`.
+  = more about this error: `rythme explain E024`
+```
+
+`for` does something on every round, but it does not build a list: the result of `x * x`
+is lost. To calculate a new list, use `map`: `squares = map(1..3 fn(x) = x * x)`.
 
 ## Test yourself
 
-**Question 1:** how do you print the even numbers from 2 to 10, without a
-loop?
+**Question 1:** how do you print the even numbers from 2 to 10, one per line?
 
 > **Answer**
 >
-> For example `2..10 |> step_by(2) |> each(fn(n) = print(n))`, or
-> `2..10 |> filter(is_even) |> each(fn(n) = print(n))`.
+> For example `for n in step_by(2..10 2) do print(n)`, or
+> `for n in filter(1..10 is_even) do print(n)`.
 
-**Question 2:** what does `["a", "b"] |> map(fn(x) = x + "!")` do, and how is it different from `each`?
-
-> **Answer**
->
-> It builds a new list, `["a!", "b!"]`. `each` calls the function for each
-> element but gives no list: it is for **doing** something (printing), `map` is
-> for **calculating**.
-
-**Question 3:** in the countdown, what happens if you remove the line
-`fn countdown(0) = print("Liftoff!")`?
+**Question 2:** what does `map(["a" "b"] fn(x) = x + "!")` give, and how is it different
+from a `for` loop?
 
 > **Answer**
 >
-> The function never stops: after 1, it prints 0, then -1, -2… forever. A
-> recursive function always needs a case where it stops.
+> A new list, `["a!" "b!"]`. A `for` loop gives no list: it is for **doing** something
+> (printing), `map` is for **calculating**.
+
+**Question 3:** what does this program print?
+
+```rythme
+n = 10
+
+while n > 0 do
+  n -= 3
+end
+
+print(n)
+```
+
+> **Answer**
+>
+> `-2`. `n` is 10, then 7, 4, 1 and -2. At that point, `n > 0` is false: the loop stops,
+> and `print` displays the last value.
 
 ## Summary
 
-- There is no `for` and no `while`: you work on the whole list.
-- `each` does something for each element, `each_with_index` also gives its
-  position, `map` transforms each element and gives a new list.
-- `step_by` counts in steps, `reverse` counts backwards.
-- For "while", you write a function that calls itself, with a case where it
-  stops.
+- `for x in list do ... end` repeats an action for each element; on a single line, there
+  is no `end`.
+- `for [i x] in enumerate(list) do` also gives the position, starting from 0.
+- `1..10` is the list of the numbers from 1 to 10; `step_by` counts in steps, `reverse`
+  counts backwards.
+- For a total: `total = 0` before the loop, `total += x` inside it.
+- `while condition do ... end` repeats as long as the condition is true; the body must
+  end up making it false.
+- To calculate a new list, `map` is shorter than a loop.
 
 Next: [functions](fonctions.md).

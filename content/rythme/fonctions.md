@@ -1,14 +1,15 @@
 # Les fonctions
 
-En Rythme, presque tout est fonction : cette page montre comment en écrire sur une ligne ou en bloc, par cas, avec des gardes, sans nom, et comment les appeler.
+Une fonction range un calcul sous un nom, pour le refaire quand vous voulez : cette page montre comment en écrire sur une ligne ou en bloc, par cas, avec des gardes, sans nom, comment les appeler, et comment les quitter plus tôt.
 
 > **Objectifs :**
 >
 > - vous saurez écrire une fonction sur une ligne ou en bloc, et l'appeler ;
 > - vous saurez faire la différence entre paramètre et argument ;
+> - vous saurez quitter une fonction plus tôt avec `return` ;
+> - vous saurez pourquoi une fonction ne change pas les noms du dehors ;
 > - vous saurez définir une fonction par cas, avec des motifs et des gardes ;
-> - vous saurez écrire une fonction anonyme et la donner à une autre fonction ;
-> - vous saurez pourquoi Rythme n'a pas de `return`.
+> - vous saurez écrire une fonction anonyme et la donner à une autre fonction.
 
 ## Une fonction sur une ligne
 
@@ -21,9 +22,9 @@ On l'écrit avec le mot-clé `fn`, le nom, les paramètres entre parenthèses,
 
 ```rythme
 fn double(x) = x * 2
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 
-print(double(21), aire(3, 4))
+print(double(21) aire(3 4))
 ```
 
 ```sortie
@@ -34,24 +35,24 @@ Ligne par ligne :
 
 - `fn double(x) = x * 2` crée une fonction nommée `double`. Rien ne s'affiche encore :
   vous avez seulement écrit la recette ;
-- `fn aire(largeur, hauteur) = …` crée une deuxième fonction, avec deux paramètres ;
-- `print(double(21), aire(3, 4))` appelle les deux fonctions : `x` reçoit 21, donc
-  `double(21)` vaut 42 ; `largeur` reçoit 3 et `hauteur` reçoit 4, donc `aire(3, 4)`
+- `fn aire(largeur hauteur) = …` crée une deuxième fonction, avec deux paramètres ;
+- `print(double(21) aire(3 4))` appelle les deux fonctions : `x` reçoit 21, donc
+  `double(21)` vaut 42 ; `largeur` reçoit 3 et `hauteur` reçoit 4, donc `aire(3 4)`
   vaut 12 ;
 - `print` affiche les deux résultats, séparés par une espace.
 
-Il n'y a pas de `return` : ce qui suit `=` **est** le résultat.
+Pas besoin d'un mot spécial pour rendre le résultat : ce qui suit `=` **est** le résultat.
 
 **À vous :** écrivez un programme qui définit une fonction `perimetre`, qui reçoit la
 largeur et la hauteur d'un rectangle et donne son périmètre (deux fois la somme des
-deux), puis affiche `perimetre(3, 4)`.
+deux), puis affiche `perimetre(3 4)`.
 
 > **Solution**
 >
 > ```rythme
-> fn perimetre(largeur, hauteur) = 2 * (largeur + hauteur)
+> fn perimetre(largeur hauteur) = 2 * (largeur + hauteur)
 >
-> print(perimetre(3, 4))
+> print(perimetre(3 4))
 > ```
 >
 > ```sortie
@@ -66,16 +67,17 @@ formulaire : les cases sont toujours les mêmes, mais chacun y écrit ses propre
 Deux mots reviennent sans cesse :
 
 - un [paramètre](../debuter/glossaire.md#parametre) est le nom écrit dans
-  la définition : `largeur` et `hauteur` dans `fn aire(largeur, hauteur)` ;
+  la définition : `largeur` et `hauteur` dans `fn aire(largeur hauteur)` ;
 - un [argument](../debuter/glossaire.md#argument) est la valeur donnée à
-  l'appel : `3` et `4` dans `aire(3, 4)`.
+  l'appel : `3` et `4` dans `aire(3 4)`.
 
-À l'appel, `largeur` reçoit 3 et `hauteur` reçoit 4, dans l'ordre. Il faut
-donner exactement un argument par paramètre.
+À l'appel, `largeur` reçoit 3 et `hauteur` reçoit 4, dans l'ordre. Une espace
+les sépare. Il faut donner exactement un argument par paramètre.
 
 **Appeler** une fonction, c'est écrire son nom suivi des arguments entre
-parenthèses : `double(21)`. On peut utiliser le résultat partout où une
-valeur est permise : `double(double(5))` vaut 20.
+parenthèses : `double(21)`. Dans cette écriture, les parenthèses sont obligatoires. On
+peut utiliser le résultat partout où une valeur est permise :
+`double(double(5))` vaut 20.
 
 ## Une fonction en bloc
 
@@ -86,12 +88,12 @@ Quand il faut plusieurs lignes, on enlève le `=` et on ferme avec `end`.
 **La dernière ligne donne le résultat** :
 
 ```rythme
-fn presenter(nom, age)
+fn presenter(nom age)
   annee = 2024 - age
   "{nom} est né(e) vers {annee}."
 end
 
-print(presenter("Ada", 36))
+print(presenter("Ada" 36))
 ```
 
 ```sortie
@@ -100,9 +102,9 @@ Ada est né(e) vers 1988.
 
 Ligne par ligne :
 
-- `fn presenter(nom, age)` ouvre le bloc, et `end` le ferme : tout ce qui est entre les
+- `fn presenter(nom age)` ouvre le bloc, et `end` le ferme : tout ce qui est entre les
   deux fait partie de la fonction ;
-- `print(presenter("Ada", 36))` appelle la fonction : `nom` reçoit `"Ada"` et `age`
+- `print(presenter("Ada" 36))` appelle la fonction : `nom` reçoit `"Ada"` et `age`
   reçoit 36 ;
 - dans la fonction, `annee = 2024 - age` calcule 1988 et le range dans `annee` ;
 - la ligne de texte est la dernière du bloc : c'est le résultat, et `print` l'affiche.
@@ -143,6 +145,114 @@ comme « 50 € HT font 60 € TTC. ». Affichez `prix_ttc(50)`.
 > 50 € HT font 60 € TTC.
 > ```
 
+## Partir plus tôt avec return
+
+Dans une fonction en bloc, on connaît parfois la réponse avant la fin. Si une commande
+atteint 50 €, la livraison est gratuite : inutile de calculer des frais. `return` donne
+le résultat et **quitte la fonction tout de suite** :
+
+```rythme
+fn livraison(total)
+  if total >= 50 then return "gratuite"
+  frais = if total >= 20 then 3 else 5
+  "{frais} €"
+end
+
+print(livraison(80))
+print(livraison(10))
+```
+
+```sortie
+gratuite
+5 €
+```
+
+Ligne par ligne :
+
+- `livraison(80)` : `80 >= 50` est vrai, `return "gratuite"` quitte la fonction ; les
+  deux lignes suivantes ne s'exécutent pas ;
+- `livraison(10)` : `10 >= 50` est faux, ce `if` ne fait rien ; la fonction continue,
+  range 5 dans `frais`, et sa dernière ligne donne `"5 €"`.
+
+`return` sert aussi à sortir d'une boucle dès que l'on a trouvé ce que l'on cherche : il
+quitte la boucle **et** la fonction.
+
+```rythme
+fn premier_gel(temperatures)
+  for t in temperatures do
+    if t < 0 then return "il gèle : {t} degrés"
+  end
+  "pas de gel"
+end
+
+print(premier_gel([4 1 -2 -5]))
+print(premier_gel([4 1 3]))
+```
+
+```sortie
+il gèle : -2 degrés
+pas de gel
+```
+
+> **À retenir :** sur la dernière ligne, `return` est inutile : la dernière ligne donne
+> déjà le résultat. Gardez `return` pour partir plus tôt.
+
+**À vous :** écrivez une fonction `partager(bonbons enfants)`. S'il n'y a aucun enfant,
+elle donne tout de suite « personne à servir ». Sinon, elle donne un texte comme
+« 4 bonbons chacun » (la division entière s'écrit `//`). Affichez `partager(12 3)` et
+`partager(12 0)`.
+
+> **Solution**
+>
+> ```rythme
+> fn partager(bonbons enfants)
+>   if enfants == 0 then return "personne à servir"
+>   "{bonbons // enfants} bonbons chacun"
+> end
+>
+> print(partager(12 3))
+> print(partager(12 0))
+> ```
+>
+> ```sortie
+> 4 bonbons chacun
+> personne à servir
+> ```
+
+## Une fonction ne change pas les noms du dehors
+
+Une fonction peut **lire** un nom défini en dehors d'elle, mais elle ne peut pas lui
+donner une nouvelle valeur. Elle donne la nouvelle valeur comme résultat, et c'est vous,
+là où vous l'appelez, qui la rangez dans le nom :
+
+```rythme
+fn gagner(score points) = score + points
+
+score = 0
+score = gagner(score 10)
+score = gagner(score 5)
+print(score)
+```
+
+```sortie
+15
+```
+
+Ligne par ligne :
+
+- `gagner` reçoit le score actuel et les points, et donne le nouveau score ; elle ne
+  modifie rien ;
+- `score = gagner(score 10)` appelle la fonction avec 0 et 10, puis range le résultat, 10,
+  dans `score` ;
+- la ligne suivante part de 10, ajoute 5, et `score` vaut 15.
+
+C'est comme demander un calcul à un ami : il vous dit le nouveau total, et c'est vous qui
+l'écrivez dans votre carnet. L'avantage : pour savoir où `score` change, il suffit de
+chercher les lignes `score = …`. Aucune fonction ne le change en cachette.
+
+À l'intérieur d'une fonction, vous pouvez bien sûr changer les noms qui sont à elle, comme
+un `total` que vous venez de créer.
+
 ## Définir par cas
 
 Souvent, la réponse dépend de ce que la fonction reçoit : une liste vide ne se décrit
@@ -169,6 +279,10 @@ Ici, `fib(0)` prend la première définition, `fib(1)` la deuxième, et tous
 les autres nombres la troisième. C'est comme une suite de guichets : on va
 au premier qui accepte votre demande.
 
+La troisième définition appelle `fib` elle-même, avec des nombres plus petits :
+c'est la [récursivité](recursion.md), qui a sa propre page. Ici, regardez seulement
+le choix entre les trois cas.
+
 Les paramètres sont des **motifs**, comme dans `match`. On peut par exemple
 reconnaître une liste vide, ou une liste d'un seul élément :
 
@@ -177,7 +291,7 @@ fn decrire([]) = "une liste vide"
 fn decrire([x]) = "un seul élément : {x}"
 fn decrire(liste) = "{len(liste)} éléments"
 
-print(decrire([]), "/", decrire([7]), "/", decrire([1, 2, 3]))
+print(decrire([]) "/" decrire([7]) "/" decrire([1 2 3]))
 ```
 
 ```sortie
@@ -199,7 +313,7 @@ fn categorie(age) if age < 13 = "enfant"
 fn categorie(age) if age < 18 = "adolescent"
 fn categorie(_) = "adulte"
 
-print(categorie(8), categorie(15), categorie(40))
+print(categorie(8) categorie(15) categorie(40))
 ```
 
 ```sortie
@@ -230,51 +344,28 @@ elle donne « froid » sous 10 degrés, « doux » sous 25, et « chaud » sinon
 > fn meteo(degres) if degres < 25 = "doux"
 > fn meteo(_) = "chaud"
 >
-> print(meteo(5), meteo(18), meteo(30))
+> print(meteo(5) meteo(18) meteo(30))
 > ```
 >
 > ```sortie
 > froid doux chaud
 > ```
 
-## Les appels sans parenthèses
-
-> **Note :** cette partie peut attendre. Lisez-la quand les bases seront solides.
-
-Au début d'une ligne, vous pouvez appeler une fonction sans parenthèses,
-comme en Ruby :
-
-```rythme
-fn saluer(nom, salut) = print("#{salut}, #{nom} !")
-
-saluer "Ada", "Bonjour"
-saluer("Alan", "Salut")
-```
-
-```sortie
-Bonjour, Ada !
-Salut, Alan !
-```
-
-> **Attention :** cela marche seulement au début d'une instruction (ou d'un
-> résultat). Au milieu d'une expression, les parenthèses restent
-> obligatoires : `x = len(xs)`, pas `x = len xs`.
-
 ## L'appel en style méthode
 
 Cette écriture se lit de gauche à droite, dans l'ordre où l'on pense : on prend une
 valeur, puis on lui applique une fonction.
 
-`valeur.f(args)` est une autre façon d'écrire `f(valeur, args)` : la valeur
+`valeur.f(args)` est une autre façon d'écrire `f(valeur args)` : la valeur
 devant le point devient le premier argument. Sans autres arguments, les
-parenthèses sont facultatives :
+parenthèses sont facultatives après le point :
 
 ```rythme
-print("salut".upper(), [3, 1, 2].sort, 10.max(20))
+print("salut".upper() [3 1 2].sort 10.max(20))
 ```
 
 ```sortie
-SALUT [1, 2, 3] 20
+SALUT [1 2 3] 20
 ```
 
 Cela marche aussi avec vos fonctions :
@@ -292,20 +383,20 @@ print(21.double)
 
 > **Note :** cette partie peut attendre. Lisez-la quand les bases seront solides.
 
-Une fonction qui répond par oui ou non peut finir par `?`, comme en Ruby :
+Le nom d'une fonction qui répond par oui ou non peut finir par `?`, comme une question :
 
 ```rythme
 fn majeur?(personne) = personne.age >= 18
 
-ada = {nom: "Ada", age: 36}
-print(majeur?(ada), ada.majeur?, even?(4))
+ada = {nom: "Ada" age: 36}
+print(majeur?(ada) ada.majeur? is_even(4))
 ```
 
 ```sortie
 true true true
 ```
 
-`{nom: "Ada", age: 36}` est un enregistrement, et `personne.age` lit son
+`{nom: "Ada" age: 36}` est un enregistrement, et `personne.age` lit son
 champ `age` (voir [les collections](collections.md#les-enregistrements)).
 
 ## Les fonctions anonymes
@@ -320,12 +411,12 @@ fonction.
 ```rythme
 triple = fn(x) = x * 3
 print(triple(5))
-print([1, 2, 3] |> map(fn(x) = x + 10))
+print([1 2 3] |> map(fn(x) = x + 10))
 ```
 
 ```sortie
 15
-[11, 12, 13]
+[11 12 13]
 ```
 
 Ligne par ligne :
@@ -333,7 +424,7 @@ Ligne par ligne :
 - `triple = fn(x) = x * 3` range une fonction sans nom dans `triple` ; rien n'est encore
   calculé ;
 - `triple(5)` l'appelle comme une fonction ordinaire : `x` reçoit 5, le résultat est 15 ;
-- `[1, 2, 3] |> map(fn(x) = x + 10)` donne la liste à `map`, avec une fonction écrite
+- `[1 2 3] |> map(fn(x) = x + 10)` donne la liste à `map`, avec une fonction écrite
   sur place ; `map` l'appelle sur 1, puis 2, puis 3, et range 11, 12 et 13 dans une
   nouvelle liste.
 
@@ -341,16 +432,16 @@ Ligne par ligne :
 une fonction anonyme quand elle ne sert qu'une fois, à cet endroit.
 
 **À vous :** écrivez un programme qui ajoute 5 à chaque prix de la liste
-`[10, 20, 30]`, avec `map` et une fonction anonyme, puis affiche la nouvelle liste.
+`[10 20 30]`, avec `map` et une fonction anonyme, puis affiche la nouvelle liste.
 
 > **Solution**
 >
 > ```rythme
-> print([10, 20, 30] |> map(fn(prix) = prix + 5))
+> print([10 20 30] |> map(fn(prix) = prix + 5))
 > ```
 >
 > ```sortie
-> [15, 25, 35]
+> [15 25 35]
 > ```
 
 ## Une fonction qui se souvient : la closure
@@ -362,11 +453,11 @@ Une fonction anonyme peut utiliser les noms écrits avant elle :
 
 ```rythme
 taux = 3
-print([1, 2, 3] |> map(fn(x) = x * taux))
+print([1 2 3] |> map(fn(x) = x * taux))
 ```
 
 ```sortie
-[3, 6, 9]
+[3 6 9]
 ```
 
 Une fonction peut même fabriquer une autre fonction. Celle-ci garde avec
@@ -377,7 +468,7 @@ fn ajouteur(n) = fn(x) = x + n
 
 plus10 = ajouteur(10)
 plus1 = ajouteur(1)
-print(plus10(5), plus1(5))
+print(plus10(5) plus1(5))
 ```
 
 ```sortie
@@ -386,8 +477,12 @@ print(plus10(5), plus1(5))
 
 Une telle fonction, qui emporte des valeurs de l'endroit où elle a été
 écrite, s'appelle une [closure](../debuter/glossaire.md#closure) (en
-français, une « fermeture »). Comme les valeurs ne changent jamais, ce
-qu'elle emporte ne change pas non plus.
+français, une « fermeture »). Ici, `plus10` a emporté 10 et `plus1` a emporté
+1 : chacune garde sa valeur.
+
+> **Note :** un nom défini au premier niveau du fichier, comme `taux`, n'est pas
+> emporté : il est lu au moment de l'appel. Si vous écrivez plus loin `taux = 10`, les
+> appels suivants utilisent 10.
 
 ## Les fonctions sont des valeurs
 
@@ -400,55 +495,63 @@ nom, **sans parenthèses** :
 
 ```rythme
 fn carre(x) = x * x
-fn appliquer_deux_fois(f, x) = f(f(x))
+fn appliquer_deux_fois(f x) = f(f(x))
 
-print(appliquer_deux_fois(carre, 3), map([1, 2, 3], carre))
+print(appliquer_deux_fois(carre 3) map([1 2 3] carre))
 ```
 
 ```sortie
-81 [1, 4, 9]
+81 [1 4 9]
 ```
 
 Ligne par ligne :
 
 - `carre` donne le carré d'un nombre ;
-- `appliquer_deux_fois(f, x)` reçoit une fonction `f` et l'appelle deux fois :
+- `appliquer_deux_fois(f x)` reçoit une fonction `f` et l'appelle deux fois :
   `f(f(x))` ;
-- `appliquer_deux_fois(carre, 3)` : `carre(3)` vaut 9, puis `carre(9)` vaut 81 ;
-- `map([1, 2, 3], carre)` applique `carre` à chaque élément : `[1, 4, 9]`.
+- `appliquer_deux_fois(carre 3)` : `carre(3)` vaut 9, puis `carre(9)` vaut 81 ;
+- `map([1 2 3] carre)` applique `carre` à chaque élément : `[1 4 9]`.
 
 `carre` est la fonction elle-même ; `carre(3)` est son résultat, 9.
 
 ## Erreurs fréquentes
 
-### Écrire return
+### Changer un nom du dehors
 
 ```rythme norun
-fn double(x)
-  return x * 2
+score = 0
+
+fn gagner(points)
+  score += points
 end
-print(double(4))
+
+gagner(10)
+print(score)
 ```
 
 ```text
-erreur[E001]: `return` n'est pas utilisé en Rythme
- --> main.ry:2:3
+erreur[E011]: `score` est défini en dehors de cette fonction, qui ne peut pas le changer
+ --> main.ry:4:3
   |
-2 |   return x * 2
-  |   ^^^^^^ vient d'un autre langage
+4 |   score += points
+  |   ^^^^^ changé ici
   |
-  = aide: pas besoin de `return` : la dernière expression d'une fonction est son résultat.
-      Pour arrêter plus tôt avec une erreur, renvoyez `Err(...)` et utilisez `?`.
-  = en savoir plus : `rythme explain E001`
+1 | score = 0
+  | ----- défini ici
+  |
+  = aide: une fonction ne peut pas changer le `score` du dehors : faites de la nouvelle valeur la dernière ligne de `gagner`, et gardez-la là où vous l'appelez :
+        score = gagner(...)
+  = en savoir plus : `rythme explain E011`
 ```
 
-Enlevez `return` : la dernière ligne, `x * 2`, est déjà le résultat. Ou
-écrivez tout sur une ligne : `fn double(x) = x * 2`.
+Une fonction ne peut pas changer `score`, qui est défini en dehors d'elle. Donnez-lui le
+score comme argument, `fn gagner(score points) = score + points`, puis rangez le
+résultat : `score = gagner(score 10)`.
 
 ### Oublier un argument
 
 ```rythme norun
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 print(aire(3))
 ```
 
@@ -459,15 +562,15 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 2 | print(aire(3))
   |       ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteur
+1 | fn aire(largeur hauteur) = largeur * hauteur
   |    ---- définie ici
   |
-  = aide: utilisation : `aire(largeur, hauteur)`
+  = aide: utilisation : `aire(largeur hauteur)`
   = en savoir plus : `rythme explain E004`
 ```
 
 Rythme n'a pas de valeurs par défaut : donnez un argument par paramètre,
-`aire(3, 4)`.
+`aire(3 4)`.
 
 ### Oublier les parenthèses d'une fonction sans paramètre
 
@@ -477,11 +580,11 @@ print(bonjour())
 ```
 
 ```text
-erreur[E001]: `(` et les paramètres attendu, mais trouvé `=`
+erreur[E001]: il faut ici `(` et les paramètres, mais il y a `=`
  --> main.ry:1:12
   |
 1 | fn bonjour = "salut"
-  |            ^ `(` et les paramètres attendu ici
+  |            ^ il faut ici `(` et les paramètres
   |
   = aide: même sans paramètres, écrivez les parenthèses : `fn saluer() = print("salut")`
   = en savoir plus : `rythme explain E001`
@@ -505,10 +608,7 @@ erreur[E020]: il manque `end` pour fermer ce `fn`
 1 | fn presenter(nom)
   | ^^ ce `fn` n'est jamais fermé
   |
-5 | 
-  | - le code se termine ici
-  |
-  = aide: ajoutez `end` sur sa propre ligne après la dernière ligne du bloc
+  = aide: ajoutez `end` sur sa propre ligne, après la ligne 2
   = en savoir plus : `rythme explain E020`
 ```
 
@@ -517,8 +617,8 @@ ligne.
 
 ## Testez-vous
 
-**Question 1 :** dans `fn prix(quantite, unitaire) = quantite * unitaire`
-et l'appel `prix(3, 2)`, quels sont les paramètres et les arguments ?
+**Question 1 :** dans `fn prix(quantite unitaire) = quantite * unitaire`
+et l'appel `prix(3 2)`, quels sont les paramètres et les arguments ?
 
 > **Réponse**
 >
@@ -527,11 +627,11 @@ et l'appel `prix(3, 2)`, quels sont les paramètres et les arguments ?
 
 **Question 2 :** qu'affiche ce programme ?
 
-```rythme norun
+```rythme
 fn signe(n) if n < 0 = "négatif"
 fn signe(0) = "zéro"
 fn signe(_) = "positif"
-print(signe(0), signe(-2), signe(5))
+print(signe(0) signe(-2) signe(5))
 ```
 
 > **Réponse**
@@ -551,12 +651,15 @@ print(signe(0), signe(-2), signe(5))
 
 - `fn nom(x) = ...` écrit une fonction sur une ligne ; `fn nom(x) ... end`
   en bloc, où la dernière ligne est le résultat.
-- Il n'y a pas de `return` ; il faut un argument pour chaque paramètre.
+- Un appel `f(args)` a ses parenthèses, avec un argument pour chaque paramètre ;
+  `valeur.f(args)` est une autre façon d'écrire `f(valeur args)`.
+- `return valeur` quitte la fonction plus tôt, depuis un `if` ou une boucle.
+- Une fonction ne change pas un nom du dehors : elle donne la nouvelle valeur, et
+  vous la rangez (`score = gagner(score 10)`).
 - Plusieurs définitions par cas sont essayées dans l'ordre ; une garde
   `if` ajoute une condition.
-- `valeur.f(args)` est une autre façon d'écrire `f(valeur, args)`.
-- `fn(x) = ...` est une fonction sans nom, qu'on peut donner à `map` ; elle
-  emporte les noms écrits avant elle (une closure).
+- `fn(x) = ...` est une fonction sans nom, qu'on peut donner à `map` ; créée
+  dans une autre fonction, elle emporte les valeurs de celle-ci (une closure).
 
 Suite : [travailler avec du texte](texte.md). Comparez avec les fonctions de
 [Ruby](../ruby/fonctions.md) et de [Rust](../rust/fonctions.md).

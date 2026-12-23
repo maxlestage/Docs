@@ -191,7 +191,9 @@ fn sens(200) = "tout va bien"
 fn sens(404) = "page introuvable"
 fn sens(_) = "autre réponse"
 
-each([200, 404, 418], fn(code) = print("{code} : {sens(code)}"))
+for code in [200 404 418] do
+  print("{code} : {sens(code)}")
+end
 ```
 
 ```sortie
@@ -269,12 +271,13 @@ puts relu["portions"] + 1
 En Rythme, `to_json` et `parse_json` sont déjà là :
 
 ```rythme
-recette = {nom: "Crêpes", portions: 4, vegetarien: true}
+recette = {nom: "Crêpes" portions: 4 vegetarien: true}
 texte = to_json(recette)
 print(texte)
+
 match parse_json(texte)
   Ok(r) -> print(r.portions + 1)
-  Err(e) -> print("JSON invalide :", e)
+  Err(e) -> print("JSON invalide :" e)
 end
 ```
 
@@ -327,9 +330,21 @@ Voyez [Rust et le web](../rust/web.md).
 
 ### Rythme
 
-Rythme n'est pas fait pour écrire un serveur. Mais il sait lire et écrire
-du JSON, écrire des fichiers HTML, et il tourne aussi dans le navigateur
-grâce à son *playground*. Voyez [les formats en Rythme](../rythme/formats.md).
+Rythme sert surtout à apprendre, pas à faire de grands sites. Mais il sait
+lire et écrire du JSON, écrire des fichiers HTML, et `serve` lance un petit
+serveur sur votre ordinateur, pour essayer :
+
+```rythme norun
+fn repondre(requete) = "Vous demandez {requete.path}"
+
+serve(8080 repondre)
+```
+
+Lancez-le, puis ouvrez `http://localhost:8080/bonjour` dans votre navigateur :
+il affiche « Vous demandez /bonjour ». Ctrl-C arrête le serveur.
+
+Rythme tourne aussi dans le navigateur, grâce à son *playground*. Voyez
+[les formats en Rythme](../rythme/formats.md).
 
 ## Votre première page web
 
@@ -365,10 +380,10 @@ dans le navigateur.
 Un programme peut aussi **fabriquer** une page. En Rythme :
 
 ```rythme
-plats = ["Crêpes", "Gaufres", "Tarte aux pommes"]
-lignes = map(plats, fn(p) = "  <li>{p}</li>")
-page = "<h1>Mes recettes</h1>\n<ul>\n" + join(lignes, "\n") + "\n</ul>"
-write_file("recettes.html", page)
+plats = ["Crêpes" "Gaufres" "Tarte aux pommes"]
+lignes = map(plats fn(p) = "  <li>{p}</li>")
+page = "<h1>Mes recettes</h1>\n<ul>\n" + join(lignes "\n") + "\n</ul>"
+write_file("recettes.html" page)
 print(unwrap(read_file("recettes.html")))
 ```
 
@@ -461,6 +476,6 @@ JavaScript ?
 - Une URL se lit en morceaux : protocole, machine, chemin, paramètres, ancre.
 - HTTP est du texte : une requête (`GET /…`), une réponse avec un code (200, 301, 404, 500).
 - HTML structure, CSS décore, JavaScript anime ; une API renvoie des données en JSON.
-- Ruby (Rails) et Rust (axum) écrivent des serveurs ; Rythme lit et écrit JSON et HTML.
+- Ruby (Rails) et Rust (axum) écrivent des serveurs ; Rythme lit et écrit JSON et HTML, et lance de petits serveurs pour apprendre.
 
 Suite : [Qu'est-ce qu'une base de données ?](bases-de-donnees.md)

@@ -204,7 +204,7 @@ le signale pas tout de suite, il donne `undefined`, et l'erreur arrive une
 ### En Rythme
 
 ```rythme norun
-notes = [12, 15, 9]
+notes = [12 15 9]
 print(len(note))
 ```
 
@@ -304,7 +304,7 @@ vrais résultats du programme si on les enregistre dans un fichier.
 la rend, comme `dbg!` :
 
 ```rythme
-prix = [12, 5, 8]
+prix = [12 5 8]
 total = debug(sum(prix))
 print("Moyenne : {total / len(prix)}")
 ```

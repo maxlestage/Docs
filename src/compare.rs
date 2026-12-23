@@ -97,7 +97,7 @@ pub const ROWS: &[Row] = &[
             "age := 36\nage++",
             "age += 1",
             "let mut age = 36;\nage += 1;",
-            "# rien ne change jamais :\nplus_vieux = age + 1",
+            "age += 1",
         ],
     },
     Row {
@@ -151,7 +151,7 @@ pub const ROWS: &[Row] = &[
             "conditions-boucles",
             "conditions-boucles",
             "conditions-boucles",
-            "types",
+            "conditions-boucles",
         ],
         code: [
             "match n:\n    case 0:\n        print(\"zéro\")\n    case _:\n        print(\"autre\")",
@@ -172,7 +172,7 @@ pub const ROWS: &[Row] = &[
             "conditions-boucles",
             "conditions-boucles",
             "conditions-boucles",
-            "conditions-boucles",
+            "boucles",
         ],
         code: [
             "for i in range(3):\n    print(i)",
@@ -181,7 +181,7 @@ pub const ROWS: &[Row] = &[
             "for i := 0; i < 3; i++ {\n    fmt.Println(i)\n}",
             "3.times { |i| puts i }",
             "for i in 0..3 {\n    println!(\"{i}\");\n}",
-            "(0..2).each { |i| print(i) }",
+            "for i in 0..2 do\n  print(i)\nend",
         ],
     },
     Row {
@@ -244,7 +244,7 @@ pub const ROWS: &[Row] = &[
             "nombres := []int{1, 2, 3}",
             "nombres = [1, 2, 3]",
             "let nombres = vec![1, 2, 3];",
-            "nombres = [1, 2, 3]",
+            "nombres = [1 2 3]",
         ],
     },
     Row {
@@ -265,7 +265,7 @@ pub const ROWS: &[Row] = &[
             "for i, x := range nombres {\n    nombres[i] = x * 2\n}",
             "nombres.map { |x| x * 2 }",
             "nombres.iter().map(|x| x * 2).collect::<Vec<_>>()",
-            "nombres.map { |x| x * 2 }",
+            "map(nombres fn(x) = x * 2)",
         ],
     },
     Row {
@@ -307,7 +307,7 @@ pub const ROWS: &[Row] = &[
             "nombres := []int{3, 1, 2}\nslices.Sort(nombres)",
             "[3, 1, 2].sort",
             "let mut nombres = vec![3, 1, 2];\nnombres.sort();",
-            "sort([3, 1, 2])",
+            "sort([3 1 2])",
         ],
     },
     Row {
@@ -319,7 +319,7 @@ pub const ROWS: &[Row] = &[
             "collections",
             "collections",
             "collections",
-            "collections",
+            "boucles",
         ],
         code: [
             "for i, x in enumerate(courses):\n    print(i, x)",
@@ -328,7 +328,7 @@ pub const ROWS: &[Row] = &[
             "for i, x := range courses {\n    fmt.Println(i, x)\n}",
             "courses.each_with_index { |x, i| puts \"#{i} #{x}\" }",
             "for (i, x) in courses.iter().enumerate() {\n    println!(\"{i} {x}\");\n}",
-            "courses |> each_with_index(fn(x, i) = print(\"{i} {x}\"))",
+            "for [i x] in enumerate(courses) do\n  print(\"{i} {x}\")\nend",
         ],
     },
     Row {
@@ -349,7 +349,7 @@ pub const ROWS: &[Row] = &[
             "ages := map[string]int{\"Ada\": 36}",
             "ages = { \"Ada\" => 36 }",
             "let ages = HashMap::from([(\"Ada\", 36)]);",
-            "ages = dict([[\"Ada\", 36]])",
+            "ages = dict([[\"Ada\" 36]])",
         ],
     },
     Row {
@@ -370,7 +370,7 @@ pub const ROWS: &[Row] = &[
             "n := map[string]int{}\nfor _, m := range strings.Fields(texte) {\n    n[m]++\n}",
             "texte.split.tally",
             "let mut n = HashMap::new();\nfor m in texte.split_whitespace() {\n    *n.entry(m).or_insert(0) += 1;\n}",
-            "split(texte, \" \")\n  |> group_by(fn(m) = m)\n  |> map_values(len)",
+            "tally(split(texte))",
         ],
     },
     Row {
@@ -383,7 +383,7 @@ pub const ROWS: &[Row] = &[
             "type Point struct{ X, Y int }\np := Point{X: 1, Y: 2}",
             "Point = Struct.new(:x, :y)\np = Point.new(1, 2)",
             "struct Point { x: i32, y: i32 }\nlet p = Point { x: 1, y: 2 };",
-            "p = {x: 1, y: 2}",
+            "p = {x: 1 y: 2}",
         ],
     },
     Row {
@@ -409,7 +409,7 @@ pub const ROWS: &[Row] = &[
             "type Rect struct{ L, H float64 }\n\nfunc (r Rect) Aire() float64 {\n    return r.L * r.H\n}",
             "class Rect\n  def initialize(l, h)\n    @l, @h = l, h\n  end\n\n  def aire = @l * @h\nend",
             "struct Rect {\n    l: f64,\n    h: f64,\n}\n\nimpl Rect {\n    fn aire(&self) -> f64 {\n        self.l * self.h\n    }\n}",
-            "type Forme = Rect(l, h)\nfn aire(Rect(l, h)) = l * h",
+            "type Forme = Rect(l h)\nfn aire(Rect(l h)) = l * h",
         ],
     },
     Row {
@@ -481,7 +481,7 @@ pub const ROWS: &[Row] = &[
             "math.Round(3.14159*100) / 100",
             "3.14159.round(2)",
             "(3.14159_f64 * 100.0).round() / 100.0",
-            "round(3.14159, 2)",
+            "round(3.14159 2)",
         ],
     },
     Row {
@@ -502,7 +502,7 @@ pub const ROWS: &[Row] = &[
             "switch x := v.(type) {\ncase int:\n    fmt.Println(x + 1)\n}",
             "case [1, 2]\nin [a, b] then a + b\nend",
             "match (1, 2) {\n    (a, b) => a + b,\n}",
-            "match [1, 2]\n  [a, b] -> a + b\n  _ -> 0\nend",
+            "match [1 2]\n  [a b] -> a + b\n  _ -> 0\nend",
         ],
     },
     Row {
@@ -541,7 +541,7 @@ pub const ROWS: &[Row] = &[
             "strings.Join([]string{\"a\", \"b\", \"c\"}, \", \")",
             "[\"a\", \"b\", \"c\"].join(\", \")",
             "[\"a\", \"b\", \"c\"].join(\", \")",
-            "join([\"a\", \"b\", \"c\"], \", \")",
+            "join([\"a\" \"b\" \"c\"] \", \")",
         ],
     },
     Row {
@@ -556,7 +556,7 @@ pub const ROWS: &[Row] = &[
             "os.WriteFile(\"notes.txt\", []byte(\"salut\"), 0644)",
             "File.write(\"notes.txt\", \"salut\")",
             "fs::write(\"notes.txt\", \"salut\")?;",
-            "write_file(\"notes.txt\", \"salut\")?",
+            "write_file(\"notes.txt\" \"salut\")?",
         ],
     },
     Row {
@@ -620,7 +620,7 @@ pub const ROWS: &[Row] = &[
             "func TestDouble(t *testing.T) {\n    if double(2) != 4 {\n        t.Error(\"raté\")\n    }\n}",
             "assert_equal 4, 2 + 2",
             "#[test]\nfn addition() {\n    assert_eq!(2 + 2, 4);\n}",
-            "test \"addition\" = assert_eq(2 + 2, 4)",
+            "test \"addition\" = assert_eq(2 + 2 4)",
         ],
     },
     Row {
@@ -681,7 +681,7 @@ pub const CHOOSE: [(&str, &str, &str); 7] = [
     (
         "rythme",
         "Pour comprendre",
-        "Le plus simple : pas de boucles, pas de null, des valeurs qui ne changent jamais, et des messages d'erreur qui expliquent quoi faire.",
+        "Le plus simple : peu de règles, une seule façon d'écrire chaque chose, pas de null, et des messages d'erreur qui expliquent quoi faire.",
     ),
 ];
 

@@ -278,25 +278,24 @@ cambiar de contenido, y Rust quiere que lo digas.
 
 ### En Rythme
 
-En Rythme, un valor nunca cambia: no se llena la caja
-varias veces. Lo que se hace es describir **un paso** («entre el mayor
-actual y un número, quedarse con el más grande») y luego aplicarlo a toda la
-lista con `fold`:
-
 ```rythme
-fn quedarse_con_el_mayor(mayor, numero) = if numero > mayor then numero else mayor
+numeros = [4 17 9 12]
+mayor = numeros[0]
 
-numeros = [4, 17, 9, 12]
-print(fold(numeros, numeros[0], quedarse_con_el_mayor))
+for numero in numeros do
+  if numero > mayor then mayor = numero
+end
+
+print(mayor)
 ```
 
 ```sortie
 17
 ```
 
-`fold` empieza en `numeros[0]` y luego pasa cada número a
-`quedarse_con_el_mayor`, junto con el resultado del paso anterior. Es el
-mismo algoritmo, dicho de otra manera. Consulta [pensar en funcional](../rythme/fonctionnel.md).
+Otra vez la misma forma, con `for ... do` y `end`. Como en Python y en Ruby,
+`=` da un nuevo valor a `mayor`. Consulta
+[los bucles en Rythme](../rythme/boucles.md).
 
 ### El atajo
 
@@ -336,7 +335,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie
@@ -377,8 +376,9 @@ Prueba después casos **difíciles**:
 El último caso da problemas: no hay «primer número». Un buen
 programador piensa en estos casos antes de que el programa falle.
 
-> **Consejo:** en Rythme, `rythme steps archivo.ry` muestra el cálculo paso
-> a paso, como tu tabla.
+> **Consejo:** en Rythme, `rythme debug archivo.ry` ejecuta el programa línea
+> a línea: escribe `step`, luego `next` para avanzar y `locals` para ver los
+> valores, como en tu tabla.
 
 ## Errores frecuentes
 

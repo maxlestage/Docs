@@ -33,8 +33,8 @@ miras si está llena o vacía. Rythme no te deja olvidarte de mirar.
 elemento que cumple la condición... si lo hay:
 
 ```rythme
-print(first([10, 20]), first([]))
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
+print(first([10 20]) first([]))
+print(find([1 4 7] is_even) find([1 3] is_even))
 ```
 
 ```sortie
@@ -52,7 +52,7 @@ fn describir(lista) = match first(lista)
   None -> "lista vacía"
 end
 
-print(describir([5, 6]), "/", describir([]))
+print(describir([5 6]) "/" describir([]))
 ```
 
 ```sortie
@@ -65,7 +65,7 @@ empieza por 5 / lista vacía
 por eso da un `Result`, `Ok(número)` o `Err(mensaje)`.
 
 ```rythme
-print(parse_int("42"), parse_int("cuarenta"))
+print(parse_int("42") parse_int("cuarenta"))
 ```
 
 ```sortie
@@ -77,15 +77,15 @@ Ok(42) Err("\"cuarenta\" no es un número entero")
 Tus funciones también pueden devolver un `Result`:
 
 ```rythme
-fn dividir(a, b) = if b == 0 then Err("división por cero") else Ok(a / b)
+fn dividir(a b) = if b == 0 then Err("división por cero") else Ok(a / b)
 
 fn mostrar(resultado) = match resultado
   Ok(v) -> "resultado: {v}"
   Err(e) -> "error: {e}"
 end
 
-print(mostrar(dividir(10, 4)))
-print(mostrar(dividir(1, 0)))
+print(mostrar(dividir(10 4)))
+print(mostrar(dividir(1 0)))
 ```
 
 ```sortie
@@ -99,9 +99,9 @@ error: división por cero
 vacía o contiene un error:
 
 ```rythme
-notas = dict([["Ada", 19]])
-print(unwrap_or(get(notas, "Ada"), 0), unwrap_or(get(notas, "Eve"), 0))
-print(parse_int("12") |> unwrap_or(0), parse_int("??") |> unwrap_or(0))
+notas = dict([["Ada" 19]])
+print(unwrap_or(get(notas "Ada") 0) unwrap_or(get(notas "Eve") 0))
+print(parse_int("12") |> unwrap_or(0) parse_int("??") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -120,14 +120,14 @@ Dentro de una función, `?` después de un valor quiere decir:
 - si es `Err(...)` o `None`, **detén la función** y devuelve ese valor.
 
 ```rythme
-fn sumar(a, b)
+fn sumar(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(sumar("1", "2"))
-print(sumar("1", "dos"))
+print(sumar("1" "2"))
+print(sumar("1" "dos"))
 ```
 
 ```sortie
@@ -150,16 +150,16 @@ cual:
 
 | Función | Qué hace |
 |---------|----------|
-| `map(x, f)` | aplica `f` al valor que hay en `Some` u `Ok` |
-| `and_then(x, f)` | un paso más que puede fallar: `f` da una Option o un Result |
-| `ok_or(option, error)` | convierte una Option en Result: `None` pasa a ser `Err(error)` |
-| `map_err(result, f)` | cambia el mensaje de un `Err` |
+| `map(x f)` | aplica `f` al valor que hay en `Some` u `Ok` |
+| `and_then(x f)` | un paso más que puede fallar: `f` da una Option o un Result |
+| `ok_or(option error)` | convierte una Option en Result: `None` pasa a ser `Err(error)` |
+| `map_err(result f)` | cambia el mensaje de un `Err` |
 
 ```rythme
 fn positivo(n) = if n > 0 then Ok(n) else Err("no es positivo")
 
-print(Some(3) |> map(fn(x) = x * 10), None |> map(fn(x) = x * 10))
-print(parse_int("8") |> and_then(positivo), parse_int("-2") |> and_then(positivo))
+print(Some(3) |> map(fn(x) = x * 10) None |> map(fn(x) = x * 10))
+print(parse_int("8") |> and_then(positivo) parse_int("-2") |> and_then(positivo))
 print(first([]) |> ok_or("lista vacía"))
 print(parse_int("x") |> map_err(fn(e) = "entrada incorrecta"))
 ```
@@ -184,8 +184,8 @@ función con un mensaje claro.
 | `fail(mensaje)` | detiene el programa con un mensaje |
 
 ```rythme
-print(is_some(first([1, 2])), is_none(first([])))
-print(is_ok(parse_int("7")), is_err(parse_int("x")))
+print(is_some(first([1 2])) is_none(first([])))
+print(is_ok(parse_int("7")) is_err(parse_int("x")))
 ```
 
 ```sortie
@@ -199,29 +199,29 @@ no puede continuar.
 ## Mensajes de error que ayudan
 
 Cuando algo va mal, Rythme dice **dónde**, **por qué** y **cómo
-corregirlo**. Por ejemplo, este programa suma un número a un texto:
+corregirlo**. Por ejemplo, este programa calcula una edad. Pero el año de
+nacimiento es un texto, a causa de las comillas:
 
 ```rythme norun
-edad = 36
-print("edad: " + edad)
+nacimiento = "1990"
+print(2026 - nacimiento)
 ```
 
 ```text
-error[E005]: no se puede usar `+` con Text y Int
- --> main.ry:2:16
+error[E005]: no se puede usar `-` con Int y Text
+ --> main.ry:2:12
   |
-2 | print("edad: " + edad)
-  |                ^ Text "edad: " + Int
+2 | print(2026 - nacimiento)
+  |            ^ Int 2026 - Text
   |
-  = ayuda: para construir un texto con un valor dentro, usa llaves: "total: {x}"
-      o convierte antes el valor: text(x)
+  = ayuda: convierte antes el texto en número, con `int(t)` o `float(t)`
   = más sobre este error: `rythme explain E005`
 ```
 
 Ahí lees:
 
 1. el **código** del error (`E005`) y lo que ha pasado;
-2. el archivo, la línea y la columna (`main.ry:2:16`);
+2. el archivo, la línea y la columna (`main.ry:2:12`);
 3. la línea de código, con el sitio exacto marcado con `^`;
 4. una **ayuda** para corregirlo;
 5. el comando para saber más.
@@ -241,26 +241,32 @@ rythme explain E005
 ```text
 E005 — Tipo de valor incorrecto
 
-La operación no funciona con este tipo de valor. Rythme nunca convierte los
-valores sin avisar: "1" + 1 es un error, no "11" ni 2.
+La operación no funciona con este tipo de valor.
 
-Mal:     "edad: " + 36
-Bien:    "edad: {36}"             (insertar el valor en el texto)
-Bien:    "edad: " + text(36)      (convertirlo antes)
+Mal:     "3" * 2                  ("3" es un texto)
+Bien:    int("3") * 2             (convertirlo antes)
+Mal:     "adulto: " + true
+Bien:    "adulto: {true}"         (insertar el valor en el texto)
+
+Solo `+` une un texto y un número, en un texto: "edad: " + 36 es "edad: 36",
+y "1" + 1 es "11". Así que "Total: " + a + b pega a, y luego b: para sumarlos
+antes, escribe "Total: {a + b}".
 ```
+
+(La explicación sigue: aquí solo se ve el principio.)
 
 Estos son los códigos más frecuentes al principio:
 
 | Código | Significado |
 |--------|-------------|
-| E001 | error de sintaxis (a menudo una palabra de otro lenguaje: `for`, `return`, `null`...) |
+| E001 | error de sintaxis (a menudo una palabra de otro lenguaje: `null`, `break`, `def`...) |
 | E003 | nombre desconocido (a menudo una errata: Rythme propone el nombre correcto) |
 | E004 | número de argumentos incorrecto |
 | E005 | tipo de valor incorrecto |
 | E006 | ningún caso coincide |
 | E007 | índice fuera de rango |
-| E011 | nombre ya definido (un valor no cambia) |
-| E019 | `if` sin `else` |
+| E011 | nombre ya usado, o cambiado desde una función que no lo ha definido |
+| E019 | `if` sin `else`, cuando se usa su valor |
 
 ## Errores frecuentes
 
@@ -287,7 +293,7 @@ ahí.
 ### Calcular con una Option sin abrirla
 
 ```rythme norun
-notas = [12, 15]
+notas = [12 15]
 print(first(notas) + 1)
 ```
 
@@ -298,11 +304,13 @@ error[E005]: no se puede usar `+` con Option y Int
 2 | print(first(notas) + 1)
   |                    ^ Option + Int 1
   |
+  = ayuda: una Option es `Some(valor)` o `None`: `unwrap_or(first(notas) 0)` toma el valor, o `0` si no hay ninguno (`match` trata los dos casos)
+  = ayuda: `notas[0]` da el propio elemento (un error si no hay ninguno)
   = más sobre este error: `rythme explain E005`
 ```
 
 `first(notas)` es la caja `Some(12)`, no el número 12. Ábrela:
-`unwrap_or(first(notas), 0) + 1`, o con `match`.
+`unwrap_or(first(notas) 0) + 1`, o con `match`.
 
 ### Usar ? fuera de una función
 
@@ -338,7 +346,7 @@ error[E013]: `unwrap` encontró un error: "doce" no es un número entero
 1 | print(unwrap(parse_int("doce")))
   |       ^^^^^^^^^^^^^^^^^^^^^^^^^
   |
-  = ayuda: trata el error con `match`, pásalo con `?`, o da un valor por defecto: `unwrap_or(x, por_defecto)`
+  = ayuda: trata el error con `match`, pásalo con `?`, o da un valor por defecto: `unwrap_or(x por_defecto)`
   = más sobre este error: `rythme explain E013`
 ```
 
@@ -347,7 +355,7 @@ caso de fallo: `parse_int("doce") |> unwrap_or(0)`.
 
 ## Ponte a prueba
 
-**Pregunta 1:** ¿qué dan `get([1, 2], 5)` y `get([1, 2], 0)`?
+**Pregunta 1:** ¿qué dan `get([1 2] 5)` y `get([1 2] 0)`?
 
 > **Respuesta**
 >
@@ -360,7 +368,7 @@ caso de fallo: `parse_int("doce") |> unwrap_or(0)`.
 > Cuando quieres decir **por qué** ha fallado: `Err("archivo
 > no encontrado")` lleva un mensaje, `None` no dice nada.
 
-**Pregunta 3:** ¿qué devuelve `sumar("5", "x")`, con la función `sumar` de
+**Pregunta 3:** ¿qué devuelve `sumar("5" "x")`, con la función `sumar` de
 esta página?
 
 > **Respuesta**

@@ -17,16 +17,16 @@ de una cesta), una variable por valor se volvería pronto inmanejable. Una lista
 guarda todos bajo un solo nombre.
 
 Una [lista](../debuter/glossaire.md#lista) es una serie de valores, en un
-orden preciso, como una lista de la compra. Se escribe entre corchetes, con
-comas entre los elementos.
+orden preciso, como una lista de la compra. Se escribe entre corchetes, con un
+espacio entre los elementos (las comas se permiten, pero no hacen falta).
 
 Cada elemento tiene una **posición**, su
 [índice](../debuter/glossaire.md#indice). Las posiciones empiezan en 0, y
 `-1` indica el último elemento:
 
 ```rythme
-frutas = ["manzana", "pera", "higo"]
-print(frutas[0], frutas[-1], len(frutas))
+frutas = ["manzana" "pera" "higo"]
+print(frutas[0] frutas[-1] len(frutas))
 ```
 
 ```sortie
@@ -41,33 +41,35 @@ de elementos.
 Tus datos crecen: un artículo más en la cesta, un alumno más en la clase. Por eso
 necesitas saber alargar una lista.
 
-Una lista nunca cambia. Para «añadir» un elemento, se fabrica una **nueva**
+Una lista no cambia en su sitio. Para «añadir» un elemento, se fabrica una **nueva**
 lista, y la antigua se queda tal cual:
 
 ```rythme
-frutas = ["manzana", "pera"]
-mas = push(frutas, "kiwi")
+frutas = ["manzana" "pera"]
+mas = push(frutas "kiwi")
 print(frutas)
 print(mas)
-print(frutas + ["melón"], [..frutas, "ciruela"], ["cereza", ..frutas])
+print(frutas + ["melón"] [..frutas "ciruela"] ["cereza" ..frutas])
 ```
 
 ```sortie
-["manzana", "pera"]
-["manzana", "pera", "kiwi"]
-["manzana", "pera", "melón"] ["manzana", "pera", "ciruela"] ["cereza", "manzana", "pera"]
+["manzana" "pera"]
+["manzana" "pera" "kiwi"]
+["manzana" "pera" "melón"] ["manzana" "pera" "ciruela"] ["cereza" "manzana" "pera"]
 ```
 
 Línea por línea:
 
-- `frutas = ["manzana", "pera"]` guarda una lista de dos frutas con el nombre
+- `frutas = ["manzana" "pera"]` guarda una lista de dos frutas con el nombre
   `frutas`;
-- `push(frutas, "kiwi")` fabrica una nueva lista de tres frutas, llamada `mas`;
+- `push(frutas "kiwi")` fabrica una nueva lista de tres frutas, llamada `mas`;
 - los dos `print` siguientes lo demuestran: `frutas` sigue teniendo dos elementos,
   `mas` tiene tres;
 - la última línea fabrica otras tres listas, sin tocar nunca `frutas`.
 
-- `push(lista, x)` da la lista con `x` al final;
+Tres escrituras que conviene recordar:
+
+- `push(lista x)` da la lista con `x` al final;
 - `+` pone dos listas una detrás de otra;
 - `..frutas` entre corchetes inserta todos los elementos de `frutas`, al
   principio, en medio o al final.
@@ -75,20 +77,38 @@ Línea por línea:
 Es como fotocopiar la lista de la compra y escribir en la copia: el original
 no se mueve.
 
-**Te toca:** escribe un programa que guarde `["pan", "leche"]` con el nombre
-`compra`, fabrique una nueva lista con `"mantequilla"` al final, y luego muestre esa
-nueva lista y su número de elementos.
+Casi siempre, la lista antigua ya no hace falta. Dale entonces el **mismo nombre** a la
+nueva, con `=`:
+
+```rythme
+frutas = ["manzana" "pera"]
+frutas = push(frutas "kiwi")
+frutas = set_at(frutas 0 "melón")
+print(frutas)
+```
+
+```sortie
+["melón" "pera" "kiwi"]
+```
+
+La segunda línea se lee: «`frutas` es ahora esta lista, con el kiwi además». En la
+tercera, `set_at(frutas 0 "melón")` da una lista donde el elemento de la posición 0 se
+reemplaza por `"melón"`.
+
+**Te toca:** escribe un programa que guarde `["pan" "leche"]` con el nombre
+`compra`, añada `"mantequilla"` al final conservando el mismo nombre, y luego muestre la
+lista y su número de elementos.
 
 > **Solución**
 >
 > ```rythme
-> compra = ["pan", "leche"]
-> nueva = push(compra, "mantequilla")
-> print(nueva, len(nueva))
+> compra = ["pan" "leche"]
+> compra = push(compra "mantequilla")
+> print(compra len(compra))
 > ```
 >
 > ```sortie
-> ["pan", "leche", "mantequilla"] 3
+> ["pan" "leche" "mantequilla"] 3
 > ```
 
 ## Leer sin riesgo con get
@@ -97,8 +117,8 @@ nueva lista y su número de elementos.
 en cambio una `Option`: `Some(valor)` si hay un valor, `None` si no.
 
 ```rythme
-frutas = ["manzana", "pera"]
-print(get(frutas, 1), get(frutas, 10), first(frutas), first([]))
+frutas = ["manzana" "pera"]
+print(get(frutas 1) get(frutas 10) first(frutas) first([]))
 ```
 
 ```sortie
@@ -108,8 +128,8 @@ Some("pera") None Some("manzana") None
 Para obtener el valor, da un valor por defecto con `unwrap_or`:
 
 ```rythme
-frutas = ["manzana", "pera"]
-print(get(frutas, 10) |> unwrap_or("nada"))
+frutas = ["manzana" "pera"]
+print(get(frutas 10) |> unwrap_or("nada"))
 ```
 
 ```sortie
@@ -120,19 +140,19 @@ Las opciones se explican en [gestionar los errores](erreurs.md).
 
 ## Los intervalos
 
-Escribir `[1, 2, 3, ..., 100]` a mano sería largo. Un intervalo fabrica de una vez
+Escribir `[1 2 3 ... 100]` a mano sería largo. Un intervalo fabrica de una vez
 una serie de números, como los números de página de un libro.
 
 `a..b` es la lista de los números enteros de `a` a `b`, ambos incluidos:
 
 ```rythme
-print(1..5, len(1..100), 5..1)
-print(0..20 |> step_by(5), reverse(1..3))
+print(1..5 len(1..100) 5..1)
+print(0..20 |> step_by(5) reverse(1..3))
 ```
 
 ```sortie
-[1, 2, 3, 4, 5] 100 []
-[0, 5, 10, 15, 20] [3, 2, 1]
+[1 2 3 4 5] 100 []
+[0 5 10 15 20] [3 2 1]
 ```
 
 `5..1` está vacío. Para contar de tanto en tanto, usa `step_by`; para contar
@@ -144,46 +164,46 @@ Ordenar, sumar, quedarse con algunos elementos: son tareas que aparecen sin para
 Rythme te da funciones ya hechas, como herramientas guardadas en una caja.
 
 ```rythme
-numeros = [3, 1, 4, 1, 5, 9, 2, 6]
-print(sort(numeros), reverse(numeros), unique(numeros))
-print(sum(numeros), max(numeros), min(numeros))
-print(take(numeros, 3), drop(numeros, 5), contains(numeros, 9))
-print(filter(numeros, is_even), map(numeros, fn(x) = x * 10))
+numeros = [3 1 4 1 5 9 2 6]
+print(sort(numeros) reverse(numeros) unique(numeros))
+print(sum(numeros) max(numeros) min(numeros))
+print(take(numeros 3) drop(numeros 5) contains(numeros 9))
+print(filter(numeros is_even) map(numeros fn(x) = x * 10))
 ```
 
 ```sortie
-[1, 1, 2, 3, 4, 5, 6, 9] [6, 2, 9, 5, 1, 4, 1, 3] [3, 1, 4, 5, 9, 2, 6]
+[1 1 2 3 4 5 6 9] [6 2 9 5 1 4 1 3] [3 1 4 5 9 2 6]
 31 9 1
-[3, 1, 4] [9, 2, 6] true
-[4, 2, 6] [30, 10, 40, 10, 50, 90, 20, 60]
+[3 1 4] [9 2 6] true
+[4 2 6] [30 10 40 10 50 90 20 60]
 ```
 
 | Función | Lo que da |
 |---------|-----------|
 | `sort`, `reverse`, `unique` | la lista ordenada, invertida, sin duplicados |
 | `sum`, `max`, `min` | la suma, el mayor, el menor |
-| `take(xs, n)`, `drop(xs, n)` | los `n` primeros, o todo salvo los `n` primeros |
-| `contains(xs, x)` | `true` si `x` está en la lista |
-| `filter(xs, f)` | los elementos para los que `f` responde `true` |
-| `map(xs, f)` | el resultado de `f` para cada elemento |
+| `take(xs n)`, `drop(xs n)` | los `n` primeros, o todo salvo los `n` primeros |
+| `contains(xs x)` | `true` si `x` está en la lista |
+| `filter(xs f)` | los elementos para los que `f` responde `true` |
+| `map(xs f)` | el resultado de `f` para cada elemento |
 | `is_empty(xs)` | `true` si la lista está vacía |
 
 > **Consejo:** `rythme help lists` muestra todas las funciones de listas, y
 > `rythme help sort_by` explica una de ellas.
 
-**Te toca:** escribe un programa que guarde las notas `[12, 8, 15, 10]` con el
+**Te toca:** escribe un programa que guarde las notas `[12 8 15 10]` con el
 nombre `notas`, y luego muestre la mejor nota, la suma de las notas y las notas
 ordenadas.
 
 > **Solución**
 >
 > ```rythme
-> notas = [12, 8, 15, 10]
-> print(max(notas), sum(notas), sort(notas))
+> notas = [12 8 15 10]
+> print(max(notas) sum(notas) sort(notas))
 > ```
 >
 > ```sortie
-> 15 45 [8, 10, 12, 15]
+> 15 45 [8 10 12 15]
 > ```
 
 ## Los registros
@@ -197,14 +217,14 @@ casilla «nombre», una casilla «nacimiento»... Se escribe entre llaves, y un
 campo se lee con un punto:
 
 ```rythme
-ada = {nombre: "Ada", nacimiento: 1815, ciudad: "Londres"}
-print(ada.nombre, ada.nacimiento)
+ada = {nombre: "Ada" nacimiento: 1815 ciudad: "Londres"}
+print(ada.nombre ada.nacimiento)
 print(ada)
 ```
 
 ```sortie
 Ada 1815
-{nombre: "Ada", nacimiento: 1815, ciudad: "Londres"}
+{nombre: "Ada" nacimiento: 1815 ciudad: "Londres"}
 ```
 
 Línea por línea:
@@ -214,16 +234,16 @@ Línea por línea:
 - `print(ada)` muestra la ficha entera, con todos sus campos.
 
 Rythme no tiene clases: un registro basta para describir una persona, un
-producto o un punto. `keys` da los nombres de los campos, `has` dice si un
+producto o un punto. `keys` da los nombres de los campos, `contains` dice si un
 campo existe, y `get` lee un campo que puede faltar:
 
 ```rythme
-ada = {nombre: "Ada", edad: 36}
-print(keys(ada), has(ada, "edad"), get(ada, "ciudad"))
+ada = {nombre: "Ada" edad: 36}
+print(keys(ada) contains(ada "edad") get(ada "ciudad"))
 ```
 
 ```sortie
-["nombre", "edad"] true None
+["nombre" "edad"] true None
 ```
 
 ## Actualizar un registro
@@ -231,23 +251,23 @@ print(keys(ada), has(ada, "edad"), get(ada, "ciudad"))
 Un dato cambia: una dirección, una edad, una nota corregida. Necesitas entonces una
 versión actualizada de la ficha.
 
-Un registro no se modifica: se fabrica uno nuevo.
-`{..ada, nacimiento: 1816}` copia todos los campos de `ada` y luego
+Un registro no se modifica en su sitio: se fabrica uno nuevo.
+`{..ada nacimiento: 1816}` copia todos los campos de `ada` y luego
 reemplaza `nacimiento`:
 
 ```rythme
-ada = {nombre: "Ada", nacimiento: 1815}
-corregida = {..ada, nacimiento: 1816}
-con_ciudad = {..ada, ciudad: "Londres"}
+ada = {nombre: "Ada" nacimiento: 1815}
+corregida = {..ada nacimiento: 1816}
+con_ciudad = {..ada ciudad: "Londres"}
 print(ada)
 print(corregida)
 print(con_ciudad)
 ```
 
 ```sortie
-{nombre: "Ada", nacimiento: 1815}
-{nombre: "Ada", nacimiento: 1816}
-{nombre: "Ada", nacimiento: 1815, ciudad: "Londres"}
+{nombre: "Ada" nacimiento: 1815}
+{nombre: "Ada" nacimiento: 1816}
+{nombre: "Ada" nacimiento: 1815 ciudad: "Londres"}
 ```
 
 `ada` no ha cambiado.
@@ -259,6 +279,9 @@ Línea por línea:
 - `con_ciudad` copia `ada` y añade un campo `ciudad`;
 - los tres `print` muestran tres fichas distintas: la primera no se ha movido.
 
+Si la ficha antigua ya no hace falta, dale su nombre a la nueva:
+`ada = {..ada nacimiento: 1816}`.
+
 **Te toca:** escribe un programa que cree un registro `libro` con los campos
 `titulo` (`"El principito"`) y `paginas` (96), fabrique una versión con 300 páginas, y
 luego muestre las dos.
@@ -266,15 +289,15 @@ luego muestre las dos.
 > **Solución**
 >
 > ```rythme
-> libro = {titulo: "El principito", paginas: 96}
-> grueso = {..libro, paginas: 300}
+> libro = {titulo: "El principito" paginas: 96}
+> grueso = {..libro paginas: 300}
 > print(libro)
 > print(grueso)
 > ```
 >
 > ```sortie
-> {titulo: "El principito", paginas: 96}
-> {titulo: "El principito", paginas: 300}
+> {titulo: "El principito" paginas: 96}
+> {titulo: "El principito" paginas: 300}
 > ```
 
 ## Descomponer un valor
@@ -284,17 +307,17 @@ luego muestre las dos.
 Se pueden nombrar de una vez las partes de una lista o de un registro:
 
 ```rythme
-[primero, ..resto] = [10, 20, 30]
-{nombre, nacimiento} = {nombre: "Ada", nacimiento: 1815}
-print(primero, resto, nombre, nacimiento)
+[primero ..resto] = [10 20 30]
+{nombre nacimiento} = {nombre: "Ada" nacimiento: 1815}
+print(primero resto nombre nacimiento)
 ```
 
 ```sortie
-10 [20, 30] Ada 1815
+10 [20 30] Ada 1815
 ```
 
-`[primero, ..resto]` quiere decir «el primer elemento, y luego todo lo
-demás». `{nombre, nacimiento}` toma los campos con esos nombres. La misma
+`[primero ..resto]` quiere decir «el primer elemento, y luego todo lo
+demás». `{nombre nacimiento}` toma los campos con esos nombres. La misma
 escritura sirve de patrón en `match` (ver [tus propios tipos](types.md)).
 
 ## Una lista de registros
@@ -303,20 +326,21 @@ Es la forma más común de los datos, como las filas de una tabla:
 
 ```rythme
 alumnos = [
-  {nombre: "Ada", nota: 17},
-  {nombre: "Alan", nota: 12},
-  {nombre: "Grace", nota: 19},
+  {nombre: "Ada" nota: 17}
+  {nombre: "Alan" nota: 12}
+  {nombre: "Grace" nota: 19}
 ]
-mejor = max_by(alumnos, fn(a) = a.nota)
+
+mejor = max_by(alumnos fn(a) = a.nota)
 print(mejor.nombre)
 print(alumnos |> map(fn(a) = a.nombre))
-print(sort_by(alumnos, fn(a) = a.nota) |> map(fn(a) = a.nota))
+print(sort_by(alumnos fn(a) = a.nota) |> map(fn(a) = a.nota))
 ```
 
 ```sortie
 Grace
-["Ada", "Alan", "Grace"]
-[12, 17, 19]
+["Ada" "Alan" "Grace"]
+[12 17 19]
 ```
 
 Línea por línea:
@@ -330,6 +354,24 @@ Línea por línea:
 `max_by` y `sort_by` reciben una función que dice **qué** comparar: aquí, la
 nota de cada alumno.
 
+Para **hacer** algo con cada ficha, como mostrarla, usa un bucle `for` (ver
+[los bucles](boucles.md)):
+
+```rythme
+alumnos = [{nombre: "Ada" nota: 17} {nombre: "Alan" nota: 12}]
+
+for a in alumnos do
+  print("{a.nombre} ha sacado {a.nota}")
+end
+```
+
+```sortie
+Ada ha sacado 17
+Alan ha sacado 12
+```
+
+En la primera vuelta, `a` es la ficha de Ada; en la segunda, la de Alan.
+
 ## Los diccionarios
 
 Un diccionario sirve para encontrar rápido un valor a partir de un nombre: la edad
@@ -339,47 +381,49 @@ Un [diccionario](../debuter/glossaire.md#diccionario) (`dict`) asocia un
 valor a cada **clave**, igual que un diccionario de verdad asocia una
 definición a cada palabra. Las claves pueden ser de cualquier tipo: textos,
 números, símbolos... Se construye a partir de una lista de pares
-`[clave, valor]`:
+`[clave valor]`:
 
 ```rythme
-edades = dict([["Bob", 25], ["Ada", 36]])
-print(edades["Ada"], get(edades, "Eve"), len(edades))
-mayores = put(edades, "Bob", 26)
+edades = dict([["Bob" 25] ["Ada" 36]])
+print(edades["Ada"] get(edades "Eve") len(edades))
+mayores = put(edades "Bob" 26)
 print(mayores)
 print(edades)
 ```
 
 ```sortie
 36 None 2
-dict("Ada" => 36, "Bob" => 26)
-dict("Ada" => 36, "Bob" => 25)
+dict("Ada" => 36 "Bob" => 26)
+dict("Ada" => 36 "Bob" => 25)
 ```
 
 Línea por línea:
 
 - `dict(...)` construye el diccionario a partir de dos pares: Bob tiene 25 años, Ada
   36;
-- `edades["Ada"]` busca la clave `"Ada"` y da 36; `get(edades, "Eve")` da `None`,
+- `edades["Ada"]` busca la clave `"Ada"` y da 36; `get(edades "Eve")` da `None`,
   porque Eve no está;
-- `put(edades, "Bob", 26)` fabrica un nuevo diccionario donde Bob tiene 26 años;
+- `put(edades "Bob" 26)` fabrica un nuevo diccionario donde Bob tiene 26 años;
 - el último `print` muestra que `edades` no se ha movido: Bob sigue teniendo 25 años.
 
-`put` da un **nuevo** diccionario, y `edades` no ha cambiado. Un diccionario
-siempre está ordenado según sus claves.
+`put` da un **nuevo** diccionario, y `edades` no ha cambiado. Para conservar el cambio
+con el mismo nombre, escribe `edades = put(edades "Bob" 26)`. Un diccionario siempre
+está ordenado según sus claves.
 
-Las claves suelen ser **símbolos**, nombres precedidos de `:`. `each` da al
-bloque la clave y el valor de cada par:
+Las claves suelen ser **símbolos**, nombres precedidos de `:`. Para pasar por cada par,
+un bucle `for` con dos nombres da la clave y el valor:
 
 ```rythme
-existencias = dict([[:manzana, 3], [:pera, 0]])
-print(existencias[:manzana], has(existencias, :kiwi), keys(existencias))
-existencias.each do |fruta, n|
-  print(fruta, n)
+existencias = dict([[:manzana 3] [:pera 0]])
+print(existencias[:manzana] contains(existencias :kiwi) keys(existencias))
+
+for fruta n in existencias do
+  print(fruta n)
 end
 ```
 
 ```sortie
-3 false [:manzana, :pera]
+3 false [:manzana :pera]
 :manzana 3
 :pera 0
 ```
@@ -395,14 +439,14 @@ una versión donde la manzana cuesta 3.
 > **Solución**
 >
 > ```rythme
-> precios = dict([["manzana", 2], ["pan", 1]])
+> precios = dict([["manzana" 2] ["pan" 1]])
 > print(precios["pan"])
-> print(put(precios, "manzana", 3))
+> print(put(precios "manzana" 3))
 > ```
 >
 > ```sortie
 > 1
-> dict("manzana" => 3, "pan" => 1)
+> dict("manzana" => 3 "pan" => 1)
 > ```
 
 ## Los conjuntos
@@ -413,12 +457,12 @@ Un **conjunto** (`set`) guarda cada valor una sola vez, como una colección de
 sellos sin repetidos:
 
 ```rythme
-vistos = set([3, 1, 3, 2, 1])
-print(vistos, len(vistos), contains(vistos, 2))
+vistos = set([3 1 3 2 1])
+print(vistos len(vistos) contains(vistos 2))
 ```
 
 ```sortie
-set(1, 2, 3) 3 true
+set(1 2 3) 3 true
 ```
 
 ## Qué colección elegir
@@ -428,18 +472,18 @@ elegir.
 
 | Necesidad | Elección | Ejemplo |
 |-----------|----------|---------|
-| valores en un orden | lista | `[1, 2, 3]` |
+| valores en un orden | lista | `[1 2 3]` |
 | números seguidos | intervalo | `1..10` |
-| una «ficha» con campos fijos | registro | `{nombre: "Ada", edad: 36}` |
-| encontrar un valor por su clave | diccionario | `dict([["Ada", 36]])` |
-| valores sin duplicados | conjunto | `set([1, 2])` |
+| una «ficha» con campos fijos | registro | `{nombre: "Ada" edad: 36}` |
+| encontrar un valor por su clave | diccionario | `dict([["Ada" 36]])` |
+| valores sin duplicados | conjunto | `set([1 2])` |
 
 ## Errores frecuentes
 
 ### Leer después del último elemento
 
 ```rythme norun
-frutas = ["manzana", "pera", "higo"]
+frutas = ["manzana" "pera" "higo"]
 print(frutas[3])
 ```
 
@@ -456,13 +500,13 @@ error[E007]: el índice 3 está fuera de rango: la lista tiene 3 elemento(s)
 ```
 
 Las posiciones empiezan en 0: con 3 elementos, la última es 2. Escribe
-`frutas[2]`, `frutas[-1]`, o `get(frutas, 3)` si el elemento puede faltar.
+`frutas[2]`, `frutas[-1]`, o `get(frutas 3)` si el elemento puede faltar.
 
 ### Creer que push modifica la lista
 
 ```rythme norun
-frutas = ["manzana", "pera"]
-push(frutas, "kiwi")
+frutas = ["manzana" "pera"]
+push(frutas "kiwi")
 print(frutas)
 ```
 
@@ -470,20 +514,21 @@ print(frutas)
 advertencia[W008]: el resultado de `push` se pierde
  --> main.ry:2:1
   |
-2 | push(frutas, "kiwi")
-  | ^^^^^^^^^^^^^^^^^^^^ este valor se pierde
+2 | push(frutas "kiwi")
+  | ^^^^^^^^^^^^^^^^^^^ este valor se pierde
   |
-  = ayuda: los valores nunca cambian: `push(list, x)` da un valor nuevo, y no cambia nada.
-      Para conservarlo, dale un nombre: `nuevo = push(list, x)`
+  = ayuda: `push(list x)` da un valor nuevo, y no cambia nada: `frutas` se queda como está.
+      Para cambiar `frutas`, dale el valor nuevo:
+        frutas = push(frutas "kiwi")
 ```
 
-El programa sigue mostrando `["manzana", "pera"]`. Guarda la nueva lista:
-`frutas2 = push(frutas, "kiwi")`.
+El programa sigue mostrando `["manzana" "pera"]`. Dale el nombre
+`frutas` a la nueva lista: `frutas = push(frutas "kiwi")`.
 
 ### Modificar un campo con =
 
 ```rythme norun
-ada = {nombre: "Ada", edad: 36}
+ada = {nombre: "Ada" edad: 36}
 ada.edad = 37
 ```
 
@@ -497,16 +542,18 @@ error[E001]: no se puede dar un valor a esto
 2 | ada.edad = 37
   |          - `=` da un nombre a un valor
   |
-  = ayuda: los registros no se pueden cambiar; construye uno nuevo: `nuevo = {..viejo, edad: valor}`
+  = ayuda: un registro no se cambia en su sitio: da a su nombre un registro nuevo, el mismo con otro `edad`:
+        ada = {..ada edad: 37}
   = más sobre este error: `rythme explain E001`
 ```
 
-Fabrica un nuevo registro: `ada2 = {..ada, edad: 37}`.
+Fabrica un nuevo registro, con el mismo nombre: `ada = {..ada edad: 37}`. Del mismo
+modo, `xs[0] = 5` es un error para una lista: escribe `xs = set_at(xs 0 5)`.
 
 ### Leer un campo que no existe
 
 ```rythme norun
-ada = {nombre: "Ada", edad: 36}
+ada = {nombre: "Ada" edad: 36}
 print(ada.ciudad)
 ```
 
@@ -519,16 +566,16 @@ error[E010]: este registro no tiene el campo `ciudad`
   |
   = note: sus campos son: `nombre`, `edad`
   = ayuda: ¿quisiste decir `edad`?
-  = ayuda: para obtener una Option en vez de un error, usa `get(registro, "ciudad")`
+  = ayuda: para obtener una Option en vez de un error, usa `get(registro "ciudad")`
   = más sobre este error: `rythme explain E010`
 ```
 
-Comprueba la ortografía del campo, o usa `get(ada, "ciudad")` si el campo
+Comprueba la ortografía del campo, o usa `get(ada "ciudad")` si el campo
 puede faltar.
 
 ## Ponte a prueba
 
-**Pregunta 1:** con `xs = [4, 8, 15, 16]`, ¿cuánto valen `xs[1]`, `xs[-1]` y
+**Pregunta 1:** con `xs = [4 8 15 16]`, ¿cuánto valen `xs[1]`, `xs[-1]` y
 `len(xs)`?
 
 > **Respuesta**
@@ -537,10 +584,10 @@ puede faltar.
 
 **Pregunta 2:** ¿qué muestra este programa?
 
-```rythme norun
-p = {x: 1, y: 2}
-q = {..p, y: 5}
-print(p.y, q.y)
+```rythme
+p = {x: 1 y: 2}
+q = {..p y: 5}
+print(p.y q.y)
 ```
 
 > **Respuesta**
@@ -557,14 +604,15 @@ print(p.y, q.y)
 
 ## En resumen
 
-- Una lista se escribe `[1, 2, 3]`; `xs[0]` es el primer elemento, `xs[-1]`
+- Una lista se escribe `[1 2 3]`; `xs[0]` es el primer elemento, `xs[-1]`
   el último.
 - `get` y `first` dan una `Option`, sin riesgo de detener el programa.
-- Un registro `{nombre: "Ada", edad: 36}` agrupa campos, que se leen con un
+- Un registro `{nombre: "Ada" edad: 36}` agrupa campos, que se leen con un
   punto: `ada.nombre`.
 - Un diccionario encuentra un valor por su clave; un conjunto guarda cada
   valor una sola vez.
-- Ninguna colección cambia: `push`, `put` y `{..r, campo: valor}` fabrican
-  un valor nuevo.
+- Ninguna colección cambia en su sitio: `push`, `put` y `{..r campo: valor}`
+  fabrican un valor nuevo, que puede volver a tomar el mismo nombre:
+  `xs = push(xs 4)`.
 
 Siguiente: [diccionarios y conjuntos](dictionnaires.md)

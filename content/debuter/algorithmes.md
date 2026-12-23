@@ -278,25 +278,24 @@ changer de contenu, et Rust veut qu'on le dise.
 
 ### En Rythme
 
-En Rythme, une valeur ne change jamais : on ne remplit pas la boîte
-plusieurs fois. On décrit plutôt **une étape** (« entre le plus grand
-actuel et un nombre, garder le plus grand »), puis on l'applique à toute la
-liste avec `fold` :
-
 ```rythme
-fn garder_le_plus_grand(plus_grand, nombre) = if nombre > plus_grand then nombre else plus_grand
+nombres = [4 17 9 12]
+plus_grand = nombres[0]
 
-nombres = [4, 17, 9, 12]
-print(fold(nombres, nombres[0], garder_le_plus_grand))
+for nombre in nombres do
+  if nombre > plus_grand then plus_grand = nombre
+end
+
+print(plus_grand)
 ```
 
 ```sortie
 17
 ```
 
-`fold` part de `nombres[0]`, puis passe chaque nombre à
-`garder_le_plus_grand`, avec le résultat de l'étape précédente. C'est le
-même algorithme, dit autrement. Voir [penser fonctionnel](../rythme/fonctionnel.md).
+Encore la même forme, avec `for ... do` et `end`. Comme en Python et en Ruby,
+`=` donne une nouvelle valeur à `plus_grand`. Voir
+[les boucles en Rythme](../rythme/boucles.md).
 
 ### Le raccourci
 
@@ -336,7 +335,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie
@@ -377,8 +376,9 @@ Essayez ensuite des cas **difficiles** :
 Le dernier cas pose problème : il n'y a pas de « premier nombre ». Un bon
 programmeur pense à ces cas avant que le programme ne plante.
 
-> **Astuce :** en Rythme, `rythme steps fichier.ry` montre le calcul étape
-> par étape, comme votre tableau.
+> **Astuce :** en Rythme, `rythme debug fichier.ry` lance le programme ligne
+> par ligne : tapez `step`, puis `next` pour avancer et `locals` pour voir les
+> valeurs, comme dans votre tableau.
 
 ## Erreurs fréquentes
 

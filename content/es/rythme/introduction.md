@@ -1,6 +1,6 @@
 # Rythme: introducción e instalación
 
-Rythme es un pequeño lenguaje puramente funcional, con sabor a Ruby, pensado para aprender a programar sin perderse: esta página explica qué es, cómo instalarlo y cómo ejecutar tu primer programa.
+Rythme es un pequeño lenguaje sencillo y claro, pensado para aprender a programar sin perderse: esta página explica qué es, cómo instalarlo y cómo ejecutar tu primer programa.
 
 > **Objetivos:**
 >
@@ -26,7 +26,7 @@ Aquí tienes un programa completo:
 ```rythme
 fn cuadrado(x) = x * x
 
-[1, 2, 3, 4]
+[1 2 3 4]
   |> filter(is_even)
   |> map(cuadrado)
   |> sum
@@ -41,31 +41,32 @@ Léelo de arriba abajo, como una cadena de montaje:
 
 1. `fn cuadrado(x) = x * x` define una [función](../debuter/glossaire.md#funcion)
    `cuadrado`: recibe un número `x` y da `x * x`;
-2. `[1, 2, 3, 4]` es una [lista](../debuter/glossaire.md#lista) de números;
+2. `[1 2 3 4]` es una [lista](../debuter/glossaire.md#lista) de números;
 3. `|>` pasa el valor a la etapa siguiente: nos quedamos con los números
-   pares (`[2, 4]`), elevamos cada uno al cuadrado (`[4, 16]`), hacemos la
+   pares (`[2 4]`), elevamos cada uno al cuadrado (`[4 16]`), hacemos la
    suma (`20`) y la mostramos.
 
 No hace falta que lo entiendas todo ahora: cada pieza tiene su capítulo.
 
 ## La filosofía del lenguaje
 
-Rythme quiere ser **más sencillo que Python o Ruby**. Tiene solo 15
+Rythme quiere ser **más sencillo que Python o Ruby**. Tiene solo 18
 **palabras clave** (las palabras reservadas del lenguaje, como `if` o `fn`),
-y una sola manera de hacer cada cosa.
+y una sola manera de escribir cada cosa.
 
-- **Puramente funcional.** Un valor no cambia nunca: es
-  [inmutable](../debuter/glossaire.md#inmutable). No hay bucles: se trabaja
-  con listas enteras, o con funciones que se llaman a sí mismas.
+- **Pocas palabras que aprender.** `if` y `match` eligen, `for` y `while`
+  repiten, `fn` define una función. Sin comas en una lista: `[1 2 3]`.
+- **Valores seguros.** Un nombre puede recibir un valor nuevo:
+  `total = total + 1`. Pero el valor en sí nunca se modifica: es
+  [inmutable](../debuter/glossaire.md#inmutable). Así, la lista que le das a
+  una función sigue siendo siempre la misma después.
 - **Seguro como Rust.** Sin [`null`](../debuter/glossaire.md#null), sin
-  excepciones. Un valor que puede faltar es un `Option`, una operación que
+  excepciones. Un valor que puede faltar es una `Option`, una operación que
   puede fallar da un `Result`.
-- **Agradable como Ruby.** Bloques `do |x| ... end`, llamadas sin
-  paréntesis (`puts "hola"`), nombres como `even?`.
 - **Ayuda en todas partes.** Cada error dice dónde está, por qué y cómo
   corregirlo. El programa se comprueba antes de ejecutarse.
-- **Seis idiomas.** Los mensajes existen en francés, inglés, español,
-  alemán, portugués y chino.
+- **Ocho idiomas.** Los mensajes existen en francés, inglés, español,
+  alemán, portugués, chino, italiano y japonés.
 
 Piensa en Rythme como en una cocina bien ordenada: menos utensilios, pero
 cada uno tiene su sitio, y nada cambia de sitio a tus espaldas.
@@ -83,13 +84,13 @@ lee primero [la terminal](../debuter/terminal.md).
 En **Linux y macOS**, este comando descarga Rythme y lo instala:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/maxlestage/Rythme/master/install.sh | sh
+curl -fsSL https://pub-557c67d3ac8344c8a14acaf22f106562.r2.dev/install.sh | sh
 ```
 
 En **Windows**, en PowerShell:
 
 ```text
-irm https://raw.githubusercontent.com/maxlestage/Rythme/master/install.ps1 | iex
+irm https://pub-557c67d3ac8344c8a14acaf22f106562.r2.dev/install.ps1 | iex
 ```
 
 Después, comprueba que todo funciona:
@@ -99,7 +100,7 @@ rythme version
 ```
 
 ```text
-rythme 0.1.0
+rythme 4.0.1
 ```
 
 Si la terminal responde «comando no encontrado», ciérrala, vuelve a abrirla
@@ -120,7 +121,7 @@ Escribe `rythme` sin nada más: es el **modo interactivo** (también se dice
 el resultado enseguida. Es una calculadora muy sabia.
 
 ```text
-Rythme 0.1.0 — :help para la ayuda, :quit para salir
+Rythme 4.0.1 — :help para la ayuda, :quit para salir
 ry> 1 + 2
 3
 ry> nombre = "Ada"
@@ -214,7 +215,7 @@ error[E003]: nombre desconocido `Hola`
 1 | print(Hola)
   |       ^^^^ no definido
   |
-  = ayuda: para crear tu propio tipo de valor, define un tipo: `type Nombre = Hola(campo) | Otro`
+  = ayuda: si es un texto, escríbelo entre comillas: `"Hola"`
   = más sobre este error: `rythme explain E003`
 ```
 
@@ -273,7 +274,7 @@ ejecutarlo?
 
 **Pregunta 2:** ¿qué muestra este programa?
 
-```rythme norun
+```rythme
 # print("uno")
 print("dos")
 ```
@@ -293,8 +294,8 @@ print("dos")
 
 ## En resumen
 
-- Rythme es un pequeño lenguaje puramente funcional: los valores no cambian
-  nunca, y no hay bucles.
+- Rythme es un lenguaje pequeño y sencillo: pocas palabras, y una sola manera
+  de escribir cada cosa.
 - Los programas son archivos `.ry`, que se ejecutan con
   `rythme run archivo.ry`.
 - `rythme` solo abre el modo interactivo; `rythme check archivo.ry`

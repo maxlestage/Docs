@@ -86,7 +86,7 @@ affichez :
 > ```
 >
 > Pourquoi ça marche : `total` reçoit le résultat du calcul, puis le texte
-> l'insère. Changez `quantite` : le total suit tout seul.
+> l'insère. Changez la valeur de `quantite` et relancez : le total suit.
 
 ### Exercice 3 : Partager des bonbons
 
@@ -201,7 +201,7 @@ majeur mineur majeur
 >
 > ```rythme
 > fn statut(age) = if age >= 18 then "majeur" else "mineur"
-> print(statut(20), statut(12), statut(18))
+> print(statut(20) statut(12) statut(18))
 > ```
 >
 > ```sortie
@@ -215,8 +215,8 @@ majeur mineur majeur
 
 Niveau : ★☆☆
 
-Écrivez une fonction `plus_grand(a, b)` qui donne le plus grand des deux
-nombres. Résultat attendu pour `(3, 8)`, `(10, 2)` et `(5, 5)` :
+Écrivez une fonction `plus_grand(a b)` qui donne le plus grand des deux
+nombres. Résultat attendu pour `(3 8)`, `(10 2)` et `(5 5)` :
 
 ```text
 8 10 5
@@ -229,8 +229,8 @@ nombres. Résultat attendu pour `(3, 8)`, `(10, 2)` et `(5, 5)` :
 > **Solution**
 >
 > ```rythme
-> fn plus_grand(a, b) = if a > b then a else b
-> print(plus_grand(3, 8), plus_grand(10, 2), plus_grand(5, 5))
+> fn plus_grand(a b) = if a > b then a else b
+> print(plus_grand(3 8) plus_grand(10 2) plus_grand(5 5))
 > ```
 >
 > ```sortie
@@ -239,7 +239,7 @@ nombres. Résultat attendu pour `(3, 8)`, `(10, 2)` et `(5, 5)` :
 >
 > Pourquoi ça marche : quand les deux sont égaux, la condition est fausse et
 > on donne `b`, qui vaut aussi 5. Rythme a déjà une fonction pour cela :
-> `max([a, b])`.
+> `max(a b)`.
 
 ### Exercice 8 : Le feu tricolore
 
@@ -270,6 +270,7 @@ couleur inconnue
 >   "rouge" -> "arrêtez-vous"
 >   _ -> "couleur inconnue"
 > end
+>
 > print(consigne("rouge"))
 > print(consigne("vert"))
 > print(consigne("bleu"))
@@ -288,7 +289,7 @@ couleur inconnue
 
 Niveau : ★☆☆
 
-Calculez la moyenne des notes `[12, 15, 10]`. Affichez-la telle quelle,
+Calculez la moyenne des notes `[12 15 10]`. Affichez-la telle quelle,
 puis arrondie à un chiffre après la virgule :
 
 ```text
@@ -299,15 +300,15 @@ puis arrondie à un chiffre après la virgule :
 > **Indice :** la moyenne, c'est la somme divisée par le nombre de notes :
 > `sum` et `len`.
 
-> **Indice :** `round(x, 1)` garde un chiffre après la virgule.
+> **Indice :** `round(x 1)` garde un chiffre après la virgule.
 
 > **Solution**
 >
 > ```rythme
-> notes = [12, 15, 10]
+> notes = [12 15 10]
 > moyenne = sum(notes) / len(notes)
 > print(moyenne)
-> print(round(moyenne, 1))
+> print(round(moyenne 1))
 > ```
 >
 > ```sortie
@@ -331,15 +332,18 @@ Affichez un compte à rebours de 3 à 1, puis `Partez !` :
 Partez !
 ```
 
-> **Indice :** pas de boucle en Rythme. `reverse(1..3)` donne `[3, 2, 1]`.
+> **Indice :** `reverse(1..3)` donne `[3 2 1]`.
 
-> **Indice :** `each` appelle une fonction pour chaque élément :
-> `each(fn(n) = print(n))`.
+> **Indice :** une boucle `for` fait la même chose pour chaque élément :
+> `for n in liste do`, puis ce qu'il faut faire, puis `end`.
 
 > **Solution**
 >
 > ```rythme
-> reverse(1..3) |> each(fn(n) = print(n))
+> for n in reverse(1..3) do
+>   print(n)
+> end
+>
 > print("Partez !")
 > ```
 >
@@ -350,12 +354,13 @@ Partez !
 > Partez !
 > ```
 >
-> Pourquoi ça marche : `1..3` est la liste `[1, 2, 3]`, `reverse` la
-> retourne, et `each` affiche chaque nombre. Attention : `3..1` serait une
-> liste vide.
+> Pourquoi ça marche : `1..3` est la liste `[1 2 3]`, `reverse` la
+> retourne, et la boucle affiche chaque nombre, un par tour. `Partez !`
+> vient après `end` : il ne s'affiche qu'une fois. Attention : `3..1` serait
+> une liste vide.
 >
-> | Étape | n | Affiché |
-> |-------|---|---------|
+> | Tour | n | Affiché |
+> |------|---|---------|
 > | 1 | 3 | `3` |
 > | 2 | 2 | `2` |
 > | 3 | 1 | `1` |
@@ -371,7 +376,7 @@ Fabriquez la liste des carrés des nombres de 1 à 6 (un carré, c'est un
 nombre multiplié par lui-même) :
 
 ```text
-[1, 4, 9, 16, 25, 36]
+[1 4 9 16 25 36]
 ```
 
 > **Indice :** `1..6` donne les nombres de 1 à 6.
@@ -385,7 +390,7 @@ nombre multiplié par lui-même) :
 > ```
 >
 > ```sortie
-> [1, 4, 9, 16, 25, 36]
+> [1 4 9 16 25 36]
 > ```
 >
 > Pourquoi ça marche : `map` applique `x * x` à chaque nombre et range les
@@ -395,7 +400,7 @@ nombre multiplié par lui-même) :
 
 Niveau : ★☆☆
 
-Partez de `["pain", "lait"]`. Ajoutez `"œufs"`, puis affichez le nombre
+Partez de `["pain" "lait"]`. Ajoutez `"œufs"`, puis affichez le nombre
 d'articles et la liste numérotée à partir de 1 :
 
 ```text
@@ -405,19 +410,20 @@ d'articles et la liste numérotée à partir de 1 :
 3. œufs
 ```
 
-> **Indice :** `push(courses, "œufs")` donne une **nouvelle** liste :
-> donnez-lui un nouveau nom.
+> **Indice :** `push(courses "œufs")` donne une **nouvelle** liste :
+> donnez-la au nom `courses`, avec `courses = ...`.
 
-> **Indice :** `each_with_index` donne l'article et sa position, qui
-> commence à 0 : affichez `{i + 1}`.
+> **Indice :** `for [i article] in enumerate(courses) do` donne à chaque tour
+> la position et l'article. La position commence à 0 : affichez `{i + 1}`.
 
 > **Solution**
 >
 > ```rythme
-> courses = ["pain", "lait"]
-> courses2 = push(courses, "œufs")
-> print("{len(courses2)} articles")
-> courses2.each_with_index do |article, i|
+> courses = ["pain" "lait"]
+> courses = push(courses "œufs")
+> print("{len(courses)} articles")
+>
+> for [i article] in enumerate(courses) do
 >   print("{i + 1}. {article}")
 > end
 > ```
@@ -429,8 +435,9 @@ d'articles et la liste numérotée à partir de 1 :
 > 3. œufs
 > ```
 >
-> Pourquoi ça marche : `courses` n'a pas changé, `courses2` a trois
-> articles. Les positions vont de 0 à 2, d'où le `+ 1` pour un humain.
+> Pourquoi ça marche : `push` ne modifie pas la liste, il en fabrique une
+> nouvelle, avec trois articles. `courses = ...` la donne au nom `courses`.
+> Les positions vont de 0 à 2, d'où le `+ 1` pour un humain.
 
 ### Exercice 13 : La fiche d'un livre
 
@@ -445,19 +452,19 @@ Le Petit Prince, de Saint-Exupéry (96 pages)
 96 120
 ```
 
-> **Indice :** un enregistrement s'écrit `{titre: "...", auteur: "...", pages: 96}`
+> **Indice :** un enregistrement s'écrit `{titre: "..." auteur: "..." pages: 96}`
 > et un champ se lit avec un point : `livre.titre`.
 
-> **Indice :** `{..livre, pages: 120}` copie la fiche en changeant un seul
+> **Indice :** `{..livre pages: 120}` copie la fiche en changeant un seul
 > champ.
 
 > **Solution**
 >
 > ```rythme
-> livre = {titre: "Le Petit Prince", auteur: "Saint-Exupéry", pages: 96}
+> livre = {titre: "Le Petit Prince" auteur: "Saint-Exupéry" pages: 96}
 > print("{livre.titre}, de {livre.auteur} ({livre.pages} pages)")
-> livre2 = {..livre, pages: 120}
-> print(livre.pages, livre2.pages)
+> livre2 = {..livre pages: 120}
+> print(livre.pages livre2.pages)
 > ```
 >
 > ```sortie
@@ -465,9 +472,9 @@ Le Petit Prince, de Saint-Exupéry (96 pages)
 > 96 120
 > ```
 >
-> Pourquoi ça marche : `livre.pages = 120` serait une erreur, car rien ne se
-> modifie. `{..livre, pages: 120}` fabrique une copie, et l'original garde
-> ses 96 pages.
+> Pourquoi ça marche : `livre.pages = 120` serait une erreur, car un
+> enregistrement ne se modifie pas. `{..livre pages: 120}` fabrique une copie,
+> et l'original garde ses 96 pages.
 
 ### Exercice 14 : Les capitales
 
@@ -481,7 +488,7 @@ Rome
 inconnue
 ```
 
-> **Indice :** `dict([["France", "Paris"], ["Italie", "Rome"], ...])`, puis
+> **Indice :** `dict([["France" "Paris"] ["Italie" "Rome"] ...])`, puis
 > `capitales["Italie"]`.
 
 > **Indice :** `capitales["Pérou"]` arrêterait le programme. `get` donne
@@ -490,9 +497,9 @@ inconnue
 > **Solution**
 >
 > ```rythme
-> capitales = dict([["France", "Paris"], ["Italie", "Rome"], ["Japon", "Tokyo"]])
+> capitales = dict([["France" "Paris"] ["Italie" "Rome"] ["Japon" "Tokyo"]])
 > print(capitales["Italie"])
-> print(get(capitales, "Pérou") |> unwrap_or("inconnue"))
+> print(get(capitales "Pérou") |> unwrap_or("inconnue"))
 > ```
 >
 > ```sortie
@@ -511,7 +518,7 @@ Combien de lettres différentes y a-t-il dans `abracadabra` ? Affichez-les,
 puis leur nombre :
 
 ```text
-set("a", "b", "c", "d", "r") 5
+set("a" "b" "c" "d" "r") 5
 ```
 
 > **Indice :** `chars(mot)` donne la liste des caractères.
@@ -523,11 +530,11 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > mot = "abracadabra"
 > lettres = set(chars(mot))
-> print(lettres, len(lettres))
+> print(lettres len(lettres))
 > ```
 >
 > ```sortie
-> set("a", "b", "c", "d", "r") 5
+> set("a" "b" "c" "d" "r") 5
 > ```
 >
 > Pourquoi ça marche : `chars` donne 11 caractères, avec des répétitions.
@@ -537,6 +544,6 @@ set("a", "b", "c", "d", "r") 5
 
 Bravo si vous êtes arrivé jusqu'ici ! Des exercices plus variés, du facile
 au difficile, vous attendent dans [les exercices corrigés](exercices.md).
-`rythme exercise` propose aussi 30 exercices dans le terminal.
+`rythme exercise` propose aussi 36 exercices dans le terminal.
 
 Suite : [Penser fonctionnel](fonctionnel.md)

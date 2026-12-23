@@ -1,13 +1,13 @@
 # Seguir un programa paso a paso
 
-Esta página te enseña a ejecutar un programa Rythme «en tu cabeza», con una tabla que sigue los valores en cada paso, sobre seis pequeños programas cada vez más completos.
+Esta página te enseña a ejecutar un programa Rythme «en tu cabeza», con una tabla que sigue los valores en cada paso, sobre siete pequeños programas cada vez más completos.
 
 > **Objetivos:**
 >
 > - sabrás rellenar una tabla de seguimiento, una fila por paso;
-> - sabrás seguir una condición, un `fold`, una llamada a función y una función recursiva;
+> - sabrás seguir una condición, un bucle, una llamada a función y una función recursiva;
 > - sabrás adivinar lo que muestra un programa **antes** de ejecutarlo;
-> - sabrás hacer que un programa muestre sus pasos, con `print`, `debug`, `scan` y `rythme steps`.
+> - sabrás hacer que un programa muestre sus pasos, con `print`, `debug`, `rythme steps` y `rythme debug`.
 
 ## Por qué seguir un programa a mano
 
@@ -40,19 +40,37 @@ Cada ejemplo de esta página sigue el mismo método:
 > donde se aprende: la tabla muestra dónde se separan tu idea y el
 > ordenador.
 
-## Una particularidad de Rythme: los valores nunca cambian
+## Un nombre puede cambiar, un valor no
 
-En muchos lenguajes, una [variable](../debuter/glossaire.md#variable)
-es una caja cuyo contenido se cambia. En Rythme, un
-[valor](../debuter/glossaire.md#valor) es
-[inmutable](../debuter/glossaire.md#inmutable): un nombre, una vez dado,
-conserva su valor hasta el final (mira [las trampas](pieges.md)).
+En Rythme, un nombre puede recibir un **valor nuevo** por el camino:
 
-Buena noticia para el seguimiento: en tu tabla, **cada casilla se rellena
-una sola vez**. Nunca se borra nada. La tabla baja en escalera.
+```rythme
+total = 10
+total = total + 5
+total += 1
+print(total)
+```
 
-Y como no hay bucles, las repeticiones se hacen con `map`, `fold` o una
-función recursiva. Se siguen con una fila por **vuelta**.
+```sortie
+16
+```
+
+En la segunda línea, el ordenador calcula **primero** lo que está a la
+derecha del `=`, con el valor antiguo: `10 + 5`. Después, da el resultado al
+nombre: `total` vale ahora 15. `total += 1` es la forma corta de escribir
+`total = total + 1`.
+
+Un [valor](../debuter/glossaire.md#valor), en cambio, es
+[inmutable](../debuter/glossaire.md#inmutable): una lista nunca se modifica
+en su sitio. `push(xs 4)` da una lista **nueva**, y `xs = push(xs 4)` se la
+da al nombre `xs` (mira [las trampas](pieges.md)).
+
+En tu tabla, no borres nunca nada: cuando un nombre recibe un valor nuevo,
+escríbelo **en una fila nueva**, en la misma columna. El valor de un nombre
+es siempre el último escrito en su columna.
+
+Y cuando el programa se repite, con un bucle o una función recursiva, se
+escribe una fila por **vuelta**.
 
 ## Programa 1: nombres uno tras otro
 
@@ -84,8 +102,8 @@ A pagar: 18 €
 ```
 
 En la línea 6, Rythme sustituye `{a_pagar}` por el valor de la columna
-`a_pagar`: 18. Mira la escalera: cada fila añade **una** casilla, y las
-casillas ya rellenas no se mueven.
+`a_pagar`: 18. Mira la escalera: aquí, cada fila da un valor a **un** nombre
+nuevo, y los demás nombres conservan el suyo.
 
 Prueba: pon `cantidad = 5`. Rellena primero la tabla: `total` vale 40,
 `descuento` 10, y el programa muestra `A pagar: 30 €`.
@@ -98,9 +116,11 @@ Prueba: pon `cantidad = 5`. Rellena primero la tabla: `total` vale 40,
 ```rythme
 temperatura = 18
 lluvia = true
+
 ropa = if temperatura >= 25 then "un pantalón corto"
   else if temperatura >= 15 then "un jersey"
   else "un abrigo"
+
 accesorio = if lluvia then " y un paraguas" else ""
 print("Hoy: {ropa}{accesorio}")
 ```
@@ -113,17 +133,18 @@ columnas: la **pregunta** que se hace, y la **respuesta**, `true` o `false`.
 | Línea | Pregunta | Respuesta | Qué pasa | ropa | accesorio |
 |-------|----------|-----------|----------|------|-----------|
 | 1-2 | | | `temperatura` = 18, `lluvia` = true | | |
-| 3 | ¿`18 >= 25`? | `false` | se pasa al `else` | | |
-| 4 | ¿`18 >= 15`? | `true` | se toma `"un jersey"` | `"un jersey"` | |
-| 6 | ¿`lluvia`? | `true` | se toma el texto del `then` | `"un jersey"` | `" y un paraguas"` |
-| 7 | | | se pegan los dos textos | `"un jersey"` | `" y un paraguas"` |
+| 4 | ¿`18 >= 25`? | `false` | se pasa al `else` | | |
+| 5 | ¿`18 >= 15`? | `true` | se toma `"un jersey"` | `"un jersey"` | |
+| 8 | ¿`lluvia`? | `true` | se toma el texto del `then` | `"un jersey"` | `" y un paraguas"` |
+| 9 | | | se pegan los dos textos | `"un jersey"` | `" y un paraguas"` |
 
 ```sortie
 Hoy: un jersey y un paraguas
 ```
 
 Las preguntas se hacen **de arriba abajo**, y la primera respuesta `true`
-gana: la línea 5 (`"un abrigo"`) nunca se lee.
+gana: la línea 6 (`"un abrigo"`) nunca se lee. Las líneas vacías también
+cuentan, como en tu editor.
 
 ```text
  ¿18 >= 25? ── no ──► ¿18 >= 15? ── sí ──► "un jersey"   (se para ahí)
@@ -140,62 +161,68 @@ Prueba: pon `temperatura = 30` y `lluvia = false`. El programa muestra
 > **Recuerda:** para una condición, escribe la pregunta y su respuesta en
 > la tabla. Solo se calcula la rama elegida.
 
-## Programa 3: sumar con fold
+## Programa 3: sumar con un bucle
 
-En Rythme, un «bucle que suma» se escribe con
-[fold](fonctionnel.md). `fold` lleva un valor de una vuelta a la
-siguiente, el **acumulador** (`acc`), como una cesta que llenas mientras
-avanzas por una tienda.
+Un [bucle](../debuter/glossaire.md#bucle) `for` repite las mismas líneas
+para **cada elemento** de una lista. Aquí, `total` es como una cesta que
+llenas mientras avanzas por una tienda.
 
 ```rythme
-compras = [4, 10, 3, 7]
-total = fold(compras, 0, fn(acc, x) = acc + x)
+compras = [4 10 3 7]
+total = 0
+
+for x in compras do
+  total += x
+end
+
 print("Total: {total}")
 ```
 
 **Antes de ejecutarlo, adivina lo que se muestra.**
 
-`fold` empieza en `0` y luego llama a la pequeña función una vez **por
-elemento**. Cada vuelta recibe el acumulador de la vuelta anterior:
+El bucle da una vuelta **por elemento**. En cada vuelta, `x` toma el
+elemento siguiente, y `total` recibe un valor nuevo:
 
-| Vuelta | acc (recibido) | x | acc + x (dado a la vuelta siguiente) |
-|--------|----------------|---|--------------------------------------|
+| Vuelta | total (antes) | x | total (después) |
+|--------|---------------|---|-----------------|
 | inicio | | | 0 |
 | 1 | 0 | 4 | 4 |
 | 2 | 4 | 10 | 14 |
 | 3 | 14 | 3 | 17 |
 | 4 | 17 | 7 | 24 |
-| fin | | | `total` = 24 |
+| fin | | | 24 |
 
 ```sortie
 Total: 24
 ```
 
-El secreto de una buena tabla para `fold`: la columna **acc (recibido)** de
-una vuelta es la última columna de la vuelta **anterior**. Sigue la flecha:
+El secreto de una buena tabla para un bucle: el **total (antes)** de una
+vuelta es el **total (después)** de la vuelta anterior. Sigue la flecha:
 
 ```text
  0 ──(+4)──► 4 ──(+10)──► 14 ──(+3)──► 17 ──(+7)──► 24
 ```
 
-Rythme puede comprobar tu tabla. `scan` hace el mismo cálculo que `fold`,
-pero da **todos** los resultados intermedios, es decir, tu última
-columna:
+El `print` está después de `end`, o sea fuera del bucle: solo se hace una
+vez, al final.
+
+Cuando hayas entendido la tabla, aquí tienes la versión corta. `sum` hace la
+misma suma en una línea:
 
 ```rythme
-compras = [4, 10, 3, 7]
-print(scan(compras, 0, fn(acc, x) = acc + x))
+compras = [4 10 3 7]
+print(sum(compras))
 ```
 
 ```sortie
-[4, 14, 17, 24]
+24
 ```
 
-Prueba: cambia `0` por `100` en el `fold`, como un monedero que ya tiene
+Prueba: cambia `total = 0` por `total = 100`, como un monedero que ya tiene
 100 €. La tabla empieza en 100, y el programa muestra `Total: 124`.
 
-> **Recuerda:** para `fold`, una fila por elemento; el acumulador recibido
-> es siempre el resultado de la fila de arriba.
+> **Recuerda:** para un bucle `for`, una fila por elemento; el valor inicial
+> de una vuelta es siempre el resultado de la fila de arriba.
 
 ## Programa 4: una función llamada dos veces
 
@@ -204,7 +231,7 @@ fn con_iva(neto) = neto + neto * 20 // 100
 
 libro = con_iva(15)
 boli = con_iva(5)
-print(libro, boli, libro + boli)
+print(libro boli libro + boli)
 ```
 
 **Antes de ejecutarlo, adivina lo que se muestra.** `con_iva` añade un 20 %
@@ -261,22 +288,24 @@ de **dentro**: `con_iva(10)` da 12, luego `con_iva(12)` da
 Contamos los alumnos aprobados (nota de 10 o más):
 
 ```rythme
-notas = [12, 7, 15, 9, 10]
+notas = [12 7 15 9 10]
+aprobados = 0
 
-fn contar_si_aprueba(cuenta, nota) =
-  if nota >= 10 then cuenta + 1 else cuenta
+for nota in notas do
+  if nota >= 10 then aprobados += 1
+end
 
-aprobados = fold(notas, 0, contar_si_aprueba)
 print("{aprobados} aprobados de {len(notas)}")
 ```
 
 **Antes de ejecutarlo, adivina lo que se muestra.** Cuidado con la nota 10.
 
-Es un `fold` (programa 3) con una condición (programa 2) en cada vuelta.
+Es un bucle (programa 3) con una condición (programa 2) en cada vuelta.
+Aquí, el `if` no tiene `else`: cuando la respuesta es `false`, no hace nada.
 La tabla junta las dos cosas:
 
-| Vuelta | cuenta (recibida) | nota | ¿`nota >= 10`? | cuenta (dada) |
-|--------|-------------------|------|----------------|---------------|
+| Vuelta | aprobados (antes) | nota | ¿`nota >= 10`? | aprobados (después) |
+|--------|-------------------|------|----------------|---------------------|
 | inicio | | | | 0 |
 | 1 | 0 | 12 | `true` | 1 |
 | 2 | 1 | 7 | `false` | 1 |
@@ -295,34 +324,83 @@ Cuando hayas entendido la tabla, aquí tienes la versión corta. `count` hace
 el mismo trabajo en una línea:
 
 ```rythme
-notas = [12, 7, 15, 9, 10]
-print(count(notas, fn(n) = n >= 10))
+notas = [12 7 15 9 10]
+print(count(notas fn(n) = n >= 10))
 ```
 
 ```sortie
 3
 ```
 
-Prueba: cambia `>=` por `>` en `contar_si_aprueba`. Solo cambia la fila de
-la vuelta 5 en la tabla (`false`, la cuenta se queda en 2), y el programa
-muestra `2 aprobados de 5`.
+Prueba: cambia `>=` por `>` en el bucle. Solo cambia la fila de la vuelta 5
+en la tabla (`false`, `aprobados` se queda en 2), y el programa muestra
+`2 aprobados de 5`.
 
-> **Recuerda:** una condición dentro de un `fold` añade una columna
-> «¿pregunta?» en cada vuelta. Cuando la respuesta es `false`, el
-> acumulador pasa tal cual.
+> **Recuerda:** una condición dentro de un bucle añade una columna
+> «¿pregunta?» en cada vuelta. Cuando la respuesta es `false`, el contador
+> conserva su valor.
 
-## Programa 6: una función recursiva
+## Programa 6: un bucle while
+
+Un bucle `while` repite sus líneas **mientras** su condición es verdadera.
+Ahorras 30 € al mes para una bici de 100 €:
+
+```rythme
+ahorros = 0
+meses = 0
+
+while ahorros < 100 do
+  ahorros += 30
+  meses += 1
+end
+
+print("{meses} meses, {ahorros} €")
+```
+
+**Antes de ejecutarlo, adivina lo que se muestra.**
+
+La pregunta se hace **antes de cada vuelta**. Ponla la primera en la tabla:
+
+| Vuelta | ¿`ahorros < 100`? | ahorros (después) | meses (después) |
+|--------|-------------------|-------------------|-----------------|
+| inicio | | 0 | 0 |
+| 1 | `0 < 100`: `true` | 30 | 1 |
+| 2 | `30 < 100`: `true` | 60 | 2 |
+| 3 | `60 < 100`: `true` | 90 | 3 |
+| 4 | `90 < 100`: `true` | 120 | 4 |
+| fin | `120 < 100`: `false` | 120 | 4 |
+
+```sortie
+4 meses, 120 €
+```
+
+La pregunta se hace 5 veces, pero solo hay 4 vueltas: la última respuesta,
+`false`, para el bucle.
+
+Prueba: cambia `ahorros = 0` por `ahorros = 100`. La primera respuesta ya es
+`false`: el bucle no da ninguna vuelta, y el programa muestra
+`0 meses, 100 €`.
+
+> **Recuerda:** para un bucle `while`, escribe la pregunta y su respuesta en
+> cada vuelta, sin olvidar la última, la que responde `false`.
+
+## Programa 7: una función recursiva
 
 Una función [recursiva](../debuter/glossaire.md#recursion) se llama a sí
 misma, sobre una lista más corta, hasta llegar a la lista vacía (mira
-[la recursión](recursion.md)). Aquí tienes una suma hecha a mano:
+[la recursión](recursion.md)). Es otra forma de repetir. Aquí tienes la suma
+del programa 3, escrita así:
 
 ```rythme
-fn sumar([], total) = total
-fn sumar([x, ..resto], total) = sumar(resto, total + x)
+fn sumar([] total) = total
+fn sumar([x ..resto] total) = sumar(resto total + x)
 
-print(sumar([4, 10, 3, 7], 0))
+print(sumar([4 10 3 7] 0))
 ```
+
+La primera definición sirve para `[]`, la lista vacía. En la segunda,
+`[x ..resto]` quiere decir: `x` es el primer elemento, y `resto` es la lista
+de todos los demás.
 
 **Antes de ejecutarlo, adivina lo que se muestra.**
 
@@ -331,28 +409,29 @@ parámetros:
 
 | Llamada | Lista recibida | total recibido | Definición elegida | x | resto | Llamada siguiente |
 |---------|----------------|----------------|--------------------|---|-------|-------------------|
-| 1 | `[4, 10, 3, 7]` | 0 | `[x, ..resto]` | 4 | `[10, 3, 7]` | `sumar([10, 3, 7], 4)` |
-| 2 | `[10, 3, 7]` | 4 | `[x, ..resto]` | 10 | `[3, 7]` | `sumar([3, 7], 14)` |
-| 3 | `[3, 7]` | 14 | `[x, ..resto]` | 3 | `[7]` | `sumar([7], 17)` |
-| 4 | `[7]` | 17 | `[x, ..resto]` | 7 | `[]` | `sumar([], 24)` |
+| 1 | `[4 10 3 7]` | 0 | `[x ..resto]` | 4 | `[10 3 7]` | `sumar([10 3 7] 4)` |
+| 2 | `[10 3 7]` | 4 | `[x ..resto]` | 10 | `[3 7]` | `sumar([3 7] 14)` |
+| 3 | `[3 7]` | 14 | `[x ..resto]` | 3 | `[7]` | `sumar([7] 17)` |
+| 4 | `[7]` | 17 | `[x ..resto]` | 7 | `[]` | `sumar([] 24)` |
 | 5 | `[]` | 24 | `[]`: se para | | | resultado: 24 |
 
 ```sortie
 24
 ```
 
-Compara con el programa 3: la columna `total` es exactamente la columna
-`acc` del `fold`. Un `fold` es esta recursión ya escrita para ti.
+Compara con el programa 3: la columna `total` contiene exactamente los
+mismos números. El bucle da un valor nuevo al nombre `total`; la recursión
+pasa ese valor a la llamada siguiente.
 
 ```text
- sumar([4, 10, 3, 7], 0)
-   └─► sumar([10, 3, 7], 4)
-         └─► sumar([3, 7], 14)
-               └─► sumar([7], 17)
-                     └─► sumar([], 24)  ──►  24
+ sumar([4 10 3 7] 0)
+   └─► sumar([10 3 7] 4)
+         └─► sumar([3 7] 14)
+               └─► sumar([7] 17)
+                     └─► sumar([] 24)  ──►  24
 ```
 
-Prueba: llama a `sumar([], 0)`. La tabla solo tiene una fila: se elige
+Prueba: llama a `sumar([] 0)`. La tabla solo tiene una fila: se elige
 enseguida la primera definición, y el programa muestra `0`.
 
 > **Recuerda:** para una recursión, una fila por llamada. Anota qué
@@ -366,25 +445,26 @@ sus pasos.
 ### print, con etiquetas
 
 Añade un `print` **con una etiqueta**: el nombre de lo que muestras. Un
-número solo, en medio de otros, no dice nada. Dentro de un `fold`, un
-bloque `do ... end` permite mostrar y luego dar el nuevo acumulador (la
-última línea del bloque):
+número solo, en medio de otros, no dice nada. En un bucle, ponlo justo antes
+de `end`: muestra los valores al final de cada vuelta.
 
 ```rythme
-notas = [12, 7, 15]
-aprobados = fold(notas, 0, fn(cuenta, nota) = do
-  nueva = if nota >= 10 then cuenta + 1 else cuenta
-  print("cuenta = {cuenta}, nota = {nota} -> {nueva}")
-  nueva
-end)
-print("aprobados = {aprobados}")
+notas = [12 7 15]
+aprobados = 0
+
+for nota in notas do
+  if nota >= 10 then aprobados += 1
+  print("nota = {nota}, aprobados = {aprobados}")
+end
+
+print("Al final: aprobados = {aprobados}")
 ```
 
 ```sortie
-cuenta = 0, nota = 12 -> 1
-cuenta = 1, nota = 7 -> 1
-cuenta = 1, nota = 15 -> 2
-aprobados = 2
+nota = 12, aprobados = 1
+nota = 7, aprobados = 1
+nota = 15, aprobados = 2
+Al final: aprobados = 2
 ```
 
 Cada línea mostrada es una fila de tu tabla. Compáralas una por una: la
@@ -418,20 +498,6 @@ El programa también muestra, aparte, la posición del `debug` en el archivo
 Este mensaje va a la **salida de error**, un canal separado de la salida
 normal: no se mezcla con los resultados de tu programa.
 
-### scan: todas las vueltas de un fold
-
-Lo viste en el programa 3: cambia `fold` por `scan`, y obtienes la última
-columna de tu tabla, de una vez.
-
-```rythme
-notas = [12, 7, 15, 9, 10]
-print(scan(notas, 0, fn(c, n) = if n >= 10 then c + 1 else c))
-```
-
-```sortie
-[1, 1, 2, 2, 3]
-```
-
 ### rythme steps: el cálculo completo
 
 `rythme steps archivo.ry` muestra cada paso de cada línea, como tu tabla.
@@ -464,33 +530,93 @@ A pagar: 18 €
 ```
 
 Cada `→` es un paso: un nombre sustituido por su valor, o una operación
-hecha. Para una sola expresión, dala entre comillas. Con el programa 6 en
+hecha. Para una sola expresión, dala entre comillas. Con el programa 7 en
 `suma.ry`:
 
 ```text
-$ rythme steps suma.ry "sumar([4, 10, 3, 7], 0)"
-sumar([4, 10, 3, 7], 0)
-  → sumar([10, 3, 7], 4)
-  → sumar([3, 7], 14)
-  → sumar([7], 17)
-  → sumar([], 24)
+$ rythme steps suma.ry "sumar([4 10 3 7] 0)"
+sumar([4 10 3 7] 0)
+  → sumar([10 3 7] 4)
+  → sumar([3 7] 14)
+  → sumar([7] 17)
+  → sumar([] 24)
   → 24
 ```
 
 Es exactamente la columna «Llamada siguiente» de tu tabla.
 
-> **Recuerda:** `print` con etiquetas para unos pocos valores, `debug` en
-> medio de un cálculo, `scan` para un `fold`, `rythme steps` para verlo
-> todo.
+Un bucle, en cambio, se muestra en **un solo** paso: sus vueltas no se
+detallan. Para verlas, pon un `print` dentro del bucle, o usa el depurador,
+justo después.
 
-### ¿Y un depurador?
+El botón «Pasos» del playground y `:steps` en modo interactivo muestran los
+mismos pasos. El capítulo [entender un cálculo paso a paso](etapes.md)
+explica todas las opciones.
 
-Rythme no tiene un depurador que pare el programa línea por línea: como
-los valores nunca cambian, `rythme steps` (o el botón «Steps» del
-playground, o `:steps` en modo interactivo) muestra todo el cálculo en su
-lugar. El capítulo [entender un cálculo paso a paso](etapes.md) explica
-todas sus opciones, y [depurar](../debuter/deboguer.md) da un método para
-buscar un error.
+### rythme debug: el depurador
+
+Un **depurador** pone el programa en pausa donde tú le pidas, para mirar el
+valor de cada nombre en ese momento. Con el programa 3 en `total.ry`, hagamos
+una pausa en la línea 5, la de `total += x`:
+
+```text
+$ rythme debug total.ry
+Depurando total.ry. Haz una pausa en algún sitio con `break 12` o `break función`, luego `run`; `help` lista los comandos.
+(debug) break 5
+punto de interrupción 1 en total.ry:5
+(debug) run
+● punto de interrupción 1
+→ total.ry:5  nivel principal
+  5 |   total += x
+(debug) locals
+  x = 4
+  compras = [4 10 3 7]
+  total = 0
+(debug) continue
+● punto de interrupción 1
+→ total.ry:5  nivel principal
+  5 |   total += x
+(debug) locals
+  x = 10
+  compras = [4 10 3 7]
+  total = 4
+(debug) quit
+depurador detenido
+```
+
+Tú escribes lo que sigue a `(debug)`. `break 5` elige la línea, `run` ejecuta
+el programa, `locals` muestra los nombres y sus valores, `continue` sigue
+hasta la pausa siguiente, `quit` lo para todo. En cada pausa, la línea 5
+**todavía no** se ha hecho: `x` y `total` son las columnas «x» y
+«total (antes)» de tu tabla.
+
+`rythme help debug` da la lista de los comandos, y
+[depurar](../debuter/deboguer.md) un método para buscar un error.
+
+### scan: todas las vueltas de un fold
+
+> **Nota:** esta parte puede esperar. Léela cuando conozcas
+> [fold](fonctionnel.md).
+
+`fold` escribe el bucle del programa 3 en una sola expresión: empieza en 0,
+y una pequeña función da el nuevo total en cada vuelta. Cambia `fold` por
+`scan`, y obtienes **todos** los totales, es decir, la última columna de tu
+tabla:
+
+```rythme
+compras = [4 10 3 7]
+print(fold(compras 0 fn(total x) = total + x))
+print(scan(compras 0 fn(total x) = total + x))
+```
+
+```sortie
+24
+[4 14 17 24]
+```
+
+> **Recuerda:** `print` con etiquetas para seguir un bucle, `debug` en medio
+> de un cálculo, `rythme steps` para ver un cálculo entero, `rythme debug`
+> para pararse en una línea.
 
 ## Errores frecuentes
 
@@ -498,68 +624,80 @@ Estos errores se cometen **al rellenar la tabla**. Los programas de abajo
 muestran lo que pasa cuando se escribe el código con la misma idea
 equivocada.
 
-### Creer que un nombre cambia en cada vuelta
+### Calcular sin guardar el resultado
 
-Piensas «en cada vuelta, `total` aumenta», como una caja que se llena:
+Piensas «en cada vuelta, sumo `x` a `total`», y escribes solo el cálculo:
 
 ```rythme norun
-compras = [4, 10, 3]
+compras = [4 10 3]
 total = 0
-compras.each do |x|
-  total = total + x
+
+for x in compras do
+  total + x
 end
+
 print(total)
 ```
 
 ```text
-advertencia[W001]: `total` nunca se usa
- --> main.ry:4:3
+error[E024]: esta línea calcula un valor pero no hace nada con él
+ --> main.ry:5:3
   |
-4 |   total = total + x
-  |   ^^^^^
+5 |   total + x
+  |   ^^^^^^^^^ este valor se pierde
   |
-  = ayuda: quítalo, o llámalo `_total` si es a propósito
-
-0
+  = ayuda: para cambiar `total`, escribe `total += x`
+  = ayuda: para conservar el valor, dale un nombre: `resultado = ...`; para mostrarlo: `print(...)`.
+      Los valores nunca cambian: `x + 1` no cambia `x`.
+  = más sobre este error: `rythme explain E024`
 ```
 
-El programa muestra `0`. Dentro del bloque, `total = total + x` crea un
-**nuevo** `total`, que desaparece al final del bloque. El `total` de fuera
-sigue valiendo 0. En la tabla, la casilla `total` de la línea 2 nunca
-cambia. Para llevar un valor de una vuelta a otra, usa `fold`:
-`total = fold(compras, 0, fn(acc, x) = acc + x)`.
+`total + x` calcula un número, pero no se lo da a nadie. En la tabla, la
+columna `total` se quedaría en 0. Solo un `=` rellena una casilla: escribe
+`total = total + x` o, más corto, `total += x`.
+
+Eso quiere decir la última frase del mensaje: `x + 1` da un número nuevo, y
+el nombre `x` conserva su valor mientras ningún `=` le dé otro.
 
 ### Volver al valor inicial en vez del último
 
-En un `fold`, es frecuente equivocarse de columna: se vuelve a empezar con
-el valor inicial en vez del de la vuelta anterior.
+El valor inicial se da **antes** del bucle. Dentro del bucle, vuelve en cada
+vuelta:
 
 ```rythme
-compras = [4, 10, 3, 7]
-print(fold(compras, 0, fn(acc, x) = 0 + x))
+compras = [4 10 3 7]
+total = 0
+
+for x in compras do
+  total = 0
+  total += x
+end
+
+print(total)
 ```
 
 ```sortie
 7
 ```
 
-Queríamos 24. Aquí, cada vuelta ignora `acc` y vuelve a empezar desde `0`:
+Queríamos 24. Aquí, cada vuelta pone `total` otra vez a `0` y luego suma `x`:
 el resultado es el último elemento. La tabla lo muestra enseguida: la
-columna «acc (recibido)» nunca se usa. Escribe `acc + x`.
+columna «total (antes)» nunca se usa. Quita el `total = 0` del bucle, y
+conserva el de antes.
 
 ### Olvidar una vuelta, o contar una de más
 
-`1..5` contiene **5** números: 1 y 5 incluidos. Pero `slice(lista, 1, 3)`
+`1..5` contiene **5** números: 1 y 5 incluidos. Pero `slice(lista 1 3)`
 se para **antes** de la posición 3, y las posiciones empiezan en 0.
 
 ```rythme
-print(len(1..5), 1..5)
-print(slice([10, 20, 30, 40], 1, 3))
+print(len(1..5) 1..5)
+print(slice([10 20 30 40] 1 3))
 ```
 
 ```sortie
-5 [1, 2, 3, 4, 5]
-[20, 30]
+5 [1 2 3 4 5]
+[20 30]
 ```
 
 Antes de rellenar la tabla, escribe la lista entera y numera sus
@@ -588,7 +726,7 @@ aparece en la pantalla.
 
 **Pregunta 1:** rellena la tabla de este programa. ¿Qué muestra?
 
-```rythme norun
+```rythme
 a = 5
 b = a * 2
 c = b - a
@@ -605,18 +743,29 @@ print(a + b + c)
 >
 > Muestra `20`: 5 + 10 + 5.
 
-**Pregunta 2:** ¿cuánto vale `fold([2, 3, 4], 1, fn(acc, x) = acc * x)`?
-Haz la tabla de las vueltas.
+**Pregunta 2:** ¿qué muestra este bucle? Haz la tabla de las vueltas.
+(`producto *= x` quiere decir `producto = producto * x`.)
+
+```rythme
+producto = 1
+
+for x in [2 3 4] do
+  producto *= x
+end
+
+print(producto)
+```
 
 > **Respuesta**
 >
-> | Vuelta | acc (recibido) | x | acc * x |
-> |--------|----------------|---|---------|
+> | Vuelta | producto (antes) | x | producto (después) |
+> |--------|------------------|---|--------------------|
+> | inicio | | | 1 |
 > | 1 | 1 | 2 | 2 |
 > | 2 | 2 | 3 | 6 |
 > | 3 | 6 | 4 | 24 |
 >
-> El resultado es `24`. Se empieza en 1, no en 0: con 0, todo se
+> Muestra `24`. Se empieza en 1, no en 0: con 0, todo se
 > multiplicaría por cero.
 
 **Pregunta 3:** con `fn f(n) = if n > 3 then n - 3 else n + 3`, ¿cuánto
@@ -634,11 +783,13 @@ vale `f(f(2))`?
   código, una fila de la tabla de seguimiento.
 - Adivina la salida **antes** de ejecutar, y luego compara: la diferencia
   muestra lo que te queda por entender.
-- En Rythme, cada casilla se rellena una sola vez: los valores nunca
-  cambian.
-- Para `fold` y la recursión, una fila por vuelta o por llamada; el valor
-  recibido es el de la fila de arriba.
-- `print` con etiquetas, `debug`, `scan` y `rythme steps` hacen que el
-  programa muestre sus pasos.
+- Cuando un nombre recibe un valor nuevo (`total += x`), escríbelo en una
+  fila nueva: el último valor de la columna es el bueno.
+- Para un bucle o una recursión, una fila por vuelta o por llamada; el valor
+  inicial es el de la fila de arriba.
+- Para un bucle `while`, escribe también la última pregunta, la que responde
+  `false`.
+- `print` con etiquetas, `debug`, `rythme steps` y `rythme debug` muestran
+  los pasos del programa.
 
 Siguiente: [las trampas del principiante en Rythme](pieges.md).

@@ -4,10 +4,10 @@ This page gathers the twelve surprises that most often block beginners in Rythme
 
 > **Goals:**
 >
-> - you will know why a value never changes, and what to write instead;
-> - you will know how to replace a loop and a `null` value;
+> - you will know why a list never changes in place, and what to write instead;
+> - you will know how to write a loop without mistakes, and how to replace a `null` value;
 > - you will know how to avoid the number traps: `/`, `//` and `0.1 + 0.2`;
-> - you will know why a text and a number do not mix;
+> - you will know what `+` does between a text and a number;
 > - you will know how to read Rythme's messages when you fall into a trap.
 
 ## How to read this page
@@ -29,69 +29,77 @@ surprises you.
 
 ## Value traps
 
-### 1. You cannot change the value of a name
+### 1. A function does not change an outside name
 
-**You expect:** `total = total + 1` adds 1 to `total`, as in almost every
-language.
+**You expect:** a function `add` can increase the `total` written above it.
 
 ```rythme norun
-total = 1
-total = total + 1
+total = 10
+
+fn add(n)
+  total += n
+end
+
+add(5)
 print(total)
 ```
 
 ```text
-error[E011]: `total` is already defined
- --> main.ry:2:1
+error[E011]: `total` is defined outside of this function, which cannot change it
+ --> main.ry:4:3
   |
-2 | total = total + 1
-  | ^^^^^ defined again here
+4 |   total += n
+  |   ^^^^^ changed here
   |
-1 | total = 1
-  | ----- first defined here
+1 | total = 10
+  | ----- defined here
   |
-  = help: values never change in Rythme: give the new value a new name, like `total2 = total + 1`
+  = help: a function cannot change a `total` defined outside of it: make the new value the last line of `add`, and keep it where you call it:
+        total = add(...)
   = more about this error: `rythme explain E011`
 ```
 
-**Why:** in Rythme, a [value](../debuter/glossaire.md#value) is
-[immutable](../debuter/glossaire.md#immutable): it never changes. A name is
-a label stuck for good on a box.
+**Why:** a name is a label stuck on a [value](../debuter/glossaire.md#value).
+You can move it whenever you want: `total = total + 5` and `total += 5` work
+very well.
 
 ```text
- total ──► [ 1 ]        total2 ──► [ 2 ]
- (label stuck on)       (new label, new box)
+ total ──► [ 10 ]     then total += 5     total ──► [ 15 ]
 ```
 
-**The fix:** give the new value a new name.
+But a function works in its own corner: it receives values and returns one.
+It does not touch the labels of others. That way, a call never changes
+anything behind your back.
+
+**The fix:** the function **returns** the new total, and the code that calls
+it keeps it.
 
 ```rythme
-total = 1
-total2 = total + 1
-print(total, total2)
+fn add(total n) = total + n
+
+total = 10
+total = add(total 5)
+print(total)
 ```
 
 ```sortie
-1 2
+15
 ```
 
-`+=` and `++` do not exist either, for the same reason.
-
-Try it: replace `total2` with `total` on the second line. Rythme refuses the
-program before it even runs it.
+Try it: add the line `total += 1` before the `print`. You get 16.
 
 ### 2. push and put change nothing
 
-**You expect:** `push(shopping, "eggs")` adds the eggs to the list.
+**You expect:** `push(shopping "eggs")` adds the eggs to the list.
 
 ```rythme
-shopping = ["bread", "milk"]
-push(shopping, "eggs")
+shopping = ["bread" "milk"]
+push(shopping "eggs")
 print(shopping)
 ```
 
 ```sortie
-["bread", "milk"]
+["bread" "milk"]
 ```
 
 The eggs are gone! Yet Rythme warned you, with a warning:
@@ -100,39 +108,39 @@ The eggs are gone! Yet Rythme warned you, with a warning:
 warning[W008]: the result of `push` is lost
  --> main.ry:2:1
   |
-2 | push(shopping, "eggs")
-  | ^^^^^^^^^^^^^^^^^^^^^^ this value is lost
+2 | push(shopping "eggs")
+  | ^^^^^^^^^^^^^^^^^^^^^ this value is lost
   |
-  = help: values never change: `push(list, x)` gives a new value, and changes nothing.
-      To keep it, give it a name: `new = push(list, x)`
+  = help: `push(list x)` gives a new value, and changes nothing: `shopping` stays as it is.
+      To change `shopping`, give it the new value:
+        shopping = push(shopping "eggs")
 ```
 
-**Why:** `push` makes a **new** list. Since nobody gives it a name, it is
-lost. The same goes for `put` on a
+**Why:** a list is [immutable](../debuter/glossaire.md#immutable): it never
+changes in place. `push` makes a **new** list. Since nobody gives it a name,
+it is lost. The same goes for `put` on a
 [dictionary](../debuter/glossaire.md#dictionary).
 
-**The fix:** keep the result under a new name.
+**The fix:** give the new list to the name.
 
 ```rythme
-shopping = ["bread", "milk"]
-shopping2 = push(shopping, "eggs")
+shopping = ["bread" "milk"]
+shopping = push(shopping "eggs")
 print(shopping)
-print(shopping2)
 ```
 
 ```sortie
-["bread", "milk"]
-["bread", "milk", "eggs"]
+["bread" "milk" "eggs"]
 ```
 
-It is like a photocopy of the shopping list: you write on the copy, the
-original does not move.
+It is like a photocopy of the shopping list: you write on the copy, then you
+stick the label `shopping` on the copy.
 
 A field of a [record](../debuter/glossaire.md#record) cannot be
 changed either:
 
 ```rythme norun
-ada = {name: "Ada", age: 36}
+ada = {name: "Ada" age: 36}
 ada.age = 37
 ```
 
@@ -146,67 +154,140 @@ error[E001]: cannot give a value to this
 2 | ada.age = 37
   |         - `=` gives a name to a value
   |
-  = help: records cannot be changed; build a new one: `new = {..old, age: value}`
+  = help: a record is not changed in place: give its name a new record, the same with another `age`:
+        ada = {..ada age: 37}
   = more about this error: `rythme explain E001`
 ```
 
-You build a copy with one field changed:
+You build a copy with one field changed, and you give it to the name. To
+replace an element of a list, `grades[0] = 20` is refused in the same way:
+`set_at(list position value)` makes the copy.
 
 ```rythme
-ada = {name: "Ada", age: 36}
-ada2 = {..ada, age: 37}
-print(ada, ada2)
+ada = {name: "Ada" age: 36}
+ada = {..ada age: 37}
+print(ada)
+
+grades = [12 15 9]
+grades = set_at(grades 0 20)
+print(grades)
 ```
 
 ```sortie
-{name: "Ada", age: 36} {name: "Ada", age: 37}
+{name: "Ada" age: 37}
+[20 15 9]
 ```
 
-> **Remember:** in Rythme, nothing changes. You make a new value, and you
-> give it a new name.
+> **Remember:** a name can receive a new value, but a list or a record never
+> changes in place. You make the new one, and you give it back to the name:
+> `shopping = push(shopping "eggs")`.
 
-### 3. There is no for or while loop
+### 3. A loop needs do, and break does not exist
 
-**You expect:** a `for` [loop](../debuter/glossaire.md#loop) to
-repeat.
+**You expect (in Python):** a colon opens the
+[loop](../debuter/glossaire.md#loop).
 
 ```rythme norun
-for x in [1, 2]
+for x in [1 2 3]:
   print(x)
-end
 ```
 
 ```text
-error[E001]: `for` is not used in Rythme
- --> main.ry:1:1
+error[E001]: expected `do`, found `:`
+ --> main.ry:1:17
   |
-1 | for x in [1, 2]
-  | ^^^ comes from another language
+1 | for x in [1 2 3]:
+  |                 ^ expected `do` here
   |
-  = help: Rythme has no loops. Work on the whole list instead:
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      or write a recursive function. See `rythme help functional`.
+  = help: the body of a loop starts with `do` and ends with `end`, not with `:` or braces
+  = help: a `for` loop is written:
+        for x in list do
+          print(x)
+        end
   = more about this error: `rythme explain E001`
 ```
 
-**Why:** a loop changes a counter at each turn. But nothing changes in
-Rythme. Instead, you say "do this for the whole list".
+**Why:** in Rythme, the body of a loop goes from `do` to `end`. This is true
+for `for` and for `while`.
 
-**The fix:** `each` to **do** something with each element, `map` to
-**compute** a new list.
+**The fix:**
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print("element {x}"))
-doubles = [1, 2, 3] |> map(fn(x) = x * 2)
-print(doubles)
+for x in [1 2 3] do
+  print("element {x}")
+end
+
+n = 3
+
+while n > 0 do
+  print("again {n}")
+  n -= 1
+end
 ```
 
 ```sortie
 element 1
 element 2
 element 3
-[2, 4, 6]
+again 3
+again 2
+again 1
+```
+
+> **Warning:** without the line `n -= 1`, the condition `n > 0` would stay
+> true and the loop would never end. If this happens to you, `Ctrl+C` stops
+> the program.
+
+**You also expect:** `break` to leave a loop before the end.
+
+```rythme norun
+for name in ["Ada" "Bob" "Eve"] do
+  if name == "Bob" then break
+  print(name)
+end
+```
+
+```text
+error[E001]: `break` is not used in Rythme
+ --> main.ry:2:25
+  |
+2 |   if name == "Bob" then break
+  |                         ^^^^^ comes from another language
+  |
+  = help: Rythme has no `break`: say when the loop goes on in its condition (`while not found and i < n do`),
+      or put the loop in a function and leave it with `return`
+  = more about this error: `rythme explain E001`
+```
+
+**The fix:** put the loop in a function. `return` leaves the function, and so
+the loop too.
+
+```rythme
+fn search(names wanted)
+  for name in names do
+    if name == wanted then return "found"
+  end
+  "missing"
+end
+
+print(search(["Ada" "Bob" "Eve"] "Bob"))
+print(search(["Ada" "Bob" "Eve"] "Zoe"))
+```
+
+```sortie
+found
+missing
+```
+
+Finally, to **compute** a new list, you do not need a loop: `map` is shorter.
+
+```rythme
+doubles = [1 2 3] |> map(fn(x) = x * 2)
+print(doubles)
+```
+
+```sortie
+[2 4 6]
 ```
 
 Here is what `map` does, element by element:
@@ -214,13 +295,12 @@ Here is what `map` does, element by element:
 | Step | x | x * 2 | List built |
 |------|---|-------|------------|
 | 1 | 1 | 2 | `[2]` |
-| 2 | 2 | 4 | `[2, 4]` |
-| 3 | 3 | 6 | `[2, 4, 6]` |
+| 2 | 2 | 4 | `[2 4]` |
+| 3 | 3 | 6 | `[2 4 6]` |
 
-For a "while" loop, write a function that calls itself
-(see [loops](boucles.md#repeating-with-recursion)).
+Everything is explained in [loops](boucles.md).
 
-Try it: replace `x * 2` with `x * x`. You get `[1, 4, 9]`.
+Try it: replace `x * 2` with `x * x`. You get `[1 4 9]`.
 
 ### 4. There is no null
 
@@ -248,7 +328,7 @@ many crashes. Instead, Rythme puts the value in a box, an
 something, `None` when the box is empty.
 
 ```rythme
-print(first(["a", "b"]), first([]))
+print(first(["a" "b"]) first([]))
 ```
 
 ```sortie
@@ -260,8 +340,8 @@ open it with `unwrap_or`, giving a fallback value:
 
 ```rythme
 nothing = first([]) |> unwrap_or(0)
-something = first([5, 6]) |> unwrap_or(0)
-print(nothing + 1, something + 1)
+something = first([5 6]) |> unwrap_or(0)
+print(nothing + 1 something + 1)
 ```
 
 ```sortie
@@ -270,7 +350,7 @@ print(nothing + 1, something + 1)
 
 Options are explained in detail in [handling errors](erreurs.md).
 
-> **Remember:** no `for`, no `null`. Rythme tells you what to write instead,
+> **Remember:** no `break`, no `null`. Rythme tells you what to write instead,
 > in the `help:` line.
 
 ## Number and text traps
@@ -280,7 +360,7 @@ Options are explained in detail in [handling errors](erreurs.md).
 **You expect:** `6 / 3` is `2`.
 
 ```rythme
-print(6 / 3, 7 / 2, 7 // 2)
+print(6 / 3 7 / 2 7 // 2)
 ```
 
 ```sortie
@@ -295,7 +375,7 @@ use integer division `//`.
 The trap appears when you use the result as a position:
 
 ```rythme norun
-grades = [12, 15, 9, 18]
+grades = [12 15 9 18]
 middle = len(grades) / 2
 print(grades[middle])
 ```
@@ -307,15 +387,16 @@ error[E005]: an index must be a whole number (Int), but got a value of type Floa
 3 | print(grades[middle])
   |              ^^^^^^
   |
+  = help: `/` always gives a Float: for a whole number, divide with `//`, like `(a + b) // 2`, or cut the decimals: `int(middle)`
   = more about this error: `rythme explain E005`
 ```
 
 **The fix:** `//` gives an integer.
 
 ```rythme
-grades = [12, 15, 9, 18]
+grades = [12 15 9 18]
 middle = len(grades) // 2
-print(middle, grades[middle])
+print(middle grades[middle])
 ```
 
 ```sortie
@@ -330,7 +411,7 @@ Try it: print `type_of(4 / 2)` then `type_of(4 // 2)`. You read `Float` then
 **You expect:** `0.1 + 0.2 == 0.3` is `true`.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -346,62 +427,92 @@ Python, JavaScript and Ruby do the same.
 dollars).
 
 ```rythme
-print(round(0.1 + 0.2, 2) == 0.3, 10 + 20 == 30)
+print(round(0.1 + 0.2 2) == 0.3 10 + 20 == 30)
 ```
 
 ```sortie
 true true
 ```
 
-### 7. A text and a number do not add up
+### 7. With a text, + glues instead of adding
 
-**You expect:** `"age: " + 36` gives `"age: 36"`.
+**You expect:** `"3" + 4` gives `7`.
+
+```rythme
+print("3" + 4)
+print("age: " + 36)
+```
+
+```sortie
+34
+age: 36
+```
+
+**Why:** between a text and a number, `+` **glues** the two and gives a text.
+This is handy to print `age: 36`. But `"3"`, between quotes, is a text, not
+the number 3. And `input` always gives a text, even when you type digits.
+
+The same trap, less visible: `+` goes from left to right.
+
+```rythme
+a = 2
+b = 3
+print("Total: " + a + b)
+print("Total: {a + b}")
+```
+
+```sortie
+Total: 23
+Total: 5
+```
+
+The first line glues `2`, then `3`. The second one computes `a + b` between
+the braces, then inserts the result.
+
+Only `+` accepts this mix. The other calculations are refused:
 
 ```rythme norun
-age = 36
-print("age: " + age)
+price = "12"
+print(price - 2)
 ```
 
 ```text
-error[E005]: cannot use `+` with Text and Int
- --> main.ry:2:15
+error[E005]: cannot use `-` with Text and Int
+ --> main.ry:2:13
   |
-2 | print("age: " + age)
-  |               ^ Text "age: " + Int
+2 | print(price - 2)
+  |             ^ Text - Int 2
   |
-  = help: to build a text with a value inside, use braces: "total: {x}"
-      or convert the value first: text(x)
+  = help: convert the text to a number first, with `int(t)` or `float(t)`
   = more about this error: `rythme explain E005`
 ```
 
-**Why:** Rythme never guesses. `"3" + 4`, is it `"34"` or `7`? Rather than
-choosing silently, it refuses. For the same reason, a text is never equal to
-a number:
+And a text is never equal to a number:
 
 ```rythme
-print("1" == 1, 1 == 1.0)
+print("1" == 1 1 == 1.0)
 ```
 
 ```sortie
 false true
 ```
 
-**The fix:** put the value between braces, or convert it with `text`.
+**The fix:** turn the text into a number first, with `int`.
 
 ```rythme
-age = 36
-print("age: {age}", "age: " + text(age))
+price = "12"
+print(int(price) - 2 int("3") + 4)
 ```
 
 ```sortie
-age: 36 age: 36
+10 7
 ```
 
-The other way round, `parse_int` reads a number from a text. But it gives a
-box `Ok(42)`, not `42`, because the text may not be a number:
+If the text may not be a number, `int` could stop the program. Use `parse_int`
+then. It gives a box `Ok(42)`, not `42`: open it with `unwrap_or`.
 
 ```rythme
-print(parse_int("42"), parse_int("hello"))
+print(parse_int("42") parse_int("hello"))
 n = parse_int("42") |> unwrap_or(0)
 print(n + 1)
 ```
@@ -411,48 +522,63 @@ Ok(42) Err("\"hello\" is not a whole number")
 43
 ```
 
-> **Remember:** a text stays a text, a number stays a number. To go from one
-> to the other: `"{x}"` or `text(x)` one way, `parse_int` the other way.
+> **Remember:** to show a value in a text, write `"{x}"`. To compute with a
+> text, turn it into a number first: `int` or `parse_int`.
 
 ## Writing traps
 
-### 8. An if always has an else
+### 8. An if that gives a value needs an else
 
-**You expect:** an `if` without `else`, which does nothing when the
-condition is false.
+**You expect:** without `else`, `sign` gets "nothing" when the condition is
+false.
 
 ```rythme norun
 x = 5
-if x > 0 then print("positive")
+sign = if x > 0 then "positive"
+print(sign)
 ```
 
 ```text
 error[E019]: this `if` has no `else`
- --> main.ry:2:1
+ --> main.ry:2:8
   |
-2 | if x > 0 then print("positive")
-  | ^^ every `if` must have an `else`
+2 | sign = if x > 0 then "positive"
+  |        ^^ its value is used: it needs both cases
   |
-3 | 
-  | - expected `else` here
+3 | print(sign)
+  | ----- expected `else` here
   |
-  = help: in Rythme, `if` always gives a value, so it needs both cases:
+  = help: to give a value, `if` needs both cases:
         if age >= 18 then "adult" else "minor"
   = more about this error: `rythme explain E019`
 ```
 
-**Why:** in Rythme, `if` gives a value, like a calculation. It needs a value
-for both cases.
+**Why:** here, `if` gives a value, like a calculation. It needs a value in
+both cases.
 
-**The fix:** when there is nothing to do, give the empty value `()`.
+**The fix:** add `else`.
 
 ```rythme
 x = 5
-if x > 0 then print("positive") else ()
+sign = if x > 0 then "positive" else "negative or zero"
+print(sign)
 ```
 
 ```sortie
 positive
+```
+
+When `if` **does** something, without giving a value, `else` is not
+required:
+
+```rythme
+x = 5
+if x > 0 then print("x is positive")
+if x > 100 then print("x is very large")
+```
+
+```sortie
+x is positive
 ```
 
 Another surprise: the [condition](../debuter/glossaire.md#condition) must
@@ -495,10 +621,7 @@ error[E020]: missing `end` to close this `fn`
 1 | fn double(x)
   | ^^ this `fn` is never closed
   |
-4 | 
-  | - the code ends here
-  |
-  = help: add `end` on its own line after the last line of the block
+  = help: add `end` on its own line, after line 2
   = more about this error: `rythme explain E020`
 ```
 
@@ -512,6 +635,7 @@ error[E020]: missing `end` to close this `fn`
 fn double(x)
   x * 2
 end
+
 print(double(4))
 ```
 
@@ -525,8 +649,9 @@ fn double(x)      ◄── opens the block
 end               ◄── closes the block
 ```
 
-A one-line function does not need `end`:
-`fn double(x) = x * 2`.
+The same goes for an `if`, a `for`, a `while` or a `match` written on several
+lines. On a single line, there is no `end`: `fn double(x) = x * 2`,
+`for x in [1 2] do print(x)`.
 
 > **Tip:** `rythme fmt main.ry` puts the spaces in the right place for
 > you.
@@ -564,13 +689,13 @@ Total = 3
 ```
 
 ```text
-error[E003]: unknown constructor `Total`
+error[E003]: `Total` cannot name a value: it starts with a capital letter
  --> main.ry:1:1
   |
 1 | Total = 3
-  | ^^^^^ not defined
+  | ^^^^^ a capital letter
   |
-  = help: constructors are defined with `type`: `type Name = Total(field) | Other`
+  = help: a name for a value starts with a small letter: `total = 3` (capitals are for types and their cases)
   = more about this error: `rythme explain E003`
 ```
 
@@ -582,8 +707,8 @@ variants (see [your own types](types.md)). Write `total = 3`.
 **You expect:** the first element is at position 1.
 
 ```rythme
-grades = [12, 15, 9]
-print(grades[0], grades[2], grades[-1])
+grades = [12 15 9]
+print(grades[0] grades[2] grades[-1])
 ```
 
 ```sortie
@@ -592,14 +717,14 @@ print(grades[0], grades[2], grades[-1])
 
 ```text
  position:    0    1    2
- grades:    [ 12 , 15 , 9 ]
-                        -1  (the last one, counting from the end)
+ grades:    [ 12   15   9 ]
+                       -1  (the last one, counting from the end)
 ```
 
 So the last element of a list of 3 is at position 2, not 3:
 
 ```rythme norun
-fruits = ["apple", "pear", "kiwi"]
+fruits = ["apple" "pear" "kiwi"]
 print(fruits[3])
 ```
 
@@ -615,12 +740,46 @@ error[E007]: index 3 is out of range: the list has 3 element(s)
   = more about this error: `rythme explain E007`
 ```
 
-**The fix:** `fruits[-1]` for the last one, or `get(fruits, 3)` which gives
+**The fix:** `fruits[-1]` for the last one, or `get(fruits 3)` which gives
 `None` instead of stopping.
 
-### 12. A line that starts with - is a new line of code
+### 12. The place of the - sign matters
 
-**You expect:** a long calculation can continue on the next line.
+**You expect:** `price -discount` is a subtraction.
+
+```rythme
+price = 10
+discount = 3
+print(price -discount)
+```
+
+```sortie
+10 -3
+```
+
+**Why:** in a call or a list, a space **separates** the values. Rythme reads
+two values here: `price`, then `-discount` ("minus discount"). It says
+nothing, because both ways of writing are allowed.
+
+**The fix:** put a space on **both** sides of the `-`.
+
+```rythme
+price = 10
+discount = 3
+print(price - discount)
+print([price - 1 price -1])
+```
+
+```sortie
+7
+[9 10 -1]
+```
+
+For the same reason, a call is written without a space before the
+parenthesis: `double(4)`, not `double (4)`.
+
+Another surprise: a line that **starts** with `-` is a new line of code. It
+does not continue the line above.
 
 ```rythme norun
 price = 10
@@ -644,17 +803,15 @@ error[E024]: this line computes a value but does nothing with it
   = more about this error: `rythme explain E024`
 ```
 
-**Why:** `-discount` on its own is already a valid calculation ("minus
-discount"). So Rythme does not know it should attach it to the line
-above.
-
-**The fix:** leave the operator at the end of the first line.
+Leave the operator at the end of the first line:
 
 ```rythme
 price = 10
 discount = 3
+
 total = price -
   discount
+
 print(total)
 ```
 
@@ -686,27 +843,28 @@ error[E018]: unexpected character `'`
 
 A text is always written between straight double quotes: `name = "Ada"`.
 
-### Writing return
+### Writing x++
 
 ```rythme norun
-fn double(x)
-  return x * 2
-end
+counter = 0
+counter++
+print(counter)
 ```
 
 ```text
-error[E001]: `return` is not used in Rythme
- --> main.ry:2:3
+error[E018]: `++` is not an operator in Rythme
+ --> main.ry:2:8
   |
-2 |   return x * 2
-  |   ^^^^^^ comes from another language
+2 | counter++
+  |        ^^
   |
-  = help: no `return` needed: the last expression of a function is its result.
-      To stop early with an error, return `Err(...)` and use `?`.
-  = more about this error: `rythme explain E001`
+  = help: to add one, write `x += 1`;
+      to join two lists or two texts, use `+`: `[1] + [2]`
+  = more about this error: `rythme explain E018`
 ```
 
-The last line of a function is its result: simply write `x * 2`.
+To add 1, write `counter += 1`. In the same way, `-=`, `*=` and `/=` subtract,
+multiply and divide.
 
 ### Comparing with = instead of ==
 
@@ -722,8 +880,8 @@ error[E001]: expected `then`, found `=`
 2 | print(if x = 3 then "three" else "other")
   |            ^ expected `then` here
   |
-  = help: to compare two values, use `==`
   = help: an `if` is written: `if condition then value else other_value`
+  = help: Rythme has no named arguments (`name=value`): give the values in order, like `round(x 2)` (`rythme help NAME` shows the order)
   = more about this error: `rythme explain E001`
 ```
 
@@ -731,19 +889,19 @@ error[E001]: expected `then`, found `=`
 
 ## Test yourself
 
-**Question 1:** this program prints `[1, 2]`. Why is the 3 not there, and
+**Question 1:** this program prints `[1 2]`. Why is the 3 not there, and
 how do you keep it?
 
-```rythme norun
-xs = [1, 2]
-push(xs, 3)
+```rythme
+xs = [1 2]
+push(xs 3)
 print(xs)
 ```
 
 > **Answer**
 >
-> `push` does not change `xs`: it makes a new list, lost here because it has
-> no name. Write `xs2 = push(xs, 3)` then `print(xs2)`.
+> `push` does not change `xs`: it makes a new list, lost here because no
+> name keeps it. Write `xs = push(xs 3)`.
 
 **Question 2:** what are `9 / 3` and `9 // 3`?
 
@@ -751,23 +909,27 @@ print(xs)
 >
 > `3.0` and `3`. `/` always gives a decimal number; `//` gives an integer.
 
-**Question 3:** how do you print `Score: 12` when `score = 12`?
+**Question 3:** what does `"2" + 3` give? And how do you get 5?
 
 > **Answer**
 >
-> `print("Score: {score}")`, or `print("Score: " + text(score))`.
-> `"Score: " + score` is error E005: a text and a number do not add up.
+> `"2" + 3` gives the text `23`: with a text, `+` glues. To get 5, turn the
+> text into a number first: `int("2") + 3`.
 
 ## Summary
 
-- Nothing changes: `push`, `put` and `{..r, field: v}` give a new value, to
-  store under a new name.
-- No loops and no `null`: `each`, `map` and recursion on one side, `Some(x)`
-  and `None` on the other.
+- A name can change (`total += 1`), but a function does not change an outside
+  name: it returns the new value.
+- A list or a record never changes in place: `push`, `put`, `set_at` and
+  `{..r field: v}` give a new value, to give back to the name.
+- A loop goes from `do` to `end`. No `break` and no `null`: `return` in a
+  function on one side, `Some(x)` and `None` on the other.
 - `/` gives a decimal number, `//` an integer; round before comparing
   decimal numbers.
-- A text and a number do not mix: `"{x}"`, `text(x)` and `parse_int`.
-- Every `if` has an `else`, and `end` closes a block.
+- With a text, `+` glues: `"{x}"` to print, `int` or `parse_int` before you
+  compute.
+- An `if` that gives a value has an `else`, and `end` closes a block.
+- A space separates the values: write `a - b`, and `f(x)` without a space.
 - Names care about accents and capital letters, and positions start at 0.
 
 Next: [exercises to get started](exercices-faciles.md)

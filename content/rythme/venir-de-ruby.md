@@ -5,124 +5,178 @@ Si vous connaissez déjà Ruby ou Python, Rythme vous semblera familier, à quel
 > **Objectifs :**
 >
 > - vous saurez ce qui marche en Rythme comme en Ruby, et ce qui change ;
-> - vous saurez remplacer une boucle par `each`, `map`, `fold` ou une fonction récursive ;
-> - vous saurez construire de nouvelles valeurs au lieu de modifier les anciennes ;
+> - vous saurez choisir entre une boucle `for` ou `while` et `map`, `filter` ou `sum` ;
+> - vous saurez donner une nouvelle valeur à un nom, au lieu de modifier une liste sur place ;
 > - vous saurez remplacer `nil` par une `Option` et les exceptions par un `Result` ;
 > - vous saurez traduire un petit programme Ruby en Rythme.
 
 ## Ce qui ne change pas
 
-Rythme emprunte beaucoup à Ruby : les blocs, les méthodes appelées avec un
-point, les noms qui finissent par `?`, `puts`, l'insertion `#{...}` dans
-les textes. Beaucoup de noms Ruby existent aussi : `select`, `reduce`,
-`uniq`, `upcase`, `include?`, `size`... Ce code se lit presque comme du
+Rythme ressemble beaucoup à Ruby : `for` et `while`, `x += 1`, `return`,
+`end` pour fermer, les méthodes appelées avec un point, les noms qui
+finissent par `?`, les symboles comme `:ok`. Ce code se lit presque comme du
 Ruby :
 
 ```rythme
-noms = ["Ada", "Grace", "Alan"]
-noms.each do |nom|
-  puts "Bonjour, #{nom} !"
+noms = ["Ada" "Grace" "Alan"]
+
+for nom in noms do
+  print("Bonjour, {nom} !")
 end
 
-carres = [1, 2, 3, 4, 5, 6]
-  .select(even?)
-  .map { |x| x * x }
+total = 0
+
+for x in [1 2 3] do
+  total += x
+end
+
+print(total)
+
+carres = [1 2 3 4 5 6]
+  .filter(is_even)
+  .map(fn(x) = x * x)
   .sum
 
-puts carres
-puts noms.map { |n| n.upcase }.include?("ADA")
+print(carres)
 ```
 
 ```sortie
 Bonjour, Ada !
 Bonjour, Grace !
 Bonjour, Alan !
+6
 56
-true
 ```
 
-Et de Python, Rythme garde `print`, `len`, les listes `[1, 2]`, `//` pour
-la division entière, et des entiers sans limite de taille.
+Avec le point, `xs.sum` et `sum(xs)` sont la même chose : quand la valeur n'a
+pas de champ de ce nom, Rythme appelle la fonction.
+
+Et de Python, Rythme garde `print`, `len`, `//` pour la division entière, et
+des entiers sans limite de taille.
+
+## Une seule façon d'écrire
+
+Ruby aime offrir plusieurs façons d'écrire la même chose. Rythme en choisit
+**une seule**. Voici les habitudes à changer :
+
+| En Ruby | En Rythme |
+|---------|-----------|
+| `puts "salut"` | `print("salut")` : un appel a toujours des parenthèses |
+| `"Bonjour #{nom}"` | `"Bonjour {nom}"` : des accolades, sans `#` |
+| `[1, 2, 3]` | `[1 2 3]` : un espace suffit, la virgule est facultative |
+| `xs.map { \|x\| x * 2 }` | `xs.map(fn(x) = x * 2)` : une fonction entre les parenthèses, pas de bloc |
+| `unless fini` | `if not fini then ...` |
+| `puts "oui" if ok` | `if ok then print("oui")` : la condition vient en premier |
+
+Beaucoup de noms changent aussi : `select` devient `filter`, `reduce`
+devient `fold`, `uniq` devient `unique`, `upcase` devient `upper`,
+`include?` devient `contains`, `length` devient `len`. Si vous écrivez le
+nom de Ruby, le message d'erreur donne celui de Rythme, et la commande
+`rythme fix fichier.ry` fait la correction pour vous.
 
 ## Le grand tableau de correspondance
 
 | Idée | Ruby | Python | Rythme |
 |------|------|--------|--------|
-| afficher | `puts "salut"` | `print("salut")` | `print("salut")` ou `puts "salut"` |
+| afficher | `puts "salut"` | `print("salut")` | `print("salut")` |
 | insérer une valeur | `"total : #{x}"` | `f"total : {x}"` | `"total : {x}"` |
 | une fonction | `def double(x) = x * 2` | `def double(x): return x * 2` | `fn double(x) = x * 2` |
 | une fonction anonyme | `->(x) { x * 2 }` | `lambda x: x * 2` | `fn(x) = x * 2` |
-| le résultat | dernière ligne, ou `return` | `return` | dernière ligne, toujours |
-| transformer | `xs.map { \|x\| x * 2 }` | `[x * 2 for x in xs]` | `map(xs, fn(x) = x * 2)` |
-| garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs, is_even)` |
-| réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs, 0, fn(a, x) = a + x)` |
-| enchaîner | `xs.sort.reverse` | `sorted(xs)[::-1]` | `xs \|> sort \|> reverse` |
-| répéter | `xs.each { ... }`, `while` | `for x in xs:` | `each(xs, f)`, récursion |
-| condition | `a if c` (sans else possible) | `a if c else b` | `if c then a else b` (else obligatoire) |
+| le résultat | dernière ligne, ou `return` | `return` | dernière ligne, ou `return` pour sortir plus tôt |
+| faire pour chacun | `xs.each { \|x\| puts x }` | `for x in xs: print(x)` | `for x in xs do print(x)` |
+| avec la position | `xs.each_with_index { ... }` | `for i, x in enumerate(xs):` | `for [i x] in enumerate(xs) do ... end` |
+| tant que | `while n > 0 ... end` | `while n > 0:` | `while n > 0 do ... end` |
+| transformer | `xs.map { \|x\| x * 2 }` | `[x * 2 for x in xs]` | `map(xs fn(x) = x * 2)` |
+| garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs is_even)` |
+| réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs 0 fn(a x) = a + x)` |
+| enchaîner | `xs.sort.reverse` | `sorted(xs)[::-1]` | `xs \|> sort \|> reverse`, ou `xs.sort.reverse` |
+| condition | `ok ? a : b` | `a if ok else b` | `if ok then a else b` |
 | choisir un cas | `case x when 1 then ...` | `match x: case 1: ...` | `match x` puis `1 -> ...` et `end` |
 | pas de valeur | `nil` | `None` | `None`, et `Some(x)` pour une valeur |
 | un échec | `raise` / `rescue` | `raise` / `except` | `Err(e)` / `Ok(x)`, avec `match` ou `?` |
-| modifier | `x += 1`, `xs << 4` | `x += 1`, `xs.append(4)` | impossible : `x2 = x + 1`, `push(xs, 4)` |
-| des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada", age: 36}` |
-| un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada", 36]])` |
+| changer un nom | `x += 1` | `x += 1` | `x += 1` |
+| ajouter à une liste | `xs << 4` | `xs.append(4)` | `xs = push(xs 4)` |
+| des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada" age: 36}` |
+| un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada" 36]])` |
 | des sortes de valeurs | `class` | `class` | `type Forme = Cercle(r) \| Carre(c)` |
 | `7 / 2` | `3` | `3.5` | `3.5` (et `7 // 2` vaut `3`) |
-| tester | `minitest`, `rspec` | `pytest` | `test "nom" = assert_eq(a, b)` |
+| tester | `minitest`, `rspec` | `pytest` | `test "nom" = assert_eq(a b)` |
 
-Les quatre plus grandes différences sont dans les sections suivantes.
+Les plus grandes différences sont dans les sections suivantes.
 
-## Pas de boucles : each, map et la récursion
+## Répéter : for, while et map
 
-Rythme n'a ni `for`, ni `while`, ni `loop`. On ne dit pas « répète ceci »,
-on dit « fais ceci **pour chaque** élément » :
+En Ruby, on répète surtout avec des blocs : `each`, `map`, `select`. Rythme
+n'a pas de blocs, et sépare deux besoins :
 
-- `each` pour un effet sur chaque élément (afficher) ;
-- `map` pour transformer chaque élément ;
-- `filter` pour en garder certains, `fold` pour les combiner en une valeur ;
-- une fonction [récursive](../debuter/glossaire.md#recursion) quand on ne
-  sait pas d'avance combien de fois répéter.
+- **faire** quelque chose pour chaque élément (afficher, compter) : une
+  boucle `for` ;
+- **calculer** une nouvelle liste ou un total : `map`, `filter`, `sum`, ou
+  `fold` pour les cas plus rares.
+
+Et `while` répète tant qu'une condition est vraie, quand on ne sait pas
+d'avance combien de tours il faudra.
 
 ```rythme
-1..3 |> each(fn(i) = print("tour {i}"))
+for i in 1..3 do print("tour {i}")
 
-fn compte_a_rebours(0) = "partez !"
-fn compte_a_rebours(n) = "{n}... " + compte_a_rebours(n - 1)
+print(map([1 2 3] fn(x) = x * 10))
 
-print(compte_a_rebours(3))
+n = 3
+
+while n > 0 do
+  print("{n}...")
+  n -= 1
+end
+
+print("partez !")
 ```
 
 ```sortie
 tour 1
 tour 2
 tour 3
-3... 2... 1... partez !
+[10 20 30]
+3...
+2...
+1...
+partez !
 ```
 
-## Pas de mutation : de nouvelles valeurs
+`break` et `next` n'existent pas. Pour s'arrêter plus tôt, mettez la
+condition dans le `while`, ou rangez la boucle dans une fonction et quittez-la
+avec `return`. Voir [les boucles](boucles.md).
 
-En Ruby, on modifie : `total += 5`, `liste << 4`, `compte.solde = 150`. En
-Rythme, les valeurs sont [immuables](../debuter/glossaire.md#immuable) :
-on **construit une nouvelle valeur**, avec un nouveau nom.
+## Un nom change, une liste non
+
+En Ruby, `liste << 4` modifie la liste elle-même, et `compte.solde = 150`
+modifie l'objet. Toutes les variables qui désignent la même liste voient le
+changement.
+
+En Rythme, un **nom** peut recevoir une nouvelle valeur, comme `x += 1`. Mais
+une liste ou un enregistrement ne change jamais sur place : ils sont
+[immuables](../debuter/glossaire.md#immuable). On **construit une nouvelle
+valeur**, et on la donne au nom :
 
 ```rythme
-liste = [1, 2, 3]
-plus_long = push(liste, 4)
+liste = [1 2 3]
+copie = liste
+liste = push(liste 4)
+print(liste copie)
 
-compte = {titulaire: "Ada", solde: 100}
-apres_depot = {..compte, solde: compte.solde + 50}
-
-print(liste, plus_long)
-print(compte.solde, apres_depot.solde)
+compte = {titulaire: "Ada" solde: 100}
+compte = {..compte solde: compte.solde + 50}
+print(compte)
 ```
 
 ```sortie
-[1, 2, 3] [1, 2, 3, 4]
-100 150
+[1 2 3 4] [1 2 3]
+{titulaire: "Ada" solde: 150}
 ```
 
-`{..compte, solde: ...}` recopie tous les champs de `compte` et remplace
-`solde`. L'ancien compte reste intact : aucune fonction ne peut le changer
-dans votre dos.
+`{..compte solde: ...}` recopie tous les champs de `compte` et remplace
+`solde`. Remarquez `copie` : elle n'a pas bougé. Aucune ligne de code ne peut
+changer une valeur dans votre dos.
 
 ## Pas de nil : Option
 
@@ -133,14 +187,16 @@ donne la célèbre `NoMethodError: undefined method for nil`. En Rythme,
 la boîte, donc sans penser au cas vide.
 
 ```rythme
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
-print(unwrap_or(first([]), "rien"))
+print(find([1 4 7] is_even) find([1 3] is_even))
+print(unwrap_or(first([]) "rien"))
 ```
 
 ```sortie
 Some(4) None
 rien
 ```
+
+Le mot `nil` n'existe pas : l'écrire est une erreur, qui vous propose `None`.
 
 ## Pas d'exceptions : Result
 
@@ -150,7 +206,7 @@ En Ruby, `Integer("abc")` lève une exception, qui remonte jusqu'à un
 ou `Err(message)`. L'échec est une valeur ordinaire, visible dans le code.
 
 ```rythme
-print(parse_int("42"), parse_int("abc"))
+print(parse_int("42") parse_int("abc"))
 ```
 
 ```sortie
@@ -161,57 +217,63 @@ Dans une fonction, `?` joue le rôle d'un `raise` automatique : sur un
 `Err`, la fonction s'arrête et renvoie l'erreur. Voir
 [gérer les erreurs](erreurs.md).
 
-## if a toujours un else
+## if donne une valeur
 
-En Ruby, `puts "oui" if ok` ne fait rien quand `ok` est faux. En Rythme,
-`if` est une expression qui **donne toujours une valeur** : il lui faut
-donc les deux cas. Quand il n'y a rien à faire, donnez `()`, la valeur
-« rien d'intéressant ».
+Comme en Ruby, `if` peut donner une valeur ; il a alors besoin d'un `else`.
+Quand il **fait** seulement quelque chose, le `else` est facultatif. Sur
+plusieurs lignes, un seul `end` ferme le tout.
 
 ```rythme
 x = 5
 signe = if x > 0 then "positif" else "négatif ou nul"
 print(signe)
 
-ok = true
-if ok then print("oui") else ()
+if x > 3 then print("plus grand que 3")
+
+if x > 0 then
+  moitie = x / 2
+  print("la moitié : {moitie}")
+else
+  print("pas de moitié")
+end
 ```
 
 ```sortie
 positif
-oui
+plus grand que 3
+la moitié : 2.5
 ```
 
-`unless`, comme en Ruby, est le contraire de `if` : il a lui aussi
-toujours un `else`.
+Attention à deux détails : le mot `then` est obligatoire, et la condition
+doit être un vrai booléen. En Ruby, tout ce qui n'est ni `nil` ni `false`
+compte comme vrai ; en Rythme, `if 1 then ...` est une erreur.
 
 ## rythme help ruby
 
-Rythme a une page d'aide pour les habitués de Ruby. En voici le début et
-la partie « Ce qui change » :
+Rythme a une page d'aide pour les habitués de Ruby. En voici une partie :
 
 ```text
 $ rythme help ruby
 VENIR DE RUBY
-
-Rythme se lit comme Ruby, mais ses valeurs ne changent jamais : pas de
-mutation, pas de nil, pas d'exceptions. Ce que vous savez de Ruby marche
-presque toujours :
 ...
-Ce qui change
-  parenthèses     un appel dans une expression en a besoin : x = len(xs),
-                  pas x = len xs
-  pas de mutation pas de x += 1 : donnez un nouveau nom à la nouvelle valeur,
-                  total2 = total + 1
-  pas de nil      une valeur absente est None, une valeur présente Some(x)
-  pas d'exception les erreurs sont des valeurs, Ok(x) ou Err(message),
-                  transmises avec ?
-  if et unless    ont toujours un else : ils donnent une valeur ; pas de
-                  `return`, la dernière ligne d'une fonction est son résultat
-  pas de classes  enregistrements {nom: "Ada"} et types : type Forme = Cercle(r) | Carre(c)
-  pas de boucles  each, map, select, reduce, ou une fonction qui s'appelle
-  case/when       match valeur ... end, un cas par ligne : motif -> résultat
+Ruby                                Rythme
+  puts "salut"                        print("salut")
+  xs.map do |x| x * 2 end             xs.map(fn(x) = x * 2)
+  xs.select { |x| x > 2 }             xs.filter(fn(x) = x > 2)
+  xs.each do |x| ... end              for x in xs do ... end
+  "Bonjour #{nom}"                    "Bonjour {nom}"
+  unless fini then a else b           if not fini then a else b
+  x += 1                              x += 1
+  while c do ... end                  while c do ... end
+  xs << 4                             xs = push(xs 4)
+  return x                            return x, ou simplement x sur la dernière ligne
+  nil                                 None, et Some(x) pour une valeur
+  raise / rescue                      Err(message) et Ok(x), transmis avec ?
+  case x when ... end                 match x ... end, un cas par ligne
+  class                               enregistrements {nom: "Ada"} et types
 ```
+
+`rythme help python` existe aussi, pour les habitués de Python.
 
 ## Traduire cinq programmes Ruby
 
@@ -233,25 +295,38 @@ puts total
 24
 ```
 
-Deux obstacles : `total += n` modifie une valeur, et `if` n'a pas de
-`else`. Mais que fait ce code ? Il **garde** les nombres pairs, puis en
-fait la **somme**. Écrivons exactement cela :
+La traduction suit le Ruby ligne à ligne : le bloc devient une boucle `for`,
+et le `if` de fin de ligne passe devant.
 
 ```rythme
-nombres = [3, 8, 5, 12, 7, 4]
+nombres = [3 8 5 12 7 4]
+total = 0
 
-print(nombres |> filter(is_even) |> sum)
-print(nombres.select(even?).sum)
+for n in nombres do
+  if is_even(n) then total += n
+end
+
+print(total)
 ```
 
 ```sortie
 24
+```
+
+Mais que fait ce code ? Il **garde** les nombres pairs, puis en fait la
+**somme**. On peut écrire exactement cela :
+
+```rythme
+nombres = [3 8 5 12 7 4]
+print(nombres |> filter(is_even) |> sum)
+```
+
+```sortie
 24
 ```
 
-Les deux lignes sont justes : la seconde garde les noms Ruby. Une boucle
-avec un accumulateur cache presque toujours un `filter`, un `map`, un
-`sum` ou un `fold`.
+Les deux versions sont justes. Quand une boucle ne sert qu'à calculer un
+résultat, `filter`, `map` et `sum` sont souvent plus courts.
 
 ### 2. Compter avec un Hash
 
@@ -266,23 +341,38 @@ p compte
 {"le"=>3, "chat"=>1, "et"=>2, "chien"=>1, "loup"=>1}
 ```
 
-Le Hash est modifié à chaque tour. En Rythme, `fold` passe d'un tour à
-l'autre un dictionnaire **nouveau à chaque fois** : `put` renvoie une copie
-avec la clé mise à jour.
+Le Hash est modifié à chaque tour. En Rythme, `put` donne un **nouveau**
+dictionnaire avec la clé mise à jour, et on le donne au nom `compte` :
 
 ```rythme
 mots = split("le chat et le chien et le loup")
 
-compte = fold(mots, dict(), fn(d, m) = put(d, m, unwrap_or(get(d, m), 0) + 1))
+compte = dict()
+
+for m in mots do
+  compte = put(compte m unwrap_or(get(compte m) 0) + 1)
+end
+
 print(compte)
 ```
 
 ```sortie
-dict("chat" => 1, "chien" => 1, "et" => 2, "le" => 3, "loup" => 1)
+dict("chat" => 1 "chien" => 1 "et" => 2 "le" => 3 "loup" => 1)
 ```
 
-`get(d, m)` est une Option (le mot peut être absent) : `unwrap_or(..., 0)`
-joue le rôle du `Hash.new(0)` de Ruby.
+`get(compte m)` est une Option (le mot peut être absent) :
+`unwrap_or(... 0)` joue le rôle du `Hash.new(0)` de Ruby.
+
+Compter est si courant qu'une fonction le fait déjà. Elle porte le même nom
+qu'en Ruby, `tally` :
+
+```rythme
+print(tally(split("le chat et le chien et le loup")))
+```
+
+```sortie
+dict("chat" => 1 "chien" => 1 "et" => 2 "le" => 3 "loup" => 1)
+```
 
 ### 3. Chercher, et ne pas trouver
 
@@ -300,14 +390,14 @@ En Ruby, oublier le `trouve.nil?` ferait planter le programme. En Rythme,
 `find` donne une Option, et `match` oblige à traiter les deux cas :
 
 ```rythme
-utilisateurs = [{nom: "Ada", age: 36}, {nom: "Alan", age: 41}]
+utilisateurs = [{nom: "Ada" age: 36} {nom: "Alan" age: 41}]
 
-fn age_de(nom) = match find(utilisateurs, fn(u) = u.nom == nom)
+fn age_de(nom) = match find(utilisateurs fn(u) = u.nom == nom)
   Some(u) -> text(u.age)
   None -> "inconnu"
 end
 
-print(age_de("Grace"), age_de("Ada"))
+print(age_de("Grace") age_de("Ada"))
 ```
 
 ```sortie
@@ -348,13 +438,13 @@ Erreur : solde insuffisant
 Trois traductions à la fois :
 
 - la classe devient un enregistrement `{solde: 100}` ;
-- `@solde -= montant` devient un **nouveau** compte, `{..compte, solde: ...}` ;
+- `@solde -= montant` devient un **nouveau** compte, `{..compte solde: ...}` ;
 - `raise` devient `Err(...)`, et le succès `Ok(nouveau_compte)`.
 
 ```rythme
-fn retirer(compte, montant) =
+fn retirer(compte montant) =
   if montant > compte.solde then Err("solde insuffisant")
-  else Ok({..compte, solde: compte.solde - montant})
+  else Ok({..compte solde: compte.solde - montant})
 
 fn montrer(resultat) = match resultat
   Ok(c) -> print(c.solde)
@@ -362,8 +452,8 @@ fn montrer(resultat) = match resultat
 end
 
 compte = {solde: 100}
-montrer(retirer(compte, 30))
-montrer(retirer(compte, 500))
+montrer(retirer(compte 30))
+montrer(retirer(compte 500))
 ```
 
 ```sortie
@@ -375,16 +465,16 @@ Pour enchaîner deux retraits, `?` remplace le `begin`/`rescue` : au premier
 échec, la fonction renvoie l'erreur.
 
 ```rythme
-fn retirer(compte, montant) =
+fn retirer(compte montant) =
   if montant > compte.solde then Err("solde insuffisant")
-  else Ok({..compte, solde: compte.solde - montant})
+  else Ok({..compte solde: compte.solde - montant})
 
 fn deux_retraits(compte)
-  apres_un = retirer(compte, 30)?
-  retirer(apres_un, 50)
+  compte = retirer(compte 30)?
+  retirer(compte 50)
 end
 
-print(deux_retraits({solde: 100}), deux_retraits({solde: 60}))
+print(deux_retraits({solde: 100}) deux_retraits({solde: 60}))
 ```
 
 ```sortie
@@ -410,70 +500,73 @@ puts etapes
 8
 ```
 
-Une boucle `while` dont on ne connaît pas le nombre de tours devient une
-fonction récursive. Ce qui changeait à chaque tour (`n` et `etapes`)
-devient ses **paramètres**, et la condition d'arrêt devient un cas :
+C'est presque le même programme en Rythme :
 
 ```rythme
-fn etapes(1, compte) = compte
-fn etapes(n, compte) = etapes(if is_even(n) then n // 2 else 3 * n + 1, compte + 1)
+n = 6
+etapes = 0
 
-print(etapes(6, 0))
+while n != 1 do
+  n = if is_even(n) then n // 2 else 3 * n + 1
+  etapes += 1
+end
+
+print(etapes)
 ```
 
 ```sortie
 8
 ```
 
-L'appel récursif est la dernière chose que fait la fonction : c'est un
-appel terminal, aussi léger qu'un tour de boucle. Pour le voir
-fonctionner, essayez `rythme etapes` (voir [les étapes](etapes.md)).
+Trois détails changent : `do` après la condition, `if ... then ... else` au
+lieu de `? :`, et `//` pour garder un nombre entier (`/` donnerait `3.0`).
+
+Un même calcul peut aussi s'écrire avec une fonction qui s'appelle
+elle-même : voir [la récursion](recursion.md).
 
 ## Erreurs fréquentes
 
-### Appeler une fonction sans parenthèses dans une expression
+### Appeler une fonction sans parenthèses
 
 ```rythme norun
-xs = [1, 2, 3]
-n = len xs
-print(n)
+print "salut"
 ```
 
 ```text
-erreur[E001]: inattendu ici : le nom `xs`
- --> main.ry:2:9
+erreur[E028]: un appel sans parenthèses a été retiré dans Rythme 3.0
+ --> main.ry:1:1
   |
-2 | n = len xs
-  |         ^^ l'instruction devrait se terminer avant ceci
+1 | print "salut"
+  | ^^^^^ écrivez `print(...)`
   |
-  = aide: mettez chaque instruction sur sa propre ligne
-  = en savoir plus : `rythme explain E001`
+  = note: Rythme 3.0 a une seule façon d'écrire chaque chose ; `rythme fix` réécrit ceci pour vous
+  = aide: un appel met toujours ses arguments entre parenthèses : `print("Bonjour")`, `print(x y)`
+  = en savoir plus : `rythme explain E028`
 ```
 
-Comme en Ruby, `puts "salut"` marche au début d'une ligne. Mais dans une
-expression, comme après `=`, les parenthèses sont obligatoires :
-`n = len(xs)`, ou `n = xs.size`.
+En Ruby, les parenthèses d'un appel sont facultatives. En Rythme, elles sont
+toujours là : `print("salut")`.
 
 ### Écrire un if à la fin de la ligne
 
 ```rythme norun
 ok = true
-puts "oui" if ok
+print("oui") if ok
 ```
 
 ```text
 erreur[E001]: inattendu ici : le mot-clé `if`
- --> main.ry:2:12
+ --> main.ry:2:14
   |
-2 | puts "oui" if ok
-  |            ^^ l'instruction devrait se terminer avant ceci
+2 | print("oui") if ok
+  |              ^^ l'instruction devrait se terminer avant ceci
   |
-  = aide: mettez chaque instruction sur sa propre ligne
+  = aide: la condition vient en premier : `if ok then print("oui")`
   = en savoir plus : `rythme explain E001`
 ```
 
-Le `if` de fin de ligne de Ruby n'existe pas. Écrivez
-`if ok then puts "oui" else ()`.
+Le `if` de fin de ligne de Ruby n'existe pas. Mettez la condition en
+premier : `if ok then print("oui")`.
 
 ### Modifier un champ
 
@@ -492,30 +585,48 @@ erreur[E001]: impossible de donner une valeur à ceci
 2 | compte.solde = 150
   |              - `=` donne un nom à une valeur
   |
-  = aide: les enregistrements ne peuvent pas être modifiés ; construisez-en un nouveau : `nouveau = {..ancien, solde: valeur}`
+  = aide: un enregistrement ne se change pas sur place : donnez à son nom un nouvel enregistrement, le même avec un autre `solde` :
+        compte = {..compte solde: 150}
   = en savoir plus : `rythme explain E001`
 ```
 
-Construisez un nouvel enregistrement : `compte2 = {..compte, solde: 150}`.
+Construisez un nouvel enregistrement, et donnez-le au nom :
+`compte = {..compte solde: 150}`.
 
-### Écrire nil
+### Changer un nom depuis une fonction
+
+En Ruby, un bloc donné à `each` peut changer `total`. En Rythme, on donne à
+`each` une fonction, et une fonction ne peut pas changer un nom défini en
+dehors d'elle :
 
 ```rythme norun
-x = nil
+total = 0
+
+each([1 2 3] fn(x)
+  total += x
+end)
+
+print(total)
 ```
 
 ```text
-erreur[E001]: `nil` n'est pas utilisé en Rythme
- --> main.ry:1:5
+erreur[E011]: `total` est défini en dehors de cette fonction, qui ne peut pas le changer
+ --> main.ry:4:3
   |
-1 | x = nil
-  |     ^^^ vient d'un autre langage
+4 |   total += x
+  |   ^^^^^ changé ici
   |
-  = aide: Rythme n'a pas de null : utilisez `None` pour « pas de valeur » et `Some(x)` pour une valeur
-  = en savoir plus : `rythme explain E001`
+1 | total = 0
+  | ----- défini ici
+  |
+  = aide: une fonction renvoie la nouvelle valeur, et le code qui l'appelle la garde :
+        total = f(total)
+      Une boucle (`for`, `while`), elle, change les noms du code où elle se trouve.
+  = en savoir plus : `rythme explain E011`
 ```
 
-`None` remplace `nil`, et `Some(x)` enveloppe une valeur présente.
+Une boucle `for`, elle, peut changer les noms qui l'entourent :
+`for x in [1 2 3] do total += x`. Ou plus court : `total = sum([1 2 3])`.
 
 ## Testez-vous
 
@@ -523,18 +634,19 @@ erreur[E001]: `nil` n'est pas utilisé en Rythme
 
 > **Réponse**
 >
-> Tel quel : `prix.map { |p| p * 2 }.sum` marche en Rythme. Dans le style
-> de ce cours : `prix |> map(fn(p) = p * 2) |> sum`.
+> `prix.map(fn(p) = p * 2).sum` : le bloc devient une fonction, entre les
+> parenthèses de `map`. On peut aussi écrire
+> `prix |> map(fn(p) = p * 2) |> sum`.
 
 **Question 2 :** en Ruby, `scores << 15` ajoute 15 au tableau. Que faut-il
 écrire en Rythme ?
 
 > **Réponse**
 >
-> `scores2 = push(scores, 15)`. `push` ne modifie pas `scores` : il renvoie
-> une nouvelle liste, à laquelle on donne un nom.
+> `scores = push(scores 15)`. `push` ne modifie pas la liste : il donne une
+> nouvelle liste, que l'on donne au nom `scores`.
 
-**Question 3 :** que renvoie `find([1, 3, 5], is_even)`, et que renverrait
+**Question 3 :** que renvoie `find([1 3 5] is_even)`, et que renverrait
 l'équivalent Ruby ?
 
 > **Réponse**
@@ -545,16 +657,16 @@ l'équivalent Ruby ?
 
 ## En résumé
 
-- Blocs, méthodes avec un point, noms en `?`, `puts` et `#{...}` marchent
-  comme en Ruby ; `rythme help ruby` résume le reste.
-- Pas de boucles : `each`, `map`, `filter`, `fold`, ou une fonction
-  récursive dont les paramètres remplacent les variables de la boucle.
-- Pas de mutation : on construit une nouvelle valeur (`push`,
-  `{..e, champ: v}`) avec un nouveau nom.
+- `for`, `while`, `x += 1`, `return` et les méthodes avec un point marchent
+  presque comme en Ruby ; `rythme help ruby` résume le reste.
+- Une seule façon d'écrire : des parenthèses à chaque appel, `{x}` dans les
+  textes, des fonctions `fn(x) = ...` à la place des blocs.
+- Un nom peut recevoir une nouvelle valeur ; une liste ou un enregistrement
+  ne change pas sur place : `xs = push(xs 4)`, `e = {..e champ: v}`.
 - Pas de `nil` : une `Option` ; pas d'exceptions : un `Result`, transmis
   avec `?`.
-- `if` a toujours un `else`, et la dernière ligne d'une fonction est son
-  résultat, sans `return`.
+- `if` a un `else` quand il donne une valeur, et la dernière ligne d'une
+  fonction est son résultat.
 
 Suite : [organiser un projet](projet.md). Pour revoir Ruby lui-même, voir
 [l'introduction à Ruby](../ruby/introduction.md).

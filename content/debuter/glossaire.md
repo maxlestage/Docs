@@ -351,10 +351,10 @@ On dit aussi **référence**. Voir [possession](#possession).
 ### Enregistrement
 
 En Rythme, une valeur qui regroupe des champs nommés :
-`{nom: "Ada", age: 36}`. On lit un champ avec un point.
+`{nom: "Ada" age: 36}`. On lit un champ avec un point.
 
 ```rythme
-personne = {nom: "Ada", age: 36}
+personne = {nom: "Ada" age: 36}
 print(personne.nom)
 ```
 
@@ -368,11 +368,11 @@ Une collection **sans doublons**, où l'ordre d'arrivée ne compte pas. Un
 élément y est, ou n'y est pas. En anglais : *set*.
 
 ```rythme
-print(set([3, 1, 3, 2]))
+print(set([3 1 3 2]))
 ```
 
 ```sortie
-set(1, 2, 3)
+set(1 2 3)
 ```
 
 ### Entier
@@ -555,8 +555,9 @@ version chiffrée.
 ### Immuable
 
 Qui ne peut pas changer. Une valeur immuable reste la même du début à la
-fin. En Rythme, toutes les valeurs sont immuables ; en Rust, les variables
-le sont par défaut. Voir aussi [mutable](#mutable).
+fin. En Rythme, une liste, un texte ou un enregistrement est immuable : on en
+construit un nouveau, et on le donne au nom (`xs = push(xs 4)`). En Rust, les
+variables sont immuables par défaut. Voir aussi [mutable](#mutable).
 
 ### Indentation
 
@@ -642,7 +643,7 @@ programmes : `{"nom": "Ada", "age": 36}`. Les clés sont toujours entre
 guillemets doubles.
 
 ```rythme
-print(to_json({nom: "Ada", age: 36}))
+print(to_json({nom: "Ada" age: 36}))
 ```
 
 ```sortie
@@ -686,6 +687,7 @@ beaucoup ; Ruby a `case`.
 
 ```rythme
 note = 15
+
 print(match note
   0..9 -> "insuffisant"
   _ -> "bien"
@@ -793,7 +795,7 @@ Rust et Rythme l'utilisent à la place de [null](#null) : le programme doit
 prévoir les deux cas.
 
 ```rythme
-print(first([5, 8]), first([]))
+print(first([5 8]) first([]))
 ```
 
 ```sortie
@@ -926,11 +928,11 @@ forme d'un texte, afin de le chercher, de le découper ou de le remplacer.
 [les regex en Ruby](../ruby/regex.md) et [en Rythme](../rythme/regex.md).
 
 ```rythme
-print(find_all("Tél : 06 12, fixe : 01 45", "[0-9]+"))
+print(find_all("Tél : 06 12, fixe : 01 45" "[0-9]+"))
 ```
 
 ```sortie
-["06", "12", "01", "45"]
+["06" "12" "01" "45"]
 ```
 
 ### REPL
@@ -946,7 +948,7 @@ succès, `Err(erreur)` en cas d'échec. Rust et Rythme l'utilisent à la place
 des [exceptions](#exception).
 
 ```rythme
-print(parse_int("42"), parse_int("abc") |> is_err)
+print(parse_int("42") parse_int("abc") |> is_err)
 ```
 
 ```sortie
@@ -1090,7 +1092,9 @@ x = 3, y = 7
 
 La façon dont un langage vérifie les [types](#type). **Statique** : avant
 de lancer le programme (Go, Rust, TypeScript). **Dynamique** : pendant
-qu'il tourne (Python, JavaScript, Ruby, Rythme).
+qu'il tourne (Python, JavaScript, Ruby). Rythme fait les deux : il cherche
+beaucoup d'erreurs avant de lancer, et vérifie le reste pendant que le
+programme tourne.
 
 ### Type
 
@@ -1132,7 +1136,7 @@ du monde, émojis compris : `é` vaut 233, `€` vaut 8364. On le range le plus
 souvent en **UTF-8**.
 
 ```rythme
-print(char_code("é"), char(8364))
+print(char_code("é") char(8364))
 ```
 
 ```sortie

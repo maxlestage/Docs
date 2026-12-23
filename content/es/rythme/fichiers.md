@@ -20,7 +20,7 @@ nombre = input("¿Cómo te llamas? ")
 print("¡Hola, {nombre}!")
 ```
 
-En el terminal, esto da:
+En la terminal, esto da:
 
 ```text
 ¿Cómo te llamas? Ada
@@ -33,6 +33,7 @@ con `parse_int`, que da un `Result` (ver
 
 ```rythme norun
 entrada = input("¿Tu edad? ")
+
 match parse_int(entrada)
   Ok(edad) -> print("Dentro de diez años, tendrás {edad + 10} años.")
   Err(_) -> print("Eso no es un número.")
@@ -49,7 +50,7 @@ Dentro de diez años, tendrás 40 años.
 
 ## Las palabras de la línea de comandos con args
 
-Las palabras escritas después del nombre del archivo, en el terminal, llegan a la
+Las palabras escritas después del nombre del archivo, en la terminal, llegan a la
 lista `args()`:
 
 ```sh
@@ -60,7 +61,7 @@ Aquí está `saludar.ry`. También prevé el caso en que no se da ninguna palabr
 
 ```rythme
 fn saludar([]) = print("Da al menos un nombre después del nombre del archivo.")
-fn saludar(nombres) = nombres.each do |nombre|
+fn saludar(nombres) = for nombre in nombres do
   print("¡Hola, {nombre}!")
 end
 
@@ -87,12 +88,12 @@ ahí cuando el programa termina. El programa lo encuentra por su
 **ruta**: su nombre y, si hace falta, las carpetas donde está
 (`notas.txt`, `datos/notas.txt`).
 
-`write_file(ruta, contenido)` crea el archivo, o reemplaza todo su contenido.
+`write_file(ruta contenido)` crea el archivo, o reemplaza todo su contenido.
 Escribir puede fallar (una carpeta que no existe, sin permiso para escribir...),
 así que la respuesta es un `Result`: `Ok(())` si todo va bien.
 
 ```rythme
-resultado = write_file("compras.txt", "pan\nleche\nhuevos")
+resultado = write_file("compras.txt" "pan\nleche\nhuevos")
 print(resultado)
 ```
 
@@ -106,13 +107,18 @@ programa. `\n` pasa a la línea siguiente: el archivo tiene tres líneas.
 > **Atención:** `write_file` reemplaza **todo** el contenido, sin preguntar.
 > Es como pasar una página a limpio: la versión antigua se pierde.
 
+Si nadie mira la respuesta y la escritura falla, el programa sigue sin decir nada: Rythme
+puede entonces avisarte (W008). Lo más sencillo es escribir
+`unwrap(write_file("compras.txt" "pan"))`: si falla, el programa se detiene y dice por
+qué.
+
 ## Leer un archivo con read_file
 
 `read_file(ruta)` da todo el contenido del archivo, dentro de un `Result`:
 `Ok(contenido)`, o `Err(mensaje)` si el archivo no existe.
 
 ```rythme
-write_file("compras.txt", "pan\nleche\nhuevos")
+write_file("compras.txt" "pan\nleche\nhuevos")
 
 print(read_file("compras.txt"))
 print(read_file("olvido.txt"))
@@ -126,7 +132,7 @@ Err("archivo no encontrado: olvido.txt")
 Tratamos los dos casos con `match`:
 
 ```rythme
-write_file("compras.txt", "pan\nleche\nhuevos")
+write_file("compras.txt" "pan\nleche\nhuevos")
 
 match read_file("compras.txt")
   Ok(contenido) -> print(contenido)
@@ -152,7 +158,7 @@ fn numero_de_lineas(ruta)
   Ok(len(lines(contenido)))
 end
 
-write_file("compras.txt", "pan\nleche\nhuevos")
+write_file("compras.txt" "pan\nleche\nhuevos")
 print(numero_de_lineas("compras.txt"))
 print(numero_de_lineas("olvido.txt"))
 ```
@@ -171,9 +177,9 @@ Err("archivo no encontrado: olvido.txt")
 el archivo si todavía no existe. Es práctico para un diario:
 
 ```rythme
-append_file("diario.txt", "lunes: 5 km\n")
-append_file("diario.txt", "martes: descanso\n")
-append_file("diario.txt", "miércoles: 8 km\n")
+append_file("diario.txt" "lunes: 5 km\n")
+append_file("diario.txt" "martes: descanso\n")
+append_file("diario.txt" "miércoles: 8 km\n")
 
 print(read_file("diario.txt") |> unwrap_or(""))
 ```
@@ -191,9 +197,9 @@ No olvides el `\n` al final de cada línea añadida.
 `file_exists(ruta)` responde simplemente `true` o `false`:
 
 ```rythme
-write_file("notas.txt", "17")
+write_file("notas.txt" "17")
 
-print(file_exists("notas.txt"), file_exists("ausente.txt"))
+print(file_exists("notas.txt") file_exists("ausente.txt"))
 mensaje = if file_exists("ajustes.txt") then "ajustes encontrados" else "ajustes por defecto"
 print(mensaje)
 ```
@@ -206,13 +212,16 @@ ajustes por defecto
 ## Procesar un archivo línea por línea
 
 A menudo, se lee el archivo, se corta en líneas con `lines`, y luego se
-trabaja con la lista usando `map`, `filter` o `each`:
+recorre la lista con un bucle `for`:
 
 ```rythme
-write_file("compras.txt", "pan\nleche\nhuevos")
+write_file("compras.txt" "pan\nleche\nhuevos")
 
 contenido = read_file("compras.txt") |> unwrap_or("")
-lines(contenido) |> each_with_index(fn(articulo, i) = print("{i + 1}. {articulo}"))
+
+for [i articulo] in enumerate(lines(contenido)) do
+  print("{i + 1}. {articulo}")
+end
 ```
 
 ```sortie
@@ -221,20 +230,22 @@ lines(contenido) |> each_with_index(fn(articulo, i) = print("{i + 1}. {articulo}
 3. huevos
 ```
 
-`each_with_index` también da la posición de cada elemento, empezando por 0.
+`enumerate` da cada elemento con su posición, empezando por 0: `[i articulo]`
+da un nombre a los dos. Sin número, basta con `for articulo in lines(contenido) do`.
+Y para calcular una lista nueva, usa `map` o `filter`.
 
 ## Un pequeño archivo CSV
 
 Un archivo **CSV** es una tabla escrita como texto: una línea por fila, y
-comas entre las columnas. Se lee con `lines`, y luego `split(linea, ",")`
+comas entre las columnas. Se lee con `lines`, y luego `split(linea ",")`
 para cada línea:
 
 ```rythme
-write_file("notas.csv", "Ada,17\nAlan,12\nGrace,19")
+write_file("notas.csv" "Ada,17\nAlan,12\nGrace,19")
 
 fn leer_alumno(linea)
-  [nombre, nota] = split(linea, ",")
-  {nombre: nombre, nota: parse_int(nota) |> unwrap_or(0)}
+  [nombre nota] = split(linea ",")
+  {nombre: nombre nota: parse_int(nota) |> unwrap_or(0)}
 end
 
 alumnos = read_file("notas.csv")
@@ -242,10 +253,11 @@ alumnos = read_file("notas.csv")
   |> lines
   |> map(leer_alumno)
 
-alumnos.each do |a|
+for a in alumnos do
   print("{a.nombre}: {a.nota}")
 end
-print("Media:", sum(map(alumnos, fn(a) = a.nota)) / len(alumnos))
+
+print("Media:" sum(alumnos fn(a) = a.nota) / len(alumnos))
 ```
 
 ```sortie
@@ -255,8 +267,12 @@ Grace: 19
 Media: 16.0
 ```
 
-`[nombre, nota] = split(...)` da un nombre a cada uno de los dos trozos (ver
+`[nombre nota] = split(...)` da un nombre a cada uno de los dos trozos (ver
 [descomponer un valor](collections.md#descomponer-un-valor)).
+
+> **Consejo:** para un archivo CSV de verdad, con comillas y títulos de columnas,
+> `csv_records(texto)` hace todo este trabajo: da un `Result` con un registro por
+> línea.
 
 ## El formato JSON
 
@@ -265,7 +281,7 @@ Media: 16.0
 texto. Los registros se convierten en objetos JSON, y al revés.
 
 ```rythme
-ada = {nombre: "Ada", notas: [17, 19]}
+ada = {nombre: "Ada" notas: [17 19]}
 print(to_json(ada))
 ```
 
@@ -278,19 +294,20 @@ archivo, y luego se vuelve a leer. `parse_json` da un `Result`, porque el texto 
 no ser JSON correcto:
 
 ```rythme
-fn guardar(ruta, valor) = write_file(ruta, to_json(valor))
+fn guardar(ruta valor) = write_file(ruta to_json(valor))
 
 fn cargar(ruta)
   contenido = read_file(ruta)?
   parse_json(contenido)
 end
 
-guardar("ada.json", {nombre: "Ada", notas: [17, 19]})
+unwrap(guardar("ada.json" {nombre: "Ada" notas: [17 19]}))
 
 match cargar("ada.json")
   Ok(alumno) -> print("{alumno.nombre} tiene {len(alumno.notas)} notas.")
   Err(e) -> print("Problema: {e}")
 end
+
 print(parse_json("no es json") |> is_err)
 ```
 
@@ -299,7 +316,10 @@ Ada tiene 2 notas.
 true
 ```
 
-> **Consejo:** `to_json(valor, 2)` escribe un elemento por línea, con una sangría de
+`guardar` da el `Result` de `write_file`. `unwrap` lo abre: si la escritura ha fallado, el
+programa se detiene en lugar de leer un archivo antiguo.
+
+> **Consejo:** `to_json(valor 2)` escribe un elemento por línea, con una sangría de
 > 2 espacios: el archivo es más fácil de leer para una persona.
 
 ## Errores frecuentes
@@ -312,25 +332,39 @@ print("Dentro de diez años: {edad + 10}")
 ```
 
 ```text
-error[E005]: no se puede usar `+` con Text y Int
- --> main.ry:2:35
+¿Tu edad? 30
+Dentro de diez años: 3010
+```
+
+Ningún mensaje, ¡pero un resultado falso! `input` siempre da un **texto**, aunque
+escribas `30`. Entre un texto y un número, `+` no calcula: los pega.
+
+Con otro cálculo, como `*`, Rythme se niega, incluso antes de hacer la pregunta:
+
+```rythme norun
+edad = input("¿Tu edad? ")
+print("El doble: {edad * 2}")
+```
+
+```text
+error[E005]: no se puede usar `*` con Text y Int
+ --> main.ry:2:24
   |
-2 | print("Dentro de diez años: {edad + 10}")
-  |                                   ^ Text + Int 10
+2 | print("El doble: {edad * 2}")
+  |                        ^ Text * Int 2
   |
-  = ayuda: para construir un texto con un valor dentro, usa llaves: "total: {x}"
-      o convierte antes el valor: text(x)
+  = ayuda: convierte antes el texto en número, con `int(t)` o `float(t)`
+  = ayuda: para repetir un texto o una lista, usa `repeat(x n)`
   = más sobre este error: `rythme explain E005`
 ```
 
-`input` siempre da un texto, aunque escribas `30`. Léelo primero
-con `parse_int`, como en [leer del teclado](#leer-del-teclado-con-input).
-El error se detecta incluso antes de hacer la pregunta.
+En los dos casos, lee primero el número con `parse_int`, como en
+[leer del teclado](#leer-del-teclado-con-input).
 
 ### Olvidar que read_file da un Result
 
 ```rythme norun
-write_file("compras.txt", "pan\nleche")
+write_file("compras.txt" "pan\nleche")
 contenido = read_file("compras.txt")
 print(lines(contenido))
 ```
@@ -342,6 +376,7 @@ error[E005]: `lines` espera un texto como argumento 1, pero recibió un valor de
 3 | print(lines(contenido))
   |             ^^^^^^^^^ tipo de valor incorrecto
   |
+  = ayuda: un Result es `Ok(valor)` o `Err(motivo)`: `unwrap_or(contenido "")` toma el valor, o `""` si algo falló (`match` trata los dos casos)
   = ayuda: uso: `lines(text)`
   = más sobre este error: `rythme explain E005`
 ```
@@ -354,24 +389,24 @@ una función.
 
 ```rythme norun
 linea = "Ada;17"
-[nombre, nota] = split(linea, ",")
-print(nombre, nota)
+[nombre nota] = split(linea ",")
+print(nombre nota)
 ```
 
 ```text
 error[E006]: el valor List ["Ada;17"] no encaja con este patrón
  --> main.ry:2:1
   |
-2 | [nombre, nota] = split(linea, ",")
-  | ^^^^^^^^^^^^^^
+2 | [nombre nota] = split(linea ",")
+  | ^^^^^^^^^^^^^
   |
   = ayuda: usa `match` para tratar las distintas formas posibles de un valor
   = más sobre este error: `rythme explain E006`
 ```
 
 La línea está separada por `;`, no por `,`: `split` da un solo
-trozo, y `[nombre, nota]` espera dos. Mira tu archivo y
-escribe `split(linea, ";")`.
+trozo, y `[nombre nota]` espera dos. Mira tu archivo y
+escribe `split(linea ";")`.
 
 ## Ponte a prueba
 
@@ -396,7 +431,7 @@ existe?
 
 > **Respuesta**
 >
-> `["mates", "2024"]`: una lista de textos, sin el nombre del archivo.
+> `["mates" "2024"]`: una lista de textos, sin el nombre del archivo.
 
 ## En resumen
 

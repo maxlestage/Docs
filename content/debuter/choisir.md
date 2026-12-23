@@ -112,12 +112,12 @@ exigeant, et certaines idées, comme la
 
 Rythme est un petit langage, pensé pour les débutants.
 
-- **Peu de règles** : seulement 15 mots-clés, et une seule façon de faire
+- **Peu de règles** : une vingtaine de mots-clés, et une seule façon de faire
   chaque chose.
 - **Des erreurs qui expliquent** : chaque message dit où est le problème et
   comment le corriger, en français.
-- **Un style fonctionnel** : les valeurs ne changent jamais, ce qui évite
-  beaucoup de surprises.
+- **Peu de surprises** : une liste ou un texte ne change jamais sur place.
+  C'est le nom qui reçoit une nouvelle valeur, là où vous l'écrivez.
 
 Sa limite : il est jeune. Peu de gens l'utilisent, et on ne s'en sert pas
 pour de gros projets professionnels.
@@ -135,7 +135,7 @@ pour de gros projets professionnels.
 | Go         | Facile              | Rapide        | Serveurs, outils, cloud              | Serveur, terminal                 | Grande                  |
 | Ruby       | Facile              | Moyenne       | Sites web (Rails), scripts           | Ordinateur, serveur               | Grande et accueillante  |
 | Rust       | Difficile au début  | Très rapide   | Outils, systèmes, jeux, web rapide   | Partout, même le navigateur       | Grande, en croissance   |
-| Rythme     | Très facile         | Lente         | Apprendre, petits scripts            | Terminal, playground du navigateur | Petite et naissante    |
+| Rythme     | Très facile         | Moyenne       | Apprendre, petits scripts            | Terminal, playground du navigateur | Petite et naissante    |
 
 Trois mots pour lire ce tableau :
 
@@ -243,7 +243,7 @@ Rust veut connaître le type du résultat : `i32`, un nombre entier.
 ### En Rythme
 
 ```rythme
-nombres = [4, 8, 15, 16, 23, 42]
+nombres = [4 8 15 16 23 42]
 print(sum(nombres))
 ```
 
@@ -363,31 +363,31 @@ func main() {
 Utilisez la variable, ou supprimez la ligne. Ruby, Python et JavaScript ne
 disent rien dans ce cas.
 
-### Écrire une boucle for en Rythme
+### Oublier do dans une boucle Rythme
 
 ```rythme norun
-nombres = [1, 2, 3]
+nombres = [1 2 3]
 for n in nombres
   print(n)
 end
 ```
 
 ```text
-erreur[E001]: `for` n'est pas utilisé en Rythme
- --> boucle.ry:2:1
+erreur[E001]: il faut ici `do`, mais il y a la fin de la ligne
+ --> boucle.ry:2:17
   |
 2 | for n in nombres
-  | ^^^ vient d'un autre langage
+  |                 ^ il faut ici `do`
   |
-  = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      ou écrivez une fonction récursive. Voir `rythme help functional`.
+  = aide: une boucle `for` s'écrit :
+        for x in liste do
+          print(x)
+        end
   = en savoir plus : `rythme explain E001`
 ```
 
-En Rythme, on écrit `nombres |> each(print)`. Voir
-[conditions et répétition](../rythme/conditions-boucles.md).
+En Python, la ligne du `for` se termine par `:` ; en Rythme, par `do`. Écrivez
+`for n in nombres do`. Voir [les boucles](../rythme/boucles.md).
 
 > **Astuce :** apprenez un langage à la fois. Quand vous en passez un
 > deuxième, gardez son aide-mémoire ouvert à côté, par exemple

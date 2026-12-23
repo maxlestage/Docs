@@ -1,11 +1,12 @@
 # Conditions
 
-This page shows how to ask a question with a comparison, then choose between several cases with `if`, `unless` and `match`.
+This page shows how to ask a question with a comparison, then choose between several cases with `if` and `match`.
 
 > **Goals:**
 >
 > - you will know how to write a condition with `==`, `<`, `and`, `or` and `not`;
-> - you will know how to choose a value with `if ... then ... else`, and why the `else` is required;
+> - you will know how to choose a value with `if ... then ... else`;
+> - you will know how to do something in one case only, with an `if` without `else`;
 > - you will know how to compare a value with several cases using `match`.
 
 ## True or false: comparisons
@@ -24,8 +25,8 @@ it with a comparison operator:
 | `<`, `>` | smaller, greater? | `2 < 5` | `true` |
 | `<=`, `>=` | smaller or equal, greater or equal? | `5 >= 5` | `true` |
 
-> **Warning:** `=` gives a name, `==` compares. They are two different
-> things.
+> **Warning:** `=` gives a value to a name, `==` compares. They are two
+> different things.
 
 To combine conditions, you use words:
 
@@ -35,7 +36,7 @@ To combine conditions, you use words:
 
 ```rythme
 x = 7
-print(x > 0 and x < 10, x < 0 or x == 7, not (x == 7))
+print(x > 0 and x < 10 x < 0 or x == 7 not (x == 7))
 ```
 
 ```sortie
@@ -47,9 +48,9 @@ true true false
 In daily life, you constantly choose depending on the situation: if it rains, you
 take a coat, otherwise a jacket. `if` lets a program make the same kind of choice.
 
-`if` chooses between two values depending on a condition. In Rythme, `if`
-is not a command: it is an **expression**. It gives a value, like a
-calculation. So you can store it in a name:
+`if` chooses between two values depending on a condition. In Rythme, it is an
+**expression**: it gives a value, like a calculation. So you can store it in a
+name:
 
 ```rythme
 age = 20
@@ -69,43 +70,94 @@ Line by line:
 - this value gets the name `status`;
 - `print(status)` prints `adult`.
 
-The form is always `if condition then value else other_value`. Read it as:
-"if the age is at least 18, then "adult", otherwise "minor"".
+The form is `if condition then value else other_value`. Read it as: "if the
+age is at least 18, then "adult", otherwise "minor"".
 
-## The else is required
+## Doing something, or nothing: if without else
 
-Since `if` always gives a value, it needs both cases: what would `status`
-be if the condition were false? So an `if` without `else` is an error (see
-[common mistakes](#common-mistakes)).
-
-When there is nothing to do in one case, give the empty value `()`, which
-means "nothing interesting":
+Sometimes there is nothing to do in the other case: if it rains, you take an
+umbrella; otherwise, nothing. Then write `if` without `else`:
 
 ```rythme
-x = 5
-if x > 0 then print("positive") else ()
+stock = 3
+if stock < 5 then print("Only {stock} left!")
+if stock == 0 then print("Sold out")
 ```
 
 ```sortie
-positive
+Only 3 left!
 ```
 
-A branch contains a single expression. To do several things, group them in
-a `do ... end` block: its last line gives the value.
+Line by line:
+
+- `stock < 5` is true: the first `if` prints its message;
+- `stock == 0` is false: the second `if` does nothing, and the program goes
+  on.
+
+An `if` can also give a new value to a name, for example to keep the best
+score:
 
 ```rythme
-fn classify(n) =
-  if n > 100 then do
-    print("a big number!")
-    "big"
-  end else "small"
-
-print(classify(500), classify(3))
+record = 10
+score = 12
+if score > record then record = score
+print("Record: {record}")
 ```
 
 ```sortie
-a big number!
-big small
+Record: 12
+```
+
+> **Remember:** to **do** something, the `else` is optional. To **give** a
+> value, as in `status = if ...`, it is required: what would `status` be if the
+> condition were false? (see [common mistakes](#common-mistakes))
+
+## Doing several things: if on several lines
+
+To do several things in one case, go to a new line after `then`, write one
+instruction per line, and close the `if` with `end`:
+
+```rythme
+age = 15
+
+if age >= 18 then
+  print("You are an adult.")
+  print("You can vote.")
+else
+  print("You are a minor.")
+  print("{18 - age} more years to wait.")
+end
+```
+
+```sortie
+You are a minor.
+3 more years to wait.
+```
+
+Line by line:
+
+- `age >= 18` is false: Rythme skips the two lines after `then`;
+- it runs the two lines after `else`;
+- `end` shows where the `if` finishes. A single `end` closes the whole thing.
+
+Such an `if` can also give a value: it is the last line of the chosen case.
+
+```rythme
+n = 500
+
+size = if n > 100 then
+  print("A big number!")
+  "big"
+else
+  "small"
+end
+
+print(size)
+```
+
+```sortie
+A big number!
+big
 ```
 
 ## Chaining conditions
@@ -113,8 +165,8 @@ big small
 Often there are more than two cases. A number can be negative, zero or positive, and
 you want a different word for each one, like on a school report.
 
-`else if` chains several conditions. `then` and `else` can start a new
-line:
+`else if` chains several conditions. When each case is a single value, put it
+right after `then` or `else`: there is no `end`.
 
 ```rythme
 fn sign(n) =
@@ -122,7 +174,7 @@ fn sign(n) =
   else if n == 0 then "zero"
   else "positive"
 
-print(sign(-3), sign(0), sign(8))
+print(sign(-3) sign(0) sign(8))
 ```
 
 ```sortie
@@ -163,24 +215,25 @@ is before 12, "Good afternoon" if it is before 18, and "Good evening" otherwise.
 > Good afternoon
 > ```
 
-## unless, the opposite of if
+## The opposite: if not
 
-> **Note:** this part can wait. Read it once the basics feel solid.
-
-As in Ruby, `unless` is the opposite of `if`: it gives the first value when
-the condition is **false**. It also always has an `else`:
+To do something when a condition is **false**, put `not` in front of it:
 
 ```rythme
+open = false
+if not open then print("Come back tomorrow.")
 stock = 0
-print(unless stock > 0 then "sold out" else "in stock")
+print(if not stock > 0 then "sold out" else "in stock")
 ```
 
 ```sortie
+Come back tomorrow.
 sold out
 ```
 
-`unless stock > 0 then a else b` is exactly
-`if stock > 0 then b else a`. Use whichever reads better.
+`not` applies to the whole comparison: `not stock > 0` means
+`not (stock > 0)`. Often, the opposite comparison is easier to read: here,
+`stock <= 0`.
 
 ## Choosing with match
 
@@ -195,7 +248,7 @@ fn day(n) = match n
   _ -> "a weekday"
 end
 
-print(day(6), day(2))
+print(day(6) day(2))
 ```
 
 ```sortie
@@ -225,7 +278,7 @@ fn grade(score) = match score
   _ -> "needs work"
 end
 
-print(grade(17), grade(13), grade(10), grade(8))
+print(grade(17) grade(13) grade(10) grade(8))
 ```
 
 ```sortie
@@ -238,7 +291,7 @@ A pattern can even recognize the beginning of a text:
 fn greet("Dr " + name) = "Hello Doctor {name}"
 fn greet(name) = "Hello {name}"
 
-print(greet("Dr Grace"), "/", greet("Ada"))
+print(greet("Dr Grace") "/" greet("Ada"))
 ```
 
 ```sortie
@@ -261,7 +314,7 @@ and 2, "spring" from 3 to 5, "summer" from 6 to 8, and "autumn" otherwise. Print
 >   _ -> "autumn"
 > end
 >
-> print(season(1), season(7), season(10))
+> print(season(1) season(7) season(10))
 > ```
 >
 > ```sortie
@@ -282,30 +335,55 @@ error[E019]: this `if` has no `else`
  --> main.ry:2:7
   |
 2 | print(if age >= 18 then "adult")
-  |       ^^ every `if` must have an `else`
+  |       ^^ its value is used: it needs both cases
   |
 2 | print(if age >= 18 then "adult")
   |                                - expected `else` here
   |
-  = help: in Rythme, `if` always gives a value, so it needs both cases:
+  = help: to give a value, `if` needs both cases:
         if age >= 18 then "adult" else "minor"
   = more about this error: `rythme explain E019`
 ```
 
-Add the other case: `else "minor"`, or `else ()` if there is nothing to do.
+Here, `print` needs the value of the `if`. Add the other case: `else "minor"`.
+Or put the `print` inside the `if`, when there is nothing to do otherwise:
+`if age >= 18 then print("adult")`.
+
+### Forgetting the end
+
+```rythme norun
+age = 20
+if age >= 18 then
+  print("adult")
+print("done")
+```
+
+```text
+error[E020]: missing `end` to close this `if`
+ --> main.ry:2:1
+  |
+2 | if age >= 18 then
+  | ^^ this `if` is never closed
+  |
+  = help: add `end` on its own line, after line 3
+  = more about this error: `rythme explain E020`
+```
+
+When you go to a new line right after `then`, you need an `end` to say where
+the `if` finishes. Add it before `print("done")`.
 
 ### Comparing with = instead of ==
 
 ```rythme norun
 x = 5
-if x = 5 then print("five") else ()
+if x = 5 then print("five")
 ```
 
 ```text
 error[E001]: expected `then`, found `=`
  --> main.ry:2:6
   |
-2 | if x = 5 then print("five") else ()
+2 | if x = 5 then print("five")
   |      ^ expected `then` here
   |
   = help: to compare two values, use `==`
@@ -338,22 +416,29 @@ Write both questions and join them: `10 <= grade and grade <= 20`.
 
 ## Test yourself
 
-**Question 1:** what is `unless 3 > 5 then "a" else "b"`?
+**Question 1:** what does this program print?
+
+```rythme
+x = 3
+if x > 5 then print("big")
+if not x > 5 then print("small")
+```
 
 > **Answer**
 >
-> `"a"`. The condition `3 > 5` is false, and `unless` gives the first value
-> when the condition is false.
+> Only `small`. `x > 5` is false: the first `if` does nothing. `not` gives the
+> opposite, so the second `if` prints its text.
 
 **Question 2:** what does this program print?
 
-```rythme norun
+```rythme
 fn size(n) = match n
   0 -> "nothing"
   1..9 -> "small"
   _ -> "big"
 end
-print(size(0), size(7), size(42))
+
+print(size(0) size(7) size(42))
 ```
 
 > **Answer**
@@ -371,12 +456,17 @@ print(size(0), size(7), size(42))
 
 - `==`, `!=`, `<`, `>`, `<=`, `>=` compare; `and`, `or` and `not`
   combine conditions.
-- `if condition then a else b` gives a value, and the `else` is required;
-  `unless` is its opposite.
+- `if condition then a else b` gives a value: it needs both cases.
+- `if condition then ...` without `else` does something, or nothing.
+- On several lines, each case can hold several instructions, and `end` closes
+  the `if`.
 - With `else if`, the conditions are tried from top to bottom: the first true
   one wins.
 - `match` compares a value with patterns, in order; `_` catches everything
   else.
+
+You know how to choose. What is left is to **repeat**: that is the job of `for`
+and `while`.
 
 Next: [loops](boucles.md). Compare with conditions in
 [Ruby](../ruby/conditions-boucles.md) and in [Rust](../rust/conditions-boucles.md).

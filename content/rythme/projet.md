@@ -36,6 +36,7 @@ Projet `bonjour` créé :
   bonjour/tests/salutation_test.ry
   bonjour/README.md
   bonjour/.gitignore
+  bonjour/AGENTS.md
 Ensuite : `cd bonjour`, puis `rythme run` pour le lancer et `rythme test` pour le tester (voir `rythme help projects`)
 ```
 
@@ -49,6 +50,7 @@ bonjour/
 ├── rythme.toml                 la carte d'identité du projet
 ├── README.md                   une présentation, pour les humains
 ├── .gitignore                  les fichiers que git ne garde pas
+├── AGENTS.md                   des consignes, pour les assistants d'IA
 ├── src/
 │   ├── main.ry                 le programme
 │   └── salutation.ry           un module
@@ -81,7 +83,7 @@ le fichier `src/salutation.ry` du projet `bonjour`.
 # Les tests : `rythme test` dans le dossier du projet.
 use bonjour/salutation
 
-test "bonjour" = assert_eq(salutation.bonjour("Ada"), "Bonjour, Ada !")
+test "bonjour" = assert_eq(salutation.bonjour("Ada") "Bonjour, Ada !")
 ```
 
 ## Lancer et tester le projet
@@ -115,6 +117,7 @@ Exécution de 1 test(s)
 | `rythme check` | vérifie tous les fichiers, sans rien lancer |
 | `rythme fmt` | met en forme `src/` et `tests/` |
 | `rythme doc` | écrit la documentation de `src/` |
+| `rythme build` | fabrique un programme à donner, qui se lance sans Rythme |
 
 ## Le fichier rythme.toml
 
@@ -131,24 +134,25 @@ entry = "src/main.ry"
 - `entry` : le fichier lancé par `rythme run`.
 
 Le fichier créé par `rythme new` contient aussi une section
-`[dependencies]`, en commentaire : elle sert à utiliser le code d'autres
+`[dependencies]`, avec des exemples en commentaire : elle sert à utiliser le code d'autres
 projets. `rythme help projects` explique comment faire.
 
 ## Mettre en forme avec rythme fmt
 
 `rythme fmt` réécrit le code dans le style officiel : espaces, retraits,
-lignes vides. Il ne change jamais ce que fait le programme.
+lignes vides, et pas de virgules inutiles. Il ne change jamais ce que fait
+le programme.
 
-```rythme norun
-fn  aire(l,h)=l*h
+```rythme
+fn aire( l,h )=l*h
 print( aire(2,3) )
 ```
 
 Après `rythme fmt brouillon.ry` :
 
 ```rythme
-fn aire(l, h) = l * h
-print(aire(2, 3))
+fn aire(l h) = l * h
+print(aire(2 3))
 ```
 
 ```sortie
@@ -177,7 +181,7 @@ rythme doc --html points.ry     # une page web
 ### distance
 
 ~~~rythme
-fn distance(a, b)
+fn distance(a b)
 ~~~
 
 La distance entre deux points {x, y}.
@@ -187,7 +191,7 @@ La distance entre deux points {x, y}.
 ### origine
 
 ~~~rythme
-origine = {x: 0, y: 0}
+origine = {x: 0 y: 0}
 ~~~
 
 Le point de départ, au centre.
@@ -201,18 +205,20 @@ Un bon éditeur souligne les erreurs pendant que vous tapez, et affiche
 l'aide d'une fonction quand vous passez la souris dessus. Pour cela, il
 utilise `rythme lsp` : vous ne le lancez pas vous-même, l'éditeur le fait.
 
-- **VS Code** : une extension existe, dans le dossier `editors/vscode` du
-  dépôt de Rythme.
-- **Les autres éditeurs** (Neovim, Helix, Zed...) : `rythme help editors`
+- **VS Code** et **Zed** : une extension existe, dans les dossiers
+  `editors/vscode` et `editors/zed` du dépôt de Rythme.
+- **Les autres éditeurs** (Neovim, Helix, Emacs...) : `rythme help editors`
   explique comment faire.
 
 Pour choisir un éditeur, voir [l'éditeur de code](../debuter/editeur.md).
 
 ## Apprendre avec learn et exercise
 
-`rythme learn` est une visite guidée du langage, en 13 sujets.
+`rythme learn` est une visite guidée du langage, en 14 petites leçons. Dans
+le terminal, chacune explique une idée, puis vous demande d'écrire une ou
+deux lignes et les vérifie.
 
-`rythme exercise` propose 30 exercices gradués, corrigés par des tests :
+`rythme exercise` propose 36 exercices gradués, corrigés par des tests :
 
 ```sh
 rythme exercise list                       # la liste

@@ -449,7 +449,8 @@ encrypted version.
 ### Immutable
 
 Which cannot change. An immutable value stays the same from start to
-finish. In Rythme, all values are immutable; in Rust, variables
+finish. In Rythme, a list, a text or a record is immutable: you build a new
+one and give it to the name (`xs = push(xs 4)`). In Rust, variables
 are immutable by default. See also [mutable](#mutable).
 
 ### Indentation
@@ -557,7 +558,7 @@ programs: `{"name": "Ada", "age": 36}`. The keys are always in
 double quotes.
 
 ```rythme
-print(to_json({name: "Ada", age: 36}))
+print(to_json({name: "Ada" age: 36}))
 ```
 
 ```sortie
@@ -643,6 +644,7 @@ a lot; Ruby has `case`.
 
 ```rythme
 grade = 15
+
 print(match grade
   0..9 -> "not enough"
   _ -> "good"
@@ -763,7 +765,7 @@ Rust and Rythme use it instead of [null](#null): the program must
 handle both cases.
 
 ```rythme
-print(first([5, 8]), first([]))
+print(first([5 8]) first([]))
 ```
 
 ```sortie
@@ -882,10 +884,10 @@ A series of numbers given by its start and its end: `1..10`. In Rust,
 ### Record
 
 In Rythme, a value that groups named fields together:
-`{name: "Ada", age: 36}`. You read a field with a dot.
+`{name: "Ada" age: 36}`. You read a field with a dot.
 
 ```rythme
-person = {name: "Ada", age: 36}
+person = {name: "Ada" age: 36}
 print(person.name)
 ```
 
@@ -916,11 +918,11 @@ shape of a text, in order to search for it, split it or replace it.
 [regex in Ruby](../ruby/regex.md) and [in Rythme](../rythme/regex.md).
 
 ```rythme
-print(find_all("Tel: 06 12, landline: 01 45", "[0-9]+"))
+print(find_all("Tel: 06 12, landline: 01 45" "[0-9]+"))
 ```
 
 ```sortie
-["06", "12", "01", "45"]
+["06" "12" "01" "45"]
 ```
 
 ### Regular expression
@@ -945,7 +947,7 @@ success, `Err(error)` on failure. Rust and Rythme use it instead
 of [exceptions](#exception).
 
 ```rythme
-print(parse_int("42"), parse_int("abc") |> is_err)
+print(parse_int("42") parse_int("abc") |> is_err)
 ```
 
 ```sortie
@@ -978,11 +980,11 @@ A collection **without duplicates**, where the order of arrival doesn't matter. 
 element is in it, or it isn't.
 
 ```rythme
-print(set([3, 1, 3, 2]))
+print(set([3 1 3 2]))
 ```
 
 ```sortie
-set(1, 2, 3)
+set(1 2 3)
 ```
 
 ### Slice
@@ -1114,7 +1116,8 @@ String
 
 The way a language checks [types](#type). **Static**: before
 running the program (Go, Rust, TypeScript). **Dynamic**: while
-it is running (Python, JavaScript, Ruby, Rythme).
+it is running (Python, JavaScript, Ruby). Rythme does both: it looks for
+many mistakes before running, and checks the rest while the program runs.
 
 ## U
 
@@ -1125,7 +1128,7 @@ in the world, emojis included: `é` is 233, `€` is 8364. It is most
 often stored as **UTF-8**.
 
 ```rythme
-print(char_code("é"), char(8364))
+print(char_code("é") char(8364))
 ```
 
 ```sortie

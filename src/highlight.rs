@@ -127,7 +127,8 @@ const RUST: Syntax = Syntax {
 
 const RYTHME: Syntax = Syntax {
     keywords: &[
-        "and", "do", "else", "end", "fn", "if", "match", "not", "or", "test", "then", "type", "use", "unless", "as",
+        "and", "as", "async", "await", "do", "else", "end", "fn", "for", "if", "in", "match", "not", "or", "return",
+        "test", "then", "type", "use", "while",
     ],
     constants: &["true", "false"],
     line_comment: "#",
@@ -664,10 +665,7 @@ fn string(chars: &[char], start: usize, quote: char, syntax: &Syntax, out: &mut 
         let opens = match syntax.interpolation {
             Interpolation::Hash => c == '#' && chars.get(i + 1) == Some(&'{'),
             // `{{` est une accolade écrite telle quelle en Rust.
-            Interpolation::Braces => {
-                (c == '{' && chars.get(i + 1) != Some(&'{'))
-                    || (syntax.symbols && c == '#' && chars.get(i + 1) == Some(&'{'))
-            }
+            Interpolation::Braces => c == '{' && chars.get(i + 1) != Some(&'{'),
             Interpolation::Dollar => c == '$' && chars.get(i + 1) == Some(&'{'),
             Interpolation::None => false,
         };
@@ -744,11 +742,17 @@ mod tests {
 
     #[test]
     fn colors_rythme_and_escapes() {
-        let html = highlight("rythme", "fn aire(Cercle(r)) = r < 2 # <b>\nprint(\"{x} #{y}\")");
+        let html = highlight(
+            "rythme",
+            "fn aire(Cercle(r)) = r < 2 # <b>\nfor x in xs do print(\"{x} a {y}\")",
+        );
         assert!(html.contains(r#"<span class="k">fn</span>"#));
         assert!(html.contains(r#"<span class="t">Cercle</span>"#));
         assert!(html.contains(r#"<span class="c"># &lt;b&gt;</span>"#));
-        assert!(html.contains(r##"<span class="i">#{y}</span>"##));
+        assert!(html.contains(r#"<span class="i">{y}</span>"#));
+        for word in ["for", "in", "do"] {
+            assert!(html.contains(&format!(r#"<span class="k">{word}</span>"#)), "{word}");
+        }
         assert!(!html.contains("<b>"));
         assert_eq!(highlight("text", "<a>"), "&lt;a&gt;");
     }

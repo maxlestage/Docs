@@ -1,10 +1,10 @@
 # Primeros pasos
 
-Esta página presenta las bases de Rythme: dar un nombre a un valor, los tipos de valores, los cálculos, los textos, cómo mostrar resultados y los comentarios.
+Esta página presenta las bases de Rythme: dar un nombre a un valor, cambiar el valor de un nombre, los tipos de valores, los cálculos, los textos, cómo mostrar resultados y los comentarios.
 
 > **Objetivos:**
 >
-> - sabrás dar un nombre a un valor, y por qué ese nombre ya no cambia;
+> - sabrás dar un nombre a un valor y luego dar a ese nombre un valor nuevo;
 > - sabrás reconocer los tipos de valores simples: `Int`, `Float`, `Text`, `Bool`;
 > - sabrás calcular con `+`, `-`, `*`, `/`, `//`, `%` y `**`;
 > - sabrás insertar un valor en un texto y mostrarlo;
@@ -19,7 +19,7 @@ nombre, `=` y luego el valor:
 ```rythme
 nombre = "Ada"
 nacimiento = 1815
-print(nombre, nacimiento)
+print(nombre nacimiento)
 ```
 
 ```sortie
@@ -30,7 +30,7 @@ Línea por línea:
 
 - `nombre = "Ada"` guarda el texto `"Ada"` bajo el nombre `nombre`;
 - `nacimiento = 1815` hace lo mismo con el número 1815;
-- `print(nombre, nacimiento)` encuentra los dos valores gracias a sus
+- `print(nombre nacimiento)` encuentra los dos valores gracias a sus
   nombres y luego los muestra.
 
 Imagina una etiqueta pegada en una caja: `nombre` es la etiqueta, `"Ada"` es
@@ -40,55 +40,101 @@ lo que hay dentro de la caja. En otros lenguajes, a esto se le llama
 `print` muestra sus valores separados por un espacio y luego pasa a la línea
 siguiente.
 
-## Los nombres no cambian nunca
+## Dar un valor nuevo a un nombre
 
-Un valor que cambia por el camino es una fuente frecuente de errores: ya no
-sabes cuánto vale en tal punto del programa. Rythme evita este problema con
-una regla sencilla.
-
-En Rythme, un valor no cambia nunca: es
-[inmutable](../debuter/glossaire.md#inmutable). Un nombre designa un solo
-valor, para siempre. Si quieres otro valor, dale un nombre nuevo:
+Una puntuación sube, un total crece, una cuenta atrás baja: un programa
+necesita a menudo cambiar el valor de un nombre. Escribe otra vez el nombre,
+`=` y luego el valor nuevo:
 
 ```rythme
 total = 10
-total2 = total + 5
-print(total, total2)
+print(total)
+total = total + 5
+print(total)
 ```
 
 ```sortie
-10 15
+10
+15
 ```
 
 Línea por línea:
 
-- `total = 10`: el nombre `total` designa 10;
-- `total2 = total + 5` calcula 10 + 5 y luego da el resultado, 15, al nombre
-  nuevo `total2`;
-- `total` no se ha movido: por eso `print` muestra 10 y luego 15.
+- `total = 10`: el nombre `total` designa 10, y `print` lo muestra;
+- `total = total + 5`: Rythme calcula primero lo que hay a la derecha del `=`,
+  con el valor antiguo: 10 + 5. Luego da el resultado, 15, al nombre `total`;
+- el último `print` muestra el valor nuevo, 15.
 
-La etiqueta queda pegada para siempre: no se despega, se pega una nueva en
-una caja nueva. Así es más fácil de seguir: cuando lees `total`, sabes que
-vale 10 en todo el programa.
+La etiqueta `total` se ha despegado de la primera caja y se ha pegado en otra.
+Por eso el signo `=` no quiere decir «es igual a», como en matemáticas: quiere
+decir «recibe el valor».
 
-> **Recuerda:** nada de `x = x + 1`, nada de `x += 1`. Un valor nuevo
-> recibe un nombre nuevo. Rythme rechaza las dos cosas (ver
-> [los errores frecuentes](#errores-frecuentes)).
+Cambiar así un nombre es tan habitual que existe una forma corta:
 
-**Te toca:** escribe un programa que dé el nombre `manzanas` al valor 4,
-luego el nombre `manzanas2` a `manzanas` más 3, y que muestre los dos.
+```rythme
+puntos = 10
+puntos += 5
+puntos -= 3
+puntos *= 2
+print(puntos)
+```
+
+```sortie
+24
+```
+
+Línea por línea:
+
+- `puntos += 5` es la forma corta de `puntos = puntos + 5`: `puntos` vale 15;
+- `puntos -= 3` quita 3: `puntos` vale 12;
+- `puntos *= 2` multiplica por 2: `puntos` vale 24. También existe `/=`, que
+  divide.
+
+**Te toca:** da el nombre `manzanas` al valor 4, suma 3 a `manzanas` y luego
+muestra `manzanas`.
 
 > **Solución**
 >
 > ```rythme
 > manzanas = 4
-> manzanas2 = manzanas + 3
-> print(manzanas, manzanas2)
+> manzanas += 3
+> print(manzanas)
 > ```
 >
 > ```sortie
-> 4 7
+> 7
 > ```
+
+### Cambia el nombre, no el valor
+
+La etiqueta puede pasar a otra caja, pero lo que hay **dentro** de una caja no
+cambia nunca. Se dice que un valor es
+[inmutable](../debuter/glossaire.md#inmutable). Por ejemplo, la función
+`upper` pasa un texto a mayúsculas. No toca el texto de partida: da uno nuevo.
+
+```rythme
+nombre = "ada"
+print(upper(nombre))
+print(nombre)
+nombre = upper(nombre)
+print(nombre)
+```
+
+```sortie
+ADA
+ada
+ADA
+```
+
+Línea por línea:
+
+- `print(upper(nombre))` muestra el texto nuevo, `ADA`;
+- `print(nombre)` sigue mostrando `ada`: el nombre `nombre` no ha cambiado;
+- `nombre = upper(nombre)` da el texto nuevo al nombre `nombre`: esta vez sí ha
+  cambiado, y `print` muestra `ADA`.
+
+> **Recuerda:** para guardar un resultado, dale un nombre, con `=`. Puede ser
+> un nombre nuevo o un nombre que ya existe.
 
 ## Los tipos de valores
 
@@ -112,7 +158,7 @@ decimales se escribe con un **punto**: `3.14`, no `3,14`.
 `type_of` da el tipo de un valor:
 
 ```rythme
-print(type_of(42), type_of(3.14), type_of("hola"), type_of(true))
+print(type_of(42) type_of(3.14) type_of("hola") type_of(true))
 ```
 
 ```sortie
@@ -141,8 +187,8 @@ Estos son los **operadores** de cálculo:
 | `**` | potencia | `7 ** 2` | `49` |
 
 ```rythme
-print(2 + 3 * 4, (2 + 3) * 4)
-print(7 / 2, 6 / 3, 7 // 2, 7 % 3, 2 ** 10)
+print(2 + 3 * 4 (2 + 3) * 4)
+print(7 / 2 6 / 3 7 // 2 7 % 3 2 ** 10)
 ```
 
 ```sortie
@@ -176,14 +222,14 @@ print(2 ** 100)
 Para redondear o convertir un número:
 
 ```rythme
-print(round(3.7), round(3.14159, 2), int(3.9), float(2))
+print(round(3.7) round(3.14159 2) int(3.9) float(2))
 ```
 
 ```sortie
 4 3.14 3 2.0
 ```
 
-`round(x)` redondea al entero más cercano, `round(x, 2)` conserva dos
+`round(x)` redondea al entero más cercano, `round(x 2)` conserva dos
 decimales, `int` corta los decimales, `float` da un número con decimales.
 
 **Te toca:** se reparten 17 caramelos entre 5 amigos. Escribe un programa
@@ -194,7 +240,7 @@ que muestre cuántos recibe cada uno y luego cuántos sobran.
 > ```rythme
 > caramelos = 17
 > amigos = 5
-> print(caramelos // amigos, caramelos % amigos)
+> print(caramelos // amigos caramelos % amigos)
 > ```
 >
 > ```sortie
@@ -230,39 +276,37 @@ Línea por línea:
 - en la última línea, primero calcula `edad + 10`, o sea 46, y luego lo
   inserta en el texto.
 
-Entre las llaves se puede escribir un cálculo, no solo un nombre. Como en
-Ruby, `#{...}` también funciona:
+Así que entre las llaves se puede escribir un cálculo, no solo un nombre.
+
+`+` une dos textos uno detrás de otro. También pega un número a un texto:
 
 ```rythme
-nombre = "Grace"
-print("¡Hola, #{nombre}!")
+edad = 36
+print("Ho" + "la")
+print("edad: " + edad)
 ```
 
 ```sortie
-¡Hola, Grace!
+Hola
+edad: 36
 ```
 
-`+` une dos textos uno detrás de otro. Pero Rythme nunca mezcla texto y
-número en silencio: `"edad: " + 36` es un error. Escribe `"edad: {36}"`, o
-convierte primero el número en texto con `text(36)`.
+Para una frase entera, las llaves se leen mejor:
+`"{nombre} tiene {edad} años."`.
 
-```rythme
-print("Ho" + "la", "edad: " + text(36))
-```
-
-```sortie
-Hola edad: 36
-```
+> **Atención:** solo `+` acepta un texto y un número. `"3" * 2` es un error,
+> porque `"3"`, con sus comillas, es un texto (ver
+> [los errores frecuentes](#errores-frecuentes)).
 
 Algunas funciones útiles para los textos (la página
 [trabajar con texto](texte.md) muestra muchas más):
 
 ```rythme
-print(upper("hola"), len("café"), trim("  ok  "), "a,b,c" |> split(","))
+print(upper("hola") len("café") trim("  ok  ") split("a,b,c" ","))
 ```
 
 ```sortie
-HOLA 4 ok ["a", "b", "c"]
+HOLA 4 ok ["a" "b" "c"]
 ```
 
 `upper` pasa a mayúsculas, `len` cuenta los caracteres, `trim` quita los
@@ -283,35 +327,39 @@ Con la inserción, muestra la frase `3 cruasanes cuestan 6 euros.`
 > 3 cruasanes cuestan 6 euros.
 > ```
 
-## Mostrar con print y puts
+## Mostrar con print
 
 Mostrar es tu única forma de ver lo que hace un programa: sin `print`,
 calcula en silencio y no ves nada.
 
-`print` y `puts` son la misma función. `puts` es el nombre de Ruby. Al
-principio de una línea, incluso puedes olvidarte de los paréntesis:
+Los paréntesis son obligatorios: `print(...)`. Entre ellos puedes dar uno o
+varios valores:
 
 ```rythme
-print("con paréntesis")
-puts "sin paréntesis"
-puts "dos valores:", 1 + 1
+print("un solo valor")
+print("dos valores:" 1 + 1)
+print("tres valores:" 10 20)
 ```
 
 ```sortie
-con paréntesis
-sin paréntesis
+un solo valor
 dos valores: 2
+tres valores: 10 20
 ```
 
 Línea por línea:
 
-- la primera línea muestra su texto, con paréntesis;
-- `puts "sin paréntesis"` hace exactamente lo mismo, sin paréntesis;
-- la última línea da dos valores: un texto y el cálculo `1 + 1`. Rythme
-  calcula 2 y luego muestra los dos.
+- la primera línea da un valor a `print`: un texto;
+- la segunda le da dos: un texto y el cálculo `1 + 1`. Rythme calcula 2 y
+  luego muestra los dos;
+- la última le da tres: un texto y dos números.
 
-Los valores que se dan a `print` se separan con comas. Se muestran
-separados por un espacio.
+Basta un espacio para separar los valores, y también se muestran separados por
+un espacio. (Puedes escribir una coma entre ellos, pero no sirve para nada.)
+
+> **Atención:** pon un espacio **a cada lado** del signo menos.
+> `print(10 - 4)` muestra `6`. Pero `print(10 -4)` muestra `10 -4`: Rythme ve
+> ahí dos valores, 10 y -4.
 
 ## Los comentarios
 
@@ -364,74 +412,70 @@ a sus variantes (ver [tus propios tipos](types.md)).
 
 ## Errores frecuentes
 
-### Cambiar el valor de un nombre
-
-En muchos lenguajes se escribe `x = x + 1`. En Rythme no:
+### Sumar a un nombre que todavía no tiene valor
 
 ```rythme norun
-total = 1
-total = total + 1
-print(total)
-```
-
-```text
-error[E011]: `total` ya está definido
- --> main.ry:2:1
-  |
-2 | total = total + 1
-  | ^^^^^ definido de nuevo aquí
-  |
-1 | total = 1
-  | ----- definido por primera vez aquí
-  |
-  = ayuda: los valores nunca cambian en Rythme: da un nombre nuevo al valor nuevo, como `total2 = total + 1`
-  = más sobre este error: `rythme explain E011`
-```
-
-El error se encuentra incluso antes de ejecutar el programa. Usa un nombre
-nuevo: `total2 = total + 1`.
-
-### Usar += para sumar
-
-```rythme norun
-puntos = 0
 puntos += 10
+print(puntos)
 ```
 
 ```text
-error[E011]: los valores no se pueden cambiar en Rythme
- --> main.ry:2:8
+error[E003]: `puntos` todavía no tiene valor
+ --> main.ry:1:1
   |
-2 | puntos += 10
-  |        ^^
+1 | puntos += 10
+  | ^^^^^^ usado aquí
   |
-  = ayuda: los valores nunca cambian en Rythme: da un nombre nuevo al valor nuevo, como `total2 = total + 1`
-  = más sobre este error: `rythme explain E011`
+  = ayuda: dale un primer valor antes de esta línea, por ejemplo:
+        puntos = 0
+  = más sobre este error: `rythme explain E003`
 ```
 
-`+=` modificaría `puntos`. Escribe mejor `puntos2 = puntos + 10`.
+`puntos += 10` quiere decir `puntos = puntos + 10`: hace falta, pues, un valor
+de partida. Escribe antes `puntos = 0`. El error se encuentra incluso antes de
+ejecutar el programa.
 
-### Sumar un número a un texto
+### Confundir mayúsculas y minúsculas
 
 ```rythme norun
-edad = 36
-print("edad: " + edad)
+nombre = "Ada"
+print(Nombre)
 ```
 
 ```text
-error[E005]: no se puede usar `+` con Text y Int
- --> main.ry:2:16
+error[E003]: nombre desconocido `Nombre`
+ --> main.ry:2:7
   |
-2 | print("edad: " + edad)
-  |                ^ Text "edad: " + Int
+2 | print(Nombre)
+  |       ^^^^^^ no definido
   |
-  = ayuda: para construir un texto con un valor dentro, usa llaves: "total: {x}"
-      o convierte antes el valor: text(x)
+  = ayuda: ¿quisiste decir `nombre`? (las mayúsculas y las minúsculas son distintas)
+  = más sobre este error: `rythme explain E003`
+```
+
+Para Rythme, `nombre` y `Nombre` son dos nombres distintos. Escribe un nombre
+siempre de la misma manera: `print(nombre)`.
+
+### Calcular con un número entre comillas
+
+```rythme norun
+precio = "12"
+print(precio * 2)
+```
+
+```text
+error[E005]: no se puede usar `*` con Text y Int
+ --> main.ry:2:14
+  |
+2 | print(precio * 2)
+  |              ^ Text * Int 2
+  |
+  = ayuda: convierte antes el texto en número, con `int(t)` o `float(t)`
+  = ayuda: para repetir un texto o una lista, usa `repeat(x n)`
   = más sobre este error: `rythme explain E005`
 ```
 
-Rythme no adivina si quieres un texto o un número. Escribe
-`print("edad: {edad}")`.
+Con comillas, `"12"` es un texto, no un número. Quítalas: `precio = 12`.
 
 ### Escribir let o var delante de un nombre
 
@@ -447,7 +491,7 @@ error[E001]: `let` no se usa en Rythme
 1 | let edad = 36
   | ^^^ viene de otro lenguaje
   |
-  = ayuda: escribe simplemente `nombre = valor` (los valores nunca cambian, así que no hace falta ninguna palabra clave)
+  = ayuda: escribe simplemente `nombre = valor`: no hace falta ninguna palabra clave, y `nombre = otro` lo cambia más tarde
   = más sobre este error: `rythme explain E001`
 ```
 
@@ -464,7 +508,7 @@ No hace falta ninguna palabra: `edad = 36`.
 
 **Pregunta 2:** ¿qué muestra este programa?
 
-```rythme norun
+```rythme
 precio = 5
 cantidad = 3
 print("Total: {precio * cantidad} euros")
@@ -480,19 +524,21 @@ escribir?
 
 > **Respuesta**
 >
-> Un nombre nuevo: `puntos2 = puntos + 5`. `puntos = puntos + 5` es el
-> error E011, porque un nombre no cambia nunca.
+> `puntos = puntos + 5`, o su forma corta `puntos += 5`. El nombre `puntos`
+> designa entonces 15. Escribir solo `puntos + 5` es un error (E024): la
+> línea calcula 15 pero no hace nada con él, y Rythme no ejecuta el programa.
 
 ## En resumen
 
-- `nombre = valor` da un nombre a un valor, para siempre: un valor nuevo
-  recibe un nombre nuevo.
+- `nombre = valor` da un nombre a un valor. Más tarde, `nombre = otro_valor` le
+  da uno nuevo; `nombre += 1` es la forma corta de `nombre = nombre + 1`.
+- Un valor, en cambio, no cambia nunca: una función como `upper` da uno nuevo.
 - Los tipos de valores simples son `Int`, `Float`, `Text` y `Bool`;
   `type_of` da el tipo de un valor.
 - `/` da siempre un número con decimales, `//` la división entera, `%` el
   resto, `**` la potencia.
-- `"Hola {nombre}"` inserta un valor en un texto; texto y número nunca se
-  mezclan con `+`.
-- `print` (o `puts`) muestra, y `#` empieza un comentario.
+- `"Hola {nombre}"` inserta un valor en un texto; `+` une dos textos, o un
+  texto y un número.
+- `print(a b)` muestra valores, y `#` empieza un comentario.
 
 Siguiente: [Números y cálculos](nombres.md)

@@ -26,7 +26,7 @@ appel de fonction :
 
 ```rythme
 nom = "Ada"
-fruits = ["pomme", "poire"]
+fruits = ["pomme" "poire"]
 print("Bonjour {nom} !")
 print("{nom} a {len(fruits)} fruits.")
 print("Le double de 21 est {21 * 2}.")
@@ -48,7 +48,8 @@ Ligne par ligne :
 - `{21 * 2}` fait le calcul, 42, et le met à sa place.
 
 > **Astuce :** pour transformer n'importe quelle valeur en texte, utilisez
-> `text` : `text(42)` vaut `"42"`.
+> `text` : `text(42)` vaut `"42"`. Le signe `+` colle deux textes, ou un texte et un
+> nombre : `"âge : " + 36` vaut `"âge : 36"`.
 
 ## Les caractères spéciaux
 
@@ -97,7 +98,7 @@ minuscules, et `capitalize` seulement la première lettre :
 ```rythme
 mot = "élise"
 print(len(mot))
-print(upper(mot), lower("BONJOUR"), capitalize(mot))
+print(upper(mot) lower("BONJOUR") capitalize(mot))
 ```
 
 ```sortie
@@ -137,12 +138,12 @@ Parfois, vous n'avez besoin que d'une partie d'un texte : l'initiale d'un préno
 les premières lettres d'un mot.
 
 Chaque caractère a une position, à partir de **0**. `mot[0]` est le premier
-caractère, `mot[-1]` le dernier. `slice(mot, debut, fin)` prend un morceau,
+caractère, `mot[-1]` le dernier. `slice(mot debut fin)` prend un morceau,
 de `debut` compris à `fin` non comprise :
 
 ```rythme
 mot = "bonjour"
-print(mot[0], mot[-1], slice(mot, 0, 3), slice(mot, 3, 7))
+print(mot[0] mot[-1] slice(mot 0 3) slice(mot 3 7))
 ```
 
 ```sortie
@@ -180,24 +181,24 @@ aux espaces. `join` fait l'inverse : il recolle une liste avec un séparateur.
 ```rythme
 phrase = "le chat dort"
 mots = split(phrase)
-print(mots, len(mots))
+print(mots len(mots))
 
-print(split("rouge;vert;bleu", ";"))
-print(join(["rouge", "vert", "bleu"], ", "))
+print(split("rouge;vert;bleu" ";"))
+print(join(["rouge" "vert" "bleu"] ", "))
 ```
 
 ```sortie
-["le", "chat", "dort"] 3
-["rouge", "vert", "bleu"]
+["le" "chat" "dort"] 3
+["rouge" "vert" "bleu"]
 rouge, vert, bleu
 ```
 
 Ligne par ligne :
 
 - `split(phrase)` coupe `"le chat dort"` aux espaces : `mots` vaut
-  `["le", "chat", "dort"]`, une liste de 3 textes ;
-- `split("rouge;vert;bleu", ";")` coupe à chaque `;` ;
-- `join(…, ", ")` fait le chemin inverse : il colle les trois mots en mettant `", "`
+  `["le" "chat" "dort"]`, une liste de 3 textes ;
+- `split("rouge;vert;bleu" ";")` coupe à chaque `;` ;
+- `join(… ", ")` fait le chemin inverse : il colle les trois mots en mettant `", "`
   entre eux.
 
 Avec `|>`, on enchaîne : on découpe, on transforme chaque mot, on recolle.
@@ -220,9 +221,9 @@ aux virgules, affiche le nombre d'articles, puis les recolle avec `" - "` entre 
 > **Solution**
 >
 > ```rythme
-> courses = split("pain,lait,oeufs", ",")
+> courses = split("pain,lait,oeufs" ",")
 > print(len(courses))
-> print(join(courses, " - "))
+> print(join(courses " - "))
 > ```
 >
 > ```sortie
@@ -243,9 +244,9 @@ Trois questions, trois réponses `true` ou `false` :
 
 ```rythme
 fichier = "vacances.jpg"
-print(contains(fichier, "cance"))
-print(starts_with(fichier, "vac"), ends_with(fichier, ".jpg"))
-print(ends_with(fichier, ".png"))
+print(contains(fichier "cance"))
+print(starts_with(fichier "vac") ends_with(fichier ".jpg"))
+print(ends_with(fichier ".png"))
 ```
 
 ```sortie
@@ -261,14 +262,14 @@ Ligne par ligne :
 - le nom commence bien par `"vac"` et finit par `".jpg"` : `true true` ;
 - il ne finit pas par `".png"` : `false`.
 
-> **Attention :** les majuscules comptent : `contains("Bonjour", "bon")`
+> **Attention :** les majuscules comptent : `contains("Bonjour" "bon")`
 > vaut `false`. Passez d'abord le texte en minuscules avec `lower` si besoin.
 
 Pour comparer deux textes entiers, `==` marche aussi, et les majuscules
 comptent de même. `equals_ignore_case` compare sans en tenir compte :
 
 ```rythme
-print("abc" == "abc", "Abc" == "abc", equals_ignore_case("Été", "ÉTÉ"))
+print("abc" == "abc" "Abc" == "abc" equals_ignore_case("Été" "ÉTÉ"))
 ```
 
 ```sortie
@@ -280,11 +281,11 @@ true false true
 C'est la fonction « rechercher et remplacer » d'un traitement de texte : corriger un
 mot partout, ou changer un séparateur.
 
-`replace(texte, ancien, nouveau)` remplace **chaque** apparition de `ancien` :
+`replace(texte ancien nouveau)` remplace **chaque** apparition de `ancien` :
 
 ```rythme
-print(replace("le chat et le chien", "le", "un"))
-print(replace("2024-05-17", "-", "/"))
+print(replace("le chat et le chien" "le" "un"))
+print(replace("2024-05-17" "-" "/"))
 ```
 
 ```sortie
@@ -292,8 +293,9 @@ un chat et un chien
 2024/05/17
 ```
 
-Comme toujours en Rythme, le texte de départ ne change pas : `replace` donne
-un nouveau texte.
+Comme toujours en Rythme, le texte de départ n'est pas modifié : `replace` donne
+un nouveau texte. Pour le garder, donnez-lui un nom, par exemple le même :
+`phrase = replace(phrase "le" "un")`.
 
 **À vous :** écrivez un programme qui range `"mes notes de cours.txt"` dans une
 variable, puis affiche ce nom de fichier avec des `_` à la place des espaces.
@@ -302,7 +304,7 @@ variable, puis affiche ce nom de fichier avec des `_` à la place des espaces.
 >
 > ```rythme
 > nom_fichier = "mes notes de cours.txt"
-> print(replace(nom_fichier, " ", "_"))
+> print(replace(nom_fichier " " "_"))
 > ```
 >
 > ```sortie
@@ -322,12 +324,12 @@ print(chars("abc"))
 
 poeme = "Un\nDeux\nTrois"
 print(lines(poeme))
-print(len(lines(poeme)), "lignes")
+print(len(lines(poeme)) "lignes")
 ```
 
 ```sortie
-["a", "b", "c"]
-["Un", "Deux", "Trois"]
+["a" "b" "c"]
+["Un" "Deux" "Trois"]
 3 lignes
 ```
 
@@ -343,7 +345,7 @@ exemple, compter les voyelles :
 
 ```rythme
 voyelles = chars("aeiouy")
-nombre = chars("programmation") |> filter(fn(c) = contains(voyelles, c)) |> len
+nombre = chars("programmation") |> filter(fn(c) = contains(voyelles c)) |> len
 print(nombre)
 ```
 
@@ -355,11 +357,11 @@ print(nombre)
 
 > **Note :** cette partie peut attendre. Lisez-la quand les bases seront solides.
 
-`repeat(texte, n)` répète un texte `n` fois. Pratique pour un trait :
+`repeat(texte n)` répète un texte `n` fois. Pratique pour un trait :
 
 ```rythme
-print(repeat("-", 20))
-print(repeat("ha", 3))
+print(repeat("-" 20))
+print(repeat("ha" 3))
 ```
 
 ```sortie
@@ -367,18 +369,18 @@ print(repeat("ha", 3))
 hahaha
 ```
 
-`pad_left(texte, largeur)` ajoute des espaces **à gauche** jusqu'à la largeur
+`pad_left(texte largeur)` ajoute des espaces **à gauche** jusqu'à la largeur
 voulue, et `pad_right` **à droite**. Cela aligne des colonnes :
 
 ```rythme
 produits = [
-  {nom: "pomme", prix: 3},
-  {nom: "kiwi", prix: 12},
-  {nom: "ananas", prix: 150},
+  {nom: "pomme" prix: 3}
+  {nom: "kiwi" prix: 12}
+  {nom: "ananas" prix: 150}
 ]
 
-produits.each do |p|
-  print(pad_right(p.nom, 8) + pad_left(text(p.prix), 5) + " €")
+for p in produits do
+  print(pad_right(p.nom 8) + pad_left(text(p.prix) 5) + " €")
 end
 ```
 
@@ -391,7 +393,7 @@ ananas    150 €
 Un troisième argument choisit le caractère de remplissage :
 
 ```rythme
-print(pad_left("7", 3, "0"), pad_left("42", 3, "0"))
+print(pad_left("7" 3 "0") pad_left("42" 3 "0"))
 ```
 
 ```sortie
@@ -401,12 +403,15 @@ print(pad_left("7", 3, "0"), pad_left("42", 3, "0"))
 ## Lire un nombre dans un texte
 
 Un texte comme `"42"` n'est pas un nombre : on ne peut pas faire de calcul
-avec. C'est le cas de tout ce qu'un utilisateur tape au clavier. `parse_int` (nombre entier) et `parse_float` (nombre à virgule) le
-lisent. Le texte peut ne pas être un nombre, alors ils donnent un `Result` :
+avec. `"42" + 1` ne donne pas 43, mais colle les deux : `"421"`. C'est le cas
+de tout ce qu'un utilisateur tape au clavier.
+
+`parse_int` (nombre entier) et `parse_float` (nombre à virgule) lisent le
+nombre. Le texte peut ne pas en être un, alors ils donnent un `Result` :
 `Ok(nombre)` ou `Err(message)`.
 
 ```rythme
-print(parse_int("42"), parse_int(" 7 "))
+print(parse_int("42") parse_int(" 7 "))
 print(parse_float("3.5"))
 print(parse_int("douze"))
 ```
@@ -470,13 +475,13 @@ calculant 25 à partir du nombre lu.
 
 > **Note :** cette partie peut attendre. Lisez-la quand les bases seront solides.
 
-`format_number(nombre, decimales, langue)` sépare les milliers et arrondit.
+`format_number(nombre decimales langue)` sépare les milliers et arrondit.
 Avec `"fr"`, il écrit le nombre à la française :
 
 ```rythme
-print(format_number(1234567.891, 2, "fr"))
-print(format_number(1234567.891, 2))
-print(text(3.14159, 2))
+print(format_number(1234567.891 2 "fr"))
+print(format_number(1234567.891 2))
+print(text(3.14159 2))
 ```
 
 ```sortie
@@ -485,7 +490,7 @@ print(text(3.14159, 2))
 3.14
 ```
 
-Sans langue, c'est l'écriture anglaise. Et `text(nombre, decimales)` donne
+Sans langue, c'est l'écriture anglaise. Et `text(nombre decimales)` donne
 simplement un nombre avec ce nombre de décimales.
 
 ## Les expressions régulières
@@ -511,36 +516,38 @@ Ainsi, `\d+` veut dire « un ou plusieurs chiffres ».
 
 Trois fonctions pour commencer :
 
-- `matches(texte, regex)` : le texte **entier** correspond-il au modèle ?
-- `find_all(texte, regex)` : la liste de tous les morceaux qui correspondent ;
-- `replace_all(texte, regex, nouveau)` : remplace tous ces morceaux.
+- `matches(texte regex)` : le texte **entier** correspond-il au modèle ?
+- `find_all(texte regex)` : la liste de tous les morceaux qui correspondent ;
+- `replace_all(texte regex nouveau)` : remplace tous ces morceaux.
 
 ```rythme
-print(matches("2024", "\\d+"), matches("20h24", "\\d+"))
-print(find_all("3 pommes et 12 poires", "\\d+"))
-print(replace_all("Mon code : 1234", "\\d", "*"))
+print(matches("2024" "\\d+") matches("20h24" "\\d+"))
+print(find_all("3 pommes et 12 poires" "\\d+"))
+print(replace_all("Mon code : 1234" "\\d" "*"))
 ```
 
 ```sortie
 true false
-["3", "12"]
+["3" "12"]
 Mon code : ****
 ```
 
 Ligne par ligne :
 
-- `matches("2024", "\\d+")` : le texte entier n'est fait que de chiffres, donc `true` ;
+- `matches("2024" "\\d+")` : le texte entier n'est fait que de chiffres, donc `true` ;
   dans `"20h24"`, le `h` n'est pas un chiffre, donc `false` ;
-- `find_all` cherche tous les groupes de chiffres et donne `["3", "12"]` ;
+- `find_all` cherche tous les groupes de chiffres et donne `["3" "12"]` ;
 - `replace_all` remplace chaque chiffre (`\\d`, un seul à la fois) par `*`.
 
 Par exemple, additionner tous les nombres d'une phrase :
 
 ```rythme
 phrase = "J'ai 3 pommes, 12 poires et 5 kiwis."
-total = find_all(phrase, "\\d+")
+
+total = find_all(phrase "\\d+")
   |> map(fn(t) = parse_int(t) |> unwrap_or(0))
   |> sum
+
 print(total)
 ```
 
@@ -548,8 +555,9 @@ print(total)
 20
 ```
 
-> **Note :** les regex peuvent faire beaucoup plus. `rythme help find_all`
-> donne des exemples, et la référence de Rythme liste tous les signes.
+> **Note :** les regex peuvent faire beaucoup plus : voir
+> [les expressions régulières](regex.md). `rythme help find_all` donne aussi des
+> exemples.
 
 ## Exercices
 
@@ -559,7 +567,7 @@ print(total)
 majuscules : `initiales("ada lovelace")` donne `"AL"`.
 
 > **Indice :** découpez avec `split`, prenez le premier caractère de chaque
-> mot avec `m[0]`, puis recollez avec `join(liste, "")`.
+> mot avec `m[0]`, puis recollez avec `join(liste "")`.
 
 > **Solution**
 >
@@ -596,7 +604,7 @@ ci-dessous.
 >
 > ```rythme
 > fn cadre(mot)
->   ligne = repeat("*", len(mot) + 4)
+>   ligne = repeat("*" len(mot) + 4)
 >   print(ligne)
 >   print("* {mot} *")
 >   print(ligne)
@@ -627,6 +635,7 @@ erreur[E005]: impossible d'utiliser `+` avec Result et Int
 2 | print(parse_int(saisie) + 1)
   |                         ^ Result + Int 1
   |
+  = aide: un Result est `Ok(valeur)` ou `Err(raison)` : `unwrap_or(parse_int(saisie) 0)` prend la valeur, ou `0` après un échec (`match` traite les deux cas)
   = en savoir plus : `rythme explain E005`
 ```
 
@@ -649,25 +658,26 @@ avertissement[W008]: le résultat de `upper` est perdu
 2 | upper(nom)
   | ^^^^^^^^^^ cette valeur est perdue
   |
-  = aide: les valeurs ne changent jamais : `upper(text)` donne une nouvelle valeur, et ne modifie rien.
-      Pour la garder, donnez-lui un nom : `nouveau = upper(text)`
+  = aide: `upper(text)` donne une nouvelle valeur, et ne modifie rien : `nom` reste comme il est.
+      Pour changer `nom`, donnez-lui la nouvelle valeur :
+        nom = upper(nom)
 ```
 
 C'est un avertissement : le programme tourne, mais affiche `ada`. `upper`
-fabrique un **nouveau** texte. Gardez-le : `nom_maj = upper(nom)`.
+fabrique un **nouveau** texte. Donnez-le au nom : `nom = upper(nom)`.
 
 ### Une seule barre oblique dans une regex
 
 ```rythme norun
-print(matches("2024", "\d+"))
+print(matches("2024" "\d+"))
 ```
 
 ```text
 erreur[E018]: séquence d'échappement inconnue dans le texte
- --> main.ry:1:24
+ --> main.ry:1:23
   |
-1 | print(matches("2024", "\d+"))
-  |                        ^^
+1 | print(matches("2024" "\d+"))
+  |                       ^^
   |
   = aide: dans une regex, écrivez la barre oblique inverse deux fois : "\\d" est le texte \d
   = aide: échappements valides : \n (nouvelle ligne), \t (tabulation), \r (retour chariot), \0 (caractère nul), \\ (barre oblique),
@@ -687,11 +697,11 @@ Dans un texte, `\` commence un caractère spécial. Pour la regex `\d+`,
 > `"bonjour"` : `trim` enlève les espaces autour, puis `lower` met en
 > minuscules.
 
-**Question 2 :** que donne `split("12/05/2024", "/")` ?
+**Question 2 :** que donne `split("12/05/2024" "/")` ?
 
 > **Réponse**
 >
-> La liste `["12", "05", "2024"]`. Ce sont encore des textes : pour
+> La liste `["12" "05" "2024"]`. Ce sont encore des textes : pour
 > calculer, lisez-les avec `parse_int`.
 
 **Question 3 :** pourquoi `parse_int` donne-t-il un `Result`, et pas

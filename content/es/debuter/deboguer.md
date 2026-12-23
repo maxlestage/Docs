@@ -204,7 +204,7 @@ paso más tarde.
 ### En Rythme
 
 ```rythme norun
-notas = [12, 15, 9]
+notas = [12 15 9]
 print(len(nota))
 ```
 
@@ -304,7 +304,7 @@ resultados reales del programa si los guardas en un archivo.
 lo devuelve, como `dbg!`:
 
 ```rythme
-precios = [12, 5, 8]
+precios = [12 5 8]
 total = debug(sum(precios))
 print("Media: {total / len(precios)}")
 ```

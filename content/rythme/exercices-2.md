@@ -41,10 +41,10 @@ Niveau : ★☆☆
 Aux États-Unis, la température se donne en degrés Fahrenheit. Pour passer
 des degrés Celsius aux degrés Fahrenheit, on multiplie par 9, on divise
 par 5, puis on ajoute 32. Écrivez `fahrenheit(c)`, puis convertissez toute
-la liste `[0, 20, 37, 100]` d'un coup :
+la liste `[0 20 37 100]` d'un coup :
 
 ```text
-[32.0, 68.0, 98.6, 212.0]
+[32.0 68.0 98.6 212.0]
 ```
 
 > **Indice :** commencez par la fonction pour **un seul** nombre :
@@ -56,11 +56,11 @@ la liste `[0, 20, 37, 100]` d'un coup :
 > ```rythme
 > fn fahrenheit(c) = c * 9 / 5 + 32
 >
-> print([0, 20, 37, 100] |> map(fahrenheit))
+> print([0 20 37 100] |> map(fahrenheit))
 > ```
 >
 > ```sortie
-> [32.0, 68.0, 98.6, 212.0]
+> [32.0 68.0 98.6 212.0]
 > ```
 >
 > Pourquoi ça marche : `map` est comme une machine à tampon. Chaque nombre
@@ -75,7 +75,7 @@ la liste `[0, 20, 37, 100]` d'un coup :
 > | 4 | 100 | 900 | 180.0 | 212.0 |
 
 Essayez : remplacez `/` par `//` (la division entière). Vous obtenez
-`[32, 68, 98, 212]` : le `.6` de 98.6 a disparu, car `333 // 5` vaut 66.
+`[32 68 98 212]` : le `.6` de 98.6 a disparu, car `333 // 5` vaut 66.
 
 ### Exercice 2 : Les initiales
 
@@ -118,10 +118,10 @@ pour `"ada lovelace"` et `"Jean Paul Sartre"`.
 > "ada lovelace"
 >    │ split
 >    ▼
-> ["ada", "lovelace"]
+> ["ada" "lovelace"]
 >    │ map(initiale)
 >    ▼
-> ["A.", "L."]
+> ["A." "L."]
 >    │ join(" ")
 >    ▼
 > "A. L."
@@ -141,7 +141,7 @@ Combien de voyelles (a, e, i, o, u, y) y a-t-il dans le mot
 10
 ```
 
-> **Indice :** `chars(mot)` donne la liste des lettres. `count(liste, f)`
+> **Indice :** `chars(mot)` donne la liste des lettres. `count(liste f)`
 > compte les éléments pour lesquels `f` répond `true`. Pour savoir si une
 > lettre est une voyelle, cherchez-la dans le texte `"aeiouy"` avec
 > `contains`.
@@ -149,10 +149,10 @@ Combien de voyelles (a, e, i, o, u, y) y a-t-il dans le mot
 > **Solution**
 >
 > ```rythme
-> fn voyelle?(lettre) = contains("aeiouy", lettre)
+> fn voyelle?(lettre) = contains("aeiouy" lettre)
 >
 > mot = "anticonstitutionnellement"
-> print(count(chars(mot), voyelle?))
+> print(count(chars(mot) voyelle?))
 > ```
 >
 > ```sortie
@@ -184,18 +184,19 @@ un nom et un prix. Affichez le nombre d'articles et le total à payer :
 3 articles, total : 12 €
 ```
 
-> **Indice :** `len` compte les articles. `sum(liste, f)` additionne les
+> **Indice :** `len` compte les articles. `sum(liste f)` additionne les
 > valeurs que `f` donne pour chaque élément : ici, le champ `prix`.
 
 > **Solution**
 >
 > ```rythme
 > panier = [
->   {article: "pain", prix: 2},
->   {article: "fromage", prix: 7},
->   {article: "jus", prix: 3}
+>   {article: "pain" prix: 2}
+>   {article: "fromage" prix: 7}
+>   {article: "jus" prix: 3}
 > ]
-> total = sum(panier, fn(a) = a.prix)
+>
+> total = sum(panier fn(a) = a.prix)
 > print("{len(panier)} articles, total : {total} €")
 > ```
 >
@@ -214,7 +215,7 @@ un nom et un prix. Affichez le nombre d'articles et le total à payer :
 > | 2 | fromage | 7 | 9 |
 > | 3 | jus | 3 | 12 |
 
-Essayez : ajoutez `{article: "pommes", prix: 4}` au panier. Le message
+Essayez : ajoutez `{article: "pommes" prix: 4}` au panier. Le message
 devient `4 articles, total : 16 €`, sans rien changer d'autre.
 
 > **À retenir :** pour une liste, pensez d'abord « que faire à **un**
@@ -286,50 +287,66 @@ dépôt 50, retrait 20, dépôt 15, retrait 30
 Affichez le solde après chaque opération, puis le solde final :
 
 ```text
-[150, 130, 145, 115]
-115
+Solde : 150 €
+Solde : 130 €
+Solde : 145 €
+Solde : 115 €
+Solde final : 115 €
 ```
 
-> **Indice :** écrivez `appliquer(solde, operation)` qui donne le nouveau
-> solde, avec un `match` sur l'enregistrement. Ensuite, `fold` passe le
-> solde d'une opération à la suivante, et `scan` montre chaque étape.
+> **Indice :** écrivez `appliquer(solde operation)` qui donne le nouveau
+> solde, avec un `match` sur l'enregistrement. Ensuite, une boucle `for`
+> applique les opérations une par une : `solde = appliquer(solde operation)`.
 
 > **Solution**
 >
 > ```rythme
-> fn appliquer(solde, operation) = match operation
->   {type: :depot, montant: m} -> solde + m
->   {type: :retrait, montant: m} -> solde - m
+> fn appliquer(solde operation) = match operation
+>   {type: :depot montant: m} -> solde + m
+>   {type: :retrait montant: m} -> solde - m
 > end
 >
 > operations = [
->   {type: :depot, montant: 50},
->   {type: :retrait, montant: 20},
->   {type: :depot, montant: 15},
->   {type: :retrait, montant: 30}
+>   {type: :depot montant: 50}
+>   {type: :retrait montant: 20}
+>   {type: :depot montant: 15}
+>   {type: :retrait montant: 30}
 > ]
-> print(scan(operations, 100, appliquer))
-> print(fold(operations, 100, appliquer))
+>
+> solde = 100
+>
+> for operation in operations do
+>   solde = appliquer(solde operation)
+>   print("Solde : {solde} €")
+> end
+>
+> print("Solde final : {solde} €")
 > ```
 >
 > ```sortie
-> [150, 130, 145, 115]
-> 115
+> Solde : 150 €
+> Solde : 130 €
+> Solde : 145 €
+> Solde : 115 €
+> Solde final : 115 €
 > ```
 >
-> Pourquoi ça marche : `fold` est comme le carnet d'un caissier. Il part
+> Pourquoi ça marche : la boucle est comme le carnet d'un caissier. Il part
 > de 100, et chaque ligne du carnet utilise le solde de la ligne
-> précédente. Rien n'est modifié : chaque étape fabrique un nouveau solde.
+> précédente. `appliquer` calcule le nouveau solde, et `solde = ...` le garde
+> pour le tour suivant.
 >
-> | Étape | solde avant | type | montant | solde après |
-> |-------|-------------|------|---------|-------------|
+> | Tour | solde avant | type | montant | solde après |
+> |------|-------------|------|---------|-------------|
 > | 1 | 100 | `:depot` | 50 | 150 |
 > | 2 | 150 | `:retrait` | 20 | 130 |
 > | 3 | 130 | `:depot` | 15 | 145 |
 > | 4 | 145 | `:retrait` | 30 | 115 |
 
 Essayez : remplacez le 100 de départ par 0. Le solde final devient `15`,
-et le deuxième élément de `scan` devient `30`.
+et le deuxième solde affiché devient `30`. Une autre idée :
+`scan(operations 100 appliquer)` donne tous les soldes d'un coup, dans une
+liste : `[150 130 145 115]`.
 
 ### Exercice 7 : Le code de César
 
@@ -337,7 +354,7 @@ Niveau : ★★☆
 
 Jules César cachait ses messages en décalant chaque lettre de 3 places dans
 l'alphabet : `a` devient `d`, `b` devient `e`… et `z` revient au début pour
-devenir `c`. Écrivez `cesar(texte, decalage)` pour un texte en minuscules
+devenir `c`. Écrivez `cesar(texte decalage)` pour un texte en minuscules
 sans accents. Les espaces ne changent pas. Vérifiez qu'un second décalage
 de 23 (3 + 23 = 26, un tour complet) rend le message d'origine :
 
@@ -358,14 +375,14 @@ bonjour zoe
 > ```rythme
 > alphabet = "abcdefghijklmnopqrstuvwxyz"
 >
-> fn decaler(c, k) =
->   if contains(alphabet, c) then char((char_code(c) - 97 + k) % 26 + 97) else c
+> fn decaler(c k) =
+>   if contains(alphabet c) then char((char_code(c) - 97 + k) % 26 + 97) else c
 >
-> fn cesar(texte, k) = chars(texte) |> map(fn(c) = decaler(c, k)) |> join("")
+> fn cesar(texte k) = chars(texte) |> map(fn(c) = decaler(c k)) |> join("")
 >
-> secret = cesar("bonjour zoe", 3)
+> secret = cesar("bonjour zoe" 3)
 > print(secret)
-> print(cesar(secret, 23))
+> print(cesar(secret 23))
 > ```
 >
 > ```sortie
@@ -388,7 +405,7 @@ bonjour zoe
 > | `z` | 25 | 28 | 2 | `c` |
 > | espace | | | | espace (inchangé) |
 
-Essayez : `cesar("abc", 1)` donne `bcd`, et `cesar("abc", 26)` redonne
+Essayez : `cesar("abc" 1)` donne `bcd`, et `cesar("abc" 26)` redonne
 `abc` : un tour complet ne change rien.
 
 ### Exercice 8 : La somme des chiffres
@@ -417,7 +434,7 @@ pour 1234, 9 et 99.
 > fn somme_chiffres(0) = 0
 > fn somme_chiffres(n) = n % 10 + somme_chiffres(n // 10)
 >
-> print(somme_chiffres(1234), somme_chiffres(9), somme_chiffres(99))
+> print(somme_chiffres(1234) somme_chiffres(9) somme_chiffres(99))
 > ```
 >
 > ```sortie
@@ -435,9 +452,9 @@ pour 1234, 9 et 99.
 > | 4 | 1 | 1 | 0 | `4 + 3 + 2 + 1 + ...` |
 > | 5 | 0 | cas de base | | `4 + 3 + 2 + 1 + 0` = 10 |
 
-Essayez : enlevez la ligne `fn somme_chiffres(0) = 0`. La fonction ne
-s'arrête plus jamais, car `0 // 10` vaut encore 0. Rythme finit par
-s'arrêter avec l'erreur `E014` : « trop d'appels imbriqués ».
+Essayez : enlevez la ligne `fn somme_chiffres(0) = 0`. La fonction
+s'appellerait alors sans fin, car `0 // 10` vaut encore 0. Rythme arrête le
+programme avec l'erreur `E014` : « trop d'appels imbriqués ».
 
 ### Exercice 9 : Ranger par initiale
 
@@ -447,26 +464,26 @@ Voici une liste de fruits. Rangez-les par première lettre, puis affichez
 les fruits qui commencent par `p` :
 
 ```text
-{p: ["pomme", "poire", "prune"], b: ["banane", "brugnon"], a: ["abricot"]}
-["pomme", "poire", "prune"]
+{p: ["pomme" "poire" "prune"] b: ["banane" "brugnon"] a: ["abricot"]}
+["pomme" "poire" "prune"]
 ```
 
-> **Indice :** `group_by(liste, f)` range les éléments dans des tiroirs :
+> **Indice :** `group_by(liste f)` range les éléments dans des tiroirs :
 > le nom du tiroir est ce que `f` répond pour chaque élément. Ici, `f`
 > donne la première lettre.
 
 > **Solution**
 >
 > ```rythme
-> fruits = ["pomme", "poire", "banane", "abricot", "brugnon", "prune"]
-> rangement = group_by(fruits, fn(f) = f[0])
+> fruits = ["pomme" "poire" "banane" "abricot" "brugnon" "prune"]
+> rangement = group_by(fruits fn(f) = f[0])
 > print(rangement)
 > print(rangement.p)
 > ```
 >
 > ```sortie
-> {p: ["pomme", "poire", "prune"], b: ["banane", "brugnon"], a: ["abricot"]}
-> ["pomme", "poire", "prune"]
+> {p: ["pomme" "poire" "prune"] b: ["banane" "brugnon"] a: ["abricot"]}
+> ["pomme" "poire" "prune"]
 > ```
 >
 > Pourquoi ça marche : `group_by` fait comme quelqu'un qui trie le
@@ -499,57 +516,80 @@ chaque lettre suivie du nombre de fois où elle se répète **d'affilée**.
 Écrivez `compresser(texte)` :
 
 ```text
-[["a", 3], ["b", 1], ["c", 2]]
+[["a" 3] ["b" 1] ["c" 2]]
 a3b1c2 z10
 ```
 
 La première ligne montre les paquets de `"aaabcc"`, la seconde les textes
 compressés de `"aaabcc"` et de `"zzzzzzzzzz"`.
 
-> **Indice :** écrivez d'abord une fonction récursive `paquets(lettres)`
-> sur la liste des lettres. Pour la liste `[c, ..reste]`, `take_while`
-> prend dans `reste` les lettres égales à `c`, et `drop` enlève ces
-> lettres-là.
+> **Indice :** écrivez d'abord une fonction `paquets(texte)`. Une boucle `for`
+> lit les lettres une par une. Gardez deux noms : `lettre`, la lettre du
+> paquet en cours, et `nombre`, le nombre de fois où on l'a vue.
 
-> **Indice :** le cas de base est la liste vide, qui donne `[]`. Chaque
-> paquet est une petite liste `[lettre, nombre]`.
+> **Indice :** la lettre lue est la même ? Ajoutez 1 à `nombre`. Elle est
+> différente ? Le paquet est fini : rangez `[lettre nombre]` dans le résultat
+> avec `push`, puis commencez un nouveau paquet. N'oubliez pas le dernier
+> paquet, après la boucle.
 
 > **Solution**
 >
 > ```rythme
-> fn paquets([]) = []
-> fn paquets([c, ..reste])
->   pareilles = take_while(reste, fn(x) = x == c)
->   suite = drop(reste, len(pareilles))
->   [[c, 1 + len(pareilles)], ..paquets(suite)]
+> fn paquets(texte)
+>   if texte == "" then return []
+>   resultat = []
+>   lettre = texte[0]
+>   nombre = 0
+>   for c in chars(texte) do
+>     if c == lettre then
+>       nombre += 1
+>     else
+>       resultat = push(resultat [lettre nombre])
+>       lettre = c
+>       nombre = 1
+>     end
+>   end
+>   push(resultat [lettre nombre])
 > end
 >
-> fn compresser(texte) =
->   paquets(chars(texte)) |> map(fn(p) = "{p[0]}{p[1]}") |> join("")
+> fn compresser(texte)
+>   resultat = ""
+>   for [lettre nombre] in paquets(texte) do
+>     resultat += "{lettre}{nombre}"
+>   end
+>   resultat
+> end
 >
-> print(paquets(chars("aaabcc")))
-> print(compresser("aaabcc"), compresser("zzzzzzzzzz"))
+> print(paquets("aaabcc"))
+> print(compresser("aaabcc") compresser("zzzzzzzzzz"))
 > ```
 >
 > ```sortie
-> [["a", 3], ["b", 1], ["c", 2]]
+> [["a" 3] ["b" 1] ["c" 2]]
 > a3b1c2 z10
 > ```
 >
-> Pourquoi ça marche : c'est comme ranger des perles de couleur. On prend
-> la première perle, on attrape toutes celles de la même couleur qui
-> suivent, on note « couleur, nombre », puis on recommence avec ce qui
-> reste.
+> Pourquoi ça marche : c'est comme ranger des perles de couleur. Tant que la
+> perle a la même couleur que la précédente, on la compte. Quand la couleur
+> change, on note « couleur, nombre », et on recommence à compter. Un texte
+> vide n'a pas de première lettre : `return []` quitte la fonction tout de
+> suite.
 >
-> | Appel | c | reste | pareilles | suite | paquet |
-> |-------|---|-------|-----------|-------|--------|
-> | 1 | `a` | `a a b c c` | `a a` | `b c c` | `["a", 3]` |
-> | 2 | `b` | `c c` | (vide) | `c c` | `["b", 1]` |
-> | 3 | `c` | `c` | `c` | (vide) | `["c", 2]` |
-> | 4 | liste vide | | | | cas de base : `[]` |
+> | Tour | c | `c == lettre` ? | lettre | nombre | resultat |
+> |------|---|-----------------|--------|--------|----------|
+> | départ | | | `a` | 0 | `[]` |
+> | 1 | `a` | `true` | `a` | 1 | `[]` |
+> | 2 | `a` | `true` | `a` | 2 | `[]` |
+> | 3 | `a` | `true` | `a` | 3 | `[]` |
+> | 4 | `b` | `false` | `b` | 1 | `[["a" 3]]` |
+> | 5 | `c` | `false` | `c` | 1 | `[["a" 3] ["b" 1]]` |
+> | 6 | `c` | `true` | `c` | 2 | `[["a" 3] ["b" 1]]` |
+> | fin | | | | | `[["a" 3] ["b" 1] ["c" 2]]` |
 
 Essayez : `compresser("abab")` donne `a1b1a1b1`. Les lettres doivent se
 suivre pour former un paquet : ce texte ne se compresse pas bien du tout.
+Rythme sait aussi faire les paquets : `chunk_by(chars("aaabcc") fn(c) = c)`
+donne `[["a" "a" "a"] ["b"] ["c" "c"]]`.
 
 ### Exercice 11 : Le juste prix
 
@@ -557,32 +597,39 @@ Niveau : ★★★
 
 Un nombre secret est entre 1 et 100. La meilleure stratégie : proposer le
 nombre du **milieu**. Si c'est trop petit, on cherche dans la moitié haute ;
-si c'est trop grand, dans la moitié basse. Écrivez
-`deviner(secret, bas, haut, essais)` qui compte les essais nécessaires.
+si c'est trop grand, dans la moitié basse. Écrivez `deviner(secret)` qui
+compte les essais nécessaires.
 Pour les secrets 37, 50, 1 et 100 :
 
 ```text
 3 1 6 7
 ```
 
-> **Indice :** le milieu se calcule avec la division entière :
-> `(bas + haut) // 2`. Trois cas : trouvé, trop petit, trop grand.
+> **Indice :** gardez quatre noms : `bas` (1 au départ), `haut` (100),
+> `milieu` et `essais`. Le milieu se calcule avec la division entière :
+> `(bas + haut) // 2`.
 
-> **Indice :** « trop petit » veut dire que le secret est au-dessus du
-> milieu : on recommence avec `milieu + 1` comme nouveau `bas`, et un essai
-> de plus.
+> **Indice :** répétez avec `while milieu != secret do`. « Trop petit » veut
+> dire que le secret est au-dessus du milieu : `bas` devient `milieu + 1`.
+> « Trop grand » : `haut` devient `milieu - 1`.
 
 > **Solution**
 >
 > ```rythme
-> fn deviner(secret, bas, haut, essais)
->   milieu = (bas + haut) // 2
->   if milieu == secret then essais
->   else if milieu < secret then deviner(secret, milieu + 1, haut, essais + 1)
->   else deviner(secret, bas, milieu - 1, essais + 1)
+> fn deviner(secret)
+>   bas = 1
+>   haut = 100
+>   milieu = 50
+>   essais = 1
+>   while milieu != secret do
+>     if milieu < secret then bas = milieu + 1 else haut = milieu - 1
+>     milieu = (bas + haut) // 2
+>     essais += 1
+>   end
+>   essais
 > end
 >
-> print(deviner(37, 1, 100, 1), deviner(50, 1, 100, 1), deviner(1, 1, 100, 1), deviner(100, 1, 100, 1))
+> print(deviner(37) deviner(50) deviner(1) deviner(100))
 > ```
 >
 > ```sortie
@@ -606,9 +653,11 @@ Pour les secrets 37, 50, 1 et 100 :
 >             26 ── 49                       essai 3 : 37 !
 > ```
 
-Essayez : ajoutez `print(bas, haut, milieu)` juste après la ligne
-`milieu = ...`. Le programme affiche alors chaque essai, et vous pouvez
-comparer avec votre tableau.
+Essayez : ajoutez `print(bas haut milieu)` juste après la ligne
+`milieu = (bas + haut) // 2`. Le programme affiche alors chaque nouvel essai,
+et vous pouvez comparer avec votre tableau. Attention : le secret doit être
+entre 1 et 100. Avec 200, la boucle ne s'arrêterait jamais (Ctrl+C arrête le
+programme).
 
 ### Exercice 12 : La calculatrice polonaise
 
@@ -633,40 +682,42 @@ pour `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` et `"3 4"`.
 > **Indice :** utilisez une **pile**, comme une pile d'assiettes : un
 > nombre se pose sur le dessus ; une opération prend les deux assiettes du
 > dessus, calcule, et repose le résultat. Avec une liste, le dessus est le
-> premier élément : `[n, ..pile]` pose `n`.
+> premier élément : `[n ..pile]` pose `n`.
 
-> **Indice :** écrivez `etape(pile, mot)` qui donne `Ok(nouvelle_pile)` ou
-> `Err(message)`, puis une fonction récursive `evaluer(mots, pile)` qui
-> utilise `?` pour s'arrêter à la première erreur (voir
-> [gérer les erreurs](erreurs.md)).
+> **Indice :** écrivez `etape(pile mot)` qui donne `Ok(nouvelle_pile)` ou
+> `Err(message)`. Dans `rpn`, une boucle `for` lit les mots un par un, avec
+> `pile = etape(pile mot)?` : le `?` quitte la fonction à la première erreur
+> (voir [gérer les erreurs](erreurs.md)).
 
 > **Solution**
 >
 > ```rythme
-> operations = ["+", "-", "*"]
+> operations = ["+" "-" "*"]
 >
-> fn calculer(op, a, b) = match op
+> fn calculer(op a b) = match op
 >   "+" -> a + b
 >   "-" -> a - b
 >   _ -> a * b
 > end
 >
-> fn etape([b, a, ..reste], op) if contains(operations, op) =
->   Ok([calculer(op, a, b), ..reste])
-> fn etape(_, op) if contains(operations, op) = Err("il manque un nombre avant {op}")
-> fn etape(pile, mot)
+> fn etape([b a ..reste] op) if contains(operations op) =
+>   Ok([calculer(op a b) ..reste])
+> fn etape(_ op) if contains(operations op) = Err("il manque un nombre avant {op}")
+> fn etape(pile mot)
 >   n = parse_int(mot)?
->   Ok([n, ..pile])
+>   Ok([n ..pile])
 > end
 >
-> fn evaluer([], [resultat]) = Ok(resultat)
-> fn evaluer([], _) = Err("il reste plusieurs nombres")
-> fn evaluer([mot, ..reste], pile)
->   nouvelle = etape(pile, mot)?
->   evaluer(reste, nouvelle)
+> fn rpn(texte)
+>   pile = []
+>   for mot in split(texte) do
+>     pile = etape(pile mot)?
+>   end
+>   match pile
+>     [resultat] -> Ok(resultat)
+>     _ -> Err("il reste plusieurs nombres")
+>   end
 > end
->
-> fn rpn(texte) = evaluer(split(texte), [])
 >
 > print(rpn("3 4 +"))
 > print(rpn("3 4 + 2 *"))
@@ -683,17 +734,18 @@ pour `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` et `"3 4"`.
 > Err("il reste plusieurs nombres")
 > ```
 >
-> Pourquoi ça marche : la pile retient les nombres en attente. Attention à
+> Pourquoi ça marche : la pile retient les nombres en attente. À la fin, elle
+> doit contenir un seul nombre, `[resultat]` : c'est la réponse. Attention à
 > l'ordre : le dessus de la pile est le **deuxième** nombre (`b`), d'où
-> `calculer(op, a, b)` et pas `(op, b, a)`. Pour `10 2 3 * -` :
+> `calculer(op a b)` et pas `(op b a)`. Pour `10 2 3 * -` :
 >
 > | Étape | mot | pile avant | pile après |
 > |-------|-----|------------|------------|
 > | 1 | `10` | `[]` | `[10]` |
-> | 2 | `2` | `[10]` | `[2, 10]` |
-> | 3 | `3` | `[2, 10]` | `[3, 2, 10]` |
-> | 4 | `*` | `[3, 2, 10]` | `[6, 10]` (2 × 3) |
-> | 5 | `-` | `[6, 10]` | `[4]` (10 − 6) |
+> | 2 | `2` | `[10]` | `[2 10]` |
+> | 3 | `3` | `[2 10]` | `[3 2 10]` |
+> | 4 | `*` | `[3 2 10]` | `[6 10]` (2 × 3) |
+> | 5 | `-` | `[6 10]` | `[4]` (10 − 6) |
 > | fin | | `[4]` | `Ok(4)` |
 >
 > ```text
@@ -705,7 +757,8 @@ pour `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` et `"3 4"`.
 > ```
 
 Essayez : `print(rpn("3 x +"))`. Le mot `x` n'est pas un nombre :
-`parse_int` donne une erreur, et `?` la fait remonter jusqu'au bout.
+`parse_int` donne une erreur, et chaque `?` la transmet : `rpn` s'arrête et
+donne `Err("\"x\" n'est pas un nombre entier")`.
 
 > **À retenir :** pour un exercice difficile, faites le tableau pas à pas
 > **avant** d'écrire le code. Si vous savez le faire à la main, vous savez
@@ -716,7 +769,7 @@ Essayez : `print(rpn("3 x +"))`. Le mot `x` n'est pas un nombre :
 Bravo ! Vous avez fini les trois séries d'exercices de ce parcours. Pour
 continuer :
 
-- `rythme exercise list` propose 30 autres exercices, vérifiés par des
+- `rythme exercise list` propose 36 autres exercices, vérifiés par des
   tests ;
 - [les projets guidés](projets.md) assemblent tout cela dans de vrais
   programmes ;

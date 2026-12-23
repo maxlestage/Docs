@@ -48,15 +48,15 @@ Nivel: ★☆☆
 
 Escribe una función `paridad(n)` que dé `"par"` o `"impar"`.
 
-> **Pista:** `n % 2` es el resto de la división entre 2. Un `if` siempre
-> tiene un `else`.
+> **Pista:** `n % 2` es el resto de la división entre 2. Un `if`
+> que da un valor siempre tiene un `else`.
 
 > **Solución**
 >
 > ```rythme
 > fn paridad(n) = if n % 2 == 0 then "par" else "impar"
 >
-> print(paridad(4), paridad(7), paridad(0))
+> print(paridad(4) paridad(7) paridad(0))
 > ```
 >
 > ```sortie
@@ -69,13 +69,15 @@ Nivel: ★☆☆
 
 Muestra la tabla del 7, desde `7 x 1 = 7` hasta `7 x 5 = 35`.
 
-> **Pista:** no hay bucle `for`: usa `1..5` y `each`. Ver
-> [condiciones y repetición](conditions-boucles.md).
+> **Pista:** un bucle `for` sobre `1..5`: `for i in 1..5 do`. Ver
+> [los bucles](boucles.md).
 
 > **Solución**
 >
 > ```rythme
-> 1..5 |> each(fn(i) = print("7 x {i} = {7 * i}"))
+> for i in 1..5 do
+>   print("7 x {i} = {7 * i}")
+> end
 > ```
 >
 > ```sortie
@@ -104,7 +106,7 @@ casos y guardas.
 > fn precio(edad) if edad < 18 = 7
 > fn precio(_) = 10
 >
-> print(precio(8), precio(15), precio(40))
+> print(precio(8) precio(15) precio(40))
 > ```
 >
 > ```sortie
@@ -127,7 +129,7 @@ Escribe una función **recursiva** `suma(n)` que sume los números del 1 a
 > fn suma(0) = 0
 > fn suma(n) = n + suma(n - 1)
 >
-> print(suma(4), suma(100))
+> print(suma(4) suma(100))
 > print(sum(1..100))
 > ```
 >
@@ -137,6 +139,7 @@ Escribe una función **recursiva** `suma(n)` que sume los números del 1 a
 > ```
 >
 > La última línea comprueba el resultado con `sum`, que hace lo mismo.
+> Un bucle `for` también sirve; aquí se practica la recursión.
 
 ## Listas y registros
 
@@ -144,7 +147,7 @@ Escribe una función **recursiva** `suma(n)` que sume los números del 1 a
 
 Nivel: ★☆☆
 
-Con la lista `notas = [12, 8, 15, 19, 10]`, muestra la media, la mejor nota
+Con la lista `notas = [12 8 15 19 10]`, muestra la media, la mejor nota
 y la lista de las notas menores que 10.
 
 > **Pista:** `sum`, `len`, `max` y `filter`. `/` da un número con
@@ -153,10 +156,10 @@ y la lista de las notas menores que 10.
 > **Solución**
 >
 > ```rythme
-> notas = [12, 8, 15, 19, 10]
-> print("Media:", sum(notas) / len(notas))
-> print("Mejor:", max(notas))
-> print("Menos de 10:", filter(notas, fn(n) = n < 10))
+> notas = [12 8 15 19 10]
+> print("Media:" sum(notas) / len(notas))
+> print("Mejor:" max(notas))
+> print("Menos de 10:" filter(notas fn(n) = n < 10))
 > ```
 >
 > ```sortie
@@ -170,36 +173,38 @@ y la lista de las notas menores que 10.
 Nivel: ★★☆
 
 Escribe `cumpleanos(persona)` que recibe un registro como
-`{nombre: "Ada", edad: 36}` y da un **nuevo** registro con un año más.
+`{nombre: "Ada" edad: 36}` y da un **nuevo** registro con un año más.
 
-> **Pista:** `{..p, edad: ...}` copia `p` cambiando un campo. Ver
+> **Pista:** `{..p edad: ...}` copia `p` cambiando un campo. Ver
 > [actualizar un registro](collections.md#actualizar-un-registro).
 
 > **Solución**
 >
 > ```rythme
-> fn cumpleanos(p) = {..p, edad: p.edad + 1}
+> fn cumpleanos(p) = {..p edad: p.edad + 1}
 >
-> ada = {nombre: "Ada", edad: 36}
+> ada = {nombre: "Ada" edad: 36}
 > mayor = cumpleanos(ada)
 > print(ada)
 > print(mayor)
 > ```
 >
 > ```sortie
-> {nombre: "Ada", edad: 36}
-> {nombre: "Ada", edad: 37}
+> {nombre: "Ada" edad: 36}
+> {nombre: "Ada" edad: 37}
 > ```
 >
-> `ada` no cambia: los valores no cambian nunca.
+> `ada` sigue teniendo 36 años: la función fabrica un registro nuevo, no
+> modifica el antiguo. Para guardar el nuevo con el mismo nombre, escribe
+> `ada = cumpleanos(ada)`.
 
 ### Ejercicio 8: Los cuadrados de los impares
 
 Nivel: ★★☆
 
 Calcula la suma de los cuadrados de los números **impares** del 1 al 10,
-encadenando los pasos con `|>`. Hazlo una segunda vez con puntos y un
-bloque `{ |x| ... }`.
+encadenando los pasos con `|>`. Hazlo una segunda vez con puntos:
+`lista.filter(...)`.
 
 > **Pista:** `filter(is_odd)`, luego `map`, luego `sum`. Ver
 > [pensar en funcional](fonctionnel.md).
@@ -213,11 +218,11 @@ bloque `{ |x| ... }`.
 >   |> sum
 >
 > con_puntos = (1..10)
->   .select(odd?)
->   .map { |x| x * x }
+>   .filter(is_odd)
+>   .map(fn(x) = x * x)
 >   .sum
 >
-> print(con_pipe, con_puntos)
+> print(con_pipe con_puntos)
 > ```
 >
 > ```sortie
@@ -249,7 +254,9 @@ Escribe `describir(bebida)` que dé un texto, con `match`.
 >   Zumo(f) -> "un zumo de {f}, 2 €"
 > end
 >
-> [Cafe, Zumo("manzana"), Te] |> each(fn(b) = print(describir(b)))
+> for bebida in [Cafe Zumo("manzana") Te] do
+>   print(describir(bebida))
+> end
 > ```
 >
 > ```sortie
@@ -262,7 +269,7 @@ Escribe `describir(bebida)` que dé un texto, con `match`.
 
 Nivel: ★★☆
 
-Escribe `nota_de(alumnos, nombre)` que busca a un alumno por su nombre en
+Escribe `nota_de(alumnos nombre)` que busca a un alumno por su nombre en
 una lista de registros. Da `"Ada: 17"`, o `"Eve: desconocida"` si el alumno
 no está en la lista.
 
@@ -272,15 +279,15 @@ no está en la lista.
 > **Solución**
 >
 > ```rythme
-> alumnos = [{nombre: "Ada", nota: 17}, {nombre: "Alan", nota: 12}]
+> alumnos = [{nombre: "Ada" nota: 17} {nombre: "Alan" nota: 12}]
 >
-> fn nota_de(alumnos, nombre) = match find(alumnos, fn(a) = a.nombre == nombre)
+> fn nota_de(alumnos nombre) = match find(alumnos fn(a) = a.nombre == nombre)
 >   Some(a) -> "{nombre}: {a.nota}"
 >   None -> "{nombre}: desconocida"
 > end
 >
-> print(nota_de(alumnos, "Ada"))
-> print(nota_de(alumnos, "Eve"))
+> print(nota_de(alumnos "Ada"))
+> print(nota_de(alumnos "Eve"))
 > ```
 >
 > ```sortie
@@ -330,14 +337,14 @@ Un **palíndromo** se lee igual en los dos sentidos, como «kayak». Escribe
 espacios: «Anita lava la tina» es un palíndromo.
 
 > **Pista:** pasa a minúsculas con `lower`, quita los espacios con
-> `replace(texto, " ", "")` y luego compara con `reverse(texto)`. Ver
+> `replace(texto " " "")` y luego compara con `reverse(texto)`. Ver
 > [trabajar con texto](texte.md).
 
 > **Solución**
 >
 > ```rythme
 > fn palindromo?(frase)
->   limpia = frase |> lower |> replace(" ", "")
+>   limpia = frase |> lower |> replace(" " "")
 >   limpia == reverse(limpia)
 > end
 >
@@ -354,11 +361,11 @@ espacios: «Anita lava la tina» es un palíndromo.
 
 ## Para ir más lejos
 
-Rythme incluye **30 ejercicios más**, graduados y corregidos con pruebas.
+Rythme incluye **36 ejercicios más**, graduados y corregidos con pruebas.
 Lánzalos en un terminal:
 
 ```sh
-rythme exercise list                  # la lista de los 30 ejercicios
+rythme exercise list                  # la lista de los 36 ejercicios
 rythme exercise start 1               # escribe 01-valores.ry en la carpeta
 rythme exercise check 01-valores.ry   # comprueba tu solución
 ```

@@ -273,11 +273,11 @@ Una colección **sin duplicados**, en la que el orden de llegada no
 importa. Un elemento está o no está. En inglés: *set*.
 
 ```rythme
-print(set([3, 1, 3, 2]))
+print(set([3 1 3 2]))
 ```
 
 ```sortie
-set(1, 2, 3)
+set(1 2 3)
 ```
 
 ### Constante
@@ -601,8 +601,9 @@ kiwi
 ### Inmutable
 
 Que no puede cambiar. Un valor inmutable sigue siendo el mismo de
-principio a fin. En Rythme, todos los valores son inmutables; en Rust, las
-variables lo son por defecto. Consulta también [mutable](#mutable).
+principio a fin. En Rythme, una lista, un texto o un registro es inmutable: se
+construye uno nuevo y se le da al nombre (`xs = push(xs 4)`). En Rust, las
+variables son inmutables por defecto. Consulta también [mutable](#mutable).
 
 ### Interfaz
 
@@ -660,7 +661,7 @@ programas: `{"nombre": "Ada", "edad": 36}`. Las claves siempre van entre
 comillas dobles.
 
 ```rythme
-print(to_json({nombre: "Ada", edad: 36}))
+print(to_json({nombre: "Ada" edad: 36}))
 ```
 
 ```sortie
@@ -704,6 +705,7 @@ tiene `case`.
 
 ```rythme
 nota = 15
+
 print(match nota
   0..9 -> "insuficiente"
   _ -> "bien"
@@ -804,7 +806,7 @@ y Rythme lo usan en lugar de [null](#null): el programa debe prever los
 dos casos.
 
 ```rythme
-print(first([5, 8]), first([]))
+print(first([5 8]) first([]))
 ```
 
 ```sortie
@@ -942,20 +944,20 @@ reemplazarlo. `[0-9]+` quiere decir «una o varias cifras». Consulta
 [las regex en Ruby](../ruby/regex.md) y [en Rythme](../rythme/regex.md).
 
 ```rythme
-print(find_all("Tel.: 06 12, fijo: 01 45", "[0-9]+"))
+print(find_all("Tel.: 06 12, fijo: 01 45" "[0-9]+"))
 ```
 
 ```sortie
-["06", "12", "01", "45"]
+["06" "12" "01" "45"]
 ```
 
 ### Registro
 
 En Rythme, un valor que agrupa campos con nombre:
-`{nombre: "Ada", edad: 36}`. Un campo se lee con un punto.
+`{nombre: "Ada" edad: 36}`. Un campo se lee con un punto.
 
 ```rythme
-persona = {nombre: "Ada", edad: 36}
+persona = {nombre: "Ada" edad: 36}
 print(persona.nombre)
 ```
 
@@ -983,7 +985,7 @@ El resultado de una operación que puede fallar: `Ok(valor)` en caso de
 las [excepciones](#excepcion).
 
 ```rythme
-print(parse_int("42"), parse_int("abc") |> is_err)
+print(parse_int("42") parse_int("abc") |> is_err)
 ```
 
 ```sortie
@@ -1073,7 +1075,9 @@ que el valor al que apunta. En inglés: *lifetime*. Consulta
 
 La forma en que un lenguaje comprueba los [tipos](#tipo). **Estático**:
 antes de ejecutar el programa (Go, Rust, TypeScript). **Dinámico**:
-mientras se ejecuta (Python, JavaScript, Ruby, Rythme).
+mientras se ejecuta (Python, JavaScript, Ruby). Rythme hace las dos cosas:
+busca muchos errores antes de ejecutar, y comprueba el resto mientras el
+programa funciona.
 
 ### Tipo
 
@@ -1136,7 +1140,7 @@ mundo, emojis incluidos: `é` vale 233, `€` vale 8364. Casi siempre se
 guarda en **UTF-8**.
 
 ```rythme
-print(char_code("é"), char(8364))
+print(char_code("é") char(8364))
 ```
 
 ```sortie

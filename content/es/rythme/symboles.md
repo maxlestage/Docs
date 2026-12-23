@@ -21,7 +21,7 @@ para ser reconocida. Un símbolo es igual: solo sirve para decir «es este».
 
 ```rythme
 respuesta = :sí
-print(respuesta, type_of(respuesta))
+print(respuesta type_of(respuesta))
 ```
 
 ```sortie
@@ -39,14 +39,14 @@ Lee la primera línea así: «el nombre `respuesta` designa el símbolo `:sí`»
 `Text`.
 
 ```rythme
-print(type_of(:sí), type_of("sí"), type_of(1))
+print(type_of(:sí) type_of("sí") type_of(1))
 ```
 
 ```sortie
 Symbol Text Int
 ```
 
-Prueba: cambia `:sí` por `:quizas`. Rythme lo acepta sin declarar nada: un
+Prueba: cambia `:sí` por `:quizás`. Rythme lo acepta sin declarar nada: un
 símbolo no necesita crearse antes de usarse.
 
 > **Recuerda:** `:sí` es un valor ya listo. Los dos puntos van pegados al
@@ -58,7 +58,7 @@ Un símbolo sigue las mismas reglas que un nombre: letras, cifras y `_`, y
 se permiten los acentos.
 
 ```rythme
-print(:hecho, :por_hacer, :año, :paso2)
+print(:hecho :por_hacer :año :paso2)
 ```
 
 ```sortie
@@ -80,7 +80,7 @@ Dos símbolos son iguales cuando tienen el mismo nombre. Se comparan con
 
 ```rythme
 respuesta = :sí
-print(respuesta == :sí, respuesta == :no, respuesta != :no)
+print(respuesta == :sí respuesta == :no respuesta != :no)
 ```
 
 ```sortie
@@ -96,11 +96,11 @@ true false true
 Los símbolos también se ordenan por orden alfabético de sus nombres:
 
 ```rythme
-print(sort([:pera, :albaricoque, :kiwi]), :albaricoque < :kiwi)
+print(sort([:pera :albaricoque :kiwi]) :albaricoque < :kiwi)
 ```
 
 ```sortie
-[:albaricoque, :kiwi, :pera] true
+[:albaricoque :kiwi :pera] true
 ```
 
 ## Un símbolo no es un texto
@@ -126,14 +126,14 @@ advertencia[W006]: esta comparación siempre es falsa: Symbol y Text nunca son i
 2 | print(respuesta == "sí")
   |                 ^^ Symbol == Text "sí"
   |
-  = ayuda: los valores de tipos distintos nunca son iguales: Rythme nunca convierte los valores sin avisar
+  = ayuda: los valores de tipos distintos nunca son iguales: Rythme nunca convierte los valores para compararlos
 ```
 
 Para poner un símbolo en un texto, funcionan la inserción `{...}` y `text`.
 El símbolo conserva sus dos puntos:
 
 ```rythme
-print("respuesta: {:sí}", text(:sí), len(text(:sí)))
+print("respuesta: {:sí}" text(:sí) len(text(:sí)))
 ```
 
 ```sortie
@@ -146,7 +146,7 @@ Cuando se escribe [JSON](../debuter/glossaire.md#json) con `to_json`, un
 símbolo se convierte en un texto normal, sin los dos puntos:
 
 ```rythme
-print(to_json({estado: :hecho, numero: 2}))
+print(to_json({estado: :hecho numero: 2}))
 ```
 
 ```sortie
@@ -168,7 +168,7 @@ fn icono(estado) = match estado
   _ -> "[ ]"
 end
 
-print(icono(:hecho), icono(:en_curso), icono(:por_hacer))
+print(icono(:hecho) icono(:en_curso) icono(:por_hacer))
 ```
 
 ```sortie
@@ -192,7 +192,7 @@ fn traducir(:sí) = "yes"
 fn traducir(:no) = "no"
 fn traducir(_) = "?"
 
-print(traducir(:sí), traducir(:no), traducir(:bah))
+print(traducir(:sí) traducir(:no) traducir(:bah))
 ```
 
 ```sortie
@@ -208,14 +208,19 @@ Un símbolo es ideal para describir el **estado** de algo: una tarea hecha o
 no, un pedido pendiente o entregado.
 
 ```rythme
-tarea = {nombre: "compras", estado: :por_hacer}
-tarea2 = {..tarea, estado: :hecho}
-print(tarea.estado, tarea2.estado)
+tarea = {nombre: "compras" estado: :por_hacer}
+print(tarea.estado)
+tarea = {..tarea estado: :hecho}
+print(tarea.estado)
 ```
 
 ```sortie
-:por_hacer :hecho
+:por_hacer
+:hecho
 ```
+
+`{..tarea estado: :hecho}` copia la tarea con un estado nuevo, y `tarea =` le vuelve a
+dar el mismo nombre.
 
 Fíjate en los dos `:` de `estado: :hecho`. El primero separa el nombre del
 campo de su valor. El segundo empieza el símbolo.
@@ -231,15 +236,20 @@ Con una lista de tareas, se puede filtrar según el estado:
 
 ```rythme
 tareas = [
-  {nombre: "compras", estado: :hecho},
-  {nombre: "limpieza", estado: :por_hacer},
-  {nombre: "deberes", estado: :en_curso},
-  {nombre: "platos", estado: :hecho},
+  {nombre: "compras" estado: :hecho}
+  {nombre: "limpieza" estado: :por_hacer}
+  {nombre: "deberes" estado: :en_curso}
+  {nombre: "platos" estado: :hecho}
 ]
+
 fn icono(:hecho) = "[x]"
 fn icono(:en_curso) = "[~]"
 fn icono(_) = "[ ]"
-tareas |> each(fn(t) = print("{icono(t.estado)} {t.nombre}"))
+
+for t in tareas do
+  print("{icono(t.estado)} {t.nombre}")
+end
+
 hechas = tareas |> filter(fn(t) = t.estado == :hecho)
 print("{len(hechas)} tareas hechas de {len(tareas)}")
 ```
@@ -262,16 +272,16 @@ Un símbolo también es una buena clave de
 [diccionarios y conjuntos](dictionnaires.md)):
 
 ```rythme
-existencias = dict([[:manzana, 3], [:pera, 0], [:kiwi, 5]])
+existencias = dict([[:manzana 3] [:pera 0] [:kiwi 5]])
 print(existencias[:kiwi])
-print(get(existencias, :platano) |> unwrap_or(0))
+print(get(existencias :platano) |> unwrap_or(0))
 print(keys(existencias))
 ```
 
 ```sortie
 5
 0
-[:kiwi, :manzana, :pera]
+[:kiwi :manzana :pera]
 ```
 
 El diccionario está ordenado según los nombres de los símbolos: `kiwi`,
@@ -279,29 +289,35 @@ El diccionario está ordenado según los nombres de los símbolos: `kiwi`,
 
 > **Nota:** si vienes de Ruby, `{manzana: 3}` en Rythme no es un
 > diccionario con la clave `:manzana`. Es un registro con un campo
-> `manzana`. Para claves símbolo, escribe `dict([[:manzana, 3]])`.
+> `manzana`. Para claves símbolo, escribe `dict([[:manzana 3]])`.
 
 ## Un ejemplo: moverse por una cuadrícula
 
 Los símbolos describen bien una **dirección**. Aquí tienes una ficha que
-parte de la casilla `{x: 0, y: 0}`:
+parte de la casilla `{x: 0 y: 0}`:
 
 ```rythme
-fn mover(p, :arriba) = {..p, y: p.y - 1}
-fn mover(p, :abajo) = {..p, y: p.y + 1}
-fn mover(p, :izquierda) = {..p, x: p.x - 1}
-fn mover(p, :derecha) = {..p, x: p.x + 1}
+fn mover(:arriba p) = {..p y: p.y - 1}
+fn mover(:abajo p) = {..p y: p.y + 1}
+fn mover(:izquierda p) = {..p x: p.x - 1}
+fn mover(:derecha p) = {..p x: p.x + 1}
 
-inicio = {x: 0, y: 0}
-p1 = mover(inicio, :derecha)
-p2 = mover(p1, :derecha)
-p3 = mover(p2, :abajo)
-print(inicio, p1, p2, p3)
+p = {x: 0 y: 0}
+p = mover(:derecha p)
+print(p)
+p = mover(:derecha p)
+print(p)
+p = mover(:abajo p)
+print(p)
 ```
 
 ```sortie
-{x: 0, y: 0} {x: 1, y: 0} {x: 2, y: 0} {x: 2, y: 1}
+{x: 1 y: 0}
+{x: 2 y: 0}
+{x: 2 y: 1}
 ```
+
+En cada paso, `mover` da la nueva posición, y `p =` le vuelve a dar el nombre `p`.
 
 | Paso | Dirección | x | y |
 |------|-----------|---|---|
@@ -310,21 +326,31 @@ print(inicio, p1, p2, p3)
 | 2 | `:derecha` | 2 | 0 |
 | 3 | `:abajo` | 2 | 1 |
 
-Como el camino es una lista de símbolos, `fold` puede dar todos los pasos
-de una vez (ver [pensar en funcional](fonctionnel.md)):
+> **Atención:** en `fn mover(:arriba p)`, el símbolo va primero. Al revés, `p :arriba`
+> querría decir «`p` es de tipo `arriba`»: haría falta entonces una coma,
+> `fn mover(p, :arriba)`.
+
+Como el camino es una lista de símbolos, un bucle `for` puede dar todos los
+pasos (ver [los bucles](boucles.md)):
 
 ```rythme
-fn mover(p, :arriba) = {..p, y: p.y - 1}
-fn mover(p, :abajo) = {..p, y: p.y + 1}
-fn mover(p, :izquierda) = {..p, x: p.x - 1}
-fn mover(p, :derecha) = {..p, x: p.x + 1}
+fn mover(:arriba p) = {..p y: p.y - 1}
+fn mover(:abajo p) = {..p y: p.y + 1}
+fn mover(:izquierda p) = {..p x: p.x - 1}
+fn mover(:derecha p) = {..p x: p.x + 1}
 
-camino = [:derecha, :derecha, :abajo]
-print(fold(camino, {x: 0, y: 0}, mover))
+camino = [:derecha :derecha :abajo]
+p = {x: 0 y: 0}
+
+for direction in camino do
+  p = mover(direction p)
+end
+
+print(p)
 ```
 
 ```sortie
-{x: 2, y: 1}
+{x: 2 y: 1}
 ```
 
 ## Pasar de un texto a un símbolo
@@ -339,11 +365,11 @@ fn a_respuesta("sí") = Some(:sí)
 fn a_respuesta("no") = Some(:no)
 fn a_respuesta(_) = None
 
-print(map(["sí", "no", "bah"], a_respuesta))
+print(map(["sí" "no" "bah"] a_respuesta))
 ```
 
 ```sortie
-[Some(:sí), Some(:no), None]
+[Some(:sí) Some(:no) None]
 ```
 
 Una vez obtenido el símbolo, el resto del programa solo maneja `:sí` y
@@ -367,7 +393,7 @@ fn icono(:hecho) = "[x]"
 fn icono(:en_curso) = "[~]"
 fn icono(_) = "[ ]"
 
-tarea = {nombre: "deberes", estado: :en_curs}
+tarea = {nombre: "deberes" estado: :en_curs}
 print(icono(tarea.estado))
 ```
 
@@ -390,7 +416,7 @@ fn icono(e) = match e
   Hecho -> "[x]"
 end
 
-print(icono(EnCurso), icono(Hecho))
+print(icono(EnCurso) icono(Hecho))
 ```
 
 ```sortie
@@ -418,7 +444,6 @@ error[E001]: se esperaba una expresión, pero se encontró `:`
 1 | estado = : hecho
   |          ^ se esperaba una expresión aquí
   |
-  = ayuda: Rythme no usa `:` para empezar un bloque; consulta `rythme help syntax`
   = más sobre este error: `rythme explain E001`
 ```
 
@@ -437,6 +462,7 @@ error[E003]: nombre desconocido `terminado`
 1 | tarea = {estado:terminado}
   |                 ^^^^^^^^^ no definido
   |
+  = ayuda: si es un texto, escríbelo entre comillas: `"terminado"`
   = ayuda: defínelo antes de usarlo: `terminado = ...` o `fn terminado(...) = ...`
   = más sobre este error: `rythme explain E003`
 ```
@@ -458,7 +484,6 @@ print(icono(:por_hacer))
 ```
 
 ```text
-[x]
 error[E006]: ningún caso de este `match` trata Symbol :por_hacer
  --> main.ry:1:26
   |
@@ -505,11 +530,11 @@ calcula con él. Para un texto, pasa por `text(:manzana)`.
 
 **Pregunta 2:** ¿qué muestra este programa?
 
-```rythme norun
+```rythme
 fn senal(:verde) = "pase"
 fn senal(:rojo) = "alto"
 fn senal(_) = "precaución"
-print(senal(:rojo), senal(:naranja))
+print(senal(:rojo) senal(:naranja))
 ```
 
 > **Respuesta**
@@ -539,4 +564,4 @@ print(senal(:rojo), senal(:naranja))
 - Un símbolo para ir rápido; un `type` cuando los casos se conocen y no hay
   que olvidarlos.
 
-Siguiente: [el pattern matching](pattern-matching.md)
+Siguiente: [la coincidencia de patrones](pattern-matching.md)

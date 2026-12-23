@@ -41,10 +41,10 @@ c'est un fichier Rythme ordinaire.
 
 ```rythme norun
 ## L'aire d'un rectangle.
-fn aire_rectangle(largeur, hauteur) = largeur * hauteur
+fn aire_rectangle(largeur hauteur) = largeur * hauteur
 
 ## L'aire d'un carré.
-fn aire_carre(cote) = aire_rectangle(cote, cote)
+fn aire_carre(cote) = aire_rectangle(cote cote)
 ```
 
 Le fichier `main.ry` les utilise :
@@ -52,7 +52,7 @@ Le fichier `main.ry` les utilise :
 ```rythme norun
 use geometrie
 
-print(geometrie.aire_rectangle(2, 3))
+print(geometrie.aire_rectangle(2 3))
 print(geometrie.aire_carre(4))
 ```
 
@@ -107,10 +107,10 @@ Voici `formes/cercle.ry` :
 
 ```rythme norun
 ## L'aire d'un cercle, arrondie à 2 décimales.
-fn aire(rayon) = round(pi * rayon ** 2, 2)
+fn aire(rayon) = round(pi * rayon ** 2 2)
 
 ## Le périmètre d'un cercle, arrondi à 2 décimales.
-fn perimetre(rayon) = round(2 * pi * rayon, 2)
+fn perimetre(rayon) = round(2 * pi * rayon 2)
 ```
 
 Dans `main.ry`, on écrit le chemin avec une barre `/`, toujours sans `.ry` :
@@ -206,10 +206,10 @@ nom qui commence par `_`. Voici `points.ry` :
 
 ```rythme norun
 ## Le point de départ, au centre.
-origine = {x: 0, y: 0}
+origine = {x: 0 y: 0}
 
-## La distance entre deux points {x, y}.
-fn distance(a, b) = sqrt(_carre(a.x - b.x) + _carre(a.y - b.y))
+## La distance entre deux points {x y}.
+fn distance(a b) = sqrt(_carre(a.x - b.x) + _carre(a.y - b.y))
 
 fn _carre(x) = x * x
 ```
@@ -221,13 +221,17 @@ Mais `main.ry` ne voit que `origine` et `distance` :
 use points
 
 print(points.origine)
-print(points.distance(points.origine, {x: 3, y: 4}))
+print(points.distance(points.origine {x: 3 y: 4}))
 ```
 
 ```text
-{x: 0, y: 0}
+{x: 0 y: 0}
 5.0
 ```
+
+Un module se lit de l'extérieur, mais ne se change pas : `main.ry` peut afficher
+`points.origine`, pas écrire `points.origine = {x: 1 y: 1}`. Seul `points.ry`
+donne une valeur à ses propres noms.
 
 Un nom privé vous laisse libre de le changer plus tard, sans casser les
 autres fichiers. Écrire `points._carre(3)` dans `main.ry` est une erreur
@@ -302,8 +306,8 @@ erreur[E017]: fichier `geometrei.ry` introuvable
   = en savoir plus : `rythme explain E017`
 ```
 
-Correction : `use geometrie`. Vérifiez aussi que le fichier est bien dans le
-même dossier que `main.ry` (ou dans le dossier indiqué par le chemin).
+Correction : `use geometrie`, comme le propose le message. Vérifiez aussi que le fichier est bien
+dans le même dossier que `main.ry` (ou dans le dossier indiqué par le chemin).
 
 ### Écrire .ry dans le use
 

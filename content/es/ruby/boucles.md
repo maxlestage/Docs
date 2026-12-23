@@ -355,4 +355,4 @@ bloque (`ultimo = i`).
 - `break` detiene el bucle, `next` pasa a la vuelta siguiente.
 
 Siguiente: [los métodos](fonctions.md). Compara con
-[las condiciones y bucles en Rythme](../rythme/conditions-boucles.md).
+[los bucles en Rythme](../rythme/boucles.md).

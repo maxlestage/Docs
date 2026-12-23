@@ -21,16 +21,16 @@ a cada **clave**. Es como una agenda de teléfonos: buscas un nombre (la
 clave) y encuentras un número (el valor).
 
 Rythme no tiene una escritura especial para los diccionarios: se llama a la
-función `dict` con una lista de pares `[clave, valor]`:
+función `dict` con una lista de pares `[clave valor]`:
 
 ```rythme
-capitales = dict([["Francia", "París"], ["Italia", "Roma"], ["Japón", "Tokio"]])
+capitales = dict([["Francia" "París"] ["Italia" "Roma"] ["Japón" "Tokio"]])
 print(capitales)
 print(len(capitales))
 ```
 
 ```sortie
-dict("Francia" => "París", "Italia" => "Roma", "Japón" => "Tokio")
+dict("Francia" => "París" "Italia" => "Roma" "Japón" => "Tokio")
 3
 ```
 
@@ -44,17 +44,17 @@ Línea por línea:
 
 Al mostrarlo, aparece una flecha `=>` entre cada clave y su valor. Esta
 forma solo sirve para mostrar: en el código, escribe siempre
-`dict([[clave, valor], ...])`.
+`dict([[clave valor] ...])`.
 
 `dict()` es el diccionario vacío. Cuando una clave aparece dos veces, gana
 el último valor:
 
 ```rythme
-print(dict(), dict([[1, "uno"], [2, "dos"], [1, "UNO"]]))
+print(dict() dict([[1 "uno"] [2 "dos"] [1 "UNO"]]))
 ```
 
 ```sortie
-dict() dict(1 => "UNO", 2 => "dos")
+dict() dict(1 => "UNO" 2 => "dos")
 ```
 
 ## Claves de todo tipo
@@ -63,12 +63,12 @@ dict() dict(1 => "UNO", 2 => "dos")
 
 Las claves no son siempre textos. Pueden ser números,
 [símbolos](../debuter/glossaire.md#simbolo) e incluso listas. Aquí, una
-casilla de una cuadrícula se identifica por sus coordenadas `[x, y]`:
+casilla de una cuadrícula se identifica por sus coordenadas `[x y]`:
 
 ```rythme
-cuadricula = dict([[[0, 0], "salida"], [[2, 1], "llegada"]])
-print(cuadricula[[2, 1]])
-stock = dict([[:manzana, 3], [:pera, 0]])
+cuadricula = dict([[[0 0] "salida"] [[2 1] "llegada"]])
+print(cuadricula[[2 1]])
+stock = dict([[:manzana 3] [:pera 0]])
 print(stock[:manzana])
 ```
 
@@ -91,16 +91,16 @@ buscas una palabra en un diccionario de verdad. Pero ¿qué pasa si la palabra n
 Hay dos formas de leer, como con las listas:
 
 - `dic[clave]` da el valor, y detiene el programa si falta la clave;
-- `get(dic, clave)` da una `Option`: `Some(valor)` o `None`.
+- `get(dic clave)` da una `Option`: `Some(valor)` o `None`.
 
-`has(dic, clave)` dice si la clave existe:
+`contains(dic clave)` dice si la clave existe:
 
 ```rythme
-capitales = dict([["Francia", "París"], ["Japón", "Tokio"]])
+capitales = dict([["Francia" "París"] ["Japón" "Tokio"]])
 print(capitales["Japón"])
-print(get(capitales, "Japón"), get(capitales, "Chile"))
-print(has(capitales, "Francia"), has(capitales, "Chile"))
-print(unwrap_or(get(capitales, "Chile"), "desconocida"))
+print(get(capitales "Japón") get(capitales "Chile"))
+print(contains(capitales "Francia") contains(capitales "Chile"))
+print(unwrap_or(get(capitales "Chile") "desconocida"))
 ```
 
 ```sortie
@@ -115,8 +115,8 @@ Línea por línea:
 - `capitales["Japón"]` da directamente el valor de la clave `"Japón"`: `Tokio`;
 - `get` da `Some("Tokio")` para Japón, y `None` («nada») para Chile, que no está en el
   diccionario;
-- `has` responde `true` para Francia y `false` para Chile;
-- `unwrap_or(..., "desconocida")` abre la opción: da el valor si existe, y si no, el
+- `contains` responde `true` para Francia y `false` para Chile;
+- `unwrap_or` abre la opción: da el valor si existe, y si no, el
   texto de reserva `"desconocida"`.
 
 Usa `[...]` cuando estés seguro de que la clave existe, y `get` si no. Las
@@ -128,9 +128,9 @@ años y Alan 41. Muestra la edad de Ada, y después la edad de Grace, o 0 si no 
 > **Solución**
 >
 > ```rythme
-> edades = dict([["Ada", 36], ["Alan", 41]])
+> edades = dict([["Ada" 36] ["Alan" 41]])
 > print(edades["Ada"])
-> print(unwrap_or(get(edades, "Grace"), 0))
+> print(unwrap_or(get(edades "Grace") 0))
 > ```
 >
 > ```sortie
@@ -143,15 +143,15 @@ años y Alan 41. Muestra la edad de Ada, y después la edad de Grace, o 0 si no 
 Los datos cambian: llega un país nuevo, otro desaparece, un valor estaba mal. Por eso
 hay que poder añadir, quitar o corregir una clave.
 
-Un diccionario no cambia nunca: es
+Un diccionario no cambia nunca en su sitio: es
 [inmutable](../debuter/glossaire.md#inmutable). `put` y `remove` fabrican un
 diccionario **nuevo**:
 
 ```rythme
-capitales = dict([["Francia", "París"], ["Italia", "Roma"]])
-mas = put(capitales, "Chile", "Santiago")
-menos = remove(capitales, "Italia")
-corregido = put(capitales, "Francia", "PARÍS")
+capitales = dict([["Francia" "París"] ["Italia" "Roma"]])
+mas = put(capitales "Chile" "Santiago")
+menos = remove(capitales "Italia")
+corregido = put(capitales "Francia" "PARÍS")
 print(mas)
 print(menos)
 print(corregido)
@@ -159,10 +159,10 @@ print(capitales)
 ```
 
 ```sortie
-dict("Chile" => "Santiago", "Francia" => "París", "Italia" => "Roma")
+dict("Chile" => "Santiago" "Francia" => "París" "Italia" => "Roma")
 dict("Francia" => "París")
-dict("Francia" => "PARÍS", "Italia" => "Roma")
-dict("Francia" => "París", "Italia" => "Roma")
+dict("Francia" => "PARÍS" "Italia" => "Roma")
+dict("Francia" => "París" "Italia" => "Roma")
 ```
 
 Línea por línea:
@@ -175,20 +175,34 @@ Línea por línea:
 `put` añade la clave, o reemplaza su valor si ya existe. El diccionario
 `capitales` original no ha cambiado.
 
-**Te toca:** parte de `cesta = dict([["manzana", 2]])`. Crea un diccionario nuevo
+A menudo solo quieres conservar la versión actualizada. Dale entonces el mismo nombre al
+diccionario nuevo:
+
+```rythme
+stock = dict([["manzana" 2]])
+stock = put(stock "pera" 3)
+stock = remove(stock "manzana")
+print(stock)
+```
+
+```sortie
+dict("pera" => 3)
+```
+
+**Te toca:** parte de `cesta = dict([["manzana" 2]])`. Crea un diccionario nuevo
 `llena` con 3 peras más, y después muestra `llena` y `cesta`.
 
 > **Solución**
 >
 > ```rythme
-> cesta = dict([["manzana", 2]])
-> llena = put(cesta, "pera", 3)
+> cesta = dict([["manzana" 2]])
+> llena = put(cesta "pera" 3)
 > print(llena)
 > print(cesta)
 > ```
 >
 > ```sortie
-> dict("manzana" => 2, "pera" => 3)
+> dict("manzana" => 2 "pera" => 3)
 > dict("manzana" => 2)
 > ```
 
@@ -198,23 +212,23 @@ A veces solo quieres una parte del diccionario: la lista de los países, o la de
 capitales, por ejemplo para ordenarlas o contarlas.
 
 ```rythme
-capitales = dict([["Francia", "París"], ["Italia", "Roma"]])
+capitales = dict([["Francia" "París"] ["Italia" "Roma"]])
 print(keys(capitales))
 print(values(capitales))
 print(entries(capitales))
 ```
 
 ```sortie
-["Francia", "Italia"]
-["París", "Roma"]
-[["Francia", "París"], ["Italia", "Roma"]]
+["Francia" "Italia"]
+["París" "Roma"]
+[["Francia" "París"] ["Italia" "Roma"]]
 ```
 
 | Función | Lo que da |
 |---------|-----------|
 | `keys(d)` | la lista de las claves |
 | `values(d)` | la lista de los valores |
-| `entries(d)` | la lista de los pares `[clave, valor]` |
+| `entries(d)` | la lista de los pares `[clave valor]` |
 
 Estas tres funciones dan **listas**: después puedes usar `map`, `sort`,
 `filter` y todas las funciones de listas.
@@ -224,56 +238,57 @@ Estas tres funciones dan **listas**: después puedes usar `map`, `sort`,
 Para mostrar o tratar todos los pares, uno por uno, no vas a escribir una línea por
 clave: le pides a Rythme que pase por cada uno.
 
-`each` llama a una función para cada par, en el orden de las claves. La
-función recibe **dos** valores: la clave y el valor.
+Es el trabajo de un bucle `for` (ver [los bucles](boucles.md)). Con un diccionario, se
+escriben **dos** nombres después de `for`: uno para la clave y otro para el valor. Los
+pares llegan en el orden de las claves.
 
 ```rythme
-capitales = dict([["Francia", "París"], ["Japón", "Tokio"]])
-each(capitales, fn(pais, ciudad) = print("{pais}: {ciudad}"))
-capitales.each do |pais, ciudad|
+capitales = dict([["Francia" "París"] ["Japón" "Tokio"]])
+
+for pais ciudad in capitales do
   print("La capital de {pais} es {ciudad}.")
 end
 ```
 
 ```sortie
-Francia: París
-Japón: Tokio
 La capital de Francia es París.
 La capital de Japón es Tokio.
 ```
 
 Línea por línea:
 
-- `each` toma el primer par: `pais` vale `"Francia"` y `ciudad` vale `"París"`. La
-  pequeña función muestra `Francia: París`;
+- `for` toma el primer par: `pais` vale `"Francia"` y `ciudad` vale `"París"`. El
+  `print` muestra la primera frase;
 - después pasa al par siguiente, Japón, y vuelve a empezar;
-- las líneas `capitales.each do |pais, ciudad|` ... `end` hacen lo mismo, con otra
-  frase.
+- `end` cierra el bucle: lo que se escribe después se hace una sola vez.
 
-El estilo con `do |pais, ciudad|` es el de Ruby; las dos formas hacen lo
-mismo.
+Cuando solo hay una cosa que hacer, cabe en la misma línea, sin `end`:
+`for pais ciudad in capitales do print(pais ciudad)`.
 
 `filter` conserva los pares elegidos, y `map_values` transforma cada valor:
 
 ```rythme
-precios = dict([["manzana", 3], ["pera", 5], ["higo", 9]])
-print(filter(precios, fn(fruta, p) = p < 6))
-print(map_values(precios, fn(p) = p * 2))
+precios = dict([["manzana" 3] ["pera" 5] ["higo" 9]])
+print(filter(precios fn(fruta p) = p < 6))
+print(map_values(precios fn(p) = p * 2))
 ```
 
 ```sortie
-dict("manzana" => 3, "pera" => 5)
-dict("higo" => 18, "manzana" => 6, "pera" => 10)
+dict("manzana" => 3 "pera" => 5)
+dict("higo" => 18 "manzana" => 6 "pera" => 10)
 ```
 
-**Te toca:** con `precios = dict([["manzana", 3], ["pera", 5]])`, muestra una línea
+**Te toca:** con `precios = dict([["manzana" 3] ["pera" 5]])`, muestra una línea
 por fruta, con la forma «manzana cuesta 3 €».
 
 > **Solución**
 >
 > ```rythme
-> precios = dict([["manzana", 3], ["pera", 5]])
-> each(precios, fn(fruta, p) = print("{fruta} cuesta {p} €"))
+> precios = dict([["manzana" 3] ["pera" 5]])
+>
+> for fruta p in precios do
+>   print("{fruta} cuesta {p} €")
+> end
 > ```
 >
 > ```sortie
@@ -289,48 +304,61 @@ Es el uso más clásico de un diccionario: cada palabra es una clave, y su
 valor es el número de veces que la has visto.
 
 La idea: empiezas con un diccionario vacío y, para cada palabra, sumas 1 a
-su contador (0 si todavía no existe). `fold` pasa el diccionario de una
-palabra a la siguiente (ver [pensar en funcional](fonctionnel.md)):
+su contador (0 si todavía no existe). Un bucle `for` pasa por las palabras:
 
 ```rythme
-fn contar(cuenta, palabra)
-  ya = unwrap_or(get(cuenta, palabra), 0)
-  put(cuenta, palabra, ya + 1)
+texto = "el gato y el perro y el gato"
+cuenta = dict()
+
+for palabra in split(texto) do
+  ya = unwrap_or(get(cuenta palabra) 0)
+  cuenta = put(cuenta palabra ya + 1)
 end
 
-texto = "el gato y el perro y el gato"
-cuenta = fold(split(texto), dict(), contar)
 print(cuenta)
 print(cuenta["el"])
 ```
 
 ```sortie
-dict("el" => 3, "gato" => 2, "perro" => 1, "y" => 2)
+dict("el" => 3 "gato" => 2 "perro" => 1 "y" => 2)
 3
 ```
 
 Línea por línea:
 
-- `contar` recibe el diccionario del momento y una palabra. Lee el contador de la
-  palabra (0 si no está) y da un diccionario nuevo con ese contador más 1;
-- `split(texto)` corta la frase en una lista de palabras: `["el", "gato", "y", ...]`;
-- `fold` parte de `dict()` y llama a `contar` para cada palabra, pasándole cada vez el
-  diccionario de la vuelta anterior;
+- `cuenta` empieza vacío: todavía no se ha visto ninguna palabra;
+- `split(texto)` corta la frase en una lista de palabras: `["el" "gato" "y" ...]`;
+- para cada palabra, `ya` recibe su contador, o 0 si no está;
+- `put` da un diccionario donde ese contador vale 1 más, y `cuenta =` le vuelve a dar el
+  mismo nombre para la vuelta siguiente;
 - después de la última palabra, `cuenta` tiene el resultado: «el» apareció 3 veces.
+
+Rythme también tiene una función ya hecha para esto: `tally` cuenta cuántas veces está
+cada valor en una lista, y da el diccionario.
+
+```rythme
+print(tally(split("el gato y el perro y el gato")))
+```
+
+```sortie
+dict("el" => 3 "gato" => 2 "perro" => 1 "y" => 2)
+```
 
 Para encontrar las palabras más frecuentes, se pasa por la lista de pares:
 
 ```rythme
-cuenta = dict([["el", 3], ["gato", 2], ["perro", 1], ["y", 2]])
-podio = entries(cuenta) |> sort_by(fn(par) = -par[1]) |> take(2)
+cuenta = dict([["el" 3] ["gato" 2] ["perro" 1] ["y" 2]])
+podio = entries(cuenta) |> sort_by_desc(fn(par) = par[1]) |> take(2)
 print(podio)
 ```
 
 ```sortie
-[["el", 3], ["gato", 2]]
+[["el" 3] ["gato" 2]]
 ```
 
-Ordenar según `-par[1]` va del número más grande al más pequeño.
+Un par es una lista de dos elementos: `par[0]` es la palabra, `par[1]` su número.
+`sort_by_desc` ordena según ese número, del más grande al más pequeño, y `take(2)` se
+queda con los dos primeros pares.
 
 ## Crear un conjunto
 
@@ -339,15 +367,15 @@ de sellos donde cada sello aparece una sola vez. Se construye con `set` y
 una lista:
 
 ```rythme
-colores = set(["rojo", "verde", "rojo", "azul"])
-print(colores, len(colores))
+colores = set(["rojo" "verde" "rojo" "azul"])
+print(colores len(colores))
 print(set(chars("banana")))
-print(set(), is_empty(set()))
+print(set() is_empty(set()))
 ```
 
 ```sortie
-set("azul", "rojo", "verde") 3
-set("a", "b", "n")
+set("azul" "rojo" "verde") 3
+set("a" "b" "n")
 set() true
 ```
 
@@ -369,23 +397,23 @@ otro y, sobre todo, compruebas si una persona está en la lista.
 Los nombres son los mismos que para las listas y los diccionarios:
 
 ```rythme
-amigos = set(["Ada", "Alan", "Grace"])
-print(push(amigos, "Linus"))
-print(remove(amigos, "Ada"))
-print(contains(amigos, "Ada"), has(amigos, "Linus"))
+amigos = set(["Ada" "Alan" "Grace"])
+print(push(amigos "Linus"))
+print(remove(amigos "Ada"))
+print(contains(amigos "Ada") contains(amigos "Linus"))
 print(values(amigos))
 ```
 
 ```sortie
-set("Ada", "Alan", "Grace", "Linus")
-set("Alan", "Grace")
+set("Ada" "Alan" "Grace" "Linus")
+set("Alan" "Grace")
 true false
-["Ada", "Alan", "Grace"]
+["Ada" "Alan" "Grace"]
 ```
 
-- `push(c, x)` da el conjunto con `x` además;
-- `remove(c, x)` da el conjunto sin `x`;
-- `contains(c, x)` y `has(c, x)` dicen si `x` está dentro;
+- `push(c x)` da el conjunto con `x` además;
+- `remove(c x)` da el conjunto sin `x`;
+- `contains(c x)` dice si `x` está dentro;
 - `values(c)` da sus elementos en forma de lista.
 
 Buscar en un conjunto es muy rápido, incluso con millones de elementos.
@@ -399,27 +427,27 @@ Piensa en dos círculos que se superponen: los amigos de Ada y los amigos de
 Linus.
 
 ```rythme
-a = set(["Alan", "Grace", "Tim"])
-b = set(["Alan", "Linus", "Tim"])
-print(union(a, b))
-print(intersection(a, b))
-print(difference(a, b))
-print(is_subset(set(["Alan"]), a))
+a = set(["Alan" "Grace" "Tim"])
+b = set(["Alan" "Linus" "Tim"])
+print(union(a b))
+print(intersection(a b))
+print(difference(a b))
+print(is_subset(set(["Alan"]) a))
 ```
 
 ```sortie
-set("Alan", "Grace", "Linus", "Tim")
-set("Alan", "Tim")
+set("Alan" "Grace" "Linus" "Tim")
+set("Alan" "Tim")
 set("Grace")
 true
 ```
 
 | Función | Lo que da | Con los círculos |
 |---------|-----------|------------------|
-| `union(a, b)` | lo que está en `a` **o** en `b` | los dos círculos enteros |
-| `intersection(a, b)` | lo que está en `a` **y** en `b` | la parte común |
-| `difference(a, b)` | lo que está en `a` pero **no** en `b` | `a` sin la parte común |
-| `is_subset(a, b)` | `true` si todo `a` está en `b` | `a` está dentro de `b` |
+| `union(a b)` | lo que está en `a` **o** en `b` | los dos círculos enteros |
+| `intersection(a b)` | lo que está en `a` **y** en `b` | la parte común |
+| `difference(a b)` | lo que está en `a` pero **no** en `b` | `a` sin la parte común |
+| `is_subset(a b)` | `true` si todo `a` está en `b` | `a` está dentro de `b` |
 
 `union` también funciona con dos diccionarios: para una clave presente en
 los dos lados, gana el valor del segundo.
@@ -430,15 +458,15 @@ los alumnos que vinieron los dos días, y después los que vinieron solo el lune
 > **Solución**
 >
 > ```rythme
-> lunes = set(["Ada", "Léa", "Tom"])
-> martes = set(["Léa", "Sam"])
-> print(intersection(lunes, martes))
-> print(difference(lunes, martes))
+> lunes = set(["Ada" "Léa" "Tom"])
+> martes = set(["Léa" "Sam"])
+> print(intersection(lunes martes))
+> print(difference(lunes martes))
 > ```
 >
 > ```sortie
 > set("Léa")
-> set("Ada", "Tom")
+> set("Ada" "Tom")
 > ```
 
 ## ¿Registro, diccionario o conjunto?
@@ -448,9 +476,9 @@ nombres de antemano?**
 
 | Colección | Cuándo elegirla | Ejemplo |
 |-----------|-----------------|---------|
-| [registro](../debuter/glossaire.md#registro) | una ficha cuyos campos se conocen al escribir el programa | `{nombre: "Ada", edad: 36}` |
-| diccionario | claves que llegan con los datos: palabras, nombres de pila, coordenadas | `dict([["Ada", 36], ["Alan", 41]])` |
-| conjunto | solo saber **si** un valor está presente, sin duplicados | `set(["Ada", "Alan"])` |
+| [registro](../debuter/glossaire.md#registro) | una ficha cuyos campos se conocen al escribir el programa | `{nombre: "Ada" edad: 36}` |
+| diccionario | claves que llegan con los datos: palabras, nombres de pila, coordenadas | `dict([["Ada" 36] ["Alan" 41]])` |
+| conjunto | solo saber **si** un valor está presente, sin duplicados | `set(["Ada" "Alan"])` |
 
 Un alumno siempre tiene un `nombre` y una `nota`: es un registro. Las
 palabras de un libro no se conocen de antemano: para contarlas, un
@@ -461,7 +489,7 @@ diccionario. Para saber qué palabras ya has visto, basta con un conjunto.
 ### Leer una clave que no existe
 
 ```rythme norun
-stock = dict([["manzana", 3], ["pera", 0]])
+stock = dict([["manzana" 3] ["pera" 0]])
 print(stock["kiwi"])
 ```
 
@@ -472,45 +500,45 @@ error[E010]: este diccionario no tiene la clave "kiwi"
 2 | print(stock["kiwi"])
   |             ^^^^^^
   |
-  = ayuda: usa `get(dic, clave)` para recibir una Option en su lugar, o `has(dic, clave)` para comprobarlo antes
+  = ayuda: usa `get(dic clave)` para recibir una Option en su lugar, o `contains(dic clave)` para comprobarlo antes
   = más sobre este error: `rythme explain E010`
 ```
 
-Si la clave puede faltar, escribe `get(stock, "kiwi")`, o
-`unwrap_or(get(stock, "kiwi"), 0)` para tener 0 por defecto.
+Si la clave puede faltar, escribe `get(stock "kiwi")`, o
+`unwrap_or(get(stock "kiwi") 0)` para tener 0 por defecto.
 
 ### Olvidar los corchetes alrededor de los pares
 
 ```rythme norun
-edades = dict(["Ada", 36])
+edades = dict(["Ada" 36])
 ```
 
 ```text
 error[E023]: `dict` necesita una lista de pares [clave, valor], pero contiene Text "Ada"
  --> main.ry:1:10
   |
-1 | edades = dict(["Ada", 36])
-  |          ^^^^^^^^^^^^^^^^^
+1 | edades = dict(["Ada" 36])
+  |          ^^^^^^^^^^^^^^^^
   |
-  = ayuda: cada par es una lista de dos elementos, como `dict([["Ada", 36], ["Alan", 41]])`
+  = ayuda: cada par es una lista de dos elementos, como `dict([["Ada" 36] ["Alan" 41]])`
   = más sobre este error: `rythme explain E023`
 ```
 
-Hace falta una lista **de pares**: `dict([["Ada", 36]])`, con dos pares de
+Hace falta una lista **de pares**: `dict([["Ada" 36]])`, con dos pares de
 corchetes.
 
 ### Buscar una función add
 
 ```rythme norun
-vistos = set([1, 2])
-print(add(vistos, 3))
+vistos = set([1 2])
+print(add(vistos 3))
 ```
 
 ```text
 error[E003]: nombre desconocido `add`
  --> main.ry:2:7
   |
-2 | print(add(vistos, 3))
+2 | print(add(vistos 3))
   |       ^^^ no definido
   |
   = ayuda: en Rythme, esto se llama `push`
@@ -522,8 +550,8 @@ Para un conjunto, igual que para una lista, se «añade» con `push`.
 ### Creer que put modifica el diccionario
 
 ```rythme norun
-stock = dict([["manzana", 3]])
-put(stock, "kiwi", 5)
+stock = dict([["manzana" 3]])
+put(stock "kiwi" 5)
 print(stock)
 ```
 
@@ -531,27 +559,27 @@ print(stock)
 advertencia[W008]: el resultado de `put` se pierde
  --> main.ry:2:1
   |
-2 | put(stock, "kiwi", 5)
-  | ^^^^^^^^^^^^^^^^^^^^^ este valor se pierde
+2 | put(stock "kiwi" 5)
+  | ^^^^^^^^^^^^^^^^^^^ este valor se pierde
   |
-  = ayuda: los valores nunca cambian: `put(record, name, value)` da un valor nuevo, y no cambia nada.
-      Para conservarlo, dale un nombre: `nuevo = put(record, name, value)`
-
-dict("manzana" => 3)
+  = ayuda: `put(record name value)` da un valor nuevo, y no cambia nada: `stock` se queda como está.
+      Para cambiar `stock`, dale el valor nuevo:
+        stock = put(stock "kiwi" 5)
 ```
 
-El kiwi no aparece. Guarda el resultado: `stock2 = put(stock, "kiwi", 5)`.
+El kiwi no aparece. Dale el nombre `stock` al resultado:
+`stock = put(stock "kiwi" 5)`.
 
 ## Ponte a prueba
 
-**Pregunta 1:** con `d = dict([["a", 1], ["b", 2]])`, ¿cuánto valen
-`get(d, "b")`, `get(d, "z")` y `keys(d)`?
+**Pregunta 1:** con `d = dict([["a" 1] ["b" 2]])`, ¿cuánto valen
+`get(d "b")`, `get(d "z")` y `keys(d)`?
 
 > **Respuesta**
 >
-> `Some(2)`, `None` y `["a", "b"]`.
+> `Some(2)`, `None` y `["a" "b"]`.
 
-**Pregunta 2:** ¿qué muestra `print(len(set([1, 2, 2, 3, 3, 3])))`?
+**Pregunta 2:** ¿qué muestra `print(len(set([1 2 2 3 3 3])))`?
 
 > **Respuesta**
 >
@@ -561,23 +589,24 @@ El kiwi no aparece. Guarda el resultado: `stock2 = put(stock, "kiwi", 5)`.
 **Pregunta 3:** ¿qué alumnos van a la vez a la clase de piano y a la de
 danza?
 
-```rythme norun
-piano = set(["Ada", "Lea", "Tom"])
-danza = set(["Lea", "Sam", "Tom"])
+```rythme
+piano = set(["Ada" "Lea" "Tom"])
+danza = set(["Lea" "Sam" "Tom"])
 ```
 
 > **Respuesta**
 >
-> `intersection(piano, danza)`, que vale `set("Lea", "Tom")`.
+> `intersection(piano danza)`, que vale `set("Lea" "Tom")`.
 
 ## En resumen
 
-- `dict([[clave, valor], ...])` crea un diccionario; las claves pueden ser
+- `dict([[clave valor] ...])` crea un diccionario; las claves pueden ser
   textos, números, símbolos, listas...
-- `d[clave]` lee un valor seguro, `get(d, clave)` un valor que puede
-  faltar, `has(d, clave)` comprueba.
-- `put` y `remove` dan un diccionario nuevo; `keys`, `values` y `entries`
-  dan listas.
+- `d[clave]` lee un valor seguro, `get(d clave)` un valor que puede
+  faltar, `contains(d clave)` comprueba.
+- `put` y `remove` dan un diccionario nuevo: `d = put(d clave valor)` lo conserva con
+  el mismo nombre. `keys`, `values` y `entries` dan listas.
+- `for clave valor in d do ... end` pasa por todos los pares.
 - `set(lista)` crea un conjunto sin duplicados; `push`, `remove`,
   `contains`, `union`, `intersection` y `difference` trabajan con él.
 - Campos conocidos de antemano: registro; claves que vienen de los datos:

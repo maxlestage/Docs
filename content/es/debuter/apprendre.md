@@ -76,19 +76,17 @@ Quita a propósito un trozo y lee el mensaje de error. En Rythme, quitemos
 el último paréntesis:
 
 ```rythme norun
-each(1..3, fn(n) = print("3 x {n} = {3 * n}")
+for n in 1..3 do print("3 x {n} = {3 * n}"
 ```
 
 ```text
-error[E001]: se esperaba `,` o `)`, pero se encontró el final del código
- --> main.ry:2:1
+error[E001]: falta `)`
+ --> main.ry:1:23
   |
-2 | 
-  | ^ se esperaba `,` o `)` aquí
+1 | for n in 1..3 do print("3 x {n} = {3 * n}"
+  |                       ^ este `(` nunca se cierra
   |
-1 | each(1..3, fn(n) = print("3 x {n} = {3 * n}")
-  |     - abierto aquí
-  |
+  = ayuda: añade `)` al final de la línea 1
   = más sobre este error: `rythme explain E001`
 ```
 
@@ -96,7 +94,7 @@ El día que cometas este error sin querer, reconocerás el mensaje
 enseguida. Esta es la versión arreglada:
 
 ```rythme
-each(1..3, fn(n) = print("3 x {n} = {3 * n}"))
+for n in 1..3 do print("3 x {n} = {3 * n}")
 ```
 
 ```sortie
@@ -174,7 +172,7 @@ rythme help reverse
 reverse(x)
   La lista o el texto en orden inverso.
   Ejemplo:
-    reverse([1, 2, 3])         # [3, 2, 1]
+    reverse([1 2 3])         # [3 2 1]
 ```
 
 El propio código también puede informarte. En Ruby, `methods` muestra lo
@@ -316,10 +314,10 @@ Empieza TypeScript después de las dos primeras semanas de JavaScript.
 
 | Semana | Capítulos                                                                                                   | Al final, sabes…                        |
 |--------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------|
-| 1      | [Introducción](../rythme/introduction.md), [Primeros pasos](../rythme/premiers-pas.md), [Números](../rythme/nombres.md), [Condiciones y bucles](../rythme/conditions-boucles.md) | calcular, elegir, repetir               |
-| 2      | [Funciones](../rythme/fonctions.md), [Texto](../rythme/texte.md), [Colecciones](../rythme/collections.md), [El estilo funcional](../rythme/fonctionnel.md) | transformar listas sin bucles           |
-| 3      | [Recursión](../rythme/recursion.md), [Pattern matching](../rythme/pattern-matching.md), [Errores](../rythme/erreurs.md), [Archivos](../rythme/fichiers.md) | dividir un problema y gestionar los errores |
-| 4      | [Tipos](../rythme/types.md), [Pruebas](../rythme/tests.md), [Ejercicios](../rythme/exercices.md), [Proyecto guiado](../rythme/projet.md) | terminar un pequeño programa de verdad  |
+| 1      | [Introducción](../rythme/introduction.md), [Primeros pasos](../rythme/premiers-pas.md), [Números](../rythme/nombres.md), [Condiciones](../rythme/conditions-boucles.md), [Bucles](../rythme/boucles.md) | calcular, elegir, repetir               |
+| 2      | [Funciones](../rythme/fonctions.md), [Texto](../rythme/texte.md), [Colecciones](../rythme/collections.md), [El estilo funcional](../rythme/fonctionnel.md) | escribir funciones y transformar listas |
+| 3      | [Recursión](../rythme/recursion.md), [Tipos](../rythme/types.md), [Pattern matching](../rythme/pattern-matching.md), [Errores](../rythme/erreurs.md) | dividir un problema y gestionar los errores |
+| 4      | [Archivos](../rythme/fichiers.md), [Pruebas](../rythme/tests.md), [Ejercicios](../rythme/exercices.md), [Proyecto guiado](../rythme/projet.md) | terminar un pequeño programa de verdad  |
 
 > **Nota:** tardar dos semanas en lugar de una no es un problema. El
 > ritmo regular importa más que la velocidad.

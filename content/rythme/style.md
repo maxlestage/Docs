@@ -27,18 +27,21 @@ Ce brouillon marche, mais il est pénible à lire :
 
 ```rythme
 fn taille(t)=match t
-    t if t>30->"gros"
-    _->"petit"
-  end
-paniers=[[12,5],[30,8],[8,8,8]]
+      t if t>30->"gros"
+      _->"petit"
+end
+paniers=[ [12,5],[30,8],[8,8,8] ]
 totaux=paniers|>map(sum)
     |>sort
-print( totaux ) ; print(map(totaux,taille))
+for t in totaux do
+print( "{t} : {taille(t)}" )
+end
 ```
 
 ```sortie
-[17, 24, 38]
-["petit", "petit", "gros"]
+17 : petit
+24 : petit
+38 : gros
 ```
 
 `rythme fmt brouillon.ry` le réécrit ainsi :
@@ -49,24 +52,27 @@ fn taille(t) = match t
   _ -> "petit"
 end
 
-paniers = [[12, 5], [30, 8], [8, 8, 8]]
+paniers = [[12 5] [30 8] [8 8 8]]
 
 totaux = paniers
   |> map(sum)
   |> sort
 
-print(totaux)
-print(map(totaux, taille))
+for t in totaux do
+  print("{t} : {taille(t)}")
+end
 ```
 
 ```sortie
-[17, 24, 38]
-["petit", "petit", "gros"]
+17 : petit
+24 : petit
+38 : gros
 ```
 
 Le programme fait **exactement** la même chose : `rythme fmt` ne change que
-la disposition (les espaces, les lignes vides, les retours à la ligne). Il
-relit son résultat, et laisse le fichier tel quel s'il y a le moindre doute.
+la disposition (les espaces, les lignes vides, les retours à la ligne) et
+enlève les virgules entre les éléments, qui sont facultatives. Il relit son
+résultat, et laisse le fichier tel quel s'il y a le moindre doute.
 
 Les commandes à connaître :
 
@@ -98,12 +104,12 @@ Voici ce qu'applique `rythme fmt`, d'après `rythme help fmt` :
 |-------|---------|
 | deux espaces par niveau d'indentation | `  _ -> "petit"` |
 | des espaces autour des opérateurs, de `=`, `->` et `\|>` | `x = a + b * 2` |
-| pas d'espace dans les parenthèses et crochets, ni autour de `..` | `f(x)`, `[1, 2]`, `1..10` |
+| pas d'espace dans les parenthèses et crochets, ni autour de `..` | `f(x)`, `[1 2]`, `1..10` |
 | un enchaînement sur plusieurs lignes : une étape par ligne | `\|> map(sum)` |
 | une instruction par ligne, pas de `;` | `print(totaux)` |
 | `end` sur sa propre ligne | `end` |
 | une ligne vide autour d'une définition de plusieurs lignes | |
-| une liste sur plusieurs lignes finit par une virgule | `  "Ada",` |
+| une espace entre les éléments, sans virgule | `[1 2 3]`, `max(3 5)` |
 
 `rythme fmt` garde vos commentaires, et vos retours à la ligne là où le
 langage laisse le choix.
@@ -115,7 +121,7 @@ Un bon nom évite un commentaire. Comparez :
 ```rythme
 fn f(l) = if len(l) == 0 then 0 else sum(l) / len(l)
 
-print(f([12, 15, 9]))
+print(f([12 15 9]))
 ```
 
 ```sortie
@@ -126,7 +132,7 @@ print(f([12, 15, 9]))
 fn moyenne([]) = 0
 fn moyenne(notes) = sum(notes) / len(notes)
 
-print(moyenne([12, 15, 9]), moyenne([]))
+print(moyenne([12 15 9]) moyenne([]))
 ```
 
 ```sortie
@@ -142,15 +148,18 @@ ce qu'elle attend. Quelques règles :
 - des minuscules, et `_` entre les mots : `prix_total`, `nom_du_jour` ;
 - une majuscule au début est réservée aux types et aux constructeurs :
   `Cercle`, `Some` ;
-- une fonction qui répond par oui ou non peut finir par `?`, comme en Ruby ;
+- le nom d'une fonction qui répond par oui ou non peut finir par `?` :
+  `majeur?` ;
+- un nom peut recevoir une nouvelle valeur, mais il garde le même sens :
+  `total += prix`, oui ; ranger un texte dans `total`, non ;
 - un nom d'une seule lettre convient seulement pour une toute petite
   fonction : `fn(x) = x * 2`.
 
 ```rythme
 fn majeur?(âge) = âge >= 18
 
-élève = {prénom: "Zoé", âge: 17}
-print(élève.prénom, majeur?(élève.âge))
+élève = {prénom: "Zoé" âge: 17}
+print(élève.prénom majeur?(élève.âge))
 ```
 
 ```sortie
@@ -163,8 +172,8 @@ Des appels imbriqués se lisent de l'intérieur vers l'extérieur, en comptant
 les parenthèses :
 
 ```rythme
-notes = [12, 7, 15, 9, 18]
-print(sum(map(filter(notes, fn(n) = n >= 10), fn(n) = n * 2)))
+notes = [12 7 15 9 18]
+print(sum(map(filter(notes fn(n) = n >= 10) fn(n) = n * 2)))
 ```
 
 ```sortie
@@ -175,7 +184,7 @@ Avec `|>`, le même calcul se lit de haut en bas, dans l'ordre où il se
 fait : garder les notes d'au moins 10, les doubler, faire la somme.
 
 ```rythme
-notes = [12, 7, 15, 9, 18]
+notes = [12 7 15 9 18]
 
 total = notes
   |> filter(fn(n) = n >= 10)
@@ -192,29 +201,29 @@ print(total)
 Dès qu'il y a plus de deux appels emboîtés, préférez l'enchaînement, une
 étape par ligne. Voir [la programmation fonctionnelle](fonctionnel.md).
 
-## Blocs ou fn : choisir une forme
+## Choisir une forme et la garder
 
-Rythme accepte trois façons d'écrire la même chose :
+Un même enchaînement peut s'écrire avec `|>` ou avec des points :
 
 ```rythme
-nombres = [1, 2, 3]
+nombres = [1 2 3]
 
-print(map(nombres, fn(x) = x * 2))
-print(nombres |> map(fn(x) = x * 2))
-print(nombres.map { |x| x * 2 })
+print(nombres |> map(fn(x) = x * 2) |> sum)
+print(nombres.map(fn(x) = x * 2).sum)
 ```
 
 ```sortie
-[2, 4, 6]
-[2, 4, 6]
-[2, 4, 6]
+12
+12
 ```
 
-La forme avec `fn` et `|>` est celle de ce cours et du manuel. Les blocs
-`{ |x| ... }` et `do |x| ... end` sont là pour les habitués de Ruby (voir
-[venir de Ruby](venir-de-ruby.md)). Toutes sont justes ; l'important est de
-**ne pas mélanger** les styles dans un même fichier. `rythme fmt` garde la
-forme que vous avez choisie.
+Les deux sont justes ; l'important est de **ne pas mélanger** les styles dans
+un même fichier. `rythme fmt` garde la forme que vous avez choisie. Dans ce
+cours, un enchaînement de plusieurs étapes s'écrit le plus souvent avec `|>`.
+
+De même, choisissez l'outil selon le but : une boucle `for` pour **faire**
+quelque chose à chaque élément, `map`, `filter` ou `sum` pour **calculer** une
+valeur (voir [penser fonctionnel](fonctionnel.md)).
 
 ## De petites fonctions
 
@@ -223,16 +232,15 @@ morceaux :
 
 ```rythme
 fn bulletin(eleves)
-  lignes = map(eleves, fn(e) = do
+  for e in eleves do
     m = sum(e.notes) / len(e.notes)
     mention = if m >= 16 then "très bien" else if m >= 12 then "bien" else "passable"
-    "{e.nom} : {m} ({mention})"
-  end)
-  join(lignes, "\n")
+    print("{e.nom} : {m} ({mention})")
+  end
 end
 
-classe = [{nom: "Ada", notes: [16, 18]}, {nom: "Alan", notes: [11, 13]}]
-print(bulletin(classe))
+classe = [{nom: "Ada" notes: [16 18]} {nom: "Alan" notes: [11 13]}]
+bulletin(classe)
 ```
 
 ```sortie
@@ -256,14 +264,18 @@ fn ligne(eleve)
   "{eleve.nom} : {m} ({mention(m)})"
 end
 
-classe = [{nom: "Ada", notes: [16, 18]}, {nom: "Alan", notes: [11, 13]}]
-classe |> map(ligne) |> each(print)
+classe = [{nom: "Ada" notes: [16 18]} {nom: "Alan" notes: [11 13]}]
+for eleve in classe do print(ligne(eleve))
 ```
 
 ```sortie
 Ada : 17.0 (très bien)
 Alan : 12.0 (bien)
 ```
+
+Remarquez aussi que ces fonctions **donnent** une valeur, sans rien afficher.
+Un seul endroit affiche : la boucle `for`, à la fin. Les autres fonctions
+peuvent ainsi servir ailleurs, et se tester.
 
 Un bon repère : si une fonction ne tient pas sur votre écran, ou si vous
 avez du mal à lui trouver un nom, découpez-la.
@@ -278,7 +290,7 @@ par une ligne vide, décrivent le fichier entier :
 ## Calculs sur un panier d'achats.
 
 ## Le prix d'une ligne du panier : le prix unitaire fois la quantité.
-fn prix_ligne({prix, quantité}) = prix * quantité
+fn prix_ligne({prix quantité}) = prix * quantité
 
 ## Le total du panier, en centimes. Voir aussi `prix_ligne`.
 fn total(panier) = panier |> map(prix_ligne) |> sum
@@ -298,7 +310,7 @@ Calculs sur un panier d'achats.
 ### prix_ligne
 
 ~~~rythme
-fn prix_ligne({prix, quantité})
+fn prix_ligne({prix quantité})
 ~~~
 
 Le prix d'une ligne du panier : le prix unitaire fois la quantité.
@@ -329,10 +341,10 @@ fn mention(m) if m >= 16 = "très bien"
 fn mention(m) if m >= 12 = "bien"
 fn mention(_) = "passable"
 
-test "moyenne de deux notes" = assert_eq(moyenne([10, 20]), 15.0)
-test "mention bien" = assert_eq(mention(12.5), "bien")
+test "moyenne de deux notes" = assert_eq(moyenne([10 20]) 15.0)
+test "mention bien" = assert_eq(mention(12.5) "bien")
 
-print(mention(moyenne([16, 18])))
+print(mention(moyenne([16 18])))
 ```
 
 ```sortie
@@ -348,7 +360,8 @@ Exécution de 2 test(s)
 ```
 
 Les petites fonctions de la section précédente se testent une à une ; la
-grosse fonction `bulletin`, elle, ne pouvait se tester qu'en entier.
+grosse fonction `bulletin`, elle, affiche tout et ne donne rien : un test ne
+peut pas vérifier son résultat.
 
 ## Erreurs fréquentes
 
@@ -379,26 +392,18 @@ print(Total)
 ```
 
 ```text
-erreur[E003]: constructeur inconnu `Total`
+erreur[E003]: `Total` ne peut pas nommer une valeur : il commence par une majuscule
  --> main.ry:1:1
   |
 1 | Total = 3
-  | ^^^^^ non défini
+  | ^^^^^ une majuscule
   |
-  = aide: les constructeurs se définissent avec `type` : `type Nom = Total(champ) | Autre`
-  = en savoir plus : `rythme explain E003`
-
-erreur[E003]: nom inconnu `Total`
- --> main.ry:2:7
-  |
-2 | print(Total)
-  |       ^^^^^ non défini
-  |
-  = aide: pour créer votre propre sorte de valeur, définissez un type : `type Nom = Total(champ) | Autre`
+  = aide: un nom de valeur commence par une minuscule : `total = 3` (les majuscules sont pour les types et leurs cas)
   = en savoir plus : `rythme explain E003`
 ```
 
-Une majuscule au début désigne un constructeur de type. Écrivez `total`.
+Une majuscule au début est réservée aux types et à leurs cas. Écrivez
+`total`.
 
 ### Mettre un tiret dans un nom
 
@@ -416,7 +421,7 @@ erreur[E001]: impossible de donner une valeur à ceci
 1 | prix-ttc = 3
   |          - `=` donne un nom à une valeur
   |
-  = aide: pour comparer deux valeurs, utilisez `==`
+  = aide: un nom s'écrit en un seul mot : `prix_ttc = 3`
   = en savoir plus : `rythme explain E001`
 ```
 
@@ -431,21 +436,18 @@ programme ?
 > **Réponse**
 >
 > Non. Il ne change que la disposition : espaces, lignes vides, retours à
-> la ligne. Il vérifie que le programme reste le même, sinon il laisse le
+> la ligne, virgules facultatives. Il vérifie que le programme reste le même, sinon il laisse le
 > fichier tel quel.
 
-**Question 2 :** réécrivez `print(len(filter(mots, fn(m) = len(m) > 3)))`
+**Question 2 :** réécrivez `print(len(filter(mots fn(m) = len(m) > 3)))`
 avec des enchaînements.
 
 > **Réponse**
 >
 > ```rythme
-> mots = ["un", "chat", "dort", "ici"]
+> mots = ["un" "chat" "dort" "ici"]
 >
-> mots
->   |> filter(fn(m) = len(m) > 3)
->   |> len
->   |> print
+> print(mots |> filter(fn(m) = len(m) > 3) |> len)
 > ```
 >
 > ```sortie
@@ -466,7 +468,7 @@ avec des enchaînements.
 - Des noms clairs, en minuscules avec `_`, en français et avec accents si
   vous voulez ; les majuscules sont pour les types.
 - Préférez `|>`, une étape par ligne, aux appels imbriqués, et gardez une
-  seule forme (`fn` ou blocs) par fichier.
+  seule forme (`|>` ou points) par fichier.
 - De petites fonctions, avec un seul travail chacune, se lisent et se
   testent mieux.
 - `##` documente une fonction pour `help` et `rythme doc` ; les tests

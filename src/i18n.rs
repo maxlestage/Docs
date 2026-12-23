@@ -299,14 +299,14 @@ pub fn meta(lang: Lang, slug: &str) -> Option<Meta> {
             "Rythme",
             "Learn Rythme",
             "Simpler than Python, as pleasant as Ruby, safe like Rust.",
-            "Learn Rythme step by step: values, functions, text, lists and records, functional style, types and match, errors, modules, files, tests, guided projects and solved exercises.",
+            "Learn Rythme step by step: values, conditions, loops, functions, text, lists and records, functional style, types and match, errors, modules, files, tests, guided projects and solved exercises.",
             ("Rythme on GitHub", "https://github.com/maxlestage/Rythme"),
         ),
         (Lang::Es, "rythme") => m(
             "Rythme",
             "Aprender Rythme",
             "Más simple que Python, tan agradable como Ruby, seguro como Rust.",
-            "Aprende Rythme paso a paso: valores, funciones, texto, listas y registros, estilo funcional, tipos y match, errores, módulos, archivos, tests, proyectos guiados y ejercicios resueltos.",
+            "Aprende Rythme paso a paso: valores, condiciones, bucles, funciones, texto, listas y registros, estilo funcional, tipos y match, errores, módulos, archivos, tests, proyectos guiados y ejercicios resueltos.",
             ("Rythme en GitHub", "https://github.com/maxlestage/Rythme"),
         ),
         _ => None,
@@ -366,11 +366,11 @@ pub fn choose(lang: Lang, slug: &str) -> Option<(&'static str, &'static str)> {
         ),
         (Lang::En, "rythme") => (
             "To understand",
-            "The simplest: no loops, no null, values that never change, and error messages that explain what to do.",
+            "The simplest: few rules, one way to write each thing, no null, and error messages that explain what to do.",
         ),
         (Lang::Es, "rythme") => (
             "Para entender",
-            "El más simple: sin bucles, sin null, valores que nunca cambian y mensajes de error que explican qué hacer.",
+            "El más simple: pocas reglas, una sola forma de escribir cada cosa, sin null, y mensajes de error que explican qué hacer.",
         ),
         _ => return None,
     })

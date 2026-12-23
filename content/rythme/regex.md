@@ -12,7 +12,7 @@ Une expression régulière (une « regex ») décrit la forme d'un morceau de te
 
 ## Qu'est-ce qu'une regex ?
 
-`contains(texte, "2024")` cherche exactement `2024`. Mais comment chercher
+`contains(texte "2024")` cherche exactement `2024`. Mais comment chercher
 « n'importe quelle année », ou « un code postal » ? Il faut décrire une
 **forme** : « quatre chiffres », « cinq chiffres ».
 
@@ -21,11 +21,11 @@ avis de recherche : « un homme, grand, avec un chapeau ». On ne connaît pas
 la personne, mais on sait la reconnaître.
 
 ```rythme
-print(find_all("Nés en 1815, 1912 et 1906.", "[0-9]+"))
+print(find_all("Nés en 1815, 1912 et 1906." "[0-9]+"))
 ```
 
 ```sortie
-["1815", "1912", "1906"]
+["1815" "1912" "1906"]
 ```
 
 `[0-9]` veut dire « un chiffre de 0 à 9 », et `+` « une fois ou plus ».
@@ -76,13 +76,13 @@ sens dans un texte Rythme, il faut donc les **doubler** ou les protéger :
   regex `\d{4}` s'écrit `"\\d\{4\}"`.
 
 ```rythme
-print(find_all("Nés en 1815 et 1912, code 75001.", "\\d\{4\}"))
-print(find_all("Nés en 1815 et 1912, code 75001.", "\\b\\d\{4\}\\b"))
+print(find_all("Nés en 1815 et 1912, code 75001." "\\d\{4\}"))
+print(find_all("Nés en 1815 et 1912, code 75001." "\\b\\d\{4\}\\b"))
 ```
 
 ```sortie
-["1815", "1912", "7500"]
-["1815", "1912"]
+["1815" "1912" "7500"]
+["1815" "1912"]
 ```
 
 La première regex trouve aussi `7500` dans `75001`. Avec `\b` (le bord d'un
@@ -93,12 +93,12 @@ mot) de chaque côté, on ne garde que les nombres d'exactement 4 chiffres.
 
 ## Tester un texte avec matches
 
-`matches(texte, regex)` dit si le texte **entier** a la forme de la regex :
+`matches(texte regex)` dit si le texte **entier** a la forme de la regex :
 
 ```rythme
-print(matches("75001", "\\d\{5\}"), matches("7500", "\\d\{5\}"))
-print(matches("code 75001", "\\d\{5\}"))
-print(matches("06 12 34 56 78", "0\\d( \\d\{2\})\{4\}"))
+print(matches("75001" "\\d\{5\}") matches("7500" "\\d\{5\}"))
+print(matches("code 75001" "\\d\{5\}"))
+print(matches("06 12 34 56 78" "0\\d( \\d\{2\})\{4\}"))
 ```
 
 ```sortie
@@ -118,15 +118,15 @@ a tapé.
 toutes les correspondances, de gauche à droite :
 
 ```rythme
-print(find_first("Rendez-vous à 14h30", "\\d+"))
-print(find_first("Pas de chiffre", "\\d+"))
-print(find_all("3 chats, 12 chiens et 1 poisson", "\\d+"))
+print(find_first("Rendez-vous à 14h30" "\\d+"))
+print(find_first("Pas de chiffre" "\\d+"))
+print(find_all("3 chats, 12 chiens et 1 poisson" "\\d+"))
 ```
 
 ```sortie
 Some("14")
 None
-["3", "12", "1"]
+["3" "12" "1"]
 ```
 
 ## Extraire des morceaux avec captures
@@ -135,35 +135,37 @@ Les parenthèses forment des **groupes**. `captures` donne la
 correspondance entière, puis le texte de chaque groupe :
 
 ```rythme
-print(captures("version 2.14", "(\\d+)\\.(\\d+)"))
-match captures("version 2.14", "(\\d+)\\.(\\d+)")
-  Some([_, majeure, mineure]) -> print("majeure {majeure}, mineure {mineure}")
+print(captures("version 2.14" "(\\d+)\\.(\\d+)"))
+
+match captures("version 2.14" "(\\d+)\\.(\\d+)")
+  Some([_ majeure mineure]) -> print("majeure {majeure}, mineure {mineure}")
   _ -> print("pas de version")
 end
 ```
 
 ```sortie
-Some(["2.14", "2", "14"])
+Some(["2.14" "2" "14"])
 majeure 2, mineure 14
 ```
 
-Le motif `[_, majeure, mineure]` (voir [le filtrage par motif](pattern-matching.md))
+Le motif `[_ majeure mineure]` (voir [le filtrage par motif](pattern-matching.md))
 ignore la correspondance entière et nomme les deux groupes.
 
 Avec beaucoup de groupes, donnez-leur des noms : `(?<nom>...)`.
 `named_captures` donne alors un enregistrement :
 
 ```rythme
-date = named_captures("2024-02-29", "(?<annee>\\d\{4\})-(?<mois>\\d\{2\})-(?<jour>\\d\{2\})")
+date = named_captures("2024-02-29" "(?<annee>\\d\{4\})-(?<mois>\\d\{2\})-(?<jour>\\d\{2\})")
 print(date)
+
 match date
-  Some({jour, mois}) -> print("le {jour}/{mois}")
+  Some({jour mois}) -> print("le {jour}/{mois}")
   None -> print("pas une date")
 end
 ```
 
 ```sortie
-Some({annee: "2024", mois: "02", jour: "29"})
+Some({annee: "2024" mois: "02" jour: "29"})
 le 29/02
 ```
 
@@ -172,29 +174,29 @@ nombres.
 
 ## Découper avec split_by
 
-`split(texte, ",")` coupe à un séparateur fixe. `split_by` coupe partout où
+`split(texte ",")` coupe à un séparateur fixe. `split_by` coupe partout où
 la regex correspond, ce qui permet des séparateurs variés :
 
 ```rythme
-print(split_by("pomme, poire;figue  kiwi", "[,; ]+"))
+print(split_by("pomme, poire;figue  kiwi" "[,; ]+"))
 ```
 
 ```sortie
-["pomme", "poire", "figue", "kiwi"]
+["pomme" "poire" "figue" "kiwi"]
 ```
 
 Virgules, points-virgules, une ou plusieurs espaces : tout sépare.
 
 ## Remplacer avec replace_all
 
-`replace_all(texte, regex, nouveau)` remplace chaque correspondance. Dans
+`replace_all(texte regex nouveau)` remplace chaque correspondance. Dans
 `nouveau`, `$1`, `$2`... désignent le texte des groupes, `$<nom>` un groupe
 nommé, et `$$` un vrai `$` :
 
 ```rythme
-print(replace_all("29/02/2024", "(\\d+)/(\\d+)/(\\d+)", "$3-$2-$1"))
-print(replace_all("Ada Lovelace", "(?<prenom>\\w+) (?<nom>\\w+)", "$<nom>, $<prenom>"))
-print(replace_all("a   b    c", "\\s+", " "))
+print(replace_all("29/02/2024" "(\\d+)/(\\d+)/(\\d+)" "$3-$2-$1"))
+print(replace_all("Ada Lovelace" "(?<prenom>\\w+) (?<nom>\\w+)" "$<nom>, $<prenom>"))
+print(replace_all("a   b    c" "\\s+" " "))
 ```
 
 ```sortie
@@ -207,8 +209,8 @@ a b c
 correspondance et renvoie le texte qui la remplace.
 
 ```rythme
-print(replace_all("bonjour le monde", "\\b\\w", upper))
-print(replace_all("prix : 10 € et 25 €", "\\d+", fn(n) = text(int(n) * 2)))
+print(replace_all("bonjour le monde" "\\b\\w" upper))
+print(replace_all("prix : 10 € et 25 €" "\\d+" fn(n) = text(int(n) * 2)))
 ```
 
 ```sortie
@@ -223,13 +225,13 @@ prix : 20 € et 50 €
 Placé au tout début, `(?i)` rend la regex indifférente aux majuscules :
 
 ```rythme
-print(matches("Bonjour", "bonjour"), matches("Bonjour", "(?i)bonjour"))
-print(find_all("OUI, oui, Oui !", "(?i)oui"))
+print(matches("Bonjour" "bonjour") matches("Bonjour" "(?i)bonjour"))
+print(find_all("OUI, oui, Oui !" "(?i)oui"))
 ```
 
 ```sortie
 false true
-["OUI", "oui", "Oui"]
+["OUI" "oui" "Oui"]
 ```
 
 ## Prendre le moins possible
@@ -238,13 +240,13 @@ false true
 prendre le moins possible :
 
 ```rythme
-print(find_all("x<b>y</b>", "<.+>"))
-print(find_all("x<b>y</b>", "<.+?>"))
+print(find_all("x<b>y</b>" "<.+>"))
+print(find_all("x<b>y</b>" "<.+?>"))
 ```
 
 ```sortie
 ["<b>y</b>"]
-["<b>", "</b>"]
+["<b>" "</b>"]
 ```
 
 ## Une regex mal écrite : E026
@@ -255,15 +257,15 @@ vérifie la regex. Quand elle est écrite dans l'appel, l'erreur est trouvée
 
 ```rythme norun
 code = "AB-12"
-print(matches(code, "[A-Z]+-([0-9]+"))
+print(matches(code "[A-Z]+-([0-9]+"))
 ```
 
 ```text
 erreur[E026]: regex invalide : cette `(` n'est jamais fermée
- --> main.ry:2:29
+ --> main.ry:2:28
   |
-2 | print(matches(code, "[A-Z]+-([0-9]+"))
-  |                             ^ ouverte ici
+2 | print(matches(code "[A-Z]+-([0-9]+"))
+  |                            ^ ouverte ici
   |
   = aide: ajoutez une `)` là où le groupe finit ; pour le signe `(` lui-même, écrivez `[(]`
   = en savoir plus : `rythme explain E026`
@@ -277,15 +279,15 @@ vraie parenthèse.
 ### Une seule barre oblique inverse
 
 ```rythme norun
-print(find_all("3 chats et 12 chiens", "\d+"))
+print(find_all("3 chats et 12 chiens" "\d+"))
 ```
 
 ```text
 erreur[E018]: séquence d'échappement inconnue dans le texte
- --> main.ry:1:41
+ --> main.ry:1:40
   |
-1 | print(find_all("3 chats et 12 chiens", "\d+"))
-  |                                         ^^
+1 | print(find_all("3 chats et 12 chiens" "\d+"))
+  |                                        ^^
   |
   = aide: dans une regex, écrivez la barre oblique inverse deux fois : "\\d" est le texte \d
   = aide: échappements valides : \n (nouvelle ligne), \t (tabulation), \r (retour chariot), \0 (caractère nul), \\ (barre oblique),
@@ -298,38 +300,48 @@ Doublez la barre : `"\\d+"`.
 ### Oublier de protéger les accolades
 
 ```rythme
-print(matches("2024", "\\d{4}"))
+print(matches("2024" "\\d{4}"))
 ```
 
 ```sortie
 false
 ```
 
-Aucun message, mais un résultat faux ! `{4}` a **inséré** la valeur 4 dans
-le texte : la regex est devenue `\d4`, « un chiffre puis un 4 ». Écrivez
-`"\\d\{4\}"`.
+```text
+avertissement[E026]: dans un texte, `{4}` insère la valeur 4
+ --> main.ry:1:26
+  |
+1 | print(matches("2024" "\\d{4}"))
+  |                          ^^^ la regex reçoit `4`
+  |
+  = aide: pour répéter 4 fois dans une regex, écrivez `\{4\}`
+```
+
+Le programme tourne, mais le résultat est faux ! `{4}` a **inséré** la valeur 4
+dans le texte : la regex est devenue `\d4`, « un chiffre puis un 4 ».
+L'avertissement montre l'endroit. Écrivez `"\\d\{4\}"`.
 
 ### Utiliser matches pour chercher
 
-```rythme norun
-print(matches("prix : 12 €", "\\d+"))
+```rythme
+print(matches("prix : 12 €" "\\d+"))
 ```
 
-```text
+```sortie
 false
 ```
 
 `matches` teste le texte **entier**, qui n'est pas fait que de chiffres.
 Pour savoir si le texte **contient** un nombre, utilisez
-`is_some(find_first(texte, "\\d+"))`.
+`is_some(find_first(texte "\\d+"))`.
 
 ## Testez-vous
 
-**Question 1 :** que donne `find_all("a1b22c333", "\\d+")` ?
+**Question 1 :** que donne `find_all("a1b22c333" "\\d+")` ?
 
 > **Réponse**
 >
-> `["1", "22", "333"]` : chaque suite de chiffres, de gauche à droite.
+> `["1" "22" "333"]` : chaque suite de chiffres, de gauche à droite.
 
 **Question 2 :** comment écrire, dans un texte Rythme, la regex qui
 reconnaît exactement trois lettres minuscules, `[a-z]{3}` ?
@@ -338,7 +350,7 @@ reconnaît exactement trois lettres minuscules, `[a-z]{3}` ?
 >
 > `"[a-z]\{3\}"` : les accolades doivent être protégées par `\`.
 
-**Question 3 :** que donne `replace_all("Dupont Jean", "(\\w+) (\\w+)", "$2 $1")` ?
+**Question 3 :** que donne `replace_all("Dupont Jean" "(\\w+) (\\w+)" "$2 $1")` ?
 
 > **Réponse**
 >

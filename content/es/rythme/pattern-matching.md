@@ -24,7 +24,7 @@ fn dia(n) = match n
   _ -> "un día laborable"
 end
 
-print(dia(6), dia(2))
+print(dia(6) dia(2))
 ```
 
 ```sortie
@@ -50,11 +50,11 @@ fn respuesta(x) = match x
   _ -> "otra cosa"
 end
 
-print([0, 0.0, 2.5, "sí", true, (), :ok, 99] |> map(respuesta))
+print([0 0.0 2.5 "sí" true () :ok 99] |> map(respuesta))
 ```
 
 ```sortie
-["cero", "cero", "dos y medio", "de acuerdo", "verdadero", "nada", "el símbolo ok", "otra cosa"]
+["cero" "cero" "dos y medio" "de acuerdo" "verdadero" "nada" "el símbolo ok" "otra cosa"]
 ```
 
 El patrón `0` también acepta `0.0`: los números iguales valen lo mismo.
@@ -67,7 +67,7 @@ fn describir(x) = match x
   n -> "el número {n}"
 end
 
-print(describir(0), "/", describir(42))
+print(describir(0) "/" describir(42))
 ```
 
 ```sortie
@@ -88,11 +88,11 @@ fn calificacion(nota) = match nota
   _ -> "no es una nota"
 end
 
-print([17, 12, 10, 3, 25] |> map(calificacion))
+print([17 12 10 3 25] |> map(calificacion))
 ```
 
 ```sortie
-["sobresaliente", "notable", "aprobado", "suspenso", "no es una nota"]
+["sobresaliente" "notable" "aprobado" "suspenso" "no es una nota"]
 ```
 
 Un intervalo también acepta Floats: `15.5` no está en ninguno de estos
@@ -134,19 +134,19 @@ Un patrón de lista describe su longitud y sus elementos:
 |--------|------------|
 | `[]` | la lista vacía |
 | `[x]` | una lista de exactamente un elemento |
-| `[x, y]` | una lista de exactamente dos elementos |
-| `[primero, ..resto]` | una lista de al menos un elemento; `resto` es lo que sigue |
-| `[a, b, ..]` | al menos dos elementos; lo que sigue no tiene nombre |
+| `[x y]` | una lista de exactamente dos elementos |
+| `[primero ..resto]` | una lista de al menos un elemento; `resto` es lo que sigue |
+| `[a b ..]` | al menos dos elementos; lo que sigue no tiene nombre |
 
 ```rythme
 fn describir(lista) = match lista
   [] -> "vacía"
   [x] -> "uno solo: {x}"
-  [x, y] -> "dos: {x} y {y}"
-  [primero, ..resto] -> "{primero} y luego {len(resto)} más"
+  [x y] -> "dos: {x} y {y}"
+  [primero ..resto] -> "{primero} y luego {len(resto)} más"
 end
 
-print(describir([]), "/", describir([7]), "/", describir([7, 8]), "/", describir([1, 2, 3, 4]))
+print(describir([]) "/" describir([7]) "/" describir([7 8]) "/" describir([1 2 3 4]))
 ```
 
 ```sortie
@@ -164,15 +164,15 @@ campo `edad` valga 0. El registro puede tener otros campos.
 
 ```rythme
 fn ficha(p) = match p
-  {nombre, edad: 0} -> "{nombre} acaba de nacer"
-  {nombre, ciudad: "París"} -> "{nombre} vive en París"
-  {nombre, edad} -> "{nombre} tiene {edad} años"
+  {nombre edad: 0} -> "{nombre} acaba de nacer"
+  {nombre ciudad: "París"} -> "{nombre} vive en París"
+  {nombre edad} -> "{nombre} tiene {edad} años"
   {} -> "no es una persona"
 end
 
-print(ficha({nombre: "Léo", edad: 0}))
-print(ficha({nombre: "Ada", edad: 36, ciudad: "París"}))
-print(ficha({nombre: "Alan", edad: 41}))
+print(ficha({nombre: "Léo" edad: 0}))
+print(ficha({nombre: "Ada" edad: 36 ciudad: "París"}))
+print(ficha({nombre: "Alan" edad: 41}))
 print(ficha({titulo: "Libro"}))
 ```
 
@@ -192,19 +192,19 @@ Las variantes de un tipo (ver [tus propios tipos](types.md)), y `Some`,
 patrones:
 
 ```rythme
-type Forma = Circulo(radio) | Rect(ancho, alto) | Punto
+type Forma = Circulo(radio) | Rect(ancho alto) | Punto
 
 fn area(f) = match f
-  Circulo(r) -> round(pi * r ** 2, 2)
-  Rect(an, al) -> an * al
+  Circulo(r) -> round(pi * r ** 2 2)
+  Rect(an al) -> an * al
   Punto -> 0
 end
 
-print(map([Circulo(1), Rect(2, 3), Punto], area))
+print(map([Circulo(1) Rect(2 3) Punto] area))
 ```
 
 ```sortie
-[3.14, 6, 0]
+[3.14 6 0]
 ```
 
 ## Varias posibilidades con |
@@ -217,7 +217,7 @@ fn tipo_de_dia(dia) = match dia
   _ -> "entre semana"
 end
 
-print(tipo_de_dia("sábado"), "/", tipo_de_dia("lunes"))
+print(tipo_de_dia("sábado") "/" tipo_de_dia("lunes"))
 ```
 
 ```sortie
@@ -234,15 +234,15 @@ caso solo se elige si el patrón encaja **y** la condición vale `true`. Los
 nombres del patrón se pueden usar en la guarda.
 
 ```rythme
-type Forma = Circulo(radio) | Rect(ancho, alto) | Punto
+type Forma = Circulo(radio) | Rect(ancho alto) | Punto
 
 fn naturaleza(f) = match f
-  Rect(an, al) if an == al -> "un cuadrado de lado {an}"
-  Rect(an, al) -> "un rectángulo de {an} × {al}"
+  Rect(an al) if an == al -> "un cuadrado de lado {an}"
+  Rect(an al) -> "un rectángulo de {an} × {al}"
   Circulo(_) | Punto -> "círculo o punto"
 end
 
-print(naturaleza(Rect(2, 2)), "/", naturaleza(Rect(2, 5)), "/", naturaleza(Punto))
+print(naturaleza(Rect(2 2)) "/" naturaleza(Rect(2 5)) "/" naturaleza(Punto))
 ```
 
 ```sortie
@@ -254,12 +254,12 @@ un valor que no está escrito en el código:
 
 ```rythme
 fn tono(frase) = match frase
-  t if ends_with(t, "?") -> "pregunta"
-  t if ends_with(t, "!") -> "exclamación"
+  t if ends_with(t "?") -> "pregunta"
+  t if ends_with(t "!") -> "exclamación"
   _ -> "afirmación"
 end
 
-print(tono("¿De verdad?"), tono("¡Bravo!"), tono("Llueve."))
+print(tono("¿De verdad?") tono("¡Bravo!") tono("Llueve."))
 ```
 
 ```sortie
@@ -273,18 +273,18 @@ contiene un registro y una lista, una lista de `Result`...
 
 ```rythme
 fn resumen(pedido) = match pedido
-  {cliente: {nombre}, articulos: [primero, ..]} -> "{nombre} pide primero {primero}"
-  {cliente: {nombre}, articulos: []} -> "{nombre} no ha pedido nada"
+  {cliente: {nombre} articulos: [primero ..]} -> "{nombre} pide primero {primero}"
+  {cliente: {nombre} articulos: []} -> "{nombre} no ha pedido nada"
   _ -> "pedido ilegible"
 end
 
-print(resumen({cliente: {nombre: "Ada", ciudad: "Londres"}, articulos: ["té", "scones"]}))
-print(resumen({cliente: {nombre: "Alan"}, articulos: []}))
+print(resumen({cliente: {nombre: "Ada" ciudad: "Londres"} articulos: ["té" "scones"]}))
+print(resumen({cliente: {nombre: "Alan"} articulos: []}))
 
-fn primero([Ok(v), ..]) = "primer resultado: {v}"
-fn primero([Err(e), ..]) = "error: {e}"
+fn primero([Ok(v) ..]) = "primer resultado: {v}"
+fn primero([Err(e) ..]) = "error: {e}"
 fn primero([]) = "nada"
-print(primero([Ok(3), Err("x")]), "/", primero([Err("ups")]))
+print(primero([Ok(3) Err("x")]) "/" primero([Err("ups")]))
 ```
 
 ```sortie
@@ -299,12 +299,12 @@ Los parámetros de una función también son patrones. Una función definida
 por casos es, por tanto, un `match` escondido:
 
 ```rythme
-fn distancia({x: x1, y: y1}, {x: x2, y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-print(distancia({x: 0, y: 0}, {x: 3, y: 4}))
+fn distancia({x: x1 y: y1} {x: x2 y: y2}) = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+print(distancia({x: 0 y: 0} {x: 3 y: 4}))
 
-fn cabeza([x, ..]) = Some(x)
+fn cabeza([x ..]) = Some(x)
 fn cabeza([]) = None
-print(cabeza([5, 6]), cabeza([]))
+print(cabeza([5 6]) cabeza([]))
 ```
 
 ```sortie
@@ -312,17 +312,42 @@ print(cabeza([5, 6]), cabeza([]))
 Some(5) None
 ```
 
-Por último, los patrones sirven para nombrar varios trozos de una vez:
+Los patrones sirven también para nombrar varios trozos de una vez:
 
 ```rythme
-[a, b, ..] = [10, 20, 30]
-{nombre} = {nombre: "Ada", edad: 36}
-print(a, b, nombre)
+[a b ..] = [10 20 30]
+{nombre} = {nombre: "Ada" edad: 36}
+print(a b nombre)
 ```
 
 ```sortie
 10 20 Ada
 ```
+
+Por último, el nombre de un bucle `for` puede ser un patrón (ver
+[los bucles](boucles.md)):
+
+```rythme
+personas = [{nombre: "Ada" edad: 36} {nombre: "Alan" edad: 41}]
+
+for {nombre edad} in personas do
+  print("{nombre} tiene {edad} años")
+end
+
+for [i fruta] in enumerate(["manzana" "pera"]) do
+  print("{i}: {fruta}")
+end
+```
+
+```sortie
+Ada tiene 36 años
+Alan tiene 41 años
+0: manzana
+1: pera
+```
+
+`enumerate` da una lista de pares `[posición elemento]`: el patrón `[i fruta]` abre cada
+par.
 
 ## El verificador te ayuda
 
@@ -333,24 +358,24 @@ olvidos frecuentes.
 
 ```rythme norun
 type Semaforo = Rojo | Naranja | Verde
+
 fn accion(luz) = match luz
   Rojo -> "alto"
   Verde -> "adelante"
 end
+
 print(accion(Verde))
 ```
 
 ```text
 advertencia[W002]: este `match` no trata todos los casos
- --> main.ry:2:18
+ --> main.ry:3:18
   |
-2 | fn accion(luz) = match luz
+3 | fn accion(luz) = match luz
   |                  ^^^^^^^^^
   |
   = note: sin tratar: `Naranja`
   = ayuda: añade los casos que faltan, como `Naranja -> ...`, o un último caso `_ -> ...`
-
-adelante
 ```
 
 El programa se ejecuta igualmente, pero `accion(Naranja)` lo detendría con
@@ -364,6 +389,7 @@ fn tamano(n) = match n
   _ -> "desconocido"
   0 -> "nulo"
 end
+
 print(tamano(0))
 ```
 
@@ -378,8 +404,6 @@ advertencia[W004]: este caso nunca se puede alcanzar
   |   - este caso ya lo trata todo
   |
   = ayuda: los casos se prueban en orden: pon `_` al final
-
-desconocido
 ```
 
 Pon los casos más precisos arriba, y `_` al final del todo.
@@ -392,19 +416,19 @@ Pon los casos más precisos arriba, y `_` al final del todo.
 ### Usar dos veces el mismo nombre
 
 ```rythme norun
-fn iguales([a, a]) = true
+fn iguales([a a]) = true
 fn iguales(_) = false
-print(iguales([1, 1]))
+print(iguales([1 1]))
 ```
 
 ```text
 error[E011]: `a` aparece dos veces en este patrón
- --> main.ry:1:16
+ --> main.ry:1:15
   |
-1 | fn iguales([a, a]) = true
-  |                ^
+1 | fn iguales([a a]) = true
+  |               ^
   |
-1 | fn iguales([a, a]) = true
+1 | fn iguales([a a]) = true
   |             - la primera vez aquí
   |
   = ayuda: usa dos nombres distintos, y luego compáralos con `==` en una condición: `[a, b] if a == b -> ...`
@@ -412,7 +436,7 @@ error[E011]: `a` aparece dos veces en este patrón
 ```
 
 Un patrón no compara dos trozos entre sí. Escribe
-`fn iguales([a, b]) if a == b = true`.
+`fn iguales([a b]) if a == b = true`.
 
 ### Reconocer el final de un texto
 
@@ -432,48 +456,48 @@ error[E001]: solo un texto puede ir antes de `+` en un patrón
   |   ^^^
   |
   = ayuda: un texto que empieza por un texto se escribe `"Sr. " + nombre`: `nombre` es el resto del texto
-  = ayuda: para mirar el final de un texto, usa una condición: `s if ends_with(s, "!") -> ...`
+  = ayuda: para mirar el final de un texto, usa una condición: `s if ends_with(s "!") -> ...`
   = más sobre este error: `rythme explain E001`
 ```
 
-Solo se reconoce el comienzo de un texto. Para el final: `t if ends_with(t, "!") -> ...`.
+Solo se reconoce el comienzo de un texto. Para el final: `t if ends_with(t "!") -> ...`.
 
 ### Dar un nombre en un patrón con |
 
 ```rythme norun
 fn inicio(lista) = match lista
-  [x] | [x, _] -> x
+  [x] | [x _] -> x
   _ -> 0
 end
-print(inicio([4, 5]))
+print(inicio([4 5]))
 ```
 
 ```text
 error[E001]: los patrones unidos con `|` no pueden dar nombres (aquí `x`)
  --> main.ry:2:4
   |
-2 |   [x] | [x, _] -> x
+2 |   [x] | [x _] -> x
   |    ^
   |
   = ayuda: escribe casos separados en su lugar
   = más sobre este error: `rythme explain E001`
 ```
 
-Escribe dos casos: `[x] -> x` y luego `[x, _] -> x`.
+Escribe dos casos: `[x] -> x` y luego `[x _] -> x`.
 
 ## Ponte a prueba
 
-**Pregunta 1:** ¿qué valores aceptan los patrones `[x]`, `[x, ..]` y
-`[x, ..resto]`?
+**Pregunta 1:** ¿qué valores aceptan los patrones `[x]`, `[x ..]` y
+`[x ..resto]`?
 
 > **Respuesta**
 >
-> `[x]`: una lista de exactamente un elemento. `[x, ..]` y `[x, ..resto]`:
+> `[x]`: una lista de exactamente un elemento. `[x ..]` y `[x ..resto]`:
 > una lista de al menos un elemento; el segundo también nombra lo que sigue.
 
 **Pregunta 2:** ¿qué da `clasificar(15)`?
 
-```rythme norun
+```rythme
 fn clasificar(n) = match n
   0..9 -> "pequeño"
   10..99 if n % 5 == 0 -> "redondo"
@@ -497,11 +521,11 @@ end
 
 - Un patrón describe una forma: valor exacto, intervalo `a..b`, comienzo
   de texto `"Sr. " + nombre`, lista, registro, constructor.
-- `[x, ..resto]` descompone una lista; `{nombre}` toma un campo; `_`
+- `[x ..resto]` descompone una lista; `{nombre}` toma un campo; `_`
   acepta todo sin nombre.
 - `|` ofrece varias posibilidades (sin nombres); `if` añade una guarda.
 - Los patrones se anidan, y sirven también en los parámetros de las
-  funciones y en `[a, b] = lista`.
+  funciones, en `[a b] = lista` y después de `for`.
 - W002 señala un caso olvidado, W004 un caso nunca alcanzado.
 
 Siguiente: [gestionar los errores](erreurs.md)

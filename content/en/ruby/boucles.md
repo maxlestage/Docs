@@ -355,4 +355,4 @@ block (`last = i`).
 - `break` stops the loop, `next` goes to the next turn.
 
 Next: [methods](fonctions.md). Compare with
-[conditions and loops in Rythme](../rythme/conditions-boucles.md).
+[loops in Rythme](../rythme/boucles.md).

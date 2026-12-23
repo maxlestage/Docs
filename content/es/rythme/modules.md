@@ -41,10 +41,10 @@ archivo Rythme normal.
 
 ```rythme norun
 ## El área de un rectángulo.
-fn area_rectangulo(ancho, alto) = ancho * alto
+fn area_rectangulo(ancho alto) = ancho * alto
 
 ## El área de un cuadrado.
-fn area_cuadrado(lado) = area_rectangulo(lado, lado)
+fn area_cuadrado(lado) = area_rectangulo(lado lado)
 ```
 
 El archivo `main.ry` las usa:
@@ -52,7 +52,7 @@ El archivo `main.ry` las usa:
 ```rythme norun
 use geometria
 
-print(geometria.area_rectangulo(2, 3))
+print(geometria.area_rectangulo(2 3))
 print(geometria.area_cuadrado(4))
 ```
 
@@ -106,10 +106,10 @@ Este es `formas/circulo.ry`:
 
 ```rythme norun
 ## El área de un círculo, redondeada a 2 decimales.
-fn area(radio) = round(pi * radio ** 2, 2)
+fn area(radio) = round(pi * radio ** 2 2)
 
 ## El perímetro de un círculo, redondeado a 2 decimales.
-fn perimetro(radio) = round(2 * pi * radio, 2)
+fn perimetro(radio) = round(2 * pi * radio 2)
 ```
 
 En `main.ry`, escribes la ruta con una barra `/`, siempre sin `.ry`:
@@ -205,10 +205,10 @@ empiece por `_`. Este es `puntos.ry`:
 
 ```rythme norun
 ## El punto de partida, en el centro.
-origen = {x: 0, y: 0}
+origen = {x: 0 y: 0}
 
-## La distancia entre dos puntos {x, y}.
-fn distancia(a, b) = sqrt(_cuadrado(a.x - b.x) + _cuadrado(a.y - b.y))
+## La distancia entre dos puntos {x y}.
+fn distancia(a b) = sqrt(_cuadrado(a.x - b.x) + _cuadrado(a.y - b.y))
 
 fn _cuadrado(x) = x * x
 ```
@@ -220,13 +220,17 @@ fn _cuadrado(x) = x * x
 use puntos
 
 print(puntos.origen)
-print(puntos.distancia(puntos.origen, {x: 3, y: 4}))
+print(puntos.distancia(puntos.origen {x: 3 y: 4}))
 ```
 
 ```text
-{x: 0, y: 0}
+{x: 0 y: 0}
 5.0
 ```
+
+Un módulo se puede leer desde fuera, pero no cambiar: `main.ry` puede mostrar
+`puntos.origen`, pero no escribir `puntos.origen = {x: 1 y: 1}`. Solo
+`puntos.ry` da un valor a sus propios nombres.
 
 Un nombre privado te deja libre para cambiarlo más adelante, sin romper los
 demás archivos. Escribir `puntos._cuadrado(3)` en `main.ry` es un error (ver
@@ -299,9 +303,9 @@ error[E017]: archivo `geometira.ry` no encontrado
   = más sobre este error: `rythme explain E017`
 ```
 
-Corrección: `use geometria`. Comprueba también que el archivo esté de
-verdad en la misma carpeta que `main.ry` (o en la carpeta que indica la
-ruta).
+Corrección: `use geometria`, como propone el mensaje. Comprueba también que el
+archivo esté de verdad en la misma carpeta que `main.ry` (o en la carpeta que
+indica la ruta).
 
 ### Escribir .ry en el use
 

@@ -33,6 +33,7 @@ with `parse_int`, which gives a `Result` (see
 
 ```rythme norun
 entry = input("Your age? ")
+
 match parse_int(entry)
   Ok(age) -> print("In ten years, you will be {age + 10}.")
   Err(_) -> print("That is not a number.")
@@ -60,7 +61,7 @@ Here is `greet.ry`. It also handles the case where no word is given:
 
 ```rythme
 fn greet([]) = print("Give at least one name after the file name.")
-fn greet(names) = names.each do |name|
+fn greet(names) = for name in names do
   print("Hello, {name}!")
 end
 
@@ -87,12 +88,12 @@ there when the program stops. The program finds it by its
 **path**: its name and, if needed, the folders it is in
 (`notes.txt`, `data/notes.txt`).
 
-`write_file(path, content)` creates the file, or replaces all its content.
+`write_file(path content)` creates the file, or replaces all its content.
 Writing can fail (a folder that does not exist, no permission to write...),
 so the answer is a `Result`: `Ok(())` if all goes well.
 
 ```rythme
-result = write_file("shopping.txt", "bread\nmilk\neggs")
+result = write_file("shopping.txt" "bread\nmilk\neggs")
 print(result)
 ```
 
@@ -106,13 +107,18 @@ program. `\n` starts a new line: the file has three lines.
 > **Warning:** `write_file` replaces **all** the content, without asking.
 > It's like rewriting a page as a clean copy: the old version is lost.
 
+If nobody looks at the answer and the writing fails, the program goes on without saying
+anything: Rythme can then warn you (W008). The simplest way is to write
+`unwrap(write_file("shopping.txt" "bread"))`: if it fails, the program stops and says
+why.
+
 ## Reading a file with read_file
 
 `read_file(path)` gives the whole content of the file, in a `Result`:
 `Ok(content)`, or `Err(message)` if the file does not exist.
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 print(read_file("shopping.txt"))
 print(read_file("forgotten.txt"))
@@ -126,7 +132,7 @@ Err("file not found: forgotten.txt")
 You handle both cases with `match`:
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 match read_file("shopping.txt")
   Ok(content) -> print(content)
@@ -152,7 +158,7 @@ fn line_count(path)
   Ok(len(lines(content)))
 end
 
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 print(line_count("shopping.txt"))
 print(line_count("forgotten.txt"))
 ```
@@ -171,9 +177,9 @@ Err("file not found: forgotten.txt")
 the file if it does not exist yet. It's handy for a log:
 
 ```rythme
-append_file("log.txt", "monday: 5 km\n")
-append_file("log.txt", "tuesday: rest\n")
-append_file("log.txt", "wednesday: 8 km\n")
+append_file("log.txt" "monday: 5 km\n")
+append_file("log.txt" "tuesday: rest\n")
+append_file("log.txt" "wednesday: 8 km\n")
 
 print(read_file("log.txt") |> unwrap_or(""))
 ```
@@ -191,9 +197,9 @@ Don't forget the `\n` at the end of each added line.
 `file_exists(path)` simply answers `true` or `false`:
 
 ```rythme
-write_file("notes.txt", "17")
+write_file("notes.txt" "17")
 
-print(file_exists("notes.txt"), file_exists("absent.txt"))
+print(file_exists("notes.txt") file_exists("absent.txt"))
 message = if file_exists("settings.txt") then "settings found" else "default settings"
 print(message)
 ```
@@ -206,13 +212,16 @@ default settings
 ## Processing a file line by line
 
 Often, you read the file, split it into lines with `lines`, then
-work on the list with `map`, `filter` or `each`:
+go through the list with a `for` loop:
 
 ```rythme
-write_file("shopping.txt", "bread\nmilk\neggs")
+write_file("shopping.txt" "bread\nmilk\neggs")
 
 content = read_file("shopping.txt") |> unwrap_or("")
-lines(content) |> each_with_index(fn(item, i) = print("{i + 1}. {item}"))
+
+for [i item] in enumerate(lines(content)) do
+  print("{i + 1}. {item}")
+end
 ```
 
 ```sortie
@@ -221,20 +230,22 @@ lines(content) |> each_with_index(fn(item, i) = print("{i + 1}. {item}"))
 3. eggs
 ```
 
-`each_with_index` also gives the position of each element, starting from 0.
+`enumerate` gives each element with its position, starting from 0: `[i item]`
+gives a name to both. Without a number, `for item in lines(content) do` is
+enough. And to compute a new list, use `map` or `filter`.
 
 ## A small CSV file
 
 A **CSV** file is a table written as text: one line per row, with
-commas between the columns. You read it with `lines`, then `split(line, ",")`
+commas between the columns. You read it with `lines`, then `split(line ",")`
 for each line:
 
 ```rythme
-write_file("grades.csv", "Ada,17\nAlan,12\nGrace,19")
+write_file("grades.csv" "Ada,17\nAlan,12\nGrace,19")
 
 fn read_student(line)
-  [name, grade] = split(line, ",")
-  {name: name, grade: parse_int(grade) |> unwrap_or(0)}
+  [name grade] = split(line ",")
+  {name: name grade: parse_int(grade) |> unwrap_or(0)}
 end
 
 students = read_file("grades.csv")
@@ -242,10 +253,11 @@ students = read_file("grades.csv")
   |> lines
   |> map(read_student)
 
-students.each do |s|
+for s in students do
   print("{s.name}: {s.grade}")
 end
-print("Average:", sum(map(students, fn(s) = s.grade)) / len(students))
+
+print("Average:" sum(students fn(s) = s.grade) / len(students))
 ```
 
 ```sortie
@@ -255,8 +267,12 @@ Grace: 19
 Average: 16.0
 ```
 
-`[name, grade] = split(...)` gives a name to each of the two pieces (see
+`[name grade] = split(...)` gives a name to each of the two pieces (see
 [taking a value apart](collections.md#taking-a-value-apart)).
+
+> **Tip:** for a real CSV file, with quotes and column titles,
+> `csv_records(text)` does all this work: it gives a `Result` with one record
+> per line.
 
 ## The JSON format
 
@@ -265,7 +281,7 @@ Average: 16.0
 text back. Records become JSON objects, and the other way around.
 
 ```rythme
-ada = {name: "Ada", grades: [17, 19]}
+ada = {name: "Ada" grades: [17 19]}
 print(to_json(ada))
 ```
 
@@ -278,19 +294,20 @@ file, then read it back. `parse_json` gives a `Result`, because the text may
 not be valid JSON:
 
 ```rythme
-fn save(path, value) = write_file(path, to_json(value))
+fn save(path value) = write_file(path to_json(value))
 
 fn load(path)
   content = read_file(path)?
   parse_json(content)
 end
 
-save("ada.json", {name: "Ada", grades: [17, 19]})
+unwrap(save("ada.json" {name: "Ada" grades: [17 19]}))
 
 match load("ada.json")
   Ok(student) -> print("{student.name} has {len(student.grades)} grades.")
   Err(e) -> print("Problem: {e}")
 end
+
 print(parse_json("not json") |> is_err)
 ```
 
@@ -299,7 +316,10 @@ Ada has 2 grades.
 true
 ```
 
-> **Tip:** `to_json(value, 2)` writes one element per line, indented by
+`save` gives the `Result` of `write_file`. `unwrap` opens it: if the writing failed, the
+program stops instead of reading an old file back.
+
+> **Tip:** `to_json(value 2)` writes one element per line, indented by
 > 2 spaces: the file is easier for a human to read.
 
 ## Common mistakes
@@ -312,25 +332,40 @@ print("In ten years: {age + 10}")
 ```
 
 ```text
-error[E005]: cannot use `+` with Text and Int
- --> main.ry:2:27
+Your age? 30
+In ten years: 3010
+```
+
+No message, but a wrong result! `input` always gives **text**, even if you type
+`30`. Between a text and a number, `+` does not calculate: it glues them.
+
+With another calculation, like `*`, Rythme refuses, even before asking the
+question:
+
+```rythme norun
+age = input("Your age? ")
+print("Double: {age * 2}")
+```
+
+```text
+error[E005]: cannot use `*` with Text and Int
+ --> main.ry:2:21
   |
-2 | print("In ten years: {age + 10}")
-  |                           ^ Text + Int 10
+2 | print("Double: {age * 2}")
+  |                     ^ Text * Int 2
   |
-  = help: to build a text with a value inside, use braces: "total: {x}"
-      or convert the value first: text(x)
+  = help: convert the text to a number first, with `int(t)` or `float(t)`
+  = help: to repeat a text or a list, use `repeat(x n)`
   = more about this error: `rythme explain E005`
 ```
 
-`input` always gives text, even if you type `30`. Read it first
-with `parse_int`, as in [reading from the keyboard](#reading-from-the-keyboard-with-input).
-The error is found before the question is even asked.
+In both cases, read the number first with `parse_int`, as in
+[reading from the keyboard](#reading-from-the-keyboard-with-input).
 
 ### Forgetting that read_file gives a Result
 
 ```rythme norun
-write_file("shopping.txt", "bread\nmilk")
+write_file("shopping.txt" "bread\nmilk")
 content = read_file("shopping.txt")
 print(lines(content))
 ```
@@ -342,6 +377,7 @@ error[E005]: `lines` expects a text as argument 1, but got a value of type Resul
 3 | print(lines(content))
   |             ^^^^^^^ wrong kind of value
   |
+  = help: a Result is `Ok(value)` or `Err(why)`: `unwrap_or(content "")` takes the value, or `""` after a failure (`match` handles both cases)
   = help: usage: `lines(text)`
   = more about this error: `rythme explain E005`
 ```
@@ -354,24 +390,24 @@ a function.
 
 ```rythme norun
 line = "Ada;17"
-[name, grade] = split(line, ",")
-print(name, grade)
+[name grade] = split(line ",")
+print(name grade)
 ```
 
 ```text
 error[E006]: the value List ["Ada;17"] does not match this pattern
  --> main.ry:2:1
   |
-2 | [name, grade] = split(line, ",")
-  | ^^^^^^^^^^^^^
+2 | [name grade] = split(line ",")
+  | ^^^^^^^^^^^^
   |
   = help: use `match` to handle the different possible shapes of a value
   = more about this error: `rythme explain E006`
 ```
 
 The line is separated by `;`, not `,`: `split` gives a single
-piece, and `[name, grade]` expects two. Look at your file and
-write `split(line, ";")`.
+piece, and `[name grade]` expects two. Look at your file and
+write `split(line ";")`.
 
 ## Test yourself
 
@@ -396,7 +432,7 @@ exist?
 
 > **Answer**
 >
-> `["maths", "2024"]`: a list of texts, without the file name.
+> `["maths" "2024"]`: a list of texts, without the file name.
 
 ## Summary
 

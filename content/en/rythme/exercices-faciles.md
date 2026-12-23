@@ -85,7 +85,7 @@ print:
 > ```
 >
 > Why it works: `total` receives the result of the calculation, then the text
-> inserts it. Change `quantity`: the total follows on its own.
+> inserts it. Change the value of `quantity` and run it again: the total follows.
 
 ### Exercise 3: Sharing candies
 
@@ -200,7 +200,7 @@ adult minor adult
 >
 > ```rythme
 > fn status(age) = if age >= 18 then "adult" else "minor"
-> print(status(20), status(12), status(18))
+> print(status(20) status(12) status(18))
 > ```
 >
 > ```sortie
@@ -214,8 +214,8 @@ adult minor adult
 
 Level: ★☆☆
 
-Write a function `bigger(a, b)` that gives the bigger of the two
-numbers. Expected result for `(3, 8)`, `(10, 2)` and `(5, 5)`:
+Write a function `bigger(a b)` that gives the bigger of the two
+numbers. Expected result for `(3 8)`, `(10 2)` and `(5 5)`:
 
 ```text
 8 10 5
@@ -228,8 +228,8 @@ numbers. Expected result for `(3, 8)`, `(10, 2)` and `(5, 5)`:
 > **Solution**
 >
 > ```rythme
-> fn bigger(a, b) = if a > b then a else b
-> print(bigger(3, 8), bigger(10, 2), bigger(5, 5))
+> fn bigger(a b) = if a > b then a else b
+> print(bigger(3 8) bigger(10 2) bigger(5 5))
 > ```
 >
 > ```sortie
@@ -238,7 +238,7 @@ numbers. Expected result for `(3, 8)`, `(10, 2)` and `(5, 5)`:
 >
 > Why it works: when both are equal, the condition is false and
 > you get `b`, which is also 5. Rythme already has a function for this:
-> `max([a, b])`.
+> `max(a b)`.
 
 ### Exercise 8: The traffic light
 
@@ -269,6 +269,7 @@ unknown color
 >   "red" -> "stop"
 >   _ -> "unknown color"
 > end
+>
 > print(instruction("red"))
 > print(instruction("green"))
 > print(instruction("blue"))
@@ -287,7 +288,7 @@ unknown color
 
 Level: ★☆☆
 
-Calculate the average of the grades `[12, 15, 10]`. Print it as it is,
+Calculate the average of the grades `[12 15 10]`. Print it as it is,
 then rounded to one digit after the decimal point:
 
 ```text
@@ -298,15 +299,15 @@ then rounded to one digit after the decimal point:
 > **Hint:** the average is the sum divided by the number of grades:
 > `sum` and `len`.
 
-> **Hint:** `round(x, 1)` keeps one digit after the decimal point.
+> **Hint:** `round(x 1)` keeps one digit after the decimal point.
 
 > **Solution**
 >
 > ```rythme
-> grades = [12, 15, 10]
+> grades = [12 15 10]
 > average = sum(grades) / len(grades)
 > print(average)
-> print(round(average, 1))
+> print(round(average 1))
 > ```
 >
 > ```sortie
@@ -330,15 +331,18 @@ Print a countdown from 3 to 1, then `Go!`:
 Go!
 ```
 
-> **Hint:** there are no loops in Rythme. `reverse(1..3)` gives `[3, 2, 1]`.
+> **Hint:** `reverse(1..3)` gives `[3 2 1]`.
 
-> **Hint:** `each` calls a function for each element:
-> `each(fn(n) = print(n))`.
+> **Hint:** a `for` loop does the same thing for each element:
+> `for n in list do`, then what to do, then `end`.
 
 > **Solution**
 >
 > ```rythme
-> reverse(1..3) |> each(fn(n) = print(n))
+> for n in reverse(1..3) do
+>   print(n)
+> end
+>
 > print("Go!")
 > ```
 >
@@ -349,12 +353,12 @@ Go!
 > Go!
 > ```
 >
-> Why it works: `1..3` is the list `[1, 2, 3]`, `reverse` flips it, and
-> `each` prints each number. Warning: `3..1` would be an empty
-> list.
+> Why it works: `1..3` is the list `[1 2 3]`, `reverse` flips it, and the
+> loop prints each number, one per round. `Go!` comes after `end`: it is
+> printed only once. Warning: `3..1` would be an empty list.
 >
-> | Step | n | Printed |
-> |------|---|---------|
+> | Round | n | Printed |
+> |-------|---|---------|
 > | 1 | 3 | `3` |
 > | 2 | 2 | `2` |
 > | 3 | 1 | `1` |
@@ -370,7 +374,7 @@ Build the list of the squares of the numbers from 1 to 6 (a square is a
 number multiplied by itself):
 
 ```text
-[1, 4, 9, 16, 25, 36]
+[1 4 9 16 25 36]
 ```
 
 > **Hint:** `1..6` gives the numbers from 1 to 6.
@@ -384,7 +388,7 @@ number multiplied by itself):
 > ```
 >
 > ```sortie
-> [1, 4, 9, 16, 25, 36]
+> [1 4 9 16 25 36]
 > ```
 >
 > Why it works: `map` applies `x * x` to each number and puts the
@@ -394,7 +398,7 @@ number multiplied by itself):
 
 Level: ★☆☆
 
-Start from `["bread", "milk"]`. Add `"eggs"`, then print the number
+Start from `["bread" "milk"]`. Add `"eggs"`, then print the number
 of items and the list numbered from 1:
 
 ```text
@@ -404,19 +408,20 @@ of items and the list numbered from 1:
 3. eggs
 ```
 
-> **Hint:** `push(shopping, "eggs")` gives a **new** list:
-> give it a new name.
+> **Hint:** `push(shopping "eggs")` gives a **new** list:
+> give it to the name `shopping`, with `shopping = ...`.
 
-> **Hint:** `each_with_index` gives the item and its position, which
-> starts at 0: print `{i + 1}`.
+> **Hint:** `for [i item] in enumerate(shopping) do` gives the position and
+> the item at each round. The position starts at 0: print `{i + 1}`.
 
 > **Solution**
 >
 > ```rythme
-> shopping = ["bread", "milk"]
-> shopping2 = push(shopping, "eggs")
-> print("{len(shopping2)} items")
-> shopping2.each_with_index do |item, i|
+> shopping = ["bread" "milk"]
+> shopping = push(shopping "eggs")
+> print("{len(shopping)} items")
+>
+> for [i item] in enumerate(shopping) do
 >   print("{i + 1}. {item}")
 > end
 > ```
@@ -428,8 +433,9 @@ of items and the list numbered from 1:
 > 3. eggs
 > ```
 >
-> Why it works: `shopping` has not changed, `shopping2` has three
-> items. The positions go from 0 to 2, hence the `+ 1` for a human.
+> Why it works: `push` does not modify the list, it makes a new one, with
+> three items. `shopping = ...` gives it to the name `shopping`. The
+> positions go from 0 to 2, hence the `+ 1` for a human.
 
 ### Exercise 13: A book's card
 
@@ -444,19 +450,19 @@ The Little Prince, by Saint-Exupéry (96 pages)
 96 120
 ```
 
-> **Hint:** a record is written `{title: "...", author: "...", pages: 96}`
+> **Hint:** a record is written `{title: "..." author: "..." pages: 96}`
 > and you read a field with a dot: `book.title`.
 
-> **Hint:** `{..book, pages: 120}` copies the card while changing a single
+> **Hint:** `{..book pages: 120}` copies the card while changing a single
 > field.
 
 > **Solution**
 >
 > ```rythme
-> book = {title: "The Little Prince", author: "Saint-Exupéry", pages: 96}
+> book = {title: "The Little Prince" author: "Saint-Exupéry" pages: 96}
 > print("{book.title}, by {book.author} ({book.pages} pages)")
-> book2 = {..book, pages: 120}
-> print(book.pages, book2.pages)
+> book2 = {..book pages: 120}
+> print(book.pages book2.pages)
 > ```
 >
 > ```sortie
@@ -464,8 +470,8 @@ The Little Prince, by Saint-Exupéry (96 pages)
 > 96 120
 > ```
 >
-> Why it works: `book.pages = 120` would be an error, because nothing can be
-> changed. `{..book, pages: 120}` builds a copy, and the original keeps
+> Why it works: `book.pages = 120` would be an error, because a record cannot
+> be modified. `{..book pages: 120}` builds a copy, and the original keeps
 > its 96 pages.
 
 ### Exercise 14: The capitals
@@ -480,7 +486,7 @@ Rome
 unknown
 ```
 
-> **Hint:** `dict([["France", "Paris"], ["Italy", "Rome"], ...])`, then
+> **Hint:** `dict([["France" "Paris"] ["Italy" "Rome"] ...])`, then
 > `capitals["Italy"]`.
 
 > **Hint:** `capitals["Peru"]` would stop the program. `get` gives
@@ -489,9 +495,9 @@ unknown
 > **Solution**
 >
 > ```rythme
-> capitals = dict([["France", "Paris"], ["Italy", "Rome"], ["Japan", "Tokyo"]])
+> capitals = dict([["France" "Paris"] ["Italy" "Rome"] ["Japan" "Tokyo"]])
 > print(capitals["Italy"])
-> print(get(capitals, "Peru") |> unwrap_or("unknown"))
+> print(get(capitals "Peru") |> unwrap_or("unknown"))
 > ```
 >
 > ```sortie
@@ -510,7 +516,7 @@ How many different letters are there in `abracadabra`? Print them,
 then how many there are:
 
 ```text
-set("a", "b", "c", "d", "r") 5
+set("a" "b" "c" "d" "r") 5
 ```
 
 > **Hint:** `chars(word)` gives the list of the characters.
@@ -522,11 +528,11 @@ set("a", "b", "c", "d", "r") 5
 > ```rythme
 > word = "abracadabra"
 > letters = set(chars(word))
-> print(letters, len(letters))
+> print(letters len(letters))
 > ```
 >
 > ```sortie
-> set("a", "b", "c", "d", "r") 5
+> set("a" "b" "c" "d" "r") 5
 > ```
 >
 > Why it works: `chars` gives 11 characters, with repeats.
@@ -536,6 +542,6 @@ set("a", "b", "c", "d", "r") 5
 
 Well done if you made it this far! More varied exercises, from easy
 to hard, are waiting for you in [the solved exercises](exercices.md).
-`rythme exercise` also offers 30 exercises in the terminal.
+`rythme exercise` also offers 36 exercises in the terminal.
 
 Next: [thinking functionally](fonctionnel.md)

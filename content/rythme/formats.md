@@ -34,7 +34,7 @@ Il n'y a que six sortes de valeurs :
 | JSON | Exemple | En Rythme |
 |------|---------|-----------|
 | objet | `{"nom": "Ada"}` | un [enregistrement](../debuter/glossaire.md#enregistrement) `{nom: "Ada"}` |
-| tableau | `[1, 2, 3]` | une liste `[1, 2, 3]` |
+| tableau | `[1, 2, 3]` | une liste `[1 2 3]` |
 | texte | `"bonjour"` | un texte `"bonjour"` |
 | nombre | `36`, `2.5` | un Int ou un Float |
 | booléen | `true`, `false` | `true`, `false` |
@@ -47,9 +47,9 @@ Dans un objet JSON, les noms des champs sont toujours entre guillemets.
 `to_json(valeur)` donne le texte JSON d'une valeur, sur une seule ligne :
 
 ```rythme
-ada = {nom: "Ada", age: 36, langues: ["fr", "en"], actif: true, chef: None}
+ada = {nom: "Ada" age: 36 langues: ["fr" "en"] actif: true chef: None}
 print(to_json(ada))
-print(to_json([1, 2.5, "x", :ok]))
+print(to_json([1 2.5 "x" :ok]))
 ```
 
 ```sortie
@@ -66,8 +66,8 @@ argument, le nombre d'espaces de décalage : chaque élément va alors sur sa
 propre ligne.
 
 ```rythme
-ada = {nom: "Ada", age: 36, langues: ["fr", "en"]}
-print(to_json(ada, 2))
+ada = {nom: "Ada" age: 36 langues: ["fr" "en"]}
+print(to_json(ada 2))
 ```
 
 ```sortie
@@ -98,7 +98,7 @@ print(parse_json("pas du json"))
 ```
 
 ```sortie
-Ok([1, 2, None, true])
+Ok([1 2 None true])
 Ok(42)
 Err("JSON, ligne 1, colonne 1 : on attendait une valeur, mais on trouve `p`")
 ```
@@ -117,7 +117,7 @@ print(parse_json(texte))
 
 ```sortie
 {"nom": "Ada", "age": 36}
-Ok({nom: "Ada", age: 36})
+Ok({nom: "Ada" age: 36})
 ```
 
 Dans la vraie vie, le JSON vient presque toujours d'un fichier : ces
@@ -147,8 +147,8 @@ champ qui peut manquer avec `get` :
 
 ```rythme
 texte = "\{\"nom complet\": \"Ada Lovelace\"\}"
-personne = unwrap_or(parse_json(texte), {})
-print(personne["nom complet"], get(personne, "ville"))
+personne = unwrap_or(parse_json(texte) {})
+print(personne["nom complet"] get(personne "ville"))
 ```
 
 ```sortie
@@ -162,21 +162,22 @@ fichier avec `write_file`, et on le relit avec `read_file` (voir
 [fichiers](fichiers.md)). Chaque étape peut échouer : `?` transmet l'erreur.
 
 ```rythme
-fn sauver(chemin, valeur) = write_file(chemin, to_json(valeur, 2))
+fn sauver(chemin valeur) = write_file(chemin to_json(valeur 2))
 
 fn charger(chemin)
   texte = read_file(chemin)?
   parse_json(texte)
 end
 
-eleves = [{nom: "Ada", note: 17}, {nom: "Alan", note: 12}]
-sauver("eleves.json", eleves)
+eleves = [{nom: "Ada" note: 17} {nom: "Alan" note: 12}]
+unwrap(sauver("eleves.json" eleves))
 print(read_file("eleves.json") |> unwrap)
 
 match charger("eleves.json")
   Ok(liste) -> print("{len(liste)} élèves relus, dont {liste[0].nom}")
   Err(e) -> print("Problème : {e}")
 end
+
 print(charger("absent.json"))
 ```
 
@@ -196,7 +197,8 @@ Err("fichier introuvable : absent.json")
 ```
 
 Un seul `Result` sort de `charger` : il dit soit que tout va bien, soit
-quelle étape a échoué (fichier absent ou JSON mal écrit).
+quelle étape a échoué (fichier absent ou JSON mal écrit). Pour l'écriture, `unwrap`
+arrête le programme si `sauver` a échoué.
 
 ## Un petit fichier de configuration
 
@@ -207,14 +209,14 @@ programme complète avec des valeurs par défaut.
 Pour l'exemple, le programme crée d'abord le fichier :
 
 ```rythme
-write_file("config.json", to_json({port: 3000, langue: "en"}, 2))
+write_file("config.json" to_json({port: 3000 langue: "en"} 2))
 
-defauts = {port: 8080, langue: "fr", debug: false}
+defauts = {port: 8080 langue: "fr" debug: false}
 
 fn lire_config(chemin)
   texte = read_file(chemin)?
   choix = parse_json(texte)?
-  Ok({..defauts, ..choix})
+  Ok({..defauts ..choix})
 end
 
 match lire_config("config.json")
@@ -227,13 +229,13 @@ end
 port 3000, langue en, debug false
 ```
 
-`{..defauts, ..choix}` recopie d'abord les valeurs par défaut, puis les
+`{..defauts ..choix}` recopie d'abord les valeurs par défaut, puis les
 remplace par celles du fichier. `debug` n'était pas dans le fichier : il
 garde sa valeur par défaut.
 
 > **Astuce :** pour une configuration qui doit toujours marcher, remplacez
 > l'erreur par les valeurs par défaut :
-> `config = unwrap_or(lire_config("config.json"), defauts)`.
+> `config = unwrap_or(lire_config("config.json") defauts)`.
 
 ## Les erreurs de JSON
 
@@ -246,6 +248,7 @@ texte = "\{
   \"nom\": \"Ada\",
   \"age\": 36,
 \}"
+
 print(parse_json(texte))
 print(parse_json("[1, 2"))
 ```
@@ -269,11 +272,11 @@ print(parse_json(texte))
 ```
 
 ```text
-erreur[E001]: `}` attendu, mais trouvé `:`
+erreur[E001]: il faut ici `}`, mais il y a `:`
  --> main.ry:1:16
   |
 1 | texte = "{"nom": "Ada"}"
-  |                ^ `}` attendu ici
+  |                ^ il faut ici `}`
   |
   = aide: dans un texte, `{` commence une valeur insérée : pour écrire des accolades, utilisez `\{` et `\}`, comme "\{\"a\": 1\}"
   = en savoir plus : `rythme explain E001`
@@ -298,7 +301,7 @@ erreur[E010]: aucune variante de `Result` n'a de champ `nom`
   |               ^^^ champ inconnu
   |
   = note: leurs champs sont : `value`, `error`
-  = aide: une valeur du type `Result` peut être une autre variante : utilisez `match` pour traiter chaque cas
+  = aide: un Result est `Ok(valeur)` ou `Err(raison)` : `unwrap_or(donnees defaut)` prend la valeur, ou `defaut` après un échec (`match` traite les deux cas)
   = en savoir plus : `rythme explain E010`
 ```
 
@@ -320,7 +323,7 @@ erreur[E013]: `unwrap` a trouvé une erreur : JSON, ligne 1, colonne 10 : on att
 2 | liste = unwrap(parse_json(texte))
   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
   |
-  = aide: traitez l'erreur avec `match`, transmettez-la avec `?`, ou donnez une valeur par défaut : `unwrap_or(x, defaut)`
+  = aide: traitez l'erreur avec `match`, transmettez-la avec `?`, ou donnez une valeur par défaut : `unwrap_or(x defaut)`
   = en savoir plus : `rythme explain E013`
 ```
 
@@ -329,7 +332,7 @@ abîmé, traitez le cas `Err` au lieu d'utiliser `unwrap`.
 
 ## Testez-vous
 
-**Question 1 :** que devient `{nom: "Ada", chef: None}` avec `to_json` ?
+**Question 1 :** que devient `{nom: "Ada" chef: None}` avec `to_json` ?
 
 > **Réponse**
 >
@@ -344,7 +347,7 @@ directement la valeur ?
 > Parce que le texte peut ne pas être du JSON correct. Le `Result` oblige à
 > prévoir ce cas : `Ok(valeur)` ou `Err(message)`.
 
-**Question 3 :** que fait `to_json(valeur, 4)` ?
+**Question 3 :** que fait `to_json(valeur 4)` ?
 
 > **Réponse**
 >
@@ -355,12 +358,12 @@ directement la valeur ?
 
 - JSON écrit des données en texte : objets, tableaux, textes, nombres,
   booléens et `null`.
-- `to_json(valeur)` écrit sur une ligne, `to_json(valeur, 2)` joliment
+- `to_json(valeur)` écrit sur une ligne, `to_json(valeur 2)` joliment
   indenté.
 - `parse_json(texte)` donne un `Result` ; les objets deviennent des
   enregistrements, les tableaux des listes, `null` devient `None`.
 - `read_file`, `parse_json` et `?` se combinent pour charger un fichier ;
-  `{..defauts, ..choix}` complète une configuration.
+  `{..defauts ..choix}` complète une configuration.
 - Une erreur de JSON indique sa ligne et sa colonne.
 
 Suite : [Textes avancés : nombres, colonnes et rapports](textes-avances.md)

@@ -112,12 +112,12 @@ demanding, and some ideas, like
 
 Rythme is a small language, designed for beginners.
 
-- **Few rules**: only 15 keywords, and only one way to do
-  each thing.
+- **Few rules**: about twenty keywords, and only one way to
+  do each thing.
 - **Errors that explain**: each message says where the problem is and
   how to fix it, in plain words and in your language (English, French and more).
-- **A functional style**: values never change, which avoids
-  many surprises.
+- **Few surprises**: a list or a text never changes in place. It is the
+  name that gets a new value, right where you write it.
 
 Its limit: it is young. Few people use it, and it is not used
 for big professional projects.
@@ -135,7 +135,7 @@ for big professional projects.
 | Go         | Easy                | Fast          | Servers, tools, cloud                | Server, terminal                  | Large                   |
 | Ruby       | Easy                | Medium        | Websites (Rails), scripts            | Computer, server                  | Large and welcoming     |
 | Rust       | Hard at first       | Very fast     | Tools, systems, games, fast web      | Everywhere, even the browser      | Large, growing          |
-| Rythme     | Very easy           | Slow          | Learning, small scripts              | Terminal, browser playground      | Small and new           |
+| Rythme     | Very easy           | Medium        | Learning, small scripts              | Terminal, browser playground      | Small and new           |
 
 Three words to read this table:
 
@@ -243,7 +243,7 @@ Rust wants to know the type of the result: `i32`, an integer.
 ### In Rythme
 
 ```rythme
-numbers = [4, 8, 15, 16, 23, 42]
+numbers = [4 8 15 16 23 42]
 print(sum(numbers))
 ```
 
@@ -363,31 +363,31 @@ func main() {
 Use the variable, or delete the line. Ruby, Python and JavaScript don't
 say anything in this case.
 
-### Writing a for loop in Rythme
+### Forgetting do in a Rythme loop
 
 ```rythme norun
-numbers = [1, 2, 3]
+numbers = [1 2 3]
 for n in numbers
   print(n)
 end
 ```
 
 ```text
-error[E001]: `for` is not used in Rythme
- --> loop.ry:2:1
+error[E001]: expected `do`, found the end of the line
+ --> loop.ry:2:17
   |
 2 | for n in numbers
-  | ^^^ comes from another language
+  |                 ^ expected `do` here
   |
-  = help: Rythme has no loops. Work on the whole list instead:
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      or write a recursive function. See `rythme help functional`.
+  = help: a `for` loop is written:
+        for x in list do
+          print(x)
+        end
   = more about this error: `rythme explain E001`
 ```
 
-In Rythme, you write `numbers |> each(print)`. See
-[conditions and repetition](../rythme/conditions-boucles.md).
+In Python, the `for` line ends with `:`; in Rythme, with `do`. Write
+`for n in numbers do`. See [loops](../rythme/boucles.md).
 
 > **Tip:** learn one language at a time. When you move on to a
 > second one, keep its cheat sheet open next to you, for example

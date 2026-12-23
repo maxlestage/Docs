@@ -60,7 +60,8 @@ rythme etapes FICHIER "EXPRESSION"
 ```
 
 - `FICHIER` donne les définitions : vos fonctions, vos types, vos valeurs.
-  Ses `print` et autres expressions ne sont pas lancés.
+  Ses boucles sont lancées, et les noms ont leur valeur de la fin du fichier.
+  Ce que ses `print` affichent n'est pas montré.
 - `EXPRESSION`, entre guillemets, est le calcul à montrer.
 - `rythme steps` est le nom anglais de la même commande, et `rythme étapes`
   marche aussi.
@@ -76,10 +77,10 @@ visible. Voici deux façons de calculer une factorielle
 fn factorielle(0) = 1
 fn factorielle(n) = n * factorielle(n - 1)
 
-fn factorielle_acc(0, acc) = acc
-fn factorielle_acc(n, acc) = factorielle_acc(n - 1, n * acc)
+fn factorielle_acc(0 acc) = acc
+fn factorielle_acc(n acc) = factorielle_acc(n - 1 n * acc)
 
-print(factorielle(4), factorielle_acc(4, 1))
+print(factorielle(4) factorielle_acc(4 1))
 ```
 
 ```sortie
@@ -109,12 +110,12 @@ l'extérieur. C'est la forme d'une pile d'assiettes qu'on empile, puis qu'on
 dépile.
 
 ```text
-$ rythme etapes factorielle.ry "factorielle_acc(4, 1)"
-factorielle_acc(4, 1)
-  → factorielle_acc(3, 4)
-  → factorielle_acc(2, 12)
-  → factorielle_acc(1, 24)
-  → factorielle_acc(0, 24)
+$ rythme etapes factorielle.ry "factorielle_acc(4 1)"
+factorielle_acc(4 1)
+  → factorielle_acc(3 4)
+  → factorielle_acc(2 12)
+  → factorielle_acc(1 24)
+  → factorielle_acc(0 24)
   → 24
 ```
 
@@ -155,20 +156,20 @@ fonctions, elles, sont détaillées. Avec ce fichier, `listes.ry` :
 ```rythme
 fn carre(x) = x * x
 fn somme([]) = 0
-fn somme([x, ..reste]) = x + somme(reste)
+fn somme([x ..reste]) = x + somme(reste)
 
-print(map([1, 2, 3], carre), somme([1, 4, 9]))
+print(map([1 2 3] carre) somme([1 4 9]))
 ```
 
 ```sortie
-[1, 4, 9] 14
+[1 4 9] 14
 ```
 
 ```text
-$ rythme etapes listes.ry "[1, 2, 3] |> map(carre) |> somme"
-somme(map([1, 2, 3], carre))
-  → somme([1, 4, 9])
-  → 1 + somme([4, 9])
+$ rythme etapes listes.ry "[1 2 3] |> map(carre) |> somme"
+somme(map([1 2 3] carre))
+  → somme([1 4 9])
+  → 1 + somme([4 9])
   → 1 + (4 + somme([9]))
   → 1 + (4 + (9 + somme([])))
   → 1 + (4 + (9 + 0))
@@ -179,8 +180,26 @@ somme(map([1, 2, 3], carre))
 
 Deux choses à remarquer : le `|>` est montré comme les appels qu'il fait
 (`somme(map(...))`), et `map` se fait en une étape. `somme`, elle, défait
-la liste élément par élément : `[x, ..reste]` prend le premier et laisse
+la liste élément par élément : `[x ..reste]` prend le premier et laisse
 le reste, jusqu'à la liste vide.
+
+Une boucle `for` ou `while` se fait aussi en une seule étape. Pour voir ce
+qui change à chaque tour, mettez plutôt un `print` dans la boucle :
+
+```rythme
+total = 0
+
+for x in [1 4 9] do
+  total += x
+  print("x = {x}, total = {total}")
+end
+```
+
+```sortie
+x = 1, total = 1
+x = 4, total = 5
+x = 9, total = 14
+```
 
 ## Tout un fichier
 
@@ -189,7 +208,7 @@ expression du fichier, dans l'ordre. Ce que le programme affiche apparaît
 au moment où il est affiché. Avec `notes.ry` :
 
 ```rythme
-notes = [12, 15, 9]
+notes = [12 15 9]
 moyenne = sum(notes) / len(notes)
 print("moyenne : {moyenne}")
 ```
@@ -200,12 +219,12 @@ moyenne : 12.0
 
 ```text
 $ rythme etapes notes.ry
-notes = [12, 15, 9]
+notes = [12 15 9]
 
 moyenne = sum(notes) / len(notes)
-  → sum([12, 15, 9]) / len(notes)
+  → sum([12 15 9]) / len(notes)
   → 36 / len(notes)
-  → 36 / len([12, 15, 9])
+  → 36 / len([12 15 9])
   → 36 / 3
   → 12.0
 
@@ -257,12 +276,12 @@ facile à lire. Pour d'autres façons de chercher un bug, voir le
 `rythme`, sans rien d'autre, ouvre le **mode interactif** (le
 [REPL](../debuter/glossaire.md#repl)) : vous tapez une ligne après l'invite
 `ry> `, Rythme la vérifie, l'exécute et affiche sa valeur. C'est un
-brouillon idéal pour essayer une idée. Dans le mode interactif, on peut
-même redéfinir un nom ; `:etapes` y montre les étapes d'une expression :
+brouillon idéal pour essayer une idée. Les noms sont gardés d'une ligne à
+l'autre ; `:etapes` montre les étapes d'une expression :
 
 ```text
 $ rythme
-Rythme 0.1.0 — :help pour l'aide, :quit pour quitter
+Rythme 4.0.1 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> fn fact(0) = 1
@@ -287,10 +306,10 @@ exemple :
 
 ```text
 ry> :doc map
-map(list, f)
+map(list f)
   Applique la fonction f à chaque élément et renvoie la liste des résultats. Fonctionne aussi sur Option et Result, et sur un ensemble (en donnant l'ensemble des résultats).
   Exemple :
-    [1, 2, 3] |> map(fn(x) = x * 2)   # [2, 4, 6]
+    [1 2 3] |> map(fn(x) = x * 2)   # [2 4 6]
 ```
 
 Les autres commandes utiles : `:load fichier` charge un fichier,
@@ -307,17 +326,17 @@ Les autres commandes utiles : `:load fichier` charge un fichier,
 propres fonctions, il affiche les lignes `##` écrites juste au-dessus de
 `fn` : c'est un **commentaire de documentation**.
 
-```rythme norun
+```rythme
 ## L'aire d'un rectangle.
 ## Les deux côtés sont des nombres, dans la même unité.
-fn aire(largeur, hauteur) = largeur * hauteur
+fn aire(largeur hauteur) = largeur * hauteur
 
 help(aire)
 ```
 
 ```text
 $ rythme aire.ry
-aire(largeur, hauteur)
+aire(largeur hauteur)
   L'aire d'un rectangle.
   Les deux côtés sont des nombres, dans la même unité.
   définie en aire.ry:3:4
@@ -333,10 +352,9 @@ help(len)
 ```sortie
 len(x)
   Longueur d'un texte (en caractères), d'une liste, d'un enregistrement, d'un dictionnaire ou d'un ensemble.
-  Pareil que : `length`, `size` (ses noms Ruby)
   Exemple :
     len("été")                 # 3
-    len([1, 2])                # 2
+    len([1 2])                # 2
 ```
 
 Dans le mode interactif, après `:load` de ce fichier, `:doc aire` montre la
@@ -347,7 +365,7 @@ même chose. Sans commentaire `##`, `help` le dit, et rappelle comment en
 
 ### Oublier le cas de base
 
-```rythme norun
+```rythme
 fn compte_a_rebours(n) = if n == 0 then "partez !" else compte_a_rebours(n - 2)
 ```
 
@@ -379,18 +397,18 @@ s'arrête jamais. Les étapes le montrent tout de suite. Correction : tester
 ```text
 $ rythme etapes fib.ry "fibo(3)"
 erreur[E003]: nom inconnu `fibo`
- --> fib.ry:4:1
+ --> <expression>:1:1
   |
-4 | fibo(3)
+1 | fibo(3)
   | ^^^^ non défini
   |
   = aide: vouliez-vous dire `fib` ?
   = en savoir plus : `rythme explain E003`
 ```
 
-L'expression est vérifiée comme si elle était écrite à la fin du fichier :
-d'où la « ligne 4 » d'un fichier qui n'en a que 3. Elle ne peut utiliser
-que les noms que le fichier définit. Ici, l'aide donne le bon nom :
+`<expression>:1:1` montre que l'erreur est dans l'expression que vous avez
+tapée, et non dans le fichier. L'expression ne peut utiliser que les fonctions
+intégrées et les noms que le fichier définit. Ici, l'aide donne le bon nom :
 `rythme etapes fib.ry "fib(3)"`. Gardez aussi les guillemets autour de
 l'expression : sans eux, le terminal donne lui-même un sens aux
 parenthèses.
@@ -406,7 +424,7 @@ grandit-elle avant de rétrécir ?
 > suivant pour multiplier. Les multiplications ne se font qu'une fois
 > `factorielle(0)` atteint.
 
-**Question 2 :** pourquoi `map([1, 2, 3], carre)` se fait-il en une seule
+**Question 2 :** pourquoi `map([1 2 3] carre)` se fait-il en une seule
 étape ?
 
 > **Réponse**

@@ -40,24 +40,24 @@ Le vérificateur regarde **tout** le code, même celui qui ne s'exécute pas
 pourtant ses erreurs sont trouvées :
 
 ```rythme norun
-fn aire(largeur, hauteur) = largeur * hauteru
+fn aire(largeur hauteur) = largeur * hauteru
 
 fn rapport()
   total = aire(2)
   print(totl)
 end
 
-prix = 10
-prix = 12
+prix = "10"
+print(prix * 2)
 ```
 
 ```text
 $ rythme check main.ry
 erreur[E003]: nom inconnu `hauteru`
- --> main.ry:1:39
+ --> main.ry:1:38
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
-  |                                       ^^^^^^^ non défini
+1 | fn aire(largeur hauteur) = largeur * hauteru
+  |                                      ^^^^^^^ non défini
   |
   = aide: vouliez-vous dire `hauteur` ?
   = en savoir plus : `rythme explain E003`
@@ -68,10 +68,10 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 4 |   total = aire(2)
   |           ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
+1 | fn aire(largeur hauteur) = largeur * hauteru
   |    ---- définie ici
   |
-  = aide: utilisation : `aire(largeur, hauteur)`
+  = aide: utilisation : `aire(largeur hauteur)`
   = en savoir plus : `rythme explain E004`
 
 erreur[E003]: nom inconnu `totl`
@@ -83,17 +83,15 @@ erreur[E003]: nom inconnu `totl`
   = aide: vouliez-vous dire `total` ?
   = en savoir plus : `rythme explain E003`
 
-erreur[E011]: `prix` est déjà défini
- --> main.ry:9:1
+erreur[E005]: impossible d'utiliser `*` avec Text et Int
+ --> main.ry:9:12
   |
-9 | prix = 12
-  | ^^^^ défini à nouveau ici
+9 | print(prix * 2)
+  |            ^ Text * Int 2
   |
-8 | prix = 10
-  | ---- défini une première fois ici
-  |
-  = aide: les valeurs ne changent jamais en Rythme : donnez un nouveau nom à la nouvelle valeur, comme `total2 = total + 1`
-  = en savoir plus : `rythme explain E011`
+  = aide: convertissez d'abord le texte en nombre, avec `int(t)` ou `float(t)`
+  = aide: pour répéter un texte ou une liste, utilisez `repeat(x n)`
+  = en savoir plus : `rythme explain E005`
 
 avertissement[W001]: `total` n'est jamais utilisé
  --> main.ry:4:3
@@ -119,10 +117,11 @@ Avant l'exécution, Rythme trouve notamment :
 - les noms inconnus, souvent des fautes de frappe (E003) ;
 - les valeurs utilisées avant d'être définies (E003) ;
 - les appels avec trop ou trop peu d'arguments (E004) ;
-- les noms définis deux fois, et les tentatives de modifier une valeur (E011) ;
+- les fonctions qui essaient de changer un nom défini en dehors d'elles (E011) ;
 - les lignes qui calculent une valeur sans rien en faire (E024) ;
 - les opérations qui échoueraient à coup sûr, comme `"a" * 2` (E005) ;
-- les `if` sans `else` (E019) et les mots d'autres langages (E001).
+- les `if` sans `else` dont la valeur est utilisée (E019) ;
+- les mots d'autres langages, comme `break` ou `null` (E001).
 
 Ce qui dépend des valeurs reçues pendant l'exécution (une division par une
 valeur qui vaudra zéro, un indice trop grand...) ne peut être trouvé
@@ -140,10 +139,10 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
 4 |   total = aire(2)
   |           ^^^^^^^ 1 argument(s) ici
   |
-1 | fn aire(largeur, hauteur) = largeur * hauteru
+1 | fn aire(largeur hauteur) = largeur * hauteru
   |    ---- définie ici
   |
-  = aide: utilisation : `aire(largeur, hauteur)`
+  = aide: utilisation : `aire(largeur hauteur)`
   = en savoir plus : `rythme explain E004`
 ```
 
@@ -168,7 +167,7 @@ Un message commence par `erreur` ou par `avertissement` :
 - un **avertissement** (code `W…`) signale un problème *probable*, mais le
   programme s'exécute quand même.
 
-```rythme norun
+```rythme
 fn moitie(x)
   inutile = x + 1
   x / 2
@@ -178,7 +177,6 @@ print(moitie(10))
 ```
 
 ```text
-$ rythme moitie.ry
 avertissement[W001]: `inutile` n'est jamais utilisé
  --> moitie.ry:2:3
   |
@@ -186,8 +184,6 @@ avertissement[W001]: `inutile` n'est jamais utilisé
   |   ^^^^^^^
   |
   = aide: supprimez-le, ou nommez-le `_inutile` si c'est voulu
-
-5.0
 ```
 
 Le programme a bien affiché `5.0`. Mais un avertissement cache souvent un
@@ -229,26 +225,30 @@ erreur[E003]: nom inconnu `strlen`
 Si vous avez déjà programmé, certains réflexes ne marchent pas en Rythme.
 Chacun reçoit un message qui explique quoi écrire à la place.
 
-**Les boucles.** `for` et `while` n'existent pas :
+**Les deux points.** En Python, une boucle s'ouvre avec `:`. En Rythme, c'est
+avec `do` :
 
 ```text
-erreur[E001]: `for` n'est pas utilisé en Rythme
- --> main.ry:1:1
+erreur[E001]: il faut ici `do`, mais il y a `:`
+ --> main.ry:1:17
   |
-1 | for x in [1, 2, 3]
-  | ^^^ vient d'un autre langage
+1 | for x in [1 2 3]:
+  |                 ^ il faut ici `do`
   |
-  = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      ou écrivez une fonction récursive. Voir `rythme help functional`.
+  = aide: le corps d'une boucle commence par `do` et finit par `end`, pas par `:` ni par des accolades
+  = aide: une boucle `for` s'écrit :
+        for x in liste do
+          print(x)
+        end
   = en savoir plus : `rythme explain E001`
 ```
 
 En suivant l'aide :
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print(x))
+for x in [1 2 3] do
+  print(x)
+end
 ```
 
 ```sortie
@@ -257,17 +257,18 @@ En suivant l'aide :
 3
 ```
 
-**`return`.** La dernière expression d'une fonction est son résultat :
+**`break`.** On ne sort pas d'une boucle avec `break`, mais avec la condition
+d'un `while`, ou avec `return` dans une fonction :
 
 ```text
-erreur[E001]: `return` n'est pas utilisé en Rythme
- --> main.ry:2:3
+erreur[E001]: `break` n'est pas utilisé en Rythme
+ --> main.ry:2:18
   |
-2 |   return x * 2
-  |   ^^^^^^ vient d'un autre langage
+2 |   if x == 2 then break
+  |                  ^^^^^ vient d'un autre langage
   |
-  = aide: pas besoin de `return` : la dernière expression d'une fonction est son résultat.
-      Pour arrêter plus tôt avec une erreur, renvoyez `Err(...)` et utilisez `?`.
+  = aide: Rythme n'a pas de `break` : dites dans la condition quand la boucle continue (`while not trouve and i < n do`),
+      ou mettez la boucle dans une fonction et quittez-la avec `return`
   = en savoir plus : `rythme explain E001`
 ```
 
@@ -284,29 +285,29 @@ erreur[E001]: `null` n'est pas utilisé en Rythme
   = en savoir plus : `rythme explain E001`
 ```
 
-**`+=`.** Une valeur ne change jamais : on en crée une nouvelle, avec un
-nouveau nom.
+**`++`.** Pour ajouter 1 à un nom, écrivez `+= 1` :
 
 ```text
-erreur[E011]: les valeurs ne peuvent pas être modifiées en Rythme
- --> main.ry:2:7
+erreur[E018]: `++` n'est pas un opérateur en Rythme
+ --> main.ry:2:6
   |
-2 | total += 5
-  |       ^^
+2 | total++
+  |      ^^
   |
-  = aide: les valeurs ne changent jamais en Rythme : donnez un nouveau nom à la nouvelle valeur, comme `total2 = total + 1`
-  = en savoir plus : `rythme explain E011`
+  = aide: pour ajouter un, écrivez `x += 1` ;
+      pour joindre deux listes ou deux textes, utilisez `+` : `[1] + [2]`
+  = en savoir plus : `rythme explain E018`
 ```
 
 ```rythme
 total = 0
-total_final = total + 5
+total += 1
 
-print(total_final)
+print(total)
 ```
 
 ```sortie
-5
+1
 ```
 
 De même, `&&` reçoit l'aide « utilisez `and` », et `'bonjour'` l'aide
@@ -328,12 +329,12 @@ erreur[E005]: impossible d'utiliser `*` avec Text et Text
 1 | fn aire(cote) = cote * cote
   |                      - dans `aire` : Text "grand" * Text "grand"
   |
-  = note: d'après la façon dont `aire` utilise `cote`, elle a besoin de : `fn aire(cote: Int|Float) -> Int|Float`
+  = note: d'après la façon dont `aire` utilise `cote`, il doit être de type `Int` ou `Float`
   = en savoir plus : `rythme explain E005`
 ```
 
-La note se lit ainsi : `cote` doit être un `Int` ou un `Float`, et la
-fonction donne un `Int` ou un `Float`.
+La note se lit ainsi : `cote` doit être un nombre, entier (`Int`) ou à
+virgule (`Float`).
 
 ## Les codes et rythme explain
 
@@ -344,12 +345,16 @@ donne une explication plus longue, avec des exemples justes et faux :
 $ rythme explain E005
 E005 — Mauvaise sorte de valeur
 
-L'opération ne fonctionne pas avec cette sorte de valeur. Rythme ne convertit
-jamais les valeurs en silence : "1" + 1 est une erreur, ni "11" ni 2.
+L'opération ne fonctionne pas avec cette sorte de valeur.
 
-Faux :   "âge : " + 36
-Juste :  "âge : {36}"             (insérer la valeur dans le texte)
-Juste :  "âge : " + text(36)      (la convertir d'abord)
+Faux :   "3" * 2                  ("3" est un texte)
+Juste :  int("3") * 2             (le convertir d'abord)
+Faux :   "majeur : " + true
+Juste :  "majeur : {true}"        (insérer la valeur dans le texte)
+
+Seul `+` assemble un texte et un nombre, en un texte : "âge : " + 36 donne
+"âge : 36", et "1" + 1 donne "11". Ainsi "Total : " + a + b colle a, puis b :
+pour les additionner d'abord, écrivez "Total : {a + b}".
 
 Les conditions doivent être true ou false :
 Faux :   if len(liste) then ... else ...
@@ -359,64 +364,78 @@ Quand la nature des valeurs est certaine, `rythme check` trouve cette erreur
 avant l'exécution, même dans du code qui ne s'exécute pas à chaque fois, et
 dans les appels qui donnent à une fonction ce qu'elle ne peut pas utiliser :
 `aire("grand")` quand `aire(cote)` calcule `cote * cote`.
+
+Certaines fonctions donnent une Option, `Some(valeur)` ou `None` (first, last,
+find, get, index_of), ou un Result, `Ok(valeur)` ou `Err(raison)` (parse_int,
+read_file). Sortez la valeur avant de vous en servir :
+Faux :   parse_int("3") * 2
+Juste :  unwrap_or(parse_int("3") 0) * 2     (0 après un échec)
+Juste :  match parse_int("3")                (les deux cas)
+           Ok(n) -> print(n * 2)
+           Err(raison) -> print(raison)
+         end
+Dans une fonction, `parse_int(t)?` prend la valeur, ou renvoie l'Err aussitôt.
 ```
 
-`rythme explain` sans code liste tous les codes, et `rythme help E005` fait
-la même chose. Les codes les plus fréquents :
+`rythme help E005` donne la même explication, et `rythme explain` sans code
+liste tous les codes. Les plus fréquents :
 
 | Code | En une ligne |
 |------|--------------|
-| E001 | erreur de syntaxe, ou mot d'un autre langage (`for`, `return`, `null`) |
+| E001 | erreur de syntaxe, ou mot d'un autre langage (`null`, `break`, `def`) |
 | E002 | un texte jamais fermé : il manque un `"` |
 | E003 | nom inconnu : faute de frappe, ou nom utilisé avant sa définition |
 | E004 | mauvais nombre d'arguments |
-| E005 | mauvaise sorte de valeur (`"a" + 1`, une condition qui n'est pas un Bool) |
+| E005 | mauvaise sorte de valeur (`"a" * 2`, une condition qui n'est pas un Bool) |
 | E006 | aucun cas d'un `match` ou d'une fonction ne correspond |
 | E007 | indice hors limites (`liste[10]`) |
 | E008 | division par zéro |
 | E010 | champ inconnu dans un enregistrement |
-| E011 | nom déjà défini, ou tentative de modifier une valeur (`x += 1`) |
+| E011 | nom déjà pris par une fonction ou un type, ou changé depuis une fonction qui ne l'a pas défini |
 | E013 | `unwrap` sur `None` ou `Err(...)` |
-| E016 | `?` hors d'une fonction, ou sur autre chose qu'une Option ou un Result |
-| E019 | `if` sans `else` |
+| E016 | `?` ou `return` hors d'une fonction, ou `?` sur autre chose qu'une Option ou un Result |
+| E019 | `if` sans `else`, alors que sa valeur est utilisée |
 | E020 | il manque un `end` |
 | E024 | une ligne calcule une valeur dont rien ne se sert |
+| E028 | une écriture retirée dans Rythme 3.0, comme `print x` sans parenthèses |
 | W001 | un nom local jamais utilisé |
 | W002 | un cas oublié dans un `match` ou une fonction |
 | W003 | une définition cache une fonction intégrée (`len = 3`) |
-| W005 | `valeur.nom()` alors qu'aucune fonction ne s'appelle `nom` |
-| W008 | le résultat d'une fonction est perdu (`push(liste, x)` seul sur sa ligne) |
+| W005 | dans une fonction, `x.nom()` alors qu'aucune fonction ne s'appelle `nom` |
+| W008 | le résultat d'une fonction est perdu (`push(liste x)` seul sur sa ligne) |
+| W012 | un espace mal placé (`y = x -1`, `print(f (2))`) |
 
 ## Erreurs fréquentes
 
 ### Chercher l'erreur seulement à la ligne indiquée
 
 ```rythme norun
-print("a"
-print("b")
+prix = "12"
+remise = 2
+print(prix - remise)
 ```
 
 ```text
-erreur[E001]: `,` ou `)` attendu, mais trouvé le nom `print`
- --> main.ry:2:1
+erreur[E005]: impossible d'utiliser `-` avec Text et Int
+ --> main.ry:3:12
   |
-2 | print("b")
-  | ^^^^^ `,` ou `)` attendu ici
+3 | print(prix - remise)
+  |            ^ Text - Int
   |
-  = aide: séparez les éléments par des virgules
-  = en savoir plus : `rythme explain E001`
+  = aide: convertissez d'abord le texte en nombre, avec `int(t)` ou `float(t)`
+  = en savoir plus : `rythme explain E005`
 ```
 
-Le message montre la ligne 2, mais l'oubli est à la ligne 1 : la
-parenthèse n'y est jamais fermée. Rythme signale l'endroit où il s'est
-rendu compte du problème. Quand la ligne indiquée semble juste, regardez
-celle d'avant.
+Le message montre la ligne 3. Pourtant cette ligne est juste : l'erreur est à
+la ligne 1, où `12` est entre guillemets. C'est un texte, pas un nombre.
+Rythme montre l'endroit où le calcul est impossible. Quand la ligne indiquée
+semble juste, regardez d'où viennent ses valeurs. Correction : `prix = 12`.
 
 ### Ignorer un avertissement
 
-```rythme norun
-liste = [3, 1, 2]
-push(liste, 4)
+```rythme
+liste = [3 1 2]
+push(liste 4)
 print(liste)
 ```
 
@@ -424,18 +443,17 @@ print(liste)
 avertissement[W008]: le résultat de `push` est perdu
  --> main.ry:2:1
   |
-2 | push(liste, 4)
-  | ^^^^^^^^^^^^^^ cette valeur est perdue
+2 | push(liste 4)
+  | ^^^^^^^^^^^^^ cette valeur est perdue
   |
-  = aide: les valeurs ne changent jamais : `push(list, x)` donne une nouvelle valeur, et ne modifie rien.
-      Pour la garder, donnez-lui un nom : `nouveau = push(list, x)`
-
-[3, 1, 2]
+  = aide: `push(list x)` donne une nouvelle valeur, et ne modifie rien : `liste` reste comme il est.
+      Pour changer `liste`, donnez-lui la nouvelle valeur :
+        liste = push(liste 4)
 ```
 
-Le programme tourne, mais affiche `[3, 1, 2]` : le 4 n'est pas là.
-L'avertissement l'avait dit. Correction : `plus = push(liste, 4)`, puis
-`print(plus)`.
+Le programme tourne, mais affiche `[3 1 2]` : le 4 n'est pas là.
+L'avertissement l'avait dit, et il donne la correction :
+`liste = push(liste 4)`.
 
 ### Écrire une fonction avec une majuscule
 
@@ -450,7 +468,7 @@ erreur[E003]: nom inconnu `Upper`
 1 | print(Upper("x"))
   |       ^^^^^ non défini
   |
-  = aide: pour créer votre propre sorte de valeur, définissez un type : `type Nom = Upper(champ) | Autre`
+  = aide: vouliez-vous dire `upper` ? (majuscules et minuscules sont différentes)
   = en savoir plus : `rythme explain E003`
 ```
 
@@ -489,8 +507,8 @@ message. Que faites-vous ?
   colonne, `^`) et **comment corriger** (`= aide:`).
 - Une erreur `E…` empêche le démarrage ; un avertissement `W…` non, mais il
   signale souvent un vrai oubli.
-- Les fautes de frappe et les mots d'autres langages (`for`, `return`,
-  `null`, `+=`) reçoivent une suggestion.
+- Les fautes de frappe et les mots d'autres langages (`break`, `null`, `def`,
+  `x++`) reçoivent une suggestion.
 - `rythme explain CODE` explique chaque code, avec des exemples.
 
 Suite : [comprendre un calcul étape par étape](etapes.md).

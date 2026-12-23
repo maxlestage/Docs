@@ -273,25 +273,23 @@ change its content, and Rust wants you to say so.
 
 ### In Rythme
 
-In Rythme, a value never changes: you don't fill the box several times.
-Instead, you describe **one step** ("between the current largest and a
-number, keep the larger one"), then apply it to the whole list with
-`fold`:
-
 ```rythme
-fn keep_the_largest(largest, number) = if number > largest then number else largest
+numbers = [4 17 9 12]
+largest = numbers[0]
 
-numbers = [4, 17, 9, 12]
-print(fold(numbers, numbers[0], keep_the_largest))
+for number in numbers do
+  if number > largest then largest = number
+end
+
+print(largest)
 ```
 
 ```sortie
 17
 ```
 
-`fold` starts from `numbers[0]`, then passes each number to
-`keep_the_largest`, along with the result of the previous step. It's the
-same algorithm, said differently. See [thinking functionally](../rythme/fonctionnel.md).
+The same shape again, with `for ... do` and `end`. As in Python and Ruby,
+`=` gives `largest` a new value. See [loops in Rythme](../rythme/boucles.md).
 
 ### The shortcut
 
@@ -331,7 +329,7 @@ Some(17)
 ```
 
 ```rythme
-print(max([4, 17, 9, 12]))
+print(max([4 17 9 12]))
 ```
 
 ```sortie
@@ -372,8 +370,9 @@ Then try **tricky** cases:
 The last case is a problem: there is no "first number". A good programmer
 thinks about these cases before the program crashes.
 
-> **Tip:** in Rythme, `rythme steps file.ry` shows the calculation step by
-> step, like your table.
+> **Tip:** in Rythme, `rythme debug file.ry` runs the program line by line:
+> type `step`, then `next` to move on and `locals` to see the values, as in
+> your table.
 
 ## Common mistakes
 

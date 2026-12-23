@@ -33,6 +33,7 @@ avec `parse_int`, qui donne un `Result` (voir
 
 ```rythme norun
 saisie = input("Votre âge ? ")
+
 match parse_int(saisie)
   Ok(age) -> print("Dans dix ans, vous aurez {age + 10} ans.")
   Err(_) -> print("Ce n'est pas un nombre.")
@@ -60,7 +61,7 @@ Voici `saluer.ry`. Il prévoit aussi le cas où aucun mot n'est donné :
 
 ```rythme
 fn saluer([]) = print("Donnez au moins un nom après le nom du fichier.")
-fn saluer(noms) = noms.each do |nom|
+fn saluer(noms) = for nom in noms do
   print("Bonjour, {nom} !")
 end
 
@@ -87,12 +88,12 @@ là quand le programme s'arrête. Le programme le retrouve par son
 **chemin**, son nom et, si besoin, les dossiers où il se trouve
 (`notes.txt`, `donnees/notes.txt`).
 
-`write_file(chemin, texte)` crée le fichier, ou remplace tout son contenu.
+`write_file(chemin texte)` crée le fichier, ou remplace tout son contenu.
 Écrire peut échouer (un dossier qui n'existe pas, pas le droit d'écrire...),
 donc la réponse est un `Result` : `Ok(())` si tout va bien.
 
 ```rythme
-resultat = write_file("courses.txt", "pain\nlait\nœufs")
+resultat = write_file("courses.txt" "pain\nlait\nœufs")
 print(resultat)
 ```
 
@@ -106,13 +107,18 @@ programme. `\n` passe à la ligne : le fichier a trois lignes.
 > **Attention :** `write_file` remplace **tout** le contenu, sans demander.
 > C'est comme réécrire une page au propre : l'ancienne version est perdue.
 
+Si personne ne regarde la réponse et que l'écriture échoue, le programme continue sans
+rien dire : Rythme peut alors vous avertir (W008). Le plus simple est d'écrire
+`unwrap(write_file("courses.txt" "pain"))` : en cas d'échec, le programme s'arrête en
+disant pourquoi.
+
 ## Lire un fichier avec read_file
 
 `read_file(chemin)` donne tout le contenu du fichier, dans un `Result` :
 `Ok(texte)`, ou `Err(message)` si le fichier n'existe pas.
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 print(read_file("courses.txt"))
 print(read_file("oubli.txt"))
@@ -126,7 +132,7 @@ Err("fichier introuvable : oubli.txt")
 On traite les deux cas avec `match` :
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 match read_file("courses.txt")
   Ok(texte) -> print(texte)
@@ -152,7 +158,7 @@ fn nombre_de_lignes(chemin)
   Ok(len(lines(texte)))
 end
 
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 print(nombre_de_lignes("courses.txt"))
 print(nombre_de_lignes("oubli.txt"))
 ```
@@ -171,9 +177,9 @@ Err("fichier introuvable : oubli.txt")
 le fichier s'il n'existe pas encore. C'est pratique pour un journal :
 
 ```rythme
-append_file("journal.txt", "lundi : 5 km\n")
-append_file("journal.txt", "mardi : repos\n")
-append_file("journal.txt", "mercredi : 8 km\n")
+append_file("journal.txt" "lundi : 5 km\n")
+append_file("journal.txt" "mardi : repos\n")
+append_file("journal.txt" "mercredi : 8 km\n")
 
 print(read_file("journal.txt") |> unwrap_or(""))
 ```
@@ -191,9 +197,9 @@ N'oubliez pas le `\n` à la fin de chaque ligne ajoutée.
 `file_exists(chemin)` répond simplement `true` ou `false` :
 
 ```rythme
-write_file("notes.txt", "17")
+write_file("notes.txt" "17")
 
-print(file_exists("notes.txt"), file_exists("absent.txt"))
+print(file_exists("notes.txt") file_exists("absent.txt"))
 message = if file_exists("reglages.txt") then "réglages trouvés" else "réglages par défaut"
 print(message)
 ```
@@ -206,13 +212,16 @@ réglages par défaut
 ## Traiter un fichier ligne par ligne
 
 Souvent, on lit le fichier, on le découpe en lignes avec `lines`, puis on
-travaille sur la liste avec `map`, `filter` ou `each` :
+parcourt la liste avec une boucle `for` :
 
 ```rythme
-write_file("courses.txt", "pain\nlait\nœufs")
+write_file("courses.txt" "pain\nlait\nœufs")
 
 texte = read_file("courses.txt") |> unwrap_or("")
-lines(texte) |> each_with_index(fn(article, i) = print("{i + 1}. {article}"))
+
+for [i article] in enumerate(lines(texte)) do
+  print("{i + 1}. {article}")
+end
 ```
 
 ```sortie
@@ -221,20 +230,22 @@ lines(texte) |> each_with_index(fn(article, i) = print("{i + 1}. {article}"))
 3. œufs
 ```
 
-`each_with_index` donne aussi la position de chaque élément, à partir de 0.
+`enumerate` donne chaque élément avec sa position, à partir de 0 : `[i article]`
+donne un nom aux deux. Sans numéro, `for article in lines(texte) do` suffit. Et
+pour calculer une nouvelle liste, utilisez `map` ou `filter`.
 
 ## Un petit fichier CSV
 
 Un fichier **CSV** est un tableau écrit en texte : une ligne par rangée, des
-virgules entre les colonnes. On le lit avec `lines`, puis `split(ligne, ",")`
+virgules entre les colonnes. On le lit avec `lines`, puis `split(ligne ",")`
 pour chaque ligne :
 
 ```rythme
-write_file("notes.csv", "Ada,17\nAlan,12\nGrace,19")
+write_file("notes.csv" "Ada,17\nAlan,12\nGrace,19")
 
 fn lire_eleve(ligne)
-  [nom, note] = split(ligne, ",")
-  {nom: nom, note: parse_int(note) |> unwrap_or(0)}
+  [nom note] = split(ligne ",")
+  {nom: nom note: parse_int(note) |> unwrap_or(0)}
 end
 
 eleves = read_file("notes.csv")
@@ -242,10 +253,11 @@ eleves = read_file("notes.csv")
   |> lines
   |> map(lire_eleve)
 
-eleves.each do |e|
+for e in eleves do
   print("{e.nom} : {e.note}")
 end
-print("Moyenne :", sum(map(eleves, fn(e) = e.note)) / len(eleves))
+
+print("Moyenne :" sum(eleves fn(e) = e.note) / len(eleves))
 ```
 
 ```sortie
@@ -255,8 +267,12 @@ Grace : 19
 Moyenne : 16.0
 ```
 
-`[nom, note] = split(...)` donne un nom à chacun des deux morceaux (voir
+`[nom note] = split(...)` donne un nom à chacun des deux morceaux (voir
 [décomposer une valeur](collections.md#decomposer-une-valeur)).
+
+> **Astuce :** pour un vrai fichier CSV, avec des guillemets et des titres de
+> colonnes, `csv_records(texte)` fait tout ce travail : il donne un `Result` avec
+> un enregistrement par ligne.
 
 ## Le format JSON
 
@@ -265,7 +281,7 @@ Moyenne : 16.0
 texte. Les enregistrements deviennent des objets JSON, et inversement.
 
 ```rythme
-ada = {nom: "Ada", notes: [17, 19]}
+ada = {nom: "Ada" notes: [17 19]}
 print(to_json(ada))
 ```
 
@@ -278,19 +294,20 @@ fichier, puis on le relit. `parse_json` donne un `Result`, car le texte peut
 ne pas être du JSON correct :
 
 ```rythme
-fn sauver(chemin, valeur) = write_file(chemin, to_json(valeur))
+fn sauver(chemin valeur) = write_file(chemin to_json(valeur))
 
 fn charger(chemin)
   texte = read_file(chemin)?
   parse_json(texte)
 end
 
-sauver("ada.json", {nom: "Ada", notes: [17, 19]})
+unwrap(sauver("ada.json" {nom: "Ada" notes: [17 19]}))
 
 match charger("ada.json")
   Ok(eleve) -> print("{eleve.nom} a {len(eleve.notes)} notes.")
   Err(e) -> print("Problème : {e}")
 end
+
 print(parse_json("pas du json") |> is_err)
 ```
 
@@ -299,7 +316,10 @@ Ada a 2 notes.
 true
 ```
 
-> **Astuce :** `to_json(valeur, 2)` écrit un élément par ligne, décalé de
+`sauver` donne le `Result` de `write_file`. `unwrap` l'ouvre : si l'écriture a échoué,
+le programme s'arrête au lieu de relire un vieux fichier.
+
+> **Astuce :** `to_json(valeur 2)` écrit un élément par ligne, décalé de
 > 2 espaces : le fichier est plus facile à lire pour un humain.
 
 ## Erreurs fréquentes
@@ -312,25 +332,39 @@ print("Dans dix ans : {age + 10}")
 ```
 
 ```text
-erreur[E005]: impossible d'utiliser `+` avec Text et Int
- --> main.ry:2:28
+Votre âge ? 30
+Dans dix ans : 3010
+```
+
+Aucun message, mais un résultat faux ! `input` donne toujours un **texte**, même
+si l'on tape `30`. Entre un texte et un nombre, `+` ne calcule pas : il les colle.
+
+Avec un autre calcul, comme `*`, Rythme refuse, avant même de poser la question :
+
+```rythme norun
+age = input("Votre âge ? ")
+print("Le double : {age * 2}")
+```
+
+```text
+erreur[E005]: impossible d'utiliser `*` avec Text et Int
+ --> main.ry:2:25
   |
-2 | print("Dans dix ans : {age + 10}")
-  |                            ^ Text + Int 10
+2 | print("Le double : {age * 2}")
+  |                         ^ Text * Int 2
   |
-  = aide: pour construire un texte contenant une valeur, utilisez des accolades : "total : {x}"
-      ou convertissez d'abord la valeur : text(x)
+  = aide: convertissez d'abord le texte en nombre, avec `int(t)` ou `float(t)`
+  = aide: pour répéter un texte ou une liste, utilisez `repeat(x n)`
   = en savoir plus : `rythme explain E005`
 ```
 
-`input` donne toujours un texte, même si l'on tape `30`. Lisez-le d'abord
-avec `parse_int`, comme dans [lire au clavier](#lire-au-clavier-avec-input).
-L'erreur est trouvée avant même de poser la question.
+Dans les deux cas, lisez d'abord le nombre avec `parse_int`, comme dans
+[lire au clavier](#lire-au-clavier-avec-input).
 
 ### Oublier que read_file donne un Result
 
 ```rythme norun
-write_file("courses.txt", "pain\nlait")
+write_file("courses.txt" "pain\nlait")
 texte = read_file("courses.txt")
 print(lines(texte))
 ```
@@ -342,6 +376,7 @@ erreur[E005]: `lines` attend un texte comme argument 1, mais a reçu une valeur 
 3 | print(lines(texte))
   |             ^^^^^ mauvaise sorte de valeur
   |
+  = aide: un Result est `Ok(valeur)` ou `Err(raison)` : `unwrap_or(texte "")` prend la valeur, ou `""` après un échec (`match` traite les deux cas)
   = aide: utilisation : `lines(text)`
   = en savoir plus : `rythme explain E005`
 ```
@@ -354,24 +389,24 @@ une fonction.
 
 ```rythme norun
 ligne = "Ada;17"
-[nom, note] = split(ligne, ",")
-print(nom, note)
+[nom note] = split(ligne ",")
+print(nom note)
 ```
 
 ```text
 erreur[E006]: la valeur List ["Ada;17"] ne correspond pas à ce motif
  --> main.ry:2:1
   |
-2 | [nom, note] = split(ligne, ",")
-  | ^^^^^^^^^^^
+2 | [nom note] = split(ligne ",")
+  | ^^^^^^^^^^
   |
   = aide: utilisez `match` pour traiter les différentes formes possibles d'une valeur
   = en savoir plus : `rythme explain E006`
 ```
 
 La ligne est séparée par des `;`, pas des `,` : `split` donne un seul
-morceau, et `[nom, note]` en attend deux. Regardez votre fichier et
-écrivez `split(ligne, ";")`.
+morceau, et `[nom note]` en attend deux. Regardez votre fichier et
+écrivez `split(ligne ";")`.
 
 ## Testez-vous
 
@@ -396,7 +431,7 @@ pas ?
 
 > **Réponse**
 >
-> `["maths", "2024"]` : une liste de textes, sans le nom du fichier.
+> `["maths" "2024"]` : une liste de textes, sans le nom du fichier.
 
 ## En résumé
 

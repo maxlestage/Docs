@@ -143,7 +143,19 @@ println!("A byte goes up to {}", u8::MAX);
 A byte goes up to 255
 ```
 
-Rythme has no ready-made function for this, but you can write one with a
+In Rythme, `to_base(n 2)` writes a number in base 2, that is, in binary:
+
+```rythme
+print(to_base(65 2))
+print(to_base(5 2))
+```
+
+```sortie
+1000001
+101
+```
+
+You can also write this calculation yourself, with a
 [recursive function](glossaire.md#recursion): divide by two, and keep the
 remainder.
 
@@ -202,13 +214,13 @@ B
 In Rythme, `char_code` and `char` do the same job:
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
 65 B
-[65, 100, 97]
+[65 100 97]
 ```
 
 ### Unicode: every character in the world
@@ -351,7 +363,7 @@ error[E023]: `char_code` needs a single character, but "AB" has 2
 ```
 
 A number matches **one** character. For a whole word, split it first:
-`map(chars("AB"), char_code)` gives `[65, 66]`.
+`map(chars("AB") char_code)` gives `[65 66]`.
 
 ### Being in the wrong folder
 

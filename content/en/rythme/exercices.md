@@ -48,15 +48,15 @@ Level: ★☆☆
 
 Write a function `parity(n)` that gives `"even"` or `"odd"`.
 
-> **Hint:** `n % 2` is the remainder of the division by 2. An `if` always
-> has an `else`.
+> **Hint:** `n % 2` is the remainder of the division by 2. An `if` that
+> gives a value always has an `else`.
 
 > **Solution**
 >
 > ```rythme
 > fn parity(n) = if n % 2 == 0 then "even" else "odd"
 >
-> print(parity(4), parity(7), parity(0))
+> print(parity(4) parity(7) parity(0))
 > ```
 >
 > ```sortie
@@ -69,13 +69,15 @@ Level: ★☆☆
 
 Print the table of 7, from `7 x 1 = 7` up to `7 x 5 = 35`.
 
-> **Hint:** there is no `for` loop: use `1..5` and `each`. See
-> [conditions and repetition](conditions-boucles.md).
+> **Hint:** a `for` loop over `1..5`: `for i in 1..5 do`. See
+> [loops](boucles.md).
 
 > **Solution**
 >
 > ```rythme
-> 1..5 |> each(fn(i) = print("7 x {i} = {7 * i}"))
+> for i in 1..5 do
+>   print("7 x {i} = {7 * i}")
+> end
 > ```
 >
 > ```sortie
@@ -103,7 +105,7 @@ else. Write `price(age)` with a definition by cases and guards.
 > fn price(age) if age < 18 = 7
 > fn price(_) = 10
 >
-> print(price(8), price(15), price(40))
+> print(price(8) price(15) price(40))
 > ```
 >
 > ```sortie
@@ -126,7 +128,7 @@ Write a **recursive** function `total(n)` that adds the numbers from 1 to
 > fn total(0) = 0
 > fn total(n) = n + total(n - 1)
 >
-> print(total(4), total(100))
+> print(total(4) total(100))
 > print(sum(1..100))
 > ```
 >
@@ -136,6 +138,7 @@ Write a **recursive** function `total(n)` that adds the numbers from 1 to
 > ```
 >
 > The last line checks the result with `sum`, which does the same thing.
+> A `for` loop works too; here, you practice recursion.
 
 ## Lists and records
 
@@ -143,7 +146,7 @@ Write a **recursive** function `total(n)` that adds the numbers from 1 to
 
 Level: ★☆☆
 
-With the list `grades = [12, 8, 15, 19, 10]`, print the average, the best
+With the list `grades = [12 8 15 19 10]`, print the average, the best
 grade and the list of grades below 10.
 
 > **Hint:** `sum`, `len`, `max` and `filter`. `/` gives a decimal
@@ -152,10 +155,10 @@ grade and the list of grades below 10.
 > **Solution**
 >
 > ```rythme
-> grades = [12, 8, 15, 19, 10]
-> print("Average:", sum(grades) / len(grades))
-> print("Best:", max(grades))
-> print("Below 10:", filter(grades, fn(g) = g < 10))
+> grades = [12 8 15 19 10]
+> print("Average:" sum(grades) / len(grades))
+> print("Best:" max(grades))
+> print("Below 10:" filter(grades fn(g) = g < 10))
 > ```
 >
 > ```sortie
@@ -169,37 +172,39 @@ grade and the list of grades below 10.
 Level: ★★☆
 
 Write `birthday(person)` that receives a record like
-`{name: "Ada", age: 36}` and gives a **new** record that is one year
+`{name: "Ada" age: 36}` and gives a **new** record that is one year
 older.
 
-> **Hint:** `{..p, age: ...}` copies `p` and changes one field. See
+> **Hint:** `{..p age: ...}` copies `p` and changes one field. See
 > [updating a record](collections.md#updating-a-record).
 
 > **Solution**
 >
 > ```rythme
-> fn birthday(p) = {..p, age: p.age + 1}
+> fn birthday(p) = {..p age: p.age + 1}
 >
-> ada = {name: "Ada", age: 36}
+> ada = {name: "Ada" age: 36}
 > older = birthday(ada)
 > print(ada)
 > print(older)
 > ```
 >
 > ```sortie
-> {name: "Ada", age: 36}
-> {name: "Ada", age: 37}
+> {name: "Ada" age: 36}
+> {name: "Ada" age: 37}
 > ```
 >
-> `ada` does not change: values never change.
+> `ada` is still 36: the function makes a new record, it does not modify the
+> old one. To keep the new one under the same name, write
+> `ada = birthday(ada)`.
 
 ### Exercise 8: The squares of the odd numbers
 
 Level: ★★☆
 
 Compute the sum of the squares of the **odd** numbers from 1 to 10,
-chaining the steps with `|>`. Do it a second time with dots and a
-`{ |x| ... }` block.
+chaining the steps with `|>`. Do it a second time with dots:
+`list.filter(...)`.
 
 > **Hint:** `filter(is_odd)`, then `map`, then `sum`. See
 > [thinking functionally](fonctionnel.md).
@@ -213,11 +218,11 @@ chaining the steps with `|>`. Do it a second time with dots and a
 >   |> sum
 >
 > with_dots = (1..10)
->   .select(odd?)
->   .map { |x| x * x }
+>   .filter(is_odd)
+>   .map(fn(x) = x * x)
 >   .sum
 >
-> print(with_pipe, with_dots)
+> print(with_pipe with_dots)
 > ```
 >
 > ```sortie
@@ -249,7 +254,9 @@ Create a type `Drink` with three variants: `Coffee`, `Tea` and
 >   Juice(f) -> "{f} juice, 2 €"
 > end
 >
-> [Coffee, Juice("apple"), Tea] |> each(fn(d) = print(describe(d)))
+> for drink in [Coffee Juice("apple") Tea] do
+>   print(describe(drink))
+> end
 > ```
 >
 > ```sortie
@@ -262,7 +269,7 @@ Create a type `Drink` with three variants: `Coffee`, `Tea` and
 
 Level: ★★☆
 
-Write `grade_of(students, name)` that looks for a student by name in a
+Write `grade_of(students name)` that looks for a student by name in a
 list of records. It gives `"Ada: 17"`, or `"Eve: unknown"` if the student
 is not in the list.
 
@@ -272,15 +279,15 @@ is not in the list.
 > **Solution**
 >
 > ```rythme
-> students = [{name: "Ada", grade: 17}, {name: "Alan", grade: 12}]
+> students = [{name: "Ada" grade: 17} {name: "Alan" grade: 12}]
 >
-> fn grade_of(students, name) = match find(students, fn(s) = s.name == name)
+> fn grade_of(students name) = match find(students fn(s) = s.name == name)
 >   Some(s) -> "{name}: {s.grade}"
 >   None -> "{name}: unknown"
 > end
 >
-> print(grade_of(students, "Ada"))
-> print(grade_of(students, "Eve"))
+> print(grade_of(students "Ada"))
+> print(grade_of(students "Eve"))
 > ```
 >
 > ```sortie
@@ -330,14 +337,14 @@ A **palindrome** reads the same both ways, like "kayak". Write
 "Never odd or even" is a palindrome.
 
 > **Hint:** convert to lowercase with `lower`, remove the spaces with
-> `replace(text, " ", "")`, then compare with `reverse(text)`. See
+> `replace(text " " "")`, then compare with `reverse(text)`. See
 > [working with text](texte.md).
 
 > **Solution**
 >
 > ```rythme
 > fn palindrome?(sentence)
->   clean = sentence |> lower |> replace(" ", "")
+>   clean = sentence |> lower |> replace(" " "")
 >   clean == reverse(clean)
 > end
 >
@@ -354,11 +361,11 @@ A **palindrome** reads the same both ways, like "kayak". Write
 
 ## Going further
 
-Rythme itself contains **30 more** graded exercises, checked by tests. Run
+Rythme itself contains **36 more** graded exercises, checked by tests. Run
 them in a terminal:
 
 ```sh
-rythme exercise list                  # the list of the 30 exercises
+rythme exercise list                  # the list of the 36 exercises
 rythme exercise start 1               # writes 01-values.ry in the folder
 rythme exercise check 01-values.ry    # checks your solution
 ```

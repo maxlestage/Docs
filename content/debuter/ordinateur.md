@@ -147,9 +147,22 @@ println!("Un octet va jusqu'à {}", u8::MAX);
 Un octet va jusqu'à 255
 ```
 
-Rythme n'a pas de fonction toute faite pour cela, mais on peut l'écrire
-avec une [fonction récursive](glossaire.md#recursion) : on divise par deux,
-et on garde le reste.
+En Rythme, `to_base(n 2)` écrit un nombre en base 2, c'est-à-dire en
+binaire :
+
+```rythme
+print(to_base(65 2))
+print(to_base(5 2))
+```
+
+```sortie
+1000001
+101
+```
+
+On peut aussi écrire ce calcul soi-même, avec une
+[fonction récursive](glossaire.md#recursion) : on divise par deux, et on
+garde le reste.
 
 ```rythme
 fn binaire(0) = "0"
@@ -206,13 +219,13 @@ B
 En Rythme, `char_code` et `char` font le même travail :
 
 ```rythme
-print(char_code("A"), char(66))
-print(map(chars("Ada"), char_code))
+print(char_code("A") char(66))
+print(map(chars("Ada") char_code))
 ```
 
 ```sortie
 65 B
-[65, 100, 97]
+[65 100 97]
 ```
 
 ### Unicode : tous les caractères du monde
@@ -356,7 +369,7 @@ erreur[E023]: `char_code` a besoin d'un seul caractère, mais "AB" en a 2
 ```
 
 Un numéro correspond à **un** caractère. Pour un mot entier, découpez-le
-d'abord : `map(chars("AB"), char_code)` donne `[65, 66]`.
+d'abord : `map(chars("AB") char_code)` donne `[65 66]`.
 
 ### Se tromper de dossier
 

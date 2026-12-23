@@ -33,8 +33,8 @@ whether it is full or empty. Rythme doesn't let you forget to check.
 the first element that matches... if there is one:
 
 ```rythme
-print(first([10, 20]), first([]))
-print(find([1, 4, 7], is_even), find([1, 3], is_even))
+print(first([10 20]) first([]))
+print(find([1 4 7] is_even) find([1 3] is_even))
 ```
 
 ```sortie
@@ -52,7 +52,7 @@ fn describe(list) = match first(list)
   None -> "empty list"
 end
 
-print(describe([5, 6]), "/", describe([]))
+print(describe([5 6]) "/" describe([]))
 ```
 
 ```sortie
@@ -65,7 +65,7 @@ starts with 5 / empty list
 gives a `Result`, `Ok(number)` or `Err(message)`.
 
 ```rythme
-print(parse_int("42"), parse_int("forty"))
+print(parse_int("42") parse_int("forty"))
 ```
 
 ```sortie
@@ -77,15 +77,15 @@ Ok(42) Err("\"forty\" is not a whole number")
 Your functions can return a `Result` too:
 
 ```rythme
-fn divide(a, b) = if b == 0 then Err("division by zero") else Ok(a / b)
+fn divide(a b) = if b == 0 then Err("division by zero") else Ok(a / b)
 
 fn show(result) = match result
   Ok(v) -> "result: {v}"
   Err(e) -> "error: {e}"
 end
 
-print(show(divide(10, 4)))
-print(show(divide(1, 0)))
+print(show(divide(10 4)))
+print(show(divide(1 0)))
 ```
 
 ```sortie
@@ -99,9 +99,9 @@ error: division by zero
 or contains an error:
 
 ```rythme
-grades = dict([["Ada", 19]])
-print(unwrap_or(get(grades, "Ada"), 0), unwrap_or(get(grades, "Eve"), 0))
-print(parse_int("12") |> unwrap_or(0), parse_int("??") |> unwrap_or(0))
+grades = dict([["Ada" 19]])
+print(unwrap_or(get(grades "Ada") 0) unwrap_or(get(grades "Eve") 0))
+print(parse_int("12") |> unwrap_or(0) parse_int("??") |> unwrap_or(0))
 ```
 
 ```sortie
@@ -121,14 +121,14 @@ Inside a function, `?` after a value means:
   value.
 
 ```rythme
-fn add(a, b)
+fn add(a b)
   x = parse_int(a)?
   y = parse_int(b)?
   Ok(x + y)
 end
 
-print(add("1", "2"))
-print(add("1", "two"))
+print(add("1" "2"))
+print(add("1" "two"))
 ```
 
 ```sortie
@@ -151,16 +151,16 @@ are:
 
 | Function | What it does |
 |----------|--------------|
-| `map(x, f)` | applies `f` to the value in `Some` or `Ok` |
-| `and_then(x, f)` | one more step that may fail: `f` gives an Option or a Result |
-| `ok_or(option, error)` | turns an Option into a Result: `None` becomes `Err(error)` |
-| `map_err(result, f)` | changes the message of an `Err` |
+| `map(x f)` | applies `f` to the value in `Some` or `Ok` |
+| `and_then(x f)` | one more step that may fail: `f` gives an Option or a Result |
+| `ok_or(option error)` | turns an Option into a Result: `None` becomes `Err(error)` |
+| `map_err(result f)` | changes the message of an `Err` |
 
 ```rythme
 fn positive(n) = if n > 0 then Ok(n) else Err("not positive")
 
-print(Some(3) |> map(fn(x) = x * 10), None |> map(fn(x) = x * 10))
-print(parse_int("8") |> and_then(positive), parse_int("-2") |> and_then(positive))
+print(Some(3) |> map(fn(x) = x * 10) None |> map(fn(x) = x * 10))
+print(parse_int("8") |> and_then(positive) parse_int("-2") |> and_then(positive))
 print(first([]) |> ok_or("empty list"))
 print(parse_int("x") |> map_err(fn(e) = "bad input"))
 ```
@@ -185,8 +185,8 @@ function with a clear message.
 | `fail(message)` | stops the program with a message |
 
 ```rythme
-print(is_some(first([1, 2])), is_none(first([])))
-print(is_ok(parse_int("7")), is_err(parse_int("x")))
+print(is_some(first([1 2])) is_none(first([])))
+print(is_ok(parse_int("7")) is_err(parse_int("x")))
 ```
 
 ```sortie
@@ -200,29 +200,29 @@ on.
 ## Error messages that help
 
 When something goes wrong, Rythme tells you **where**, **why**, and **how
-to fix it**. For example, this program adds a number to a text:
+to fix it**. For example, this program computes an age. But the year of
+birth is a text, because of the quotes:
 
 ```rythme norun
-age = 36
-print("age: " + age)
+born = "1990"
+print(2026 - born)
 ```
 
 ```text
-error[E005]: cannot use `+` with Text and Int
- --> main.ry:2:15
+error[E005]: cannot use `-` with Int and Text
+ --> main.ry:2:12
   |
-2 | print("age: " + age)
-  |               ^ Text "age: " + Int
+2 | print(2026 - born)
+  |            ^ Int 2026 - Text
   |
-  = help: to build a text with a value inside, use braces: "total: {x}"
-      or convert the value first: text(x)
+  = help: convert the text to a number first, with `int(t)` or `float(t)`
   = more about this error: `rythme explain E005`
 ```
 
 In it, you read:
 
 1. the error **code** (`E005`) and what happened;
-2. the file, the line and the column (`main.ry:2:15`);
+2. the file, the line and the column (`main.ry:2:12`);
 3. the line of code, with the exact spot marked by `^`;
 4. some **help** to fix it;
 5. the command to learn more.
@@ -242,26 +242,32 @@ rythme explain E005
 ```text
 E005 — Wrong kind of value
 
-The operation does not work with this kind of value. Rythme never converts
-values silently: "1" + 1 is an error, not "11" or 2.
+The operation does not work with this kind of value.
 
-Wrong:   "age: " + 36
-Right:   "age: {36}"              (insert the value in the text)
-Right:   "age: " + text(36)       (convert it first)
+Wrong:   "3" * 2                  ("3" is a text)
+Right:   int("3") * 2             (convert it first)
+Wrong:   "adult: " + true
+Right:   "adult: {true}"          (insert the value in the text)
+
+Only `+` joins a text and a number, into a text: "age: " + 36 is "age: 36",
+and "1" + 1 is "11". So "Total: " + a + b glues a, then b: to add them
+first, write "Total: {a + b}".
 ```
+
+(The explanation goes on: only its beginning is shown here.)
 
 Here are the most common codes when you start:
 
 | Code | Meaning |
 |------|---------|
-| E001 | syntax error (often a word from another language: `for`, `return`, `null`...) |
+| E001 | syntax error (often a word from another language: `null`, `break`, `def`...) |
 | E003 | unknown name (often a typo: Rythme suggests the right name) |
 | E004 | wrong number of arguments |
 | E005 | wrong kind of value |
 | E006 | no case matches |
 | E007 | index out of bounds |
-| E011 | name already defined (a value does not change) |
-| E019 | `if` without `else` |
+| E011 | name already taken, or changed from a function that did not define it |
+| E019 | `if` without `else`, when its value is used |
 
 ## Common mistakes
 
@@ -288,7 +294,7 @@ there.
 ### Computing with an Option without opening it
 
 ```rythme norun
-grades = [12, 15]
+grades = [12 15]
 print(first(grades) + 1)
 ```
 
@@ -299,11 +305,13 @@ error[E005]: cannot use `+` with Option and Int
 2 | print(first(grades) + 1)
   |                     ^ Option + Int 1
   |
+  = help: an Option is `Some(value)` or `None`: `unwrap_or(first(grades) 0)` takes the value, or `0` if there is none (`match` handles both cases)
+  = help: `grades[0]` gives the element itself (an error if there is none)
   = more about this error: `rythme explain E005`
 ```
 
 `first(grades)` is the box `Some(12)`, not the number 12. Open it:
-`unwrap_or(first(grades), 0) + 1`, or with `match`.
+`unwrap_or(first(grades) 0) + 1`, or with `match`.
 
 ### Using ? outside a function
 
@@ -339,7 +347,7 @@ error[E013]: `unwrap` found an error: "twelve" is not a whole number
 1 | print(unwrap(parse_int("twelve")))
   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   |
-  = help: handle the error with `match`, pass it on with `?`, or give a default: `unwrap_or(x, default)`
+  = help: handle the error with `match`, pass it on with `?`, or give a default: `unwrap_or(x default)`
   = more about this error: `rythme explain E013`
 ```
 
@@ -348,7 +356,7 @@ for the failure case: `parse_int("twelve") |> unwrap_or(0)`.
 
 ## Test yourself
 
-**Question 1:** what do `get([1, 2], 5)` and `get([1, 2], 0)` give?
+**Question 1:** what do `get([1 2] 5)` and `get([1 2] 0)` give?
 
 > **Answer**
 >
@@ -361,7 +369,7 @@ for the failure case: `parse_int("twelve") |> unwrap_or(0)`.
 > When you want to say **why** it failed: `Err("file
 > not found")` carries a message, `None` says nothing.
 
-**Question 3:** what does `add("5", "x")` return, with the `add` function
+**Question 3:** what does `add("5" "x")` return, with the `add` function
 from this page?
 
 > **Answer**

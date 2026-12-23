@@ -182,8 +182,9 @@ error[E005]: no se puede usar `*` con Text y Int
 1 | fn doble(x) = x * 2
   |                 - en `doble`: Text "diez" * Int 2
   |
-  = note: por cómo `doble` usa `x`, necesita: `fn doble(x: Int|Float) -> Int|Float`
-  = ayuda: para repetir un texto o una lista, usa `repeat(x, n)`
+  = note: por cómo `doble` usa `x`, debe ser de tipo `Int` o `Float`
+  = ayuda: convierte antes el texto en número, con `int(t)` o `float(t)`
+  = ayuda: para repetir un texto o una lista, usa `repeat(x n)`
   = más sobre este error: `rythme explain E005`
 ```
 

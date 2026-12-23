@@ -25,7 +25,7 @@ For each exercise, follow the same method:
 
 The step-by-step tables follow the value of each name, step by step.
 It is like watching a film frame by frame: you see exactly when things
-change. The page [rythme etapes](etapes.md) shows how Rythme can do this
+change. The page [rythme steps](etapes.md) shows how Rythme can do this
 work for you.
 
 > **Remember:** try first, even for five minutes. A solution you read
@@ -41,10 +41,10 @@ Level: ★☆☆
 In the United States, temperature is given in degrees Fahrenheit. To go
 from degrees Celsius to degrees Fahrenheit, you multiply by 9, divide
 by 5, then add 32. Write `fahrenheit(c)`, then convert the whole list
-`[0, 20, 37, 100]` in one go:
+`[0 20 37 100]` in one go:
 
 ```text
-[32.0, 68.0, 98.6, 212.0]
+[32.0 68.0 98.6 212.0]
 ```
 
 > **Hint:** start with the function for **a single** number:
@@ -56,11 +56,11 @@ by 5, then add 32. Write `fahrenheit(c)`, then convert the whole list
 > ```rythme
 > fn fahrenheit(c) = c * 9 / 5 + 32
 >
-> print([0, 20, 37, 100] |> map(fahrenheit))
+> print([0 20 37 100] |> map(fahrenheit))
 > ```
 >
 > ```sortie
-> [32.0, 68.0, 98.6, 212.0]
+> [32.0 68.0 98.6 212.0]
 > ```
 >
 > Why it works: `map` is like a stamping machine. Each number goes
@@ -75,7 +75,7 @@ by 5, then add 32. Write `fahrenheit(c)`, then convert the whole list
 > | 4 | 100 | 900 | 180.0 | 212.0 |
 
 Try it: replace `/` with `//` (whole-number division). You get
-`[32, 68, 98, 212]`: the `.6` of 98.6 has disappeared, because `333 // 5` is 66.
+`[32 68 98 212]`: the `.6` of 98.6 has disappeared, because `333 // 5` is 66.
 
 ### Exercise 2: Initials
 
@@ -118,10 +118,10 @@ for `"ada lovelace"` and `"Jean Paul Sartre"`.
 > "ada lovelace"
 >    │ split
 >    ▼
-> ["ada", "lovelace"]
+> ["ada" "lovelace"]
 >    │ map(initial)
 >    ▼
-> ["A.", "L."]
+> ["A." "L."]
 >    │ join(" ")
 >    ▼
 > "A. L."
@@ -141,7 +141,7 @@ How many vowels (a, e, i, o, u, y) are there in the word
 9
 ```
 
-> **Hint:** `chars(word)` gives the list of letters. `count(list, f)`
+> **Hint:** `chars(word)` gives the list of letters. `count(list f)`
 > counts the elements for which `f` answers `true`. To know whether a
 > letter is a vowel, look for it in the text `"aeiouy"` with
 > `contains`.
@@ -149,10 +149,10 @@ How many vowels (a, e, i, o, u, y) are there in the word
 > **Solution**
 >
 > ```rythme
-> fn vowel?(letter) = contains("aeiouy", letter)
+> fn vowel?(letter) = contains("aeiouy" letter)
 >
 > word = "anticonstitutionally"
-> print(count(chars(word), vowel?))
+> print(count(chars(word) vowel?))
 > ```
 >
 > ```sortie
@@ -184,18 +184,19 @@ a name and a price. Print the number of items and the total to pay:
 3 items, total: 12 €
 ```
 
-> **Hint:** `len` counts the items. `sum(list, f)` adds up the
+> **Hint:** `len` counts the items. `sum(list f)` adds up the
 > values that `f` gives for each element: here, the `price` field.
 
 > **Solution**
 >
 > ```rythme
 > basket = [
->   {item: "bread", price: 2},
->   {item: "cheese", price: 7},
->   {item: "juice", price: 3}
+>   {item: "bread" price: 2}
+>   {item: "cheese" price: 7}
+>   {item: "juice" price: 3}
 > ]
-> total = sum(basket, fn(a) = a.price)
+>
+> total = sum(basket fn(a) = a.price)
 > print("{len(basket)} items, total: {total} €")
 > ```
 >
@@ -214,7 +215,7 @@ a name and a price. Print the number of items and the total to pay:
 > | 2 | cheese | 7 | 9 |
 > | 3 | juice | 3 | 12 |
 
-Try it: add `{item: "apples", price: 4}` to the basket. The message
+Try it: add `{item: "apples" price: 4}` to the basket. The message
 becomes `4 items, total: 16 €`, without changing anything else.
 
 > **Remember:** for a list, think first "what do I do to **one**
@@ -286,50 +287,66 @@ deposit 50, withdrawal 20, deposit 15, withdrawal 30
 Print the balance after each operation, then the final balance:
 
 ```text
-[150, 130, 145, 115]
-115
+Balance: 150 €
+Balance: 130 €
+Balance: 145 €
+Balance: 115 €
+Final balance: 115 €
 ```
 
-> **Hint:** write `apply(balance, operation)` which gives the new
-> balance, with a `match` on the record. Then `fold` passes the
-> balance from one operation to the next, and `scan` shows each step.
+> **Hint:** write `apply(balance operation)` which gives the new
+> balance, with a `match` on the record. Then a `for` loop applies the
+> operations one by one: `balance = apply(balance operation)`.
 
 > **Solution**
 >
 > ```rythme
-> fn apply(balance, operation) = match operation
->   {type: :deposit, amount: m} -> balance + m
->   {type: :withdrawal, amount: m} -> balance - m
+> fn apply(balance operation) = match operation
+>   {type: :deposit amount: m} -> balance + m
+>   {type: :withdrawal amount: m} -> balance - m
 > end
 >
 > operations = [
->   {type: :deposit, amount: 50},
->   {type: :withdrawal, amount: 20},
->   {type: :deposit, amount: 15},
->   {type: :withdrawal, amount: 30}
+>   {type: :deposit amount: 50}
+>   {type: :withdrawal amount: 20}
+>   {type: :deposit amount: 15}
+>   {type: :withdrawal amount: 30}
 > ]
-> print(scan(operations, 100, apply))
-> print(fold(operations, 100, apply))
+>
+> balance = 100
+>
+> for operation in operations do
+>   balance = apply(balance operation)
+>   print("Balance: {balance} €")
+> end
+>
+> print("Final balance: {balance} €")
 > ```
 >
 > ```sortie
-> [150, 130, 145, 115]
-> 115
+> Balance: 150 €
+> Balance: 130 €
+> Balance: 145 €
+> Balance: 115 €
+> Final balance: 115 €
 > ```
 >
-> Why it works: `fold` is like a cashier's notebook. It starts
+> Why it works: the loop is like a cashier's notebook. It starts
 > from 100, and each line of the notebook uses the balance of the previous
-> line. Nothing is modified: each step makes a new balance.
+> line. `apply` calculates the new balance, and `balance = ...` keeps it for
+> the next round.
 >
-> | Step | balance before | type | amount | balance after |
-> |------|----------------|------|--------|---------------|
+> | Round | balance before | type | amount | balance after |
+> |-------|----------------|------|--------|---------------|
 > | 1 | 100 | `:deposit` | 50 | 150 |
 > | 2 | 150 | `:withdrawal` | 20 | 130 |
 > | 3 | 130 | `:deposit` | 15 | 145 |
 > | 4 | 145 | `:withdrawal` | 30 | 115 |
 
 Try it: replace the starting 100 with 0. The final balance becomes `15`,
-and the second element of `scan` becomes `30`.
+and the second balance printed becomes `30`. Another idea:
+`scan(operations 100 apply)` gives all the balances at once, in a list:
+`[150 130 145 115]`.
 
 ### Exercise 7: The Caesar cipher
 
@@ -337,7 +354,7 @@ Level: ★★☆
 
 Julius Caesar hid his messages by shifting each letter 3 places along
 the alphabet: `a` becomes `d`, `b` becomes `e`… and `z` goes back to the start to
-become `c`. Write `caesar(message, shift)` for a message in lowercase
+become `c`. Write `caesar(message shift)` for a message in lowercase
 without accents. Spaces do not change. Check that a second shift
 of 23 (3 + 23 = 26, a full turn) gives back the original message:
 
@@ -358,14 +375,14 @@ hello zoe
 > ```rythme
 > alphabet = "abcdefghijklmnopqrstuvwxyz"
 >
-> fn shift(c, k) =
->   if contains(alphabet, c) then char((char_code(c) - 97 + k) % 26 + 97) else c
+> fn shift(c k) =
+>   if contains(alphabet c) then char((char_code(c) - 97 + k) % 26 + 97) else c
 >
-> fn caesar(message, k) = chars(message) |> map(fn(c) = shift(c, k)) |> join("")
+> fn caesar(message k) = chars(message) |> map(fn(c) = shift(c k)) |> join("")
 >
-> secret = caesar("hello zoe", 3)
+> secret = caesar("hello zoe" 3)
 > print(secret)
-> print(caesar(secret, 23))
+> print(caesar(secret 23))
 > ```
 >
 > ```sortie
@@ -388,7 +405,7 @@ hello zoe
 > | `z` | 25 | 28 | 2 | `c` |
 > | space | | | | space (unchanged) |
 
-Try it: `caesar("abc", 1)` gives `bcd`, and `caesar("abc", 26)` gives back
+Try it: `caesar("abc" 1)` gives `bcd`, and `caesar("abc" 26)` gives back
 `abc`: a full turn changes nothing.
 
 ### Exercise 8: The sum of the digits
@@ -417,7 +434,7 @@ for 1234, 9 and 99.
 > fn digit_sum(0) = 0
 > fn digit_sum(n) = n % 10 + digit_sum(n // 10)
 >
-> print(digit_sum(1234), digit_sum(9), digit_sum(99))
+> print(digit_sum(1234) digit_sum(9) digit_sum(99))
 > ```
 >
 > ```sortie
@@ -435,9 +452,9 @@ for 1234, 9 and 99.
 > | 4 | 1 | 1 | 0 | `4 + 3 + 2 + 1 + ...` |
 > | 5 | 0 | base case | | `4 + 3 + 2 + 1 + 0` = 10 |
 
-Try it: remove the line `fn digit_sum(0) = 0`. The function never
-stops, because `0 // 10` is still 0. Rythme ends up
-stopping with error `E014`: "too many nested calls".
+Try it: remove the line `fn digit_sum(0) = 0`. The function would
+then call itself forever, because `0 // 10` is still 0. Rythme stops the
+program with error `E014`: "too many nested calls".
 
 ### Exercise 9: Sorting by initial
 
@@ -447,26 +464,26 @@ Here is a list of fruits. Sort them by first letter, then print
 the fruits that start with `p`:
 
 ```text
-{p: ["peach", "pear", "plum"], b: ["banana", "blueberry"], a: ["apricot"]}
-["peach", "pear", "plum"]
+{p: ["peach" "pear" "plum"] b: ["banana" "blueberry"] a: ["apricot"]}
+["peach" "pear" "plum"]
 ```
 
-> **Hint:** `group_by(list, f)` puts the elements into drawers:
+> **Hint:** `group_by(list f)` puts the elements into drawers:
 > the name of the drawer is what `f` answers for each element. Here, `f`
 > gives the first letter.
 
 > **Solution**
 >
 > ```rythme
-> fruits = ["peach", "pear", "banana", "apricot", "blueberry", "plum"]
-> by_letter = group_by(fruits, fn(f) = f[0])
+> fruits = ["peach" "pear" "banana" "apricot" "blueberry" "plum"]
+> by_letter = group_by(fruits fn(f) = f[0])
 > print(by_letter)
 > print(by_letter.p)
 > ```
 >
 > ```sortie
-> {p: ["peach", "pear", "plum"], b: ["banana", "blueberry"], a: ["apricot"]}
-> ["peach", "pear", "plum"]
+> {p: ["peach" "pear" "plum"] b: ["banana" "blueberry"] a: ["apricot"]}
+> ["peach" "pear" "plum"]
 > ```
 >
 > Why it works: `group_by` acts like someone sorting the
@@ -499,57 +516,79 @@ each letter followed by the number of times it repeats **in a row**.
 Write `compress(word)`:
 
 ```text
-[["a", 3], ["b", 1], ["c", 2]]
+[["a" 3] ["b" 1] ["c" 2]]
 a3b1c2 z10
 ```
 
 The first line shows the groups of `"aaabcc"`, the second the compressed
 texts of `"aaabcc"` and `"zzzzzzzzzz"`.
 
-> **Hint:** first write a recursive function `groups(letters)`
-> on the list of letters. For the list `[c, ..rest]`, `take_while`
-> takes from `rest` the letters equal to `c`, and `drop` removes those
-> letters.
+> **Hint:** first write a function `groups(word)`. A `for` loop reads the
+> letters one by one. Keep two names: `letter`, the letter of the current
+> group, and `number`, how many times you have seen it.
 
-> **Hint:** the base case is the empty list, which gives `[]`. Each
-> group is a small list `[letter, number]`.
+> **Hint:** is the letter you read the same? Add 1 to `number`. Is it
+> different? The group is finished: put `[letter number]` into the result
+> with `push`, then start a new group. Don't forget the last group, after
+> the loop.
 
 > **Solution**
 >
 > ```rythme
-> fn groups([]) = []
-> fn groups([c, ..rest])
->   same = take_while(rest, fn(x) = x == c)
->   next = drop(rest, len(same))
->   [[c, 1 + len(same)], ..groups(next)]
+> fn groups(word)
+>   if word == "" then return []
+>   result = []
+>   letter = word[0]
+>   number = 0
+>   for c in chars(word) do
+>     if c == letter then
+>       number += 1
+>     else
+>       result = push(result [letter number])
+>       letter = c
+>       number = 1
+>     end
+>   end
+>   push(result [letter number])
 > end
 >
-> fn compress(word) =
->   groups(chars(word)) |> map(fn(g) = "{g[0]}{g[1]}") |> join("")
+> fn compress(word)
+>   result = ""
+>   for [letter number] in groups(word) do
+>     result += "{letter}{number}"
+>   end
+>   result
+> end
 >
-> print(groups(chars("aaabcc")))
-> print(compress("aaabcc"), compress("zzzzzzzzzz"))
+> print(groups("aaabcc"))
+> print(compress("aaabcc") compress("zzzzzzzzzz"))
 > ```
 >
 > ```sortie
-> [["a", 3], ["b", 1], ["c", 2]]
+> [["a" 3] ["b" 1] ["c" 2]]
 > a3b1c2 z10
 > ```
 >
-> Why it works: it is like sorting coloured beads. You take
-> the first bead, grab all the following ones of the same colour,
-> write down "colour, number", then start again with what is
-> left.
+> Why it works: it is like sorting coloured beads. As long as the bead has
+> the same colour as the one before, you count it. When the colour changes,
+> you write down "colour, number", and start counting again. An empty text
+> has no first letter: `return []` leaves the function right away.
 >
-> | Call | c | rest | same | next | group |
-> |------|---|------|------|------|-------|
-> | 1 | `a` | `a a b c c` | `a a` | `b c c` | `["a", 3]` |
-> | 2 | `b` | `c c` | (empty) | `c c` | `["b", 1]` |
-> | 3 | `c` | `c` | `c` | (empty) | `["c", 2]` |
-> | 4 | empty list | | | | base case: `[]` |
+> | Round | c | `c == letter`? | letter | number | result |
+> |-------|---|----------------|--------|--------|--------|
+> | start | | | `a` | 0 | `[]` |
+> | 1 | `a` | `true` | `a` | 1 | `[]` |
+> | 2 | `a` | `true` | `a` | 2 | `[]` |
+> | 3 | `a` | `true` | `a` | 3 | `[]` |
+> | 4 | `b` | `false` | `b` | 1 | `[["a" 3]]` |
+> | 5 | `c` | `false` | `c` | 1 | `[["a" 3] ["b" 1]]` |
+> | 6 | `c` | `true` | `c` | 2 | `[["a" 3] ["b" 1]]` |
+> | end | | | | | `[["a" 3] ["b" 1] ["c" 2]]` |
 
 Try it: `compress("abab")` gives `a1b1a1b1`. The letters must follow
 each other to form a group: this text does not compress well at all.
+Rythme can also make the groups: `chunk_by(chars("aaabcc") fn(c) = c)`
+gives `[["a" "a" "a"] ["b"] ["c" "c"]]`.
 
 ### Exercise 11: Guess the number
 
@@ -557,32 +596,39 @@ Level: ★★★
 
 A secret number is between 1 and 100. The best strategy: suggest the
 number in the **middle**. If it is too small, search in the upper half;
-if it is too big, in the lower half. Write
-`guess(secret, low, high, tries)` which counts the tries needed.
+if it is too big, in the lower half. Write `guess(secret)` which counts
+the tries needed.
 For the secrets 37, 50, 1 and 100:
 
 ```text
 3 1 6 7
 ```
 
-> **Hint:** the middle is calculated with whole-number division:
-> `(low + high) // 2`. Three cases: found, too small, too big.
+> **Hint:** keep four names: `low` (1 at the start), `high` (100), `middle`
+> and `tries`. The middle is calculated with whole-number division:
+> `(low + high) // 2`.
 
-> **Hint:** "too small" means the secret is above the
-> middle: start again with `middle + 1` as the new `low`, and one more
-> try.
+> **Hint:** repeat with `while middle != secret do`. "Too small" means the
+> secret is above the middle: `low` becomes `middle + 1`. "Too big": `high`
+> becomes `middle - 1`.
 
 > **Solution**
 >
 > ```rythme
-> fn guess(secret, low, high, tries)
->   middle = (low + high) // 2
->   if middle == secret then tries
->   else if middle < secret then guess(secret, middle + 1, high, tries + 1)
->   else guess(secret, low, middle - 1, tries + 1)
+> fn guess(secret)
+>   low = 1
+>   high = 100
+>   middle = 50
+>   tries = 1
+>   while middle != secret do
+>     if middle < secret then low = middle + 1 else high = middle - 1
+>     middle = (low + high) // 2
+>     tries += 1
+>   end
+>   tries
 > end
 >
-> print(guess(37, 1, 100, 1), guess(50, 1, 100, 1), guess(1, 1, 100, 1), guess(100, 1, 100, 1))
+> print(guess(37) guess(50) guess(1) guess(100))
 > ```
 >
 > ```sortie
@@ -606,9 +652,10 @@ For the secrets 37, 50, 1 and 100:
 >             26 ── 49                       try 3: 37!
 > ```
 
-Try it: add `print(low, high, middle)` just after the line
-`middle = ...`. The program then prints each try, and you can
-compare with your table.
+Try it: add `print(low high middle)` just after the line
+`middle = (low + high) // 2`. The program then prints each new try, and you
+can compare with your table. Be careful: the secret must be between 1 and
+100. With 200, the loop would never stop (Ctrl+C stops the program).
 
 ### Exercise 12: The Polish calculator
 
@@ -633,40 +680,42 @@ for `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` and `"3 4"`.
 > **Hint:** use a **stack**, like a stack of plates: a
 > number goes on top; an operation takes the two plates from the
 > top, calculates, and puts the result back. With a list, the top is the
-> first element: `[n, ..stack]` puts `n` on top.
+> first element: `[n ..stack]` puts `n` on top.
 
-> **Hint:** write `step(stack, word)` which gives `Ok(new_stack)` or
-> `Err(message)`, then a recursive function `evaluate(words, stack)` which
-> uses `?` to stop at the first error (see
-> [handling errors](erreurs.md)).
+> **Hint:** write `step(stack word)` which gives `Ok(new_stack)` or
+> `Err(message)`. In `rpn`, a `for` loop reads the words one by one, with
+> `stack = step(stack word)?`: the `?` leaves the function at the first error
+> (see [handling errors](erreurs.md)).
 
 > **Solution**
 >
 > ```rythme
-> operations = ["+", "-", "*"]
+> operations = ["+" "-" "*"]
 >
-> fn compute(op, a, b) = match op
+> fn compute(op a b) = match op
 >   "+" -> a + b
 >   "-" -> a - b
 >   _ -> a * b
 > end
 >
-> fn step([b, a, ..rest], op) if contains(operations, op) =
->   Ok([compute(op, a, b), ..rest])
-> fn step(_, op) if contains(operations, op) = Err("a number is missing before {op}")
-> fn step(stack, word)
+> fn step([b a ..rest] op) if contains(operations op) =
+>   Ok([compute(op a b) ..rest])
+> fn step(_ op) if contains(operations op) = Err("a number is missing before {op}")
+> fn step(stack word)
 >   n = parse_int(word)?
->   Ok([n, ..stack])
+>   Ok([n ..stack])
 > end
 >
-> fn evaluate([], [result]) = Ok(result)
-> fn evaluate([], _) = Err("several numbers are left")
-> fn evaluate([word, ..rest], stack)
->   new_stack = step(stack, word)?
->   evaluate(rest, new_stack)
+> fn rpn(input)
+>   stack = []
+>   for word in split(input) do
+>     stack = step(stack word)?
+>   end
+>   match stack
+>     [result] -> Ok(result)
+>     _ -> Err("several numbers are left")
+>   end
 > end
->
-> fn rpn(input) = evaluate(split(input), [])
 >
 > print(rpn("3 4 +"))
 > print(rpn("3 4 + 2 *"))
@@ -683,17 +732,18 @@ for `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` and `"3 4"`.
 > Err("several numbers are left")
 > ```
 >
-> Why it works: the stack holds the numbers that are waiting. Watch
+> Why it works: the stack holds the numbers that are waiting. At the end, it
+> must hold a single number, `[result]`: that is the answer. Watch
 > the order: the top of the stack is the **second** number (`b`), hence
-> `compute(op, a, b)` and not `(op, b, a)`. For `10 2 3 * -`:
+> `compute(op a b)` and not `(op b a)`. For `10 2 3 * -`:
 >
 > | Step | word | stack before | stack after |
 > |------|------|--------------|-------------|
 > | 1 | `10` | `[]` | `[10]` |
-> | 2 | `2` | `[10]` | `[2, 10]` |
-> | 3 | `3` | `[2, 10]` | `[3, 2, 10]` |
-> | 4 | `*` | `[3, 2, 10]` | `[6, 10]` (2 × 3) |
-> | 5 | `-` | `[6, 10]` | `[4]` (10 − 6) |
+> | 2 | `2` | `[10]` | `[2 10]` |
+> | 3 | `3` | `[2 10]` | `[3 2 10]` |
+> | 4 | `*` | `[3 2 10]` | `[6 10]` (2 × 3) |
+> | 5 | `-` | `[6 10]` | `[4]` (10 − 6) |
 > | end | | `[4]` | `Ok(4)` |
 >
 > ```text
@@ -705,7 +755,8 @@ for `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` and `"3 4"`.
 > ```
 
 Try it: `print(rpn("3 x +"))`. The word `x` is not a number:
-`parse_int` gives an error, and `?` passes it all the way up.
+`parse_int` gives an error, and each `?` passes it on: `rpn` stops and
+gives `Err("\"x\" is not a whole number")`.
 
 > **Remember:** for a hard exercise, make the step-by-step table
 > **before** writing the code. If you can do it by hand, you know
@@ -716,7 +767,7 @@ Try it: `print(rpn("3 x +"))`. The word `x` is not a number:
 Well done! You have finished the three sets of exercises of this track. To
 keep going:
 
-- `rythme exercise list` offers 30 more exercises, checked by
+- `rythme exercise list` offers 36 more exercises, checked by
   tests;
 - [the guided projects](projets.md) put all this together in real
   programs;

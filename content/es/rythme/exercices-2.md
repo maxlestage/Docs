@@ -25,7 +25,7 @@ Para cada ejercicio, sigue el mismo método:
 
 Las tablas paso a paso siguen el valor de cada nombre, etapa por etapa.
 Es como ver una película fotograma a fotograma: ves exactamente en qué
-momento cambian las cosas. La página [rythme etapes](etapes.md) muestra cómo
+momento cambian las cosas. La página [rythme steps](etapes.md) muestra cómo
 Rythme puede hacer este trabajo por ti.
 
 > **Recuerda:** inténtalo primero, aunque sean cinco minutos. Una solución
@@ -41,10 +41,10 @@ Nivel: ★☆☆
 En Estados Unidos, la temperatura se da en grados Fahrenheit. Para pasar
 de grados Celsius a grados Fahrenheit, se multiplica por 9, se divide
 entre 5 y luego se suma 32. Escribe `fahrenheit(c)` y convierte toda
-la lista `[0, 20, 37, 100]` de una vez:
+la lista `[0 20 37 100]` de una vez:
 
 ```text
-[32.0, 68.0, 98.6, 212.0]
+[32.0 68.0 98.6 212.0]
 ```
 
 > **Pista:** empieza por la función para **un solo** número:
@@ -56,11 +56,11 @@ la lista `[0, 20, 37, 100]` de una vez:
 > ```rythme
 > fn fahrenheit(c) = c * 9 / 5 + 32
 >
-> print([0, 20, 37, 100] |> map(fahrenheit))
+> print([0 20 37 100] |> map(fahrenheit))
 > ```
 >
 > ```sortie
-> [32.0, 68.0, 98.6, 212.0]
+> [32.0 68.0 98.6 212.0]
 > ```
 >
 > Por qué funciona: `map` es como una máquina de sellar. Cada número
@@ -75,7 +75,7 @@ la lista `[0, 20, 37, 100]` de una vez:
 > | 4 | 100 | 900 | 180.0 | 212.0 |
 
 Prueba: cambia `/` por `//` (la división entera). Obtienes
-`[32, 68, 98, 212]`: el `.6` de 98.6 ha desaparecido, porque `333 // 5` vale 66.
+`[32 68 98 212]`: el `.6` de 98.6 ha desaparecido, porque `333 // 5` vale 66.
 
 ### Ejercicio 2: Las iniciales
 
@@ -118,10 +118,10 @@ para `"ada lovelace"` y `"Jean Paul Sartre"`.
 > "ada lovelace"
 >    │ split
 >    ▼
-> ["ada", "lovelace"]
+> ["ada" "lovelace"]
 >    │ map(inicial)
 >    ▼
-> ["A.", "L."]
+> ["A." "L."]
 >    │ join(" ")
 >    ▼
 > "A. L."
@@ -141,7 +141,7 @@ Nivel: ★☆☆
 10
 ```
 
-> **Pista:** `chars(palabra)` da la lista de las letras. `count(lista, f)`
+> **Pista:** `chars(palabra)` da la lista de las letras. `count(lista f)`
 > cuenta los elementos para los que `f` responde `true`. Para saber si una
 > letra es una vocal, búscala en el texto `"aeiouy"` con
 > `contains`.
@@ -149,10 +149,10 @@ Nivel: ★☆☆
 > **Solución**
 >
 > ```rythme
-> fn vocal?(letra) = contains("aeiouy", letra)
+> fn vocal?(letra) = contains("aeiouy" letra)
 >
 > palabra = "anticonstitucionalmente"
-> print(count(chars(palabra), vocal?))
+> print(count(chars(palabra) vocal?))
 > ```
 >
 > ```sortie
@@ -184,18 +184,19 @@ un nombre y un precio. Muestra el número de artículos y el total a pagar:
 3 artículos, total: 12 €
 ```
 
-> **Pista:** `len` cuenta los artículos. `sum(lista, f)` suma los
+> **Pista:** `len` cuenta los artículos. `sum(lista f)` suma los
 > valores que `f` da para cada elemento: aquí, el campo `precio`.
 
 > **Solución**
 >
 > ```rythme
 > cesta = [
->   {articulo: "pan", precio: 2},
->   {articulo: "queso", precio: 7},
->   {articulo: "zumo", precio: 3}
+>   {articulo: "pan" precio: 2}
+>   {articulo: "queso" precio: 7}
+>   {articulo: "zumo" precio: 3}
 > ]
-> total = sum(cesta, fn(a) = a.precio)
+>
+> total = sum(cesta fn(a) = a.precio)
 > print("{len(cesta)} artículos, total: {total} €")
 > ```
 >
@@ -214,7 +215,7 @@ un nombre y un precio. Muestra el número de artículos y el total a pagar:
 > | 2 | queso | 7 | 9 |
 > | 3 | zumo | 3 | 12 |
 
-Prueba: añade `{articulo: "manzanas", precio: 4}` a la cesta. El mensaje
+Prueba: añade `{articulo: "manzanas" precio: 4}` a la cesta. El mensaje
 se convierte en `4 artículos, total: 16 €`, sin cambiar nada más.
 
 > **Recuerda:** para una lista, piensa primero «¿qué hago con **un**
@@ -286,50 +287,66 @@ ingreso 50, retirada 20, ingreso 15, retirada 30
 Muestra el saldo después de cada operación y luego el saldo final:
 
 ```text
-[150, 130, 145, 115]
-115
+Saldo: 150 €
+Saldo: 130 €
+Saldo: 145 €
+Saldo: 115 €
+Saldo final: 115 €
 ```
 
-> **Pista:** escribe `aplicar(saldo, operacion)` que da el nuevo
-> saldo, con un `match` sobre el registro. Después, `fold` pasa el
-> saldo de una operación a la siguiente, y `scan` muestra cada paso.
+> **Pista:** escribe `aplicar(saldo operacion)` que da el nuevo
+> saldo, con un `match` sobre el registro. Después, un bucle `for` aplica las
+> operaciones una por una: `saldo = aplicar(saldo operacion)`.
 
 > **Solución**
 >
 > ```rythme
-> fn aplicar(saldo, operacion) = match operacion
->   {tipo: :ingreso, importe: m} -> saldo + m
->   {tipo: :retirada, importe: m} -> saldo - m
+> fn aplicar(saldo operacion) = match operacion
+>   {tipo: :ingreso importe: m} -> saldo + m
+>   {tipo: :retirada importe: m} -> saldo - m
 > end
 >
 > operaciones = [
->   {tipo: :ingreso, importe: 50},
->   {tipo: :retirada, importe: 20},
->   {tipo: :ingreso, importe: 15},
->   {tipo: :retirada, importe: 30}
+>   {tipo: :ingreso importe: 50}
+>   {tipo: :retirada importe: 20}
+>   {tipo: :ingreso importe: 15}
+>   {tipo: :retirada importe: 30}
 > ]
-> print(scan(operaciones, 100, aplicar))
-> print(fold(operaciones, 100, aplicar))
+>
+> saldo = 100
+>
+> for operacion in operaciones do
+>   saldo = aplicar(saldo operacion)
+>   print("Saldo: {saldo} €")
+> end
+>
+> print("Saldo final: {saldo} €")
 > ```
 >
 > ```sortie
-> [150, 130, 145, 115]
-> 115
+> Saldo: 150 €
+> Saldo: 130 €
+> Saldo: 145 €
+> Saldo: 115 €
+> Saldo final: 115 €
 > ```
 >
-> Por qué funciona: `fold` es como el cuaderno de un cajero. Empieza
+> Por qué funciona: el bucle es como el cuaderno de un cajero. Empieza
 > en 100, y cada línea del cuaderno usa el saldo de la línea
-> anterior. No se modifica nada: cada paso fabrica un saldo nuevo.
+> anterior. `aplicar` calcula el saldo nuevo, y `saldo = ...` lo guarda para
+> la vuelta siguiente.
 >
-> | Paso | saldo antes | tipo | importe | saldo después |
-> |------|-------------|------|---------|---------------|
+> | Vuelta | saldo antes | tipo | importe | saldo después |
+> |--------|-------------|------|---------|---------------|
 > | 1 | 100 | `:ingreso` | 50 | 150 |
 > | 2 | 150 | `:retirada` | 20 | 130 |
 > | 3 | 130 | `:ingreso` | 15 | 145 |
 > | 4 | 145 | `:retirada` | 30 | 115 |
 
 Prueba: cambia el 100 inicial por 0. El saldo final pasa a ser `15`,
-y el segundo elemento de `scan` pasa a ser `30`.
+y el segundo saldo mostrado pasa a ser `30`. Otra idea:
+`scan(operaciones 100 aplicar)` da todos los saldos de una vez, en una
+lista: `[150 130 145 115]`.
 
 ### Ejercicio 7: El cifrado César
 
@@ -337,7 +354,7 @@ Nivel: ★★☆
 
 Julio César ocultaba sus mensajes desplazando cada letra 3 posiciones en
 el alfabeto: `a` se convierte en `d`, `b` en `e`… y `z` vuelve al principio para
-convertirse en `c`. Escribe `cesar(mensaje, desplazamiento)` para un mensaje en
+convertirse en `c`. Escribe `cesar(mensaje desplazamiento)` para un mensaje en
 minúsculas sin acentos. Los espacios no cambian. Comprueba que un segundo
 desplazamiento de 23 (3 + 23 = 26, una vuelta completa) devuelve el mensaje original:
 
@@ -358,14 +375,14 @@ hola zoe
 > ```rythme
 > alfabeto = "abcdefghijklmnopqrstuvwxyz"
 >
-> fn desplazar(c, k) =
->   if contains(alfabeto, c) then char((char_code(c) - 97 + k) % 26 + 97) else c
+> fn desplazar(c k) =
+>   if contains(alfabeto c) then char((char_code(c) - 97 + k) % 26 + 97) else c
 >
-> fn cesar(mensaje, k) = chars(mensaje) |> map(fn(c) = desplazar(c, k)) |> join("")
+> fn cesar(mensaje k) = chars(mensaje) |> map(fn(c) = desplazar(c k)) |> join("")
 >
-> secreto = cesar("hola zoe", 3)
+> secreto = cesar("hola zoe" 3)
 > print(secreto)
-> print(cesar(secreto, 23))
+> print(cesar(secreto 23))
 > ```
 >
 > ```sortie
@@ -388,7 +405,7 @@ hola zoe
 > | `z` | 25 | 28 | 2 | `c` |
 > | espacio | | | | espacio (sin cambios) |
 
-Prueba: `cesar("abc", 1)` da `bcd`, y `cesar("abc", 26)` devuelve
+Prueba: `cesar("abc" 1)` da `bcd`, y `cesar("abc" 26)` devuelve
 `abc`: una vuelta completa no cambia nada.
 
 ### Ejercicio 8: La suma de las cifras
@@ -417,7 +434,7 @@ para 1234, 9 y 99.
 > fn suma_cifras(0) = 0
 > fn suma_cifras(n) = n % 10 + suma_cifras(n // 10)
 >
-> print(suma_cifras(1234), suma_cifras(9), suma_cifras(99))
+> print(suma_cifras(1234) suma_cifras(9) suma_cifras(99))
 > ```
 >
 > ```sortie
@@ -435,9 +452,9 @@ para 1234, 9 y 99.
 > | 4 | 1 | 1 | 0 | `4 + 3 + 2 + 1 + ...` |
 > | 5 | 0 | caso base | | `4 + 3 + 2 + 1 + 0` = 10 |
 
-Prueba: quita la línea `fn suma_cifras(0) = 0`. La función ya no
-se detiene nunca, porque `0 // 10` sigue valiendo 0. Rythme acaba
-deteniéndose con el error `E014`: «demasiadas llamadas anidadas».
+Prueba: quita la línea `fn suma_cifras(0) = 0`. La función se
+llamaría entonces sin fin, porque `0 // 10` sigue valiendo 0. Rythme detiene
+el programa con el error `E014`: «demasiadas llamadas anidadas».
 
 ### Ejercicio 9: Ordenar por inicial
 
@@ -447,26 +464,26 @@ Aquí tienes una lista de frutas. Agrúpalas por su primera letra y luego muestr
 las frutas que empiezan por `p`:
 
 ```text
-{p: ["pera", "piña", "plátano"], b: ["banana", "breva"], a: ["albaricoque"]}
-["pera", "piña", "plátano"]
+{p: ["pera" "piña" "plátano"] b: ["banana" "breva"] a: ["albaricoque"]}
+["pera" "piña" "plátano"]
 ```
 
-> **Pista:** `group_by(lista, f)` coloca los elementos en cajones:
+> **Pista:** `group_by(lista f)` coloca los elementos en cajones:
 > el nombre del cajón es lo que `f` responde para cada elemento. Aquí, `f`
 > da la primera letra.
 
 > **Solución**
 >
 > ```rythme
-> frutas = ["pera", "piña", "banana", "albaricoque", "breva", "plátano"]
-> por_letra = group_by(frutas, fn(f) = f[0])
+> frutas = ["pera" "piña" "banana" "albaricoque" "breva" "plátano"]
+> por_letra = group_by(frutas fn(f) = f[0])
 > print(por_letra)
 > print(por_letra.p)
 > ```
 >
 > ```sortie
-> {p: ["pera", "piña", "plátano"], b: ["banana", "breva"], a: ["albaricoque"]}
-> ["pera", "piña", "plátano"]
+> {p: ["pera" "piña" "plátano"] b: ["banana" "breva"] a: ["albaricoque"]}
+> ["pera" "piña" "plátano"]
 > ```
 >
 > Por qué funciona: `group_by` hace como alguien que clasifica el
@@ -499,57 +516,78 @@ cada letra seguida del número de veces que se repite **seguida**.
 Escribe `comprimir(palabra)`:
 
 ```text
-[["a", 3], ["b", 1], ["c", 2]]
+[["a" 3] ["b" 1] ["c" 2]]
 a3b1c2 z10
 ```
 
 La primera línea muestra los paquetes de `"aaabcc"`, la segunda los textos
 comprimidos de `"aaabcc"` y de `"zzzzzzzzzz"`.
 
-> **Pista:** escribe primero una función recursiva `paquetes(letras)`
-> sobre la lista de letras. Para la lista `[c, ..resto]`, `take_while`
-> toma de `resto` las letras iguales a `c`, y `drop` quita esas
-> letras.
+> **Pista:** escribe primero una función `paquetes(palabra)`. Un bucle `for`
+> lee las letras una por una. Guarda dos nombres: `letra`, la letra del
+> paquete actual, y `numero`, cuántas veces la has visto.
 
-> **Pista:** el caso base es la lista vacía, que da `[]`. Cada
-> paquete es una pequeña lista `[letra, número]`.
+> **Pista:** ¿la letra leída es la misma? Suma 1 a `numero`. ¿Es distinta? El
+> paquete ha terminado: guarda `[letra numero]` en el resultado con `push` y
+> empieza un paquete nuevo. No olvides el último paquete, después del bucle.
 
 > **Solución**
 >
 > ```rythme
-> fn paquetes([]) = []
-> fn paquetes([c, ..resto])
->   iguales = take_while(resto, fn(x) = x == c)
->   siguiente = drop(resto, len(iguales))
->   [[c, 1 + len(iguales)], ..paquetes(siguiente)]
+> fn paquetes(palabra)
+>   if palabra == "" then return []
+>   resultado = []
+>   letra = palabra[0]
+>   numero = 0
+>   for c in chars(palabra) do
+>     if c == letra then
+>       numero += 1
+>     else
+>       resultado = push(resultado [letra numero])
+>       letra = c
+>       numero = 1
+>     end
+>   end
+>   push(resultado [letra numero])
 > end
 >
-> fn comprimir(palabra) =
->   paquetes(chars(palabra)) |> map(fn(p) = "{p[0]}{p[1]}") |> join("")
+> fn comprimir(palabra)
+>   resultado = ""
+>   for [letra numero] in paquetes(palabra) do
+>     resultado += "{letra}{numero}"
+>   end
+>   resultado
+> end
 >
-> print(paquetes(chars("aaabcc")))
-> print(comprimir("aaabcc"), comprimir("zzzzzzzzzz"))
+> print(paquetes("aaabcc"))
+> print(comprimir("aaabcc") comprimir("zzzzzzzzzz"))
 > ```
 >
 > ```sortie
-> [["a", 3], ["b", 1], ["c", 2]]
+> [["a" 3] ["b" 1] ["c" 2]]
 > a3b1c2 z10
 > ```
 >
-> Por qué funciona: es como ordenar cuentas de colores. Se toma
-> la primera cuenta, se agarran todas las del mismo color que
-> siguen, se anota «color, número» y se vuelve a empezar con lo que
-> queda.
+> Por qué funciona: es como ordenar cuentas de colores. Mientras la cuenta
+> tiene el mismo color que la anterior, se cuenta. Cuando el color cambia, se
+> anota «color, número» y se vuelve a contar. Un texto vacío no tiene primera
+> letra: `return []` sale de la función enseguida.
 >
-> | Llamada | c | resto | iguales | siguiente | paquete |
-> |---------|---|-------|---------|-----------|---------|
-> | 1 | `a` | `a a b c c` | `a a` | `b c c` | `["a", 3]` |
-> | 2 | `b` | `c c` | (vacía) | `c c` | `["b", 1]` |
-> | 3 | `c` | `c` | `c` | (vacía) | `["c", 2]` |
-> | 4 | lista vacía | | | | caso base: `[]` |
+> | Vuelta | c | ¿`c == letra`? | letra | numero | resultado |
+> |--------|---|----------------|-------|--------|-----------|
+> | inicio | | | `a` | 0 | `[]` |
+> | 1 | `a` | `true` | `a` | 1 | `[]` |
+> | 2 | `a` | `true` | `a` | 2 | `[]` |
+> | 3 | `a` | `true` | `a` | 3 | `[]` |
+> | 4 | `b` | `false` | `b` | 1 | `[["a" 3]]` |
+> | 5 | `c` | `false` | `c` | 1 | `[["a" 3] ["b" 1]]` |
+> | 6 | `c` | `true` | `c` | 2 | `[["a" 3] ["b" 1]]` |
+> | fin | | | | | `[["a" 3] ["b" 1] ["c" 2]]` |
 
 Prueba: `comprimir("abab")` da `a1b1a1b1`. Las letras tienen que ir
 seguidas para formar un paquete: este texto no se comprime nada bien.
+Rythme también sabe hacer los paquetes: `chunk_by(chars("aaabcc") fn(c) = c)`
+da `[["a" "a" "a"] ["b"] ["c" "c"]]`.
 
 ### Ejercicio 11: Adivina el número
 
@@ -557,32 +595,39 @@ Nivel: ★★★
 
 Un número secreto está entre 1 y 100. La mejor estrategia: proponer el
 número del **medio**. Si es demasiado pequeño, se busca en la mitad alta;
-si es demasiado grande, en la mitad baja. Escribe
-`adivinar(secreto, bajo, alto, intentos)` que cuenta los intentos necesarios.
+si es demasiado grande, en la mitad baja. Escribe `adivinar(secreto)` que
+cuenta los intentos necesarios.
 Para los secretos 37, 50, 1 y 100:
 
 ```text
 3 1 6 7
 ```
 
-> **Pista:** el medio se calcula con la división entera:
-> `(bajo + alto) // 2`. Tres casos: encontrado, demasiado pequeño, demasiado grande.
+> **Pista:** guarda cuatro nombres: `bajo` (1 al principio), `alto` (100),
+> `medio` e `intentos`. El medio se calcula con la división entera:
+> `(bajo + alto) // 2`.
 
-> **Pista:** «demasiado pequeño» quiere decir que el secreto está por encima del
-> medio: se vuelve a empezar con `medio + 1` como nuevo `bajo`, y un intento
-> más.
+> **Pista:** repite con `while medio != secreto do`. «Demasiado pequeño»
+> quiere decir que el secreto está por encima del medio: `bajo` pasa a ser
+> `medio + 1`. «Demasiado grande»: `alto` pasa a ser `medio - 1`.
 
 > **Solución**
 >
 > ```rythme
-> fn adivinar(secreto, bajo, alto, intentos)
->   medio = (bajo + alto) // 2
->   if medio == secreto then intentos
->   else if medio < secreto then adivinar(secreto, medio + 1, alto, intentos + 1)
->   else adivinar(secreto, bajo, medio - 1, intentos + 1)
+> fn adivinar(secreto)
+>   bajo = 1
+>   alto = 100
+>   medio = 50
+>   intentos = 1
+>   while medio != secreto do
+>     if medio < secreto then bajo = medio + 1 else alto = medio - 1
+>     medio = (bajo + alto) // 2
+>     intentos += 1
+>   end
+>   intentos
 > end
 >
-> print(adivinar(37, 1, 100, 1), adivinar(50, 1, 100, 1), adivinar(1, 1, 100, 1), adivinar(100, 1, 100, 1))
+> print(adivinar(37) adivinar(50) adivinar(1) adivinar(100))
 > ```
 >
 > ```sortie
@@ -606,9 +651,11 @@ Para los secretos 37, 50, 1 y 100:
 >             26 ── 49                       intento 3: ¡37!
 > ```
 
-Prueba: añade `print(bajo, alto, medio)` justo después de la línea
-`medio = ...`. El programa muestra entonces cada intento, y puedes
-compararlo con tu tabla.
+Prueba: añade `print(bajo alto medio)` justo después de la línea
+`medio = (bajo + alto) // 2`. El programa muestra entonces cada intento
+nuevo, y puedes compararlo con tu tabla. Cuidado: el secreto tiene que estar
+entre 1 y 100. Con 200, el bucle no se pararía nunca (Ctrl+C detiene el
+programa).
 
 ### Ejercicio 12: La calculadora polaca
 
@@ -633,40 +680,42 @@ para `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` y `"3 4"`.
 > **Pista:** usa una **pila**, como una pila de platos: un
 > número se pone encima; una operación toma los dos platos de
 > arriba, calcula y vuelve a poner el resultado. Con una lista, la parte de arriba es el
-> primer elemento: `[n, ..pila]` pone `n`.
+> primer elemento: `[n ..pila]` pone `n`.
 
-> **Pista:** escribe `paso(pila, palabra)` que da `Ok(nueva_pila)` o
-> `Err(mensaje)`, y luego una función recursiva `evaluar(palabras, pila)` que
-> usa `?` para pararse en el primer error (ver
-> [gestionar los errores](erreurs.md)).
+> **Pista:** escribe `paso(pila palabra)` que da `Ok(nueva_pila)` o
+> `Err(mensaje)`. En `rpn`, un bucle `for` lee las palabras una por una, con
+> `pila = paso(pila palabra)?`: el `?` sale de la función en el primer error
+> (ver [gestionar los errores](erreurs.md)).
 
 > **Solución**
 >
 > ```rythme
-> operadores = ["+", "-", "*"]
+> operadores = ["+" "-" "*"]
 >
-> fn calcular(op, a, b) = match op
+> fn calcular(op a b) = match op
 >   "+" -> a + b
 >   "-" -> a - b
 >   _ -> a * b
 > end
 >
-> fn paso([b, a, ..resto], op) if contains(operadores, op) =
->   Ok([calcular(op, a, b), ..resto])
-> fn paso(_, op) if contains(operadores, op) = Err("falta un número antes de {op}")
-> fn paso(pila, palabra)
+> fn paso([b a ..resto] op) if contains(operadores op) =
+>   Ok([calcular(op a b) ..resto])
+> fn paso(_ op) if contains(operadores op) = Err("falta un número antes de {op}")
+> fn paso(pila palabra)
 >   n = parse_int(palabra)?
->   Ok([n, ..pila])
+>   Ok([n ..pila])
 > end
 >
-> fn evaluar([], [resultado]) = Ok(resultado)
-> fn evaluar([], _) = Err("quedan varios números")
-> fn evaluar([palabra, ..resto], pila)
->   nueva = paso(pila, palabra)?
->   evaluar(resto, nueva)
+> fn rpn(texto)
+>   pila = []
+>   for palabra in split(texto) do
+>     pila = paso(pila palabra)?
+>   end
+>   match pila
+>     [resultado] -> Ok(resultado)
+>     _ -> Err("quedan varios números")
+>   end
 > end
->
-> fn rpn(texto) = evaluar(split(texto), [])
 >
 > print(rpn("3 4 +"))
 > print(rpn("3 4 + 2 *"))
@@ -683,17 +732,18 @@ para `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` y `"3 4"`.
 > Err("quedan varios números")
 > ```
 >
-> Por qué funciona: la pila guarda los números que esperan. Cuidado con
+> Por qué funciona: la pila guarda los números que esperan. Al final, tiene
+> que contener un solo número, `[resultado]`: es la respuesta. Cuidado con
 > el orden: la parte de arriba de la pila es el **segundo** número (`b`), de ahí
-> `calcular(op, a, b)` y no `(op, b, a)`. Para `10 2 3 * -`:
+> `calcular(op a b)` y no `(op b a)`. Para `10 2 3 * -`:
 >
 > | Paso | palabra | pila antes | pila después |
 > |------|---------|------------|--------------|
 > | 1 | `10` | `[]` | `[10]` |
-> | 2 | `2` | `[10]` | `[2, 10]` |
-> | 3 | `3` | `[2, 10]` | `[3, 2, 10]` |
-> | 4 | `*` | `[3, 2, 10]` | `[6, 10]` (2 × 3) |
-> | 5 | `-` | `[6, 10]` | `[4]` (10 − 6) |
+> | 2 | `2` | `[10]` | `[2 10]` |
+> | 3 | `3` | `[2 10]` | `[3 2 10]` |
+> | 4 | `*` | `[3 2 10]` | `[6 10]` (2 × 3) |
+> | 5 | `-` | `[6 10]` | `[4]` (10 − 6) |
 > | fin | | `[4]` | `Ok(4)` |
 >
 > ```text
@@ -705,7 +755,8 @@ para `"3 4 +"`, `"3 4 + 2 *"`, `"10 2 3 * -"`, `"3 +"` y `"3 4"`.
 > ```
 
 Prueba: `print(rpn("3 x +"))`. La palabra `x` no es un número:
-`parse_int` da un error, y `?` lo hace subir hasta el final.
+`parse_int` da un error, y cada `?` lo transmite: `rpn` se para y da
+`Err("\"x\" no es un número entero")`.
 
 > **Recuerda:** para un ejercicio difícil, haz la tabla paso a paso
 > **antes** de escribir el código. Si sabes hacerlo a mano, sabes
@@ -716,7 +767,7 @@ Prueba: `print(rpn("3 x +"))`. La palabra `x` no es un número:
 ¡Enhorabuena! Has terminado las tres series de ejercicios de este recorrido. Para
 seguir:
 
-- `rythme exercise list` propone otros 30 ejercicios, comprobados por
+- `rythme exercise list` propone otros 36 ejercicios, comprobados por
   tests;
 - [los proyectos guiados](projets.md) lo reúnen todo en programas
   de verdad;

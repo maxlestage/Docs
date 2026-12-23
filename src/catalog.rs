@@ -442,7 +442,7 @@ pub static TRACKS: [Track; 8] = [
         title: "Apprendre Rythme",
         language: true,
         tagline: "Plus simple que Python, aussi agréable que Ruby, sûr comme Rust.",
-        description: "Apprenez Rythme pas à pas : valeurs, fonctions, texte, listes et enregistrements, style fonctionnel, types et match, erreurs, modules, fichiers, tests, projets guidés et exercices corrigés.",
+        description: "Apprenez Rythme pas à pas : valeurs, conditions, boucles, fonctions, texte, listes et enregistrements, style fonctionnel, types et match, erreurs, modules, fichiers, tests, projets guidés et exercices corrigés.",
         ext: "ry",
         site: ("Rythme sur GitHub", "https://github.com/maxlestage/Rythme"),
         pages: pages!("rythme":

@@ -4,10 +4,10 @@ Cette page rassemble les douze surprises qui bloquent le plus souvent les début
 
 > **Objectifs :**
 >
-> - vous saurez pourquoi une valeur ne change jamais, et quoi écrire à la place ;
-> - vous saurez remplacer une boucle et une valeur `null` ;
+> - vous saurez pourquoi une liste ne change jamais sur place, et quoi écrire à la place ;
+> - vous saurez écrire une boucle sans vous tromper, et remplacer une valeur `null` ;
 > - vous saurez éviter les pièges des nombres : `/`, `//` et `0.1 + 0.2` ;
-> - vous saurez pourquoi un texte et un nombre ne se mélangent pas ;
+> - vous saurez ce que fait `+` entre un texte et un nombre ;
 > - vous saurez lire les messages de Rythme quand vous tombez dans un piège.
 
 ## Comment lire cette page
@@ -29,69 +29,78 @@ vous surprend.
 
 ## Les pièges des valeurs
 
-### 1. On ne change pas la valeur d'un nom
+### 1. Une fonction ne change pas un nom du dehors
 
-**Vous attendez :** `total = total + 1` ajoute 1 à `total`, comme dans
-presque tous les langages.
+**Vous attendez :** une fonction `ajouter` peut augmenter le `total` écrit
+au-dessus d'elle.
 
 ```rythme norun
-total = 1
-total = total + 1
+total = 10
+
+fn ajouter(n)
+  total += n
+end
+
+ajouter(5)
 print(total)
 ```
 
 ```text
-erreur[E011]: `total` est déjà défini
- --> main.ry:2:1
+erreur[E011]: `total` est défini en dehors de cette fonction, qui ne peut pas le changer
+ --> main.ry:4:3
   |
-2 | total = total + 1
-  | ^^^^^ défini à nouveau ici
+4 |   total += n
+  |   ^^^^^ changé ici
   |
-1 | total = 1
-  | ----- défini une première fois ici
+1 | total = 10
+  | ----- défini ici
   |
-  = aide: les valeurs ne changent jamais en Rythme : donnez un nouveau nom à la nouvelle valeur, comme `total2 = total + 1`
+  = aide: une fonction ne peut pas changer le `total` du dehors : faites de la nouvelle valeur la dernière ligne de `ajouter`, et gardez-la là où vous l'appelez :
+        total = ajouter(...)
   = en savoir plus : `rythme explain E011`
 ```
 
-**Pourquoi :** en Rythme, une [valeur](../debuter/glossaire.md#valeur) est
-[immuable](../debuter/glossaire.md#immuable) : elle ne change jamais. Un nom
-est une étiquette collée pour de bon sur une boîte.
+**Pourquoi :** un nom est une étiquette collée sur une
+[valeur](../debuter/glossaire.md#valeur). Vous pouvez la déplacer quand vous
+voulez : `total = total + 5` et `total += 5` marchent très bien.
 
 ```text
- total ──► [ 1 ]        total2 ──► [ 2 ]
- (étiquette collée)     (nouvelle étiquette, nouvelle boîte)
+ total ──► [ 10 ]     puis total += 5     total ──► [ 15 ]
 ```
 
-**La correction :** donnez un nouveau nom à la nouvelle valeur.
+Mais une fonction travaille dans son coin : elle reçoit des valeurs et en
+renvoie une. Elle ne touche pas aux étiquettes des autres. Ainsi, un appel
+ne change jamais rien en cachette.
+
+**La correction :** la fonction **renvoie** le nouveau total, et le code qui
+l'appelle le garde.
 
 ```rythme
-total = 1
-total2 = total + 1
-print(total, total2)
+fn ajouter(total n) = total + n
+
+total = 10
+total = ajouter(total 5)
+print(total)
 ```
 
 ```sortie
-1 2
+15
 ```
 
-`+=` et `++` n'existent pas non plus, pour la même raison.
-
-Essayez : remplacez `total2` par `total` sur la deuxième ligne. Rythme
-refuse le programme avant même de le lancer.
+Essayez : ajoutez la ligne `total += 1` avant le `print`. Vous obtenez 16.
 
 ### 2. push et put ne modifient rien
 
-**Vous attendez :** `push(courses, "œufs")` ajoute les œufs à la liste.
+**Vous attendez :** `push(courses "œufs")` ajoute les œufs à la liste.
 
 ```rythme
-courses = ["pain", "lait"]
-push(courses, "œufs")
+courses = ["pain" "lait"]
+push(courses "œufs")
 print(courses)
 ```
 
 ```sortie
-["pain", "lait"]
+["pain" "lait"]
 ```
 
 Les œufs ont disparu ! Rythme vous avait pourtant prévenu, avec un
@@ -101,39 +110,39 @@ avertissement :
 avertissement[W008]: le résultat de `push` est perdu
  --> main.ry:2:1
   |
-2 | push(courses, "œufs")
-  | ^^^^^^^^^^^^^^^^^^^^^ cette valeur est perdue
+2 | push(courses "œufs")
+  | ^^^^^^^^^^^^^^^^^^^^ cette valeur est perdue
   |
-  = aide: les valeurs ne changent jamais : `push(list, x)` donne une nouvelle valeur, et ne modifie rien.
-      Pour la garder, donnez-lui un nom : `nouveau = push(list, x)`
+  = aide: `push(list x)` donne une nouvelle valeur, et ne modifie rien : `courses` reste comme il est.
+      Pour changer `courses`, donnez-lui la nouvelle valeur :
+        courses = push(courses "œufs")
 ```
 
-**Pourquoi :** `push` fabrique une **nouvelle** liste. Comme personne ne lui
-donne de nom, elle est perdue. C'est pareil pour `put` sur un
+**Pourquoi :** une liste est [immuable](../debuter/glossaire.md#immuable) :
+elle ne change jamais sur place. `push` fabrique une **nouvelle** liste. Comme
+personne ne lui donne de nom, elle est perdue. C'est pareil pour `put` sur un
 [dictionnaire](../debuter/glossaire.md#dictionnaire).
 
-**La correction :** gardez le résultat sous un nouveau nom.
+**La correction :** donnez la nouvelle liste au nom.
 
 ```rythme
-courses = ["pain", "lait"]
-courses2 = push(courses, "œufs")
+courses = ["pain" "lait"]
+courses = push(courses "œufs")
 print(courses)
-print(courses2)
 ```
 
 ```sortie
-["pain", "lait"]
-["pain", "lait", "œufs"]
+["pain" "lait" "œufs"]
 ```
 
 C'est comme une photocopie de la liste de courses : vous écrivez sur la
-copie, l'original ne bouge pas.
+copie, puis vous collez l'étiquette `courses` sur la copie.
 
 Un champ d'[enregistrement](../debuter/glossaire.md#enregistrement) ne se
 modifie pas non plus :
 
 ```rythme norun
-ada = {nom: "Ada", age: 36}
+ada = {nom: "Ada" age: 36}
 ada.age = 37
 ```
 
@@ -147,67 +156,141 @@ erreur[E001]: impossible de donner une valeur à ceci
 2 | ada.age = 37
   |         - `=` donne un nom à une valeur
   |
-  = aide: les enregistrements ne peuvent pas être modifiés ; construisez-en un nouveau : `nouveau = {..ancien, age: valeur}`
+  = aide: un enregistrement ne se change pas sur place : donnez à son nom un nouvel enregistrement, le même avec un autre `age` :
+        ada = {..ada age: 37}
   = en savoir plus : `rythme explain E001`
 ```
 
-On construit une copie avec un champ changé :
+On construit une copie avec un champ changé, et on la donne au nom. Pour
+remplacer un élément d'une liste, `notes[0] = 20` est refusé de la même
+façon : c'est `set_at(liste position valeur)` qui fait la copie.
 
 ```rythme
-ada = {nom: "Ada", age: 36}
-ada2 = {..ada, age: 37}
-print(ada, ada2)
+ada = {nom: "Ada" age: 36}
+ada = {..ada age: 37}
+print(ada)
+
+notes = [12 15 9]
+notes = set_at(notes 0 20)
+print(notes)
 ```
 
 ```sortie
-{nom: "Ada", age: 36} {nom: "Ada", age: 37}
+{nom: "Ada" age: 37}
+[20 15 9]
 ```
 
-> **À retenir :** en Rythme, rien ne se modifie. On fabrique une nouvelle
-> valeur, et on lui donne un nouveau nom.
+> **À retenir :** un nom peut recevoir une nouvelle valeur, mais une liste ou
+> un enregistrement ne change jamais sur place. On fabrique le nouveau, et on
+> le redonne au nom : `courses = push(courses "œufs")`.
 
-### 3. Il n'y a pas de boucle for ni while
+### 3. Une boucle a besoin de do, et break n'existe pas
 
-**Vous attendez :** une [boucle](../debuter/glossaire.md#boucle) `for` pour
-répéter.
+**Vous attendez (en Python) :** deux points ouvrent la
+[boucle](../debuter/glossaire.md#boucle).
 
 ```rythme norun
-for x in [1, 2]
+for x in [1 2 3]:
   print(x)
-end
 ```
 
 ```text
-erreur[E001]: `for` n'est pas utilisé en Rythme
- --> main.ry:1:1
+erreur[E001]: il faut ici `do`, mais il y a `:`
+ --> main.ry:1:17
   |
-1 | for x in [1, 2]
-  | ^^^ vient d'un autre langage
+1 | for x in [1 2 3]:
+  |                 ^ il faut ici `do`
   |
-  = aide: Rythme n'a pas de boucles. Travaillez sur toute la liste à la place :
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      ou écrivez une fonction récursive. Voir `rythme help functional`.
+  = aide: le corps d'une boucle commence par `do` et finit par `end`, pas par `:` ni par des accolades
+  = aide: une boucle `for` s'écrit :
+        for x in liste do
+          print(x)
+        end
   = en savoir plus : `rythme explain E001`
 ```
 
-**Pourquoi :** une boucle change un compteur à chaque tour. Or rien ne
-change en Rythme. On dit plutôt « fais ceci pour toute la liste ».
+**Pourquoi :** en Rythme, le corps d'une boucle va de `do` à `end`. C'est vrai
+pour `for` comme pour `while`.
 
-**La correction :** `each` pour **faire** quelque chose avec chaque élément,
-`map` pour **calculer** une nouvelle liste.
+**La correction :**
 
 ```rythme
-[1, 2, 3] |> each(fn(x) = print("élément {x}"))
-doubles = [1, 2, 3] |> map(fn(x) = x * 2)
-print(doubles)
+for x in [1 2 3] do
+  print("élément {x}")
+end
+
+n = 3
+
+while n > 0 do
+  print("encore {n}")
+  n -= 1
+end
 ```
 
 ```sortie
 élément 1
 élément 2
 élément 3
-[2, 4, 6]
+encore 3
+encore 2
+encore 1
+```
+
+> **Attention :** sans la ligne `n -= 1`, la condition `n > 0` resterait vraie
+> et la boucle ne finirait jamais. Si cela vous arrive, `Ctrl+C` arrête le
+> programme.
+
+**Vous attendez aussi :** `break` pour sortir d'une boucle avant la fin.
+
+```rythme norun
+for nom in ["Ada" "Bob" "Eve"] do
+  if nom == "Bob" then break
+  print(nom)
+end
+```
+
+```text
+erreur[E001]: `break` n'est pas utilisé en Rythme
+ --> main.ry:2:24
+  |
+2 |   if nom == "Bob" then break
+  |                        ^^^^^ vient d'un autre langage
+  |
+  = aide: Rythme n'a pas de `break` : dites dans la condition quand la boucle continue (`while not trouve and i < n do`),
+      ou mettez la boucle dans une fonction et quittez-la avec `return`
+  = en savoir plus : `rythme explain E001`
+```
+
+**La correction :** mettez la boucle dans une fonction. `return` quitte la
+fonction, donc aussi la boucle.
+
+```rythme
+fn chercher(noms cherche)
+  for nom in noms do
+    if nom == cherche then return "trouvé"
+  end
+  "absent"
+end
+
+print(chercher(["Ada" "Bob" "Eve"] "Bob"))
+print(chercher(["Ada" "Bob" "Eve"] "Zoé"))
+```
+
+```sortie
+trouvé
+absent
+```
+
+Enfin, pour **calculer** une nouvelle liste, pas besoin de boucle : `map` est
+plus court.
+
+```rythme
+doubles = [1 2 3] |> map(fn(x) = x * 2)
+print(doubles)
+```
+
+```sortie
+[2 4 6]
 ```
 
 Voici ce que fait `map`, élément par élément :
@@ -215,13 +298,12 @@ Voici ce que fait `map`, élément par élément :
 | Étape | x | x * 2 | Liste fabriquée |
 |-------|---|-------|-----------------|
 | 1 | 1 | 2 | `[2]` |
-| 2 | 2 | 4 | `[2, 4]` |
-| 3 | 3 | 6 | `[2, 4, 6]` |
+| 2 | 2 | 4 | `[2 4]` |
+| 3 | 3 | 6 | `[2 4 6]` |
 
-Pour une boucle « tant que », écrivez une fonction qui s'appelle elle-même
-(voir [les boucles](boucles.md#repeter-avec-la-recursion)).
+Tout est expliqué dans [les boucles](boucles.md).
 
-Essayez : remplacez `x * 2` par `x * x`. Vous obtenez `[1, 4, 9]`.
+Essayez : remplacez `x * 2` par `x * x`. Vous obtenez `[1 4 9]`.
 
 ### 4. Il n'y a pas de null
 
@@ -249,7 +331,7 @@ de nombreux plantages. Rythme range plutôt la valeur dans une boîte, une
 quelque chose, `None` quand la boîte est vide.
 
 ```rythme
-print(first(["a", "b"]), first([]))
+print(first(["a" "b"]) first([]))
 ```
 
 ```sortie
@@ -261,8 +343,8 @@ erreur. On l'ouvre avec `unwrap_or`, en donnant une valeur de secours :
 
 ```rythme
 vide = first([]) |> unwrap_or(0)
-plein = first([5, 6]) |> unwrap_or(0)
-print(vide + 1, plein + 1)
+plein = first([5 6]) |> unwrap_or(0)
+print(vide + 1 plein + 1)
 ```
 
 ```sortie
@@ -271,7 +353,7 @@ print(vide + 1, plein + 1)
 
 Les options sont expliquées en détail dans [gérer les erreurs](erreurs.md).
 
-> **À retenir :** pas de `for`, pas de `null`. Rythme vous dit quoi écrire à
+> **À retenir :** pas de `break`, pas de `null`. Rythme vous dit quoi écrire à
 > la place, dans la ligne `aide:`.
 
 ## Les pièges des nombres et des textes
@@ -281,7 +363,7 @@ Les options sont expliquées en détail dans [gérer les erreurs](erreurs.md).
 **Vous attendez :** `6 / 3` vaut `2`.
 
 ```rythme
-print(6 / 3, 7 / 2, 7 // 2)
+print(6 / 3 7 / 2 7 // 2)
 ```
 
 ```sortie
@@ -296,7 +378,7 @@ division tombe juste. Pour un [entier](../debuter/glossaire.md#entier)
 Le piège arrive quand on se sert du résultat comme position :
 
 ```rythme norun
-notes = [12, 15, 9, 18]
+notes = [12 15 9 18]
 milieu = len(notes) / 2
 print(notes[milieu])
 ```
@@ -308,15 +390,16 @@ erreur[E005]: un indice doit être un nombre entier (Int), mais a reçu une vale
 3 | print(notes[milieu])
   |             ^^^^^^
   |
+  = aide: `/` donne toujours un Float : pour un nombre entier, divisez avec `//`, comme `(a + b) // 2`, ou coupez les décimales : `int(milieu)`
   = en savoir plus : `rythme explain E005`
 ```
 
 **La correction :** `//` donne un entier.
 
 ```rythme
-notes = [12, 15, 9, 18]
+notes = [12 15 9 18]
 milieu = len(notes) // 2
-print(milieu, notes[milieu])
+print(milieu notes[milieu])
 ```
 
 ```sortie
@@ -331,7 +414,7 @@ Essayez : affichez `type_of(4 / 2)` puis `type_of(4 // 2)`. Vous lisez
 **Vous attendez :** `0.1 + 0.2 == 0.3` vaut `true`.
 
 ```rythme
-print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
+print(0.1 + 0.2 0.1 + 0.2 == 0.3)
 ```
 
 ```sortie
@@ -347,63 +430,94 @@ Rythme : Python, JavaScript et Ruby font pareil.
 (des centimes au lieu des euros).
 
 ```rythme
-print(round(0.1 + 0.2, 2) == 0.3, 10 + 20 == 30)
+print(round(0.1 + 0.2 2) == 0.3 10 + 20 == 30)
 ```
 
 ```sortie
 true true
 ```
 
-### 7. Un texte et un nombre ne s'additionnent pas
+### 7. Avec un texte, + colle au lieu d'additionner
 
-**Vous attendez :** `"âge : " + 36` donne `"âge : 36"`.
+**Vous attendez :** `"3" + 4` donne `7`.
+
+```rythme
+print("3" + 4)
+print("âge : " + 36)
+```
+
+```sortie
+34
+âge : 36
+```
+
+**Pourquoi :** entre un texte et un nombre, `+` **colle** les deux et donne un
+texte. C'est pratique pour afficher `âge : 36`. Mais `"3"`, entre guillemets,
+est un texte, pas le nombre 3. Et `input` donne toujours un texte, même quand
+on tape des chiffres.
+
+Le même piège, plus discret : `+` avance de gauche à droite.
+
+```rythme
+a = 2
+b = 3
+print("Total : " + a + b)
+print("Total : {a + b}")
+```
+
+```sortie
+Total : 23
+Total : 5
+```
+
+La première ligne colle `2`, puis `3`. La deuxième calcule `a + b` entre les
+accolades, puis insère le résultat.
+
+Seul `+` accepte ce mélange. Les autres calculs sont refusés :
 
 ```rythme norun
-age = 36
-print("âge : " + age)
+prix = "12"
+print(prix - 2)
 ```
 
 ```text
-erreur[E005]: impossible d'utiliser `+` avec Text et Int
- --> main.ry:2:16
+erreur[E005]: impossible d'utiliser `-` avec Text et Int
+ --> main.ry:2:12
   |
-2 | print("âge : " + age)
-  |                ^ Text "âge : " + Int
+2 | print(prix - 2)
+  |            ^ Text - Int 2
   |
-  = aide: pour construire un texte contenant une valeur, utilisez des accolades : "total : {x}"
-      ou convertissez d'abord la valeur : text(x)
+  = aide: convertissez d'abord le texte en nombre, avec `int(t)` ou `float(t)`
   = en savoir plus : `rythme explain E005`
 ```
 
-**Pourquoi :** Rythme ne devine jamais. `"3" + 4`, est-ce `"34"` ou `7` ?
-Plutôt que de choisir en silence, il refuse. Pour la même raison, un texte
-n'est jamais égal à un nombre :
+Et un texte n'est jamais égal à un nombre :
 
 ```rythme
-print("1" == 1, 1 == 1.0)
+print("1" == 1 1 == 1.0)
 ```
 
 ```sortie
 false true
 ```
 
-**La correction :** mettez la valeur entre accolades, ou convertissez-la
-avec `text`.
+**La correction :** changez d'abord le texte en nombre avec `int`.
 
 ```rythme
-age = 36
-print("âge : {age}", "âge : " + text(age))
+prix = "12"
+print(int(prix) - 2 int("3") + 4)
 ```
 
 ```sortie
-âge : 36 âge : 36
+10 7
 ```
 
-Dans l'autre sens, `parse_int` lit un nombre dans un texte. Mais il donne
-une boîte `Ok(42)`, pas `42`, car le texte n'est peut-être pas un nombre :
+Si le texte peut ne pas être un nombre, `int` risque d'arrêter le programme.
+Utilisez alors `parse_int`. Il donne une boîte `Ok(42)`, pas `42` : ouvrez-la
+avec `unwrap_or`.
 
 ```rythme
-print(parse_int("42"), parse_int("bonjour"))
+print(parse_int("42") parse_int("bonjour"))
 n = parse_int("42") |> unwrap_or(0)
 print(n + 1)
 ```
@@ -413,49 +527,63 @@ Ok(42) Err("\"bonjour\" n'est pas un nombre entier")
 43
 ```
 
-> **À retenir :** un texte reste un texte, un nombre reste un nombre. Pour
-> passer de l'un à l'autre : `"{x}"` ou `text(x)` dans un sens,
-> `parse_int` dans l'autre.
+> **À retenir :** pour afficher une valeur dans un texte, écrivez `"{x}"`. Pour
+> calculer avec un texte, changez-le d'abord en nombre : `int` ou `parse_int`.
 
 ## Les pièges de l'écriture
 
-### 8. Un if a toujours un else
+### 8. Un if qui donne une valeur a besoin d'un else
 
-**Vous attendez :** un `if` sans `else`, qui ne fait rien quand la
-condition est fausse.
+**Vous attendez :** sans `else`, `signe` reçoit « rien » quand la condition
+est fausse.
 
 ```rythme norun
 x = 5
-if x > 0 then print("positif")
+signe = if x > 0 then "positif"
+print(signe)
 ```
 
 ```text
 erreur[E019]: ce `if` n'a pas de `else`
- --> main.ry:2:1
+ --> main.ry:2:9
   |
-2 | if x > 0 then print("positif")
-  | ^^ chaque `if` doit avoir un `else`
+2 | signe = if x > 0 then "positif"
+  |         ^^ sa valeur est utilisée : il lui faut les deux cas
   |
-3 | 
-  | - `else` attendu ici
+3 | print(signe)
+  | ----- `else` attendu ici
   |
-  = aide: en Rythme, `if` donne toujours une valeur, il lui faut donc les deux cas :
+  = aide: pour donner une valeur, `if` a besoin des deux cas :
         if age >= 18 then "majeur" else "mineur"
   = en savoir plus : `rythme explain E019`
 ```
 
-**Pourquoi :** en Rythme, `if` donne une valeur, comme un calcul. Il lui
-faut une valeur pour les deux cas.
+**Pourquoi :** ici, `if` donne une valeur, comme un calcul. Il lui faut une
+valeur dans les deux cas.
 
-**La correction :** quand il n'y a rien à faire, donnez la valeur vide `()`.
+**La correction :** ajoutez `else`.
 
 ```rythme
 x = 5
-if x > 0 then print("positif") else ()
+signe = if x > 0 then "positif" else "négatif ou zéro"
+print(signe)
 ```
 
 ```sortie
 positif
+```
+
+Quand `if` **fait** quelque chose, sans donner de valeur, le `else` n'est pas
+obligatoire :
+
+```rythme
+x = 5
+if x > 0 then print("x est positif")
+if x > 100 then print("x est très grand")
+```
+
+```sortie
+x est positif
 ```
 
 Autre surprise : la [condition](../debuter/glossaire.md#condition) doit
@@ -497,10 +625,7 @@ erreur[E020]: il manque `end` pour fermer ce `fn`
 1 | fn double(x)
   | ^^ ce `fn` n'est jamais fermé
   |
-4 | 
-  | - le code se termine ici
-  |
-  = aide: ajoutez `end` sur sa propre ligne après la dernière ligne du bloc
+  = aide: ajoutez `end` sur sa propre ligne, après la ligne 2
   = en savoir plus : `rythme explain E020`
 ```
 
@@ -514,6 +639,7 @@ erreur[E020]: il manque `end` pour fermer ce `fn`
 fn double(x)
   x * 2
 end
+
 print(double(4))
 ```
 
@@ -527,8 +653,9 @@ fn double(x)      ◄── ouvre le bloc
 end               ◄── ferme le bloc
 ```
 
-Une fonction d'une seule ligne n'a pas besoin de `end` :
-`fn double(x) = x * 2`.
+C'est pareil pour un `if`, un `for`, un `while` ou un `match` écrits sur
+plusieurs lignes. Sur une seule ligne, pas de `end` : `fn double(x) = x * 2`,
+`for x in [1 2] do print(x)`.
 
 > **Astuce :** `rythme fmt main.ry` remet les espaces au bon endroit pour
 > vous.
@@ -566,13 +693,13 @@ Total = 3
 ```
 
 ```text
-erreur[E003]: constructeur inconnu `Total`
+erreur[E003]: `Total` ne peut pas nommer une valeur : il commence par une majuscule
  --> main.ry:1:1
   |
 1 | Total = 3
-  | ^^^^^ non défini
+  | ^^^^^ une majuscule
   |
-  = aide: les constructeurs se définissent avec `type` : `type Nom = Total(champ) | Autre`
+  = aide: un nom de valeur commence par une minuscule : `total = 3` (les majuscules sont pour les types et leurs cas)
   = en savoir plus : `rythme explain E003`
 ```
 
@@ -584,8 +711,8 @@ variantes (voir [vos propres types](types.md)). Écrivez `total = 3`.
 **Vous attendez :** le premier élément est à la position 1.
 
 ```rythme
-notes = [12, 15, 9]
-print(notes[0], notes[2], notes[-1])
+notes = [12 15 9]
+print(notes[0] notes[2] notes[-1])
 ```
 
 ```sortie
@@ -594,14 +721,14 @@ print(notes[0], notes[2], notes[-1])
 
 ```text
  position :   0    1    2
- notes    : [ 12 , 15 , 9 ]
-                        -1  (le dernier, en comptant depuis la fin)
+ notes    : [ 12   15   9 ]
+                       -1  (le dernier, en comptant depuis la fin)
 ```
 
 Le dernier élément d'une liste de 3 est donc à la position 2, pas 3 :
 
 ```rythme norun
-fruits = ["pomme", "poire", "kiwi"]
+fruits = ["pomme" "poire" "kiwi"]
 print(fruits[3])
 ```
 
@@ -617,12 +744,46 @@ erreur[E007]: l'indice 3 est hors limites : la liste a 3 élément(s)
   = en savoir plus : `rythme explain E007`
 ```
 
-**La correction :** `fruits[-1]` pour le dernier, ou `get(fruits, 3)` qui
+**La correction :** `fruits[-1]` pour le dernier, ou `get(fruits 3)` qui
 donne `None` au lieu de s'arrêter.
 
-### 12. Une ligne qui commence par - est une nouvelle ligne de code
+### 12. La place du signe - compte
 
-**Vous attendez :** un long calcul peut continuer sur la ligne suivante.
+**Vous attendez :** `prix -remise` est une soustraction.
+
+```rythme
+prix = 10
+remise = 3
+print(prix -remise)
+```
+
+```sortie
+10 -3
+```
+
+**Pourquoi :** dans un appel ou une liste, l'espace **sépare** les valeurs.
+Rythme lit ici deux valeurs : `prix`, puis `-remise` (« moins remise »). Il ne
+dit rien, car les deux écritures sont permises.
+
+**La correction :** mettez un espace des **deux** côtés du `-`.
+
+```rythme
+prix = 10
+remise = 3
+print(prix - remise)
+print([prix - 1 prix -1])
+```
+
+```sortie
+7
+[9 10 -1]
+```
+
+Pour la même raison, un appel s'écrit sans espace avant la parenthèse :
+`double(4)`, et non `double (4)`.
+
+Autre surprise : une ligne qui **commence** par `-` est une nouvelle ligne de
+code. Elle ne continue pas celle du dessus.
 
 ```rythme norun
 prix = 10
@@ -646,17 +807,15 @@ erreur[E024]: cette ligne calcule une valeur mais n'en fait rien
   = en savoir plus : `rythme explain E024`
 ```
 
-**Pourquoi :** `-remise` tout seul est déjà un calcul valable (« moins
-remise »). Rythme ne sait donc pas qu'il doit le rattacher à la ligne du
-dessus.
-
-**La correction :** laissez l'opérateur à la fin de la première ligne.
+Laissez l'opérateur à la fin de la première ligne :
 
 ```rythme
 prix = 10
 remise = 3
+
 total = prix -
   remise
+
 print(total)
 ```
 
@@ -688,28 +847,28 @@ erreur[E018]: caractère inattendu `'`
 
 Un texte s'écrit toujours entre guillemets droits : `nom = "Ada"`.
 
-### Écrire return
+### Écrire x++
 
 ```rythme norun
-fn double(x)
-  return x * 2
-end
+compteur = 0
+compteur++
+print(compteur)
 ```
 
 ```text
-erreur[E001]: `return` n'est pas utilisé en Rythme
- --> main.ry:2:3
+erreur[E018]: `++` n'est pas un opérateur en Rythme
+ --> main.ry:2:9
   |
-2 |   return x * 2
-  |   ^^^^^^ vient d'un autre langage
+2 | compteur++
+  |         ^^
   |
-  = aide: pas besoin de `return` : la dernière expression d'une fonction est son résultat.
-      Pour arrêter plus tôt avec une erreur, renvoyez `Err(...)` et utilisez `?`.
-  = en savoir plus : `rythme explain E001`
+  = aide: pour ajouter un, écrivez `x += 1` ;
+      pour joindre deux listes ou deux textes, utilisez `+` : `[1] + [2]`
+  = en savoir plus : `rythme explain E018`
 ```
 
-La dernière ligne d'une fonction est son résultat : écrivez simplement
-`x * 2`.
+Pour ajouter 1, écrivez `compteur += 1`. De même, `-=`, `*=` et `/=` enlèvent,
+multiplient et divisent.
 
 ### Comparer avec = au lieu de ==
 
@@ -719,14 +878,14 @@ print(if x = 3 then "trois" else "autre")
 ```
 
 ```text
-erreur[E001]: `then` attendu, mais trouvé `=`
+erreur[E001]: il faut ici `then`, mais il y a `=`
  --> main.ry:2:12
   |
 2 | print(if x = 3 then "trois" else "autre")
-  |            ^ `then` attendu ici
+  |            ^ il faut ici `then`
   |
-  = aide: pour comparer deux valeurs, utilisez `==`
   = aide: un `if` s'écrit : `if condition then valeur else autre_valeur`
+  = aide: Rythme n'a pas d'arguments nommés (`nom=valeur`) : donnez les valeurs dans l'ordre, comme `round(x 2)` (`rythme help NOM` montre l'ordre)
   = en savoir plus : `rythme explain E001`
 ```
 
@@ -734,19 +893,19 @@ erreur[E001]: `then` attendu, mais trouvé `=`
 
 ## Testez-vous
 
-**Question 1 :** ce programme affiche `[1, 2]`. Pourquoi le 3 n'y est-il
+**Question 1 :** ce programme affiche `[1 2]`. Pourquoi le 3 n'y est-il
 pas, et comment le garder ?
 
-```rythme norun
-xs = [1, 2]
-push(xs, 3)
+```rythme
+xs = [1 2]
+push(xs 3)
 print(xs)
 ```
 
 > **Réponse**
 >
 > `push` ne modifie pas `xs` : il fabrique une nouvelle liste, perdue ici
-> car elle n'a pas de nom. Écrivez `xs2 = push(xs, 3)` puis `print(xs2)`.
+> car aucun nom ne la garde. Écrivez `xs = push(xs 3)`.
 
 **Question 2 :** que valent `9 / 3` et `9 // 3` ?
 
@@ -755,25 +914,27 @@ print(xs)
 > `3.0` et `3`. `/` donne toujours un nombre à virgule ; `//` donne un
 > entier.
 
-**Question 3 :** comment afficher `Score : 12` quand `score = 12` ?
+**Question 3 :** que donne `"2" + 3` ? Et comment obtenir 5 ?
 
 > **Réponse**
 >
-> `print("Score : {score}")`, ou `print("Score : " + text(score))`.
-> `"Score : " + score` est l'erreur E005 : un texte et un nombre ne
-> s'additionnent pas.
+> `"2" + 3` donne le texte `23` : avec un texte, `+` colle. Pour obtenir 5,
+> changez d'abord le texte en nombre : `int("2") + 3`.
 
 ## En résumé
 
-- Rien ne se modifie : `push`, `put` et `{..r, champ: v}` donnent une
-  nouvelle valeur, à ranger sous un nouveau nom.
-- Pas de boucles ni de `null` : `each`, `map` et la récursion d'un côté,
-  `Some(x)` et `None` de l'autre.
+- Un nom peut changer (`total += 1`), mais une fonction ne change pas un nom
+  du dehors : elle renvoie la nouvelle valeur.
+- Une liste ou un enregistrement ne change jamais sur place : `push`, `put`,
+  `set_at` et `{..r champ: v}` donnent une nouvelle valeur, à redonner au nom.
+- Une boucle va de `do` à `end`. Pas de `break` ni de `null` : `return` dans
+  une fonction d'un côté, `Some(x)` et `None` de l'autre.
 - `/` donne un nombre à virgule, `//` un entier ; arrondissez avant de
   comparer des nombres à virgule.
-- Un texte et un nombre ne se mélangent pas : `"{x}"`, `text(x)` et
-  `parse_int`.
-- Tout `if` a un `else`, et c'est `end` qui ferme un bloc.
+- Avec un texte, `+` colle : `"{x}"` pour afficher, `int` ou `parse_int` avant
+  de calculer.
+- Un `if` qui donne une valeur a un `else`, et c'est `end` qui ferme un bloc.
+- Un espace sépare les valeurs : écrivez `a - b`, et `f(x)` sans espace.
 - Les noms tiennent compte des accents et des majuscules, et les positions
   commencent à 0.
 

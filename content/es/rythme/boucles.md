@@ -1,51 +1,52 @@
 # Los bucles
 
-Esta página muestra cómo repetir una acción sin bucle, con `each`, `each_with_index`, `map` y la recursión.
+Esta página muestra cómo repetir una acción con `for` y `while`, llevar un total y calcular una lista nueva con `map`.
 
 > **Objetivos:**
 >
-> - sabrás por qué Rythme no tiene ni `for` ni `while`, y qué escribir en su lugar;
-> - sabrás repetir una acción sin bucle, con `each`, `each_with_index` y `map`;
-> - sabrás escribir una repetición «mientras» con una función recursiva.
+> - sabrás repetir una acción para cada elemento de una lista con `for`, y numerar los elementos;
+> - sabrás llevar un total durante un bucle con `total += x`;
+> - sabrás repetir «mientras» una condición sea verdadera con `while`;
+> - sabrás calcular una lista nueva con `map`, y elegir entre estas herramientas.
 
-Este capítulo sigue a [las condiciones](conditions-boucles.md): ya sabes elegir un valor con `if` y `match`, y ahora vas a aprender a repetir una acción.
+Este capítulo sigue a [las condiciones](conditions-boucles.md): ya sabes elegir con `if` y `match`, y ahora vas a aprender a repetir una acción.
 
-## Sin bucles
-
-Rythme no tiene ni `for` ni `while`. Si escribes uno, Rythme te explica qué
-hacer en su lugar (ver [los errores frecuentes](#errores-frecuentes)).
-
-En lugar de decir «para cada elemento, haz esto», se dice «haz esto con toda
-la lista». Es como decir «lava todos los platos» en lugar de «coge el plato
-1, lávalo, coge el plato 2...». Estas son las herramientas.
-
-## Hacer algo con cada elemento usando each
+## Repetir con for
 
 Imagina que te piden mostrar cada producto de una lista de la compra. Escribir un
-`print` por producto sería largo y pesado. `each` hace ese trabajo por ti.
-
-`each` llama a una función para cada elemento. Es el sustituto del bucle que
-muestra cosas. Aquí, `1..3` es el **intervalo** de los números del 1 al 3, es
-decir, la lista `[1, 2, 3]`, y `fn(i) = ...` es una pequeña función sin
-nombre (ver [las funciones](fonctions.md#las-funciones-anonimas)):
+`print` por producto sería largo y pesado. Un **bucle** `for` hace ese trabajo por ti:
 
 ```rythme
-1..3 |> each(fn(i) = print("Vuelta número {i}"))
+for producto in ["pan" "leche" "arroz"] do
+  print("Para comprar: {producto}")
+end
+
+print("¡Listo!")
 ```
 
 ```sortie
-Vuelta número 1
-Vuelta número 2
-Vuelta número 3
+Para comprar: pan
+Para comprar: leche
+Para comprar: arroz
+¡Listo!
 ```
 
-Lo mismo, al estilo de Ruby, con un **bloque** `do |nombre| ... end`:
-`|nombre|` da un nombre al elemento actual.
+Línea por línea:
+
+- `for producto in [...] do` se lee «para cada producto de la lista, haz esto»;
+- en la primera vuelta, `producto` vale `"pan"`; en la segunda, `"leche"`; en la
+  tercera, `"arroz"`;
+- la línea con sangría es el **cuerpo** del bucle: se ejecuta en cada vuelta;
+- `end` cierra el bucle. `print("¡Listo!")` está después: se ejecuta una sola vez.
+
+Tú eliges el nombre que sigue a `for`. Usa una palabra que diga qué es un elemento:
+`producto`, `nota`, `nombre`...
+
+Cuando el cuerpo es una sola instrucción, escríbela en la misma línea, después de `do`.
+Entonces no hay `end`:
 
 ```rythme
-["Ada", "Alan"].each do |nombre|
-  puts "¡Hola, #{nombre}!"
-end
+for nombre in ["Ada" "Alan"] do print("¡Hola, {nombre}!")
 ```
 
 ```sortie
@@ -53,53 +54,33 @@ end
 ¡Hola, Alan!
 ```
 
-**Te toca:** escribe un programa que muestre «Para comprar: …» para cada producto de
-la lista `["pan", "leche", "arroz"]`, con `each`.
+**Te toca:** escribe un programa que muestre «Me gusta …» para cada fruta de la lista
+`["la manzana" "la pera" "el kiwi"]`.
 
 > **Solución**
 >
 > ```rythme
-> ["pan", "leche", "arroz"] |> each(fn(producto) = print("Para comprar: {producto}"))
+> for fruta in ["la manzana" "la pera" "el kiwi"] do
+>   print("Me gusta {fruta}")
+> end
 > ```
 >
 > ```sortie
-> Para comprar: pan
-> Para comprar: leche
-> Para comprar: arroz
+> Me gusta la manzana
+> Me gusta la pera
+> Me gusta el kiwi
 > ```
 
-## Contar de 2 en 2, o hacia atrás
-
-> **Nota:** esta parte puede esperar. Léela cuando las bases estén firmes.
-
-`a..b` cuenta de 1 en 1, subiendo. `step_by(n)` se queda con un elemento de
-cada `n`, y `reverse` da la vuelta a la lista:
-
-```rythme
-print(0..10 |> step_by(2))
-print(reverse(1..5))
-print(5..1)
-```
-
-```sortie
-[0, 2, 4, 6, 8, 10]
-[5, 4, 3, 2, 1]
-[]
-```
-
-> **Atención:** `5..1` está vacío. Para contar hacia atrás, escribe
-> `reverse(1..5)`.
-
-## Conocer la posición con each_with_index
+## Numerar con enumerate
 
 A veces quieres numerar lo que recorres, como los pasos de una receta o una lista de
 la compra numerada.
 
-`each_with_index` da a la función el elemento **y** su posición, empezando
-por 0:
+`enumerate` da cada elemento con su posición, empezando por 0. El bucle recibe entonces
+dos nombres, entre corchetes: la posición y luego el elemento.
 
 ```rythme
-["pan", "leche", "huevos"].each_with_index do |producto, i|
+for [i producto] in enumerate(["pan" "leche" "huevos"]) do
   print("{i + 1}. {producto}")
 end
 ```
@@ -112,10 +93,194 @@ end
 
 Línea por línea:
 
-- la lista contiene tres productos; `each_with_index` los toma uno a uno;
-- en la primera vuelta, `producto` vale `"pan"` e `i` vale 0; en la segunda,
-  `"leche"` y 1; en la tercera, `"huevos"` y 2;
+- en la primera vuelta, `i` vale 0 y `producto` vale `"pan"`; en la segunda, 1 y
+  `"leche"`; en la tercera, 2 y `"huevos"`;
 - `print` muestra `i + 1` para que la lista empiece en 1, como se cuenta normalmente.
+
+## Contar con un intervalo
+
+Para repetir un número conocido de veces, recorre un **intervalo**. `1..3` es la lista
+de los números del 1 al 3, con los dos extremos incluidos: `[1 2 3]`.
+
+```rythme
+for i in 1..3 do
+  print("Vuelta número {i}")
+end
+```
+
+```sortie
+Vuelta número 1
+Vuelta número 2
+Vuelta número 3
+```
+
+**Te toca:** muestra la tabla del 5, de `5 x 1 = 5` a `5 x 4 = 20`.
+
+> **Solución**
+>
+> ```rythme
+> for n in 1..4 do
+>   print("5 x {n} = {5 * n}")
+> end
+> ```
+>
+> ```sortie
+> 5 x 1 = 5
+> 5 x 2 = 10
+> 5 x 3 = 15
+> 5 x 4 = 20
+> ```
+
+### De 2 en 2, o hacia atrás
+
+Un intervalo cuenta de 1 en 1, subiendo. `step_by(lista n)` se queda con un elemento de
+cada `n`, y `reverse(lista)` da la vuelta a la lista:
+
+```rythme
+print(step_by(0..10 2))
+print(reverse(1..5))
+for n in reverse(1..3) do print(n)
+print("¡Despegue!")
+```
+
+```sortie
+[0 2 4 6 8 10]
+[5 4 3 2 1]
+3
+2
+1
+¡Despegue!
+```
+
+> **Atención:** `5..1` es una lista vacía: el bucle no daría ninguna vuelta, y Rythme te
+> avisa. Para contar hacia atrás, escribe `reverse(1..5)`.
+
+## Llevar un total
+
+En la caja, el total empieza en 0, y cada producto se suma a él. Un bucle hace lo mismo:
+das un primer valor a un nombre **antes** del bucle, y luego le sumas algo en cada
+vuelta.
+
+```rythme
+precios = [4 10 6]
+total = 0
+
+for p in precios do
+  total += p
+end
+
+print("Total: {total} euros")
+```
+
+```sortie
+Total: 20 euros
+```
+
+Línea por línea:
+
+- `total = 0`: antes del primer producto, no hay nada que pagar;
+- `total += p` es la forma corta de `total = total + p` (ver
+  [dar un valor nuevo a un nombre](premiers-pas.md#dar-un-valor-nuevo-a-un-nombre));
+- `total` vale 4 después de la primera vuelta, 14 después de la segunda y 20 después de
+  la tercera;
+- `print` está después del bucle: muestra el total una sola vez.
+
+Con un `if` dentro del bucle, también puedes contar solo algunos elementos:
+
+```rythme
+notas = [12 8 15 9]
+aprobados = 0
+
+for nota in notas do
+  if nota >= 10 then aprobados += 1
+end
+
+print("{aprobados} notas de 10 o más")
+```
+
+```sortie
+2 notas de 10 o más
+```
+
+> **Consejo:** para una simple suma, Rythme tiene una función ya hecha: `sum(precios)` da
+> directamente 20.
+
+**Te toca:** con un bucle, calcula la suma de los números del 1 al 10.
+
+> **Solución**
+>
+> ```rythme
+> total = 0
+> for n in 1..10 do total += n
+> print(total)
+> ```
+>
+> ```sortie
+> 55
+> ```
+
+## Repetir mientras: while
+
+`for` va bien cuando sabes lo que recorres. A veces no sabes de antemano cuántas vueltas
+harán falta: remueves la salsa **mientras** no está lista.
+
+`while condición do ... end` repite su cuerpo mientras la condición es verdadera. Un vídeo
+lo ve una persona, y el número de visitas se duplica cada día. ¿En cuántos días superará
+las 1000 visitas?
+
+```rythme
+visitas = 1
+dias = 0
+
+while visitas < 1000 do
+  visitas *= 2
+  dias += 1
+end
+
+print("{dias} días: {visitas} visitas")
+```
+
+```sortie
+10 días: 1024 visitas
+```
+
+Línea por línea:
+
+- antes del bucle, `visitas` vale 1 y `dias` vale 0;
+- `while visitas < 1000 do` hace la pregunta antes de cada vuelta. Si la respuesta es
+  `true`, se ejecuta el cuerpo y luego se vuelve a hacer la pregunta;
+- `visitas *= 2` duplica las visitas, y `dias += 1` cuenta un día más;
+- cuando `visitas` vale 1024, la condición es falsa: el bucle se detiene, y el programa
+  continúa después de `end`.
+
+> **Atención:** algo en el cuerpo tiene que cambiar lo que lee la condición. Si no, sigue
+> siendo siempre verdadera y el bucle no se detiene nunca. Para detener un programa así,
+> pulsa Ctrl+C en la terminal.
+
+Rythme no tiene ni `break` ni `continue`, palabras de otros lenguajes para salir de un
+bucle o saltarse una vuelta. Di en la condición del `while` cuándo hay que continuar, y pon
+dentro de un `if` lo que no hay que hacer en cada vuelta.
+
+**Te toca:** tienes 20 euros y ahorras 15 euros cada semana. Muestra el número de semanas
+que hacen falta para tener al menos 100 euros.
+
+> **Solución**
+>
+> ```rythme
+> euros = 20
+> semanas = 0
+>
+> while euros < 100 do
+>   euros += 15
+>   semanas += 1
+> end
+>
+> print(semanas)
+> ```
+>
+> ```sortie
+> 6
+> ```
 
 ## Transformar cada elemento con map
 
@@ -123,165 +288,199 @@ A veces quieres cambiar toda una lista de golpe: duplicar cada precio, elevar ca
 número al cuadrado. Es como una máquina en la que cada objeto entra por un lado y
 sale transformado por el otro.
 
-`map` fabrica una lista **nueva**, con el resultado de la función para cada
-elemento. Es el sustituto del bucle que llena una lista:
+`map(lista función)` fabrica una lista **nueva**, con el resultado de la función para
+cada elemento:
 
 ```rythme
-cuadrados = 1..5 |> map(fn(x) = x * x)
+numeros = [1 2 3 4 5]
+cuadrados = map(numeros fn(x) = x * x)
 print(cuadrados)
+print(numeros)
 ```
 
 ```sortie
-[1, 4, 9, 16, 25]
-```
-
-`each` sirve para **hacer** algo (mostrar); `map` sirve para **calcular**
-una lista nueva.
-
-## Repetir con la recursión
-
-Algunas repeticiones no tienen una lista ya preparada: se repite «mientras» no se haya
-terminado, como una cuenta atrás que baja hasta cero.
-
-Para un bucle «mientras», escribe una función que se llame a sí misma: es la
-[recursión](../debuter/glossaire.md#recursion). Siempre hace falta un caso
-en el que se detenga; si no, no se detiene nunca:
-
-```rythme
-fn cuenta_atras(0) = print("¡Despegue!")
-fn cuenta_atras(n)
-  print(n)
-  cuenta_atras(n - 1)
-end
-
-cuenta_atras(3)
-```
-
-```sortie
-3
-2
-1
-¡Despegue!
+[1 4 9 16 25]
+[1 2 3 4 5]
 ```
 
 Línea por línea:
 
-- `fn cuenta_atras(0) = ...`: si el número recibido es 0, la función muestra
-  «¡Despegue!» y se detiene ahí;
-- `fn cuenta_atras(n)`: para cualquier otro número, muestra `n` y luego se llama a sí
-  misma con `n - 1`;
-- `cuenta_atras(3)` lo pone todo en marcha: muestra 3, luego la llamada sigue con 2,
-  después 1, y por último 0, que muestra «¡Despegue!».
+- `fn(x) = x * x` es una pequeña función sin nombre: recibe `x` y da `x * x` (ver
+  [las funciones](fonctions.md#las-funciones-anonimas));
+- `map` la llama con 1, luego con 2, luego con 3... y guarda los resultados en una lista
+  nueva, que recibe el nombre `cuadrados`;
+- `numeros` sigue igual.
 
-Aquí, la función tiene dos definiciones: una para `0` (el caso de parada) y
-otra para los demás números. `cuenta_atras(3)` muestra 3 y luego llama a
-`cuenta_atras(2)`, y así sucesivamente hasta 0. Ver
-[las funciones](fonctions.md#definir-por-casos).
+También se escribe `numeros |> map(fn(x) = x * x)`: `|>` da lo que está a su izquierda a la
+función que sigue. `filter` funciona de la misma manera, pero se queda solo con algunos
+elementos: `filter(numeros is_even)` da `[2 4]`.
 
-**Te toca:** escribe una función recursiva `aplaudir(n)` que muestre «clap» `n`
-veces y luego «¡Bravo!». Llama a `aplaudir(3)`.
+**Te toca:** a partir de la lista de precios `[5 12 20]`, calcula con `map` la lista de los
+precios duplicados y luego muéstrala.
 
 > **Solución**
 >
 > ```rythme
-> fn aplaudir(0) = print("¡Bravo!")
-> fn aplaudir(n)
->   print("clap")
->   aplaudir(n - 1)
-> end
->
-> aplaudir(3)
+> precios = [5 12 20]
+> dobles = map(precios fn(p) = p * 2)
+> print(dobles)
 > ```
 >
 > ```sortie
-> clap
-> clap
-> clap
-> ¡Bravo!
+> [10 24 40]
 > ```
+
+## Qué herramienta elegir
+
+Pregúntate primero: ¿quiero **hacer** algo (mostrar), o **calcular** un valor (una lista,
+un total)?
+
+| Quieres | Escribe |
+|---------|---------|
+| hacer algo con cada elemento | `for x in lista do ... end` |
+| tener también la posición | `for [i x] in enumerate(lista) do ... end` |
+| repetir 10 veces | `for i in 1..10 do ... end` |
+| repetir sin saber cuántas veces | `while condición do ... end` |
+| calcular una lista nueva | `map(lista función)` |
+| quedarte con algunos elementos | `filter(lista función)` |
+| sumar una lista | `sum(lista)` |
+
+> **Nota:** una función también puede repetir llamándose a sí misma. Es otra herramienta,
+> útil para ciertos problemas: tiene su propia página, [la recursión](recursion.md).
 
 ## Errores frecuentes
 
-### Escribir un bucle for
+### Olvidar do
 
 ```rythme norun
-numeros = [1, 2, 3]
+numeros = [1 2 3]
 for n in numeros
   print(n)
 end
 ```
 
 ```text
-error[E001]: `for` no se usa en Rythme
- --> main.ry:2:1
+error[E001]: se esperaba `do`, pero se encontró el final de la línea
+ --> main.ry:2:17
   |
 2 | for n in numeros
-  | ^^^ viene de otro lenguaje
+  |                 ^ se esperaba `do` aquí
   |
-  = ayuda: Rythme no tiene bucles. Trabaja con la lista entera en su lugar:
-        1..5 |> each(fn(i) = print(i))
-        [1, 2, 3] |> map(fn(x) = x * 2)
-      o escribe una función recursiva. Consulta `rythme help functional`.
+  = ayuda: un bucle `for` se escribe:
+        for x in lista do
+          print(x)
+        end
   = más sobre este error: `rythme explain E001`
 ```
 
-Escribe `numeros.each do |n| print(n) end`, o
-`numeros |> each(fn(n) = print(n))`. `while` da el mismo error.
+`do` separa la lista del cuerpo del bucle: `for n in numeros do`. Con `while` es igual:
+`while n < 10 do`.
 
-### Usar each en lugar de map
+### Olvidar el primer valor del total
 
 ```rythme norun
-cuadrados = 1..3 |> each(fn(x) = x * x)
-print(cuadrados |> map(fn(x) = x + 1))
+for precio in [4 10 6] do
+  total += precio
+end
+print(total)
 ```
 
 ```text
-error[E005]: `map` espera una lista, un conjunto, una Option o un Result como argumento 1, pero recibió un valor de tipo Unit
- --> main.ry:2:7
+error[E003]: `total` todavía no tiene valor
+ --> main.ry:2:3
   |
-2 | print(cuadrados |> map(fn(x) = x + 1))
-  |       ^^^^^^^^^ tipo de valor incorrecto
+2 |   total += precio
+  |   ^^^^^ usado aquí
   |
-  = ayuda: uso: `map(list, f)`
-  = más sobre este error: `rythme explain E005`
+  = ayuda: dale un primer valor antes de esta línea, por ejemplo:
+        total = 0
+  = más sobre este error: `rythme explain E003`
 ```
 
-`each` hace algo con cada elemento, pero no fabrica ninguna lista: da el valor vacío
-`()`, de tipo `Unit`. Para calcular una lista nueva, usa `map`:
-`cuadrados = 1..3 |> map(fn(x) = x * x)`.
+En la primera vuelta, `total` no tiene ningún valor al que sumar 4. Escribe `total = 0`
+**antes** del bucle. Dentro del bucle sería otro error: `total` volvería a empezar en 0 en
+cada vuelta.
+
+### Un bucle while que no se detiene nunca
+
+```rythme norun
+n = 3
+while n > 0 do
+  print(n)
+end
+```
+
+No hay mensaje de error: el programa muestra `3` sin fin, porque `n` es siempre el mismo.
+Detenlo con Ctrl+C y luego añade `n -= 1` después del `print`.
+
+### Esperar una lista de un bucle for
+
+```rythme norun
+cuadrados = for x in 1..3 do x * x
+print(cuadrados)
+```
+
+```text
+error[E024]: esta línea calcula un valor pero no hace nada con él
+ --> main.ry:1:30
+  |
+1 | cuadrados = for x in 1..3 do x * x
+  |                              ^^^^^ este valor se pierde
+  |
+  = ayuda: para cambiar `x`, escribe `x *= x`
+  = ayuda: para conservar el valor, dale un nombre: `resultado = ...`; para mostrarlo: `print(...)`.
+      Los valores nunca cambian: `x + 1` no cambia `x`.
+  = más sobre este error: `rythme explain E024`
+```
+
+`for` hace algo en cada vuelta, pero no fabrica ninguna lista: el resultado de `x * x` se
+pierde. Para calcular una lista nueva, usa `map`:
+`cuadrados = map(1..3 fn(x) = x * x)`.
 
 ## Ponte a prueba
 
-**Pregunta 1:** ¿cómo mostrar los números pares del 2 al 10, sin bucle?
+**Pregunta 1:** ¿cómo mostrar los números pares del 2 al 10, uno por línea?
 
 > **Respuesta**
 >
-> Por ejemplo `2..10 |> step_by(2) |> each(fn(n) = print(n))`, o
-> `2..10 |> filter(is_even) |> each(fn(n) = print(n))`.
+> Por ejemplo `for n in step_by(2..10 2) do print(n)`, o
+> `for n in filter(1..10 is_even) do print(n)`.
 
-**Pregunta 2:** ¿qué hace `["a", "b"] |> map(fn(x) = x + "!")`, y en qué se diferencia de `each`?
-
-> **Respuesta**
->
-> Fabrica una lista nueva, `["a!", "b!"]`. `each` llama a la función para cada
-> elemento pero no da ninguna lista: sirve para **hacer** algo (mostrar), `map`
-> sirve para **calcular**.
-
-**Pregunta 3:** en la cuenta atrás, ¿qué pasa si quitas la línea
-`fn cuenta_atras(0) = print("¡Despegue!")`?
+**Pregunta 2:** ¿qué da `map(["a" "b"] fn(x) = x + "!")`, y en qué se diferencia de un
+bucle `for`?
 
 > **Respuesta**
 >
-> La función ya no se detiene: después de 1, muestra 0, luego -1, -2… sin fin. Una
-> función recursiva siempre necesita un caso en el que se detenga.
+> Una lista nueva, `["a!" "b!"]`. Un bucle `for` no da ninguna lista: sirve para **hacer**
+> algo (mostrar), `map` sirve para **calcular**.
+
+**Pregunta 3:** ¿qué muestra este programa?
+
+```rythme
+n = 10
+
+while n > 0 do
+  n -= 3
+end
+
+print(n)
+```
+
+> **Respuesta**
+>
+> `-2`. `n` vale 10, luego 7, 4, 1 y -2. En ese momento, `n > 0` es falsa: el bucle se
+> detiene, y `print` muestra el último valor.
 
 ## En resumen
 
-- No hay ni `for` ni `while`: se trabaja con la lista entera.
-- `each` hace algo con cada elemento, `each_with_index` da también su
-  posición, `map` transforma cada elemento y da una lista nueva.
-- `step_by` cuenta a saltos, `reverse` cuenta hacia atrás.
-- Para «mientras», se escribe una función que se llama a sí misma, con un
-  caso en el que se detiene.
+- `for x in lista do ... end` repite una acción para cada elemento; en una sola línea, no
+  hay `end`.
+- `for [i x] in enumerate(lista) do` da también la posición, empezando por 0.
+- `1..10` es la lista de los números del 1 al 10; `step_by` cuenta a saltos, `reverse`
+  cuenta hacia atrás.
+- Para un total: `total = 0` antes del bucle, `total += x` dentro.
+- `while condición do ... end` repite mientras la condición es verdadera; el cuerpo debe
+  acabar haciéndola falsa.
+- Para calcular una lista nueva, `map` es más corto que un bucle.
 
 Siguiente: [las funciones](fonctions.md).

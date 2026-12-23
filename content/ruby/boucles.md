@@ -353,4 +353,4 @@ bloc (`dernier = i`).
 - `break` arrête la boucle, `next` passe au tour suivant.
 
 Suite : [les méthodes](fonctions.md). Comparez avec
-[les conditions et boucles en Rythme](../rythme/conditions-boucles.md).
+[les boucles en Rythme](../rythme/boucles.md).
