@@ -5,6 +5,8 @@
   "use strict";
 
   var root = document.documentElement;
+  // `sw.js` est à côté de ce script, à la racine du site.
+  var worker = new URL("sw.js", document.currentScript.src).href;
 
   // Les textes du script, dans la langue de la page (fr, en ou es).
   var TEXTS = {
@@ -382,7 +384,28 @@
     });
   }
 
+  // ----- Application installable, lisible hors ligne ------------------------------
+  function setupApp() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register(worker).catch(function () {});
+      });
+    }
+    // Le bouton du pied de page n'apparaît que si le navigateur propose l'installation.
+    var btn = document.querySelector("[data-install]");
+    var offer = null;
+    if (!btn) return;
+    window.addEventListener("beforeinstallprompt", function (e) { offer = e; btn.hidden = false; });
+    window.addEventListener("appinstalled", function () { offer = null; btn.hidden = true; });
+    btn.addEventListener("click", function () {
+      if (offer) offer.prompt();
+      offer = null;
+      btn.hidden = true;
+    });
+  }
+
   ready(function () {
+    setupApp();
     setupPicker();
     setupLangs();
     setupDone();

@@ -115,10 +115,12 @@ dans le secret (ou la variable Heroku) `REPOS_TOKEN`.
 | `src/markdown.rs` | Markdown → HTML : ancres, sommaire, code, sorties, encadrés, liens |
 | `src/highlight.rs` | les couleurs du code (Ruby, Rust, Rythme, shell, TOML) |
 | `src/pages.rs` | les pages : accueil, parcours, chapitre, comparer, 404 |
+| `src/legal.rs` | les mentions légales et la confidentialité, dans les trois langues |
+| `src/pwa.rs`, `src/sw.js` | l'application installable : un manifeste par langue, le service worker |
 | `src/compare.rs` | les lignes de la page Comparer |
 | `src/server.rs`, `src/routes.rs` | le serveur Paquets et les adresses |
 | `src/export.rs` | l'export en fichiers statiques |
-| `public/` | `site.css`, `site.js`, le logo |
+| `public/` | `site.css`, `site.js`, le logo, les icônes et les captures du manifeste |
 | `tools/verifier.rb` | exécute chaque exemple de la documentation |
 | `tests/site.rs` | le site entier, par le client de test de Paquets |
 | `tests/navigateur.js` | le site dans Chromium |

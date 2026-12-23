@@ -88,6 +88,113 @@ async fn pages_have_a_strict_policy() {
     assert!(csp.contains("script-src 'self'"));
 }
 
+/// Le pied de page, dans chaque langue et sur chaque sorte de page.
+#[tokio::test]
+async fn the_footer_is_complete_in_each_language() {
+    let client = client().await;
+    for (lang, expected) in [
+        (
+            Lang::Fr,
+            [
+                "© 2026 Maxime Nathan Lestage. Tous droits réservés.",
+                "Docs est un projet indépendant, sans lien avec",
+                "Conçu et développé par Maxime Nathan Lestage",
+                r#"aria-label="Retour en haut de la page""#,
+                "Sur l'écran d'accueil",
+                r#"href="/mentions-legales/#licence""#,
+            ],
+        ),
+        (
+            Lang::En,
+            [
+                "© 2026 Maxime Nathan Lestage. All rights reserved.",
+                "Docs is an independent project, not affiliated with",
+                "Designed and developed by Maxime Nathan Lestage",
+                r#"aria-label="Back to top""#,
+                "Add to Home Screen",
+                r#"href="/en/legal/#licence""#,
+            ],
+        ),
+        (
+            Lang::Es,
+            [
+                "© 2026 Maxime Nathan Lestage. Todos los derechos reservados.",
+                "Docs es un proyecto independiente, sin relación con",
+                "Diseñado y desarrollado por Maxime Nathan Lestage",
+                r#"aria-label="Volver arriba""#,
+                "Añadir a pantalla de inicio",
+                r#"href="/es/aviso-legal/#licence""#,
+            ],
+        ),
+    ] {
+        for route in [Route::Home, Route::Compare, Route::Legal, Route::Offline] {
+            let path = route.path(lang);
+            let html = client
+                .get(&path)
+                .await
+                .text()
+                .replace("&#39;", "'")
+                .replace("&#x27;", "'");
+            let foot = &html[html.find(r#"<footer class="foot""#).expect("pied de page")..];
+            for text in expected {
+                assert!(foot.contains(text), "{path} : {text}");
+            }
+            for site in ["Rythme", "Facile", "FERRO", "RYVEX", "VYRON", "HOSTRIX", "RUNIX"] {
+                let href = format!(r#"href="https://maxlestage.github.io/{site}/""#);
+                assert!(foot.contains(&href), "{path} : {site}");
+            }
+            assert!(html.contains(r#"id="top""#), "{path}");
+        }
+    }
+}
+
+/// L'application installable : un manifeste par langue, la page hors ligne, et un service
+/// worker qui ne touche qu'à ses caches et ne télécharge pas tous les chapitres.
+#[tokio::test]
+async fn the_app_installs_and_works_offline() {
+    let client = client().await;
+    for lang in Lang::ALL {
+        let url = format!("{}/manifest.webmanifest", lang.prefix());
+        let home = client.get(&Route::Home.path(lang)).await.text();
+        assert!(
+            home.contains(&format!(r#"<link rel="manifest" href="{url}"/>"#)),
+            "{url}"
+        );
+        assert!(home.contains("viewport-fit=cover"));
+        let manifest: paquets::serde_json::Value =
+            paquets::serde_json::from_str(&client.get(&url).await.text()).expect("JSON");
+        assert_eq!(manifest["id"], "/");
+        assert_eq!(manifest["scope"], "/");
+        assert_eq!(manifest["lang"], lang.code());
+        assert_eq!(manifest["start_url"], Route::Home.path(lang).as_str());
+        for shortcut in manifest["shortcuts"].as_array().expect("raccourcis") {
+            let url = shortcut["url"].as_str().expect("adresse");
+            assert_eq!(client.get(url).await.status(), 200, "{url}");
+        }
+        for image in ["icons", "screenshots"]
+            .iter()
+            .flat_map(|k| manifest[*k].as_array().expect("images"))
+        {
+            let file = format!("public{}", image["src"].as_str().expect("adresse"));
+            assert!(std::path::Path::new(&file).is_file(), "{file}");
+        }
+        let offline = client.get(&Route::Offline.path(lang)).await;
+        assert_eq!(offline.status(), 200);
+        assert!(offline.text().contains("noindex"));
+    }
+    let worker = client.get("/sw.js").await.text();
+    assert!(!worker.contains("__"), "{worker}");
+    assert!(worker.contains(r#"const PREFIX = "docs-apprendre-programmer-";"#));
+    assert!(worker.contains("key.startsWith(PREFIX)"));
+    for lang in Lang::ALL {
+        assert!(worker.contains(&format!(r#""{}""#, Route::Offline.path(lang))));
+    }
+    assert!(
+        !worker.contains("/rust/"),
+        "les chapitres sont gardés quand ils sont lus"
+    );
+}
+
 #[test]
 fn every_page_has_a_title_a_summary_and_sections() {
     for doc in library::all() {
@@ -174,6 +281,8 @@ async fn search_index_and_sitemap() {
             .text()
             .contains("Sitemap: https://docs.example/sitemap.xml")
     );
+    assert!(sitemap.contains("<loc>https://docs.example/es/aviso-legal/</loc>"));
+    assert!(!sitemap.contains("/hors-ligne/"));
 }
 
 #[test]

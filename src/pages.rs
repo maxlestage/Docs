@@ -11,7 +11,7 @@ use crate::library::{self, Doc};
 use crate::routes::{Route, doc_href, lang_link, link};
 
 pub const REPO: &str = "https://github.com/maxlestage/Docs";
-const PAQUETS: &str = "https://paquets-90dfc06b6fea.herokuapp.com/";
+const PAQUETS: &str = "https://github.com/maxlestage/Paquets";
 const FONTS: &str = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
 
 /// Avant le premier affichage : le thème choisi, et `js` sur `<html>` (les boutons qui
@@ -28,6 +28,8 @@ const THEME_ICON: &str = r#"<svg viewBox="0 0 20 20" width="18" height="18" aria
 const MENU_ICON: &str = r#"<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>"#;
 
 const GITHUB_ICON: &str = r#"<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>"#;
+
+const UP_ICON: &str = r#"<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 16.5v-13M4.5 9 10 3.5 15.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>"#;
 
 /// Ce qu'il faut pour rendre une page.
 pub struct Ctx {
@@ -253,6 +255,10 @@ fn site_header(ctx: &Ctx) -> Element {
 
 /// Les trois langues du site : la même page dans chacune.
 fn lang_switch(ctx: &Ctx) -> Element {
+    lang_links(ctx, |lang| lang.code().to_uppercase())
+}
+
+fn lang_links(ctx: &Ctx, label: fn(Lang) -> String) -> Element {
     nav()
         .class("lang-switch")
         .attr("aria-label", tr(ctx.lang, "Langue"))
@@ -267,7 +273,7 @@ fn lang_switch(ctx: &Ctx) -> Element {
                 .attr("hreflang", lang.code())
                 .attr("lang", lang.code())
                 .attr("title", lang.name())
-                .text(lang.code().to_uppercase());
+                .text(label(lang));
             if lang == ctx.lang {
                 item.attr("aria-current", "true")
             } else {
@@ -276,30 +282,123 @@ fn lang_switch(ctx: &Ctx) -> Element {
         }))
 }
 
+// ----- Pied de page ----------------------------------------------------------------
+
+/// Les autres sites de l'auteur : `https://maxlestage.github.io/{nom}/`.
+const SITES: [&str; 7] = ["Rythme", "Facile", "FERRO", "RYVEX", "VYRON", "HOSTRIX", "RUNIX"];
+
+/// Une colonne de liens du pied de page, sous son titre.
+fn foot_col(id: &str, title: &'static str, links: impl IntoIterator<Item = Element>) -> Element {
+    nav()
+        .class("foot__col")
+        .class(format!("foot__col--{id}"))
+        .attr("aria-labelledby", format!("foot-{id}"))
+        .child(h2().class("foot__title").id(format!("foot-{id}")).text(title))
+        .child(ul().children(links.into_iter().map(|l| li().child(l))))
+}
+
+/// Comment installer le site : un bouton quand le navigateur le propose (`site.js`), et
+/// les trois marches à suivre, sans script.
+fn foot_install(l: Lang) -> Element {
+    let how = |device: &'static str, text: &'static str| li().child(strong().text(tr(l, device))).text(tr(l, text));
+    div()
+        .class("foot__install")
+        .child(
+            button()
+                .class("btn btn--primary foot__install-btn")
+                .attr("type", "button")
+                .attr("data-install", "")
+                .attr("hidden", "")
+                .text(tr(l, "Installer Docs maintenant")),
+        )
+        .child(
+            details().child(summary().text(tr(l, "Installer l'application"))).child(
+                ul().child(how(
+                    "iPhone et iPad",
+                    " : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».",
+                ))
+                .child(how(
+                    "Android",
+                    " : dans Chrome, ouvrez le menu ⋮, puis « Installer l'application ».",
+                ))
+                .child(how(
+                    "Ordinateur",
+                    " : dans Chrome ou Edge, cliquez sur l'icône d'installation de la barre d'adresse.",
+                )),
+            ),
+        )
+}
+
 fn site_footer(ctx: &Ctx) -> Element {
     let l = ctx.lang;
+    let legal = Route::Legal.href(l);
+    let text_link = |href: String, text: &str| a().href(href).text(text.to_owned());
+    let tracks = TRACKS
+        .iter()
+        .map(|t| text_link(Route::Track(t).href(l), name(l, t)).class(format!("foot__track t-{}", t.slug)))
+        .chain([text_link(Route::Compare.href(l), tr(l, "Comparer")).class("foot__track")]);
+    let resources = [
+        text_link(lang_link(l, "/debuter/glossaire/"), tr(l, "Glossaire")),
+        external(REPO, tr(l, "Le code du site")),
+        external(&format!("{REPO}/issues"), tr(l, "Signaler un problème")),
+        external(&format!("{REPO}/commits/master"), tr(l, "Nouveautés")),
+        text_link(link("/sitemap.xml"), tr(l, "Plan du site")),
+        external(PAQUETS, tr(l, "Fait avec Paquets")),
+    ];
+    let sites = SITES
+        .iter()
+        .map(|site| external(&format!("https://maxlestage.github.io/{site}/"), site));
+    let legals = [
+        text_link(legal.clone(), tr(l, "Mentions légales")),
+        text_link(format!("{legal}#confidentialite"), tr(l, "Confidentialité")),
+        text_link(format!("{legal}#licence"), tr(l, "Licence")),
+    ];
     footer().class("foot").child(
         div()
             .class("foot__inner")
             .child(
                 div()
                     .class("foot__brand")
-                    .child(raw("brand__logo", LOGO))
                     .child(
-                        div()
-                            .child(p().text(tr(l, "Des documentations simples, en français, pour Python, JavaScript, TypeScript, Go, Ruby, Rust et Rythme. Chaque exemple est exécuté avant d'être publié.")))
-                            .child(lang_switch(ctx)),
-                    ),
+                        a().class("brand")
+                            .href(ctx.link("/"))
+                            .attr("aria-label", tr(l, "Docs, accueil"))
+                            .child(raw("brand__logo", LOGO))
+                            .child(span().class("brand__name").text("Docs")),
+                    )
+                    .child(p().text(tr(l, "Des documentations simples, en français, pour Python, JavaScript, TypeScript, Go, Ruby, Rust et Rythme. Chaque exemple est exécuté avant d'être publié."))),
             )
             .child(
-                nav().class("foot__cols").attr("aria-label", tr(l, "Plan du site")).child(
-                    ul().children(TRACKS.iter().map(|t| li().child(a().href(Route::Track(t).href(l)).text(name(l, t)))))
-                        .child(li().child(a().href(Route::Compare.href(l)).text(tr(l, "Comparer")))),
-                ).child(
-                    ul().child(li().child(external(REPO, tr(l, "Le code du site"))))
-                        .child(li().child(external("https://github.com/maxlestage/Rythme", "Rythme")))
-                        .child(li().child(external(PAQUETS, tr(l, "Fait avec Paquets 📦")))),
-                ),
+                div()
+                    .class("foot__cols")
+                    .child(foot_col("tracks", tr(l, "Parcours"), tracks))
+                    .child(foot_col("resources", tr(l, "Ressources"), resources))
+                    .child(foot_col("sites", tr(l, "Du même auteur"), sites))
+                    .child(foot_col("legal", tr(l, "Informations légales"), legals)),
+            )
+            .child(
+                div()
+                    .class("foot__tools")
+                    .child(lang_links(ctx, |lang| lang.name().to_owned()))
+                    .child(foot_install(l)),
+            )
+            .child(
+                div()
+                    .class("foot__end")
+                    .child(p().class("foot__copy").text(tr(l, "© 2026 Maxime Nathan Lestage. Tous droits réservés.")))
+                    .child(
+                        a().class("foot__top")
+                            .href("#top")
+                            .attr("aria-label", tr(l, "Retour en haut de la page"))
+                            .attr("title", tr(l, "Retour en haut de la page"))
+                            .html(UP_ICON),
+                    )
+                    .child(p().class("foot__notice").text(tr(l, "Docs est un projet indépendant, sans lien avec Python, Ruby ou Rust. Les noms et marques cités appartiennent à leurs propriétaires.")))
+                    .child(
+                        p().class("foot__author").child(
+                            strong().text(tr(l, "Conçu et développé par Maxime Nathan Lestage")),
+                        ),
+                    ),
             ),
     )
 }
@@ -372,7 +471,7 @@ fn search_dialog(l: Lang) -> Element {
 fn layout(ctx: &Ctx, title: &str, description: &str, class: &str, content: Element) -> Page {
     let l = ctx.lang;
     let mut seo = Seo::new()
-        .site_name(tr(l, "Docs : apprendre à programmer"))
+        .site_name(crate::pwa::name(l))
         .base_url(ctx.origin.clone())
         .og_type(if matches!(ctx.route, Route::Doc(..)) {
             "article"
@@ -380,13 +479,13 @@ fn layout(ctx: &Ctx, title: &str, description: &str, class: &str, content: Eleme
             "website"
         })
         .locale(l.locale());
-    seo = if matches!(ctx.route, Route::NotFound) {
+    seo = if ctx.route.is_hidden() {
         seo.noindex(true)
     } else {
         seo.canonical(ctx.route.path(l))
     };
     // La même page dans les autres langues, pour les moteurs de recherche.
-    let alternates: String = if matches!(ctx.route, Route::NotFound) {
+    let alternates: String = if ctx.route.is_hidden() {
         String::new()
     } else {
         Lang::ALL
@@ -408,7 +507,11 @@ fn layout(ctx: &Ctx, title: &str, description: &str, class: &str, content: Eleme
             r##"<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"/>"##,
             r##"<meta name="theme-color" content="#0e0d12" media="(prefers-color-scheme: dark)"/>"##,
             r#"<link rel="icon" href="{icon}" type="image/svg+xml"/>"#,
-            r#"<link rel="apple-touch-icon" href="{apple}"/>"#,
+            r#"<link rel="apple-touch-icon" sizes="180x180" href="{apple}"/>"#,
+            r#"<link rel="manifest" href="{manifest}"/>"#,
+            r#"<meta name="mobile-web-app-capable" content="yes"/>"#,
+            r#"<meta name="apple-mobile-web-app-capable" content="yes"/>"#,
+            r#"<meta name="apple-mobile-web-app-title" content="Docs"/>"#,
             r#"<link rel="preconnect" href="https://fonts.googleapis.com"/>"#,
             r#"<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>"#,
             r#"<script>{script}</script>"#,
@@ -417,12 +520,14 @@ fn layout(ctx: &Ctx, title: &str, description: &str, class: &str, content: Eleme
         ),
         icon = link("/assets/logo.svg"),
         apple = link("/icons/apple-touch-icon.png"),
+        manifest = ctx.link(crate::pwa::MANIFEST),
         script = HEAD_SCRIPT,
         js = ctx.asset("/site.js"),
         alternates = alternates,
     );
     let body = div()
         .class("site")
+        .id("top")
         .class(class.to_owned())
         .child(div().class("progress").attr("aria-hidden", "true"))
         .child(a().class("skip").href("#main").text(tr(l, "Aller au contenu")))
@@ -484,7 +589,7 @@ fn home(ctx: &Ctx) -> Page {
                         .attr("data-search", "")
                         .attr("hidden", "")
                         .child(raw("search-btn__icon", SEARCH_ICON))
-                        .child(span().text(tr(l, "Chercher : « closure », « match », « hash »…")))
+                        .child(span().text(tr(l, "Chercher : « closure », « match », « hash »…")))
                         .child(kbd().text("/")),
                 )
                 .child(
@@ -1237,6 +1342,55 @@ pub fn not_found(ctx: &Ctx) -> Page {
     .status(404)
 }
 
+/// La page que le service worker montre sans réseau, à la place d'une page jamais lue.
+fn offline(ctx: &Ctx) -> Page {
+    let l = ctx.lang;
+    let content = main()
+        .class("not-found")
+        .child(raw("offline__logo", LOGO))
+        .child(h1().text(tr(l, "Vous êtes hors ligne")))
+        .child(p().class("lead").text(tr(
+            l,
+            "Cette page n'a pas encore été lue sur cet appareil. L'accueil et les derniers chapitres que vous avez lus s'ouvrent sans réseau.",
+        )))
+        .child(
+            p().class("offline__actions")
+                // Une adresse vide : la page demandée, à nouveau.
+                .child(a().class("btn btn--primary").href("").text(tr(l, "Réessayer")))
+                .child(a().class("btn btn--ghost").href(Route::Home.href(l)).text(tr(l, "Aller à l'accueil"))),
+        );
+    layout(
+        ctx,
+        tr(l, "Hors ligne"),
+        tr(l, "Cette page n'a pas encore été lue sur cet appareil."),
+        "page-offline",
+        content,
+    )
+}
+
+/// Mentions légales et confidentialité (le texte est dans `legal.rs`).
+fn legal(ctx: &Ctx) -> Page {
+    let l = ctx.lang;
+    let content = main()
+        .class("legal prose")
+        .child(h1().text(tr(l, "Mentions légales et confidentialité")))
+        .child(p().class("lead").text(tr(
+            l,
+            "Qui publie ce site, où il est hébergé, et ce qu'il garde sur votre appareil.",
+        )))
+        .children(crate::legal::sections(l));
+    layout(
+        ctx,
+        tr(l, "Mentions légales et confidentialité"),
+        tr(
+            l,
+            "Qui publie ce site, où il est hébergé, et ce qu'il garde sur votre appareil.",
+        ),
+        "page-legal",
+        content,
+    )
+}
+
 /// La page d'une route.
 pub fn render(ctx: &Ctx) -> Page {
     match ctx.route {
@@ -1244,6 +1398,8 @@ pub fn render(ctx: &Ctx) -> Page {
         Route::Compare => compare_page(ctx),
         Route::Track(track) => track_page(ctx, track),
         Route::Doc(track, index) => doc_page(ctx, track, index),
+        Route::Legal => legal(ctx),
+        Route::Offline => offline(ctx),
         Route::NotFound => not_found(ctx),
     }
 }

@@ -1,6 +1,6 @@
 //! Les adresses du site : `/`, `/comparer/`, `/{parcours}/`, `/{parcours}/{page}/`,
 //! en français ; les mêmes derrière `/en` et `/es` (avec `/en/compare/` et
-//! `/es/comparar/`) ; le tout derrière un chemin de base facultatif (`/Docs` sur GitHub
+//! `/es/comparar/`), et les mentions légales (`/mentions-legales/`) ; le tout derrière un chemin de base facultatif (`/Docs` sur GitHub
 //! Pages).
 
 use std::sync::OnceLock;
@@ -45,6 +45,16 @@ fn compare_slug(lang: Lang) -> &'static str {
     lang.pick("comparer", "compare", "comparar")
 }
 
+/// Celui des mentions légales.
+fn legal_slug(lang: Lang) -> &'static str {
+    lang.pick("mentions-legales", "legal", "aviso-legal")
+}
+
+/// Celui de la page montrée sans réseau.
+fn offline_slug(lang: Lang) -> &'static str {
+    lang.pick("hors-ligne", "offline", "sin-conexion")
+}
+
 #[derive(Clone, Copy)]
 pub enum Route {
     Home,
@@ -52,6 +62,10 @@ pub enum Route {
     Track(&'static Track),
     /// Une page d'un parcours, par sa position.
     Doc(&'static Track, usize),
+    /// Mentions légales et confidentialité.
+    Legal,
+    /// La page que le service worker montre sans réseau (hors du plan du site).
+    Offline,
     NotFound,
 }
 
@@ -81,6 +95,8 @@ impl Route {
         let route = match parts[..] {
             [] => Route::Home,
             [c] if c == compare_slug(lang) => Route::Compare,
+            [c] if c == legal_slug(lang) => Route::Legal,
+            [c] if c == offline_slug(lang) => Route::Offline,
             [track] => catalog::track(track).map_or(Route::NotFound, Route::Track),
             [track, page] => catalog::find(track, page).map_or(Route::NotFound, |(t, i)| Route::Doc(t, i)),
             _ => Route::NotFound,
@@ -95,6 +111,8 @@ impl Route {
             Route::Compare => format!("/{}/", compare_slug(lang)),
             Route::Track(t) => format!("/{}/", t.slug),
             Route::Doc(t, i) => format!("/{}/{}/", t.slug, t.pages[*i].slug),
+            Route::Legal => format!("/{}/", legal_slug(lang)),
+            Route::Offline => format!("/{}/", offline_slug(lang)),
             Route::NotFound => "/404/".to_owned(),
         };
         format!("{}{path}", lang.prefix())
@@ -113,6 +131,11 @@ impl Route {
         }
     }
 
+    /// Une page que les moteurs de recherche ne gardent pas.
+    pub fn is_hidden(&self) -> bool {
+        matches!(self, Route::Offline | Route::NotFound)
+    }
+
     /// Toutes les pages du site, dans l'ordre du plan.
     pub fn all() -> Vec<Route> {
         let mut routes = vec![Route::Home, Route::Compare];
@@ -120,6 +143,7 @@ impl Route {
             routes.push(Route::Track(track));
             routes.extend((0..track.pages.len()).map(|i| Route::Doc(track, i)));
         }
+        routes.push(Route::Legal);
         routes
     }
 }
@@ -140,7 +164,7 @@ mod tests {
 
     #[test]
     fn parses_and_prints_every_route() {
-        for route in Route::all() {
+        for route in Route::all().into_iter().chain([Route::Offline]) {
             for lang in Lang::ALL {
                 assert_eq!(Route::parse(&route.path(lang)), (lang, route));
             }

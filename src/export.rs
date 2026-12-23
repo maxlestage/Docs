@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use crate::i18n::Lang;
+use crate::pwa::{MANIFEST, WORKER};
 use crate::routes::{Route, base, set_base};
 use crate::server::{Site, app, site_dir};
 
@@ -56,26 +57,23 @@ pub async fn export(out: &Path, base_path: &str, site_url: Option<String>) -> io
     };
 
     for lang in Lang::ALL {
-        for route in Route::all() {
+        for route in Route::all().into_iter().chain([Route::Offline]) {
             let path = route.path(lang);
-            let html = String::from_utf8_lossy(&get(path.clone(), 200).await?).into_owned();
-            write(&format!("{path}index.html"), with_base(&html, base).as_bytes())?;
+            write(&format!("{path}index.html"), &get(path.clone(), 200).await?)?;
         }
+        let manifest = format!("{}{MANIFEST}", lang.prefix());
+        write(&manifest, &get(manifest.clone(), 200).await?)?;
     }
-    let missing = String::from_utf8_lossy(&get("/404/".into(), 404).await?).into_owned();
-    write("404.html", with_base(&missing, base).as_bytes())?;
+    write("404.html", &get("/404/".into(), 404).await?)?;
     for file in [
         "/search.json",
         "/en/search.json",
         "/es/search.json",
         "/sitemap.xml",
         "/robots.txt",
+        WORKER,
     ] {
         write(file, &get(file.to_owned(), 200).await?)?;
-    }
-    for file in ["/manifest.webmanifest", "/sw.js"] {
-        let body = String::from_utf8_lossy(&get(file.to_owned(), 200).await?).into_owned();
-        write(file, with_base_everywhere(&body, base).as_bytes())?;
     }
     let public = dir.join("public");
     for file in files(&public) {
@@ -87,27 +85,8 @@ pub async fn export(out: &Path, base_path: &str, site_url: Option<String>) -> io
     Ok(written)
 }
 
-/// Les adresses que Paquets écrit lui-même (manifeste, service worker, icônes) ne
-/// connaissent pas le chemin de base : elles le reçoivent ici.
-pub fn with_base(html: &str, base: &str) -> String {
-    if base.is_empty() {
-        return html.to_owned();
-    }
-    html.replace("\"/paquets/", &format!("\"{base}/paquets/"))
-        .replace("\"/icons/", &format!("\"{base}/icons/"))
-        .replace("\"/manifest.webmanifest\"", &format!("\"{base}/manifest.webmanifest\""))
-        .replace("\"/sw.js\"", &format!("\"{base}/sw.js\""))
-}
-
-/// Chaque adresse absolue (`"/…"`) d'un fichier JSON ou JavaScript, derrière `base`.
-pub fn with_base_everywhere(text: &str, base: &str) -> String {
-    if base.is_empty() {
-        return text.to_owned();
-    }
-    text.replace("\"/", &format!("\"{base}/"))
-}
-
-fn files(dir: &Path) -> Vec<PathBuf> {
+/// Tous les fichiers de `dir` et de ses dossiers, dans un ordre fixe.
+pub fn files(dir: &Path) -> Vec<PathBuf> {
     let mut found = Vec::new();
     let Ok(entries) = std::fs::read_dir(dir) else {
         return found;

@@ -11,6 +11,7 @@ use paquets::prelude::*;
 
 use crate::i18n::Lang;
 use crate::pages::{self, Ctx};
+use crate::pwa::{MANIFEST, WORKER};
 use crate::routes::{Route, base, link};
 
 /// Les fichiers de `public/` dont la version est ajoutée à leurs liens (`?v=`).
@@ -95,6 +96,31 @@ impl Site {
     }
 }
 
+/// Le contenu de `<meta name="viewport">` : jusqu'aux bords d'un téléphone à encoche
+/// (`site.css` y laisse la marge, `env(safe-area-inset-*)`).
+const VIEWPORT: &str = "width=device-width, initial-scale=1";
+
+/// La page, avec un `viewport` qui va jusqu'aux bords (Paquets écrit toujours le sien).
+async fn edge_to_edge(mut res: Response) -> Response {
+    let html = res
+        .get_header("content-type")
+        .is_some_and(|t| t.starts_with("text/html"));
+    if !html {
+        return res;
+    }
+    match std::mem::replace(res.body_mut(), paquets::vitesse::Body::empty())
+        .to_bytes()
+        .await
+    {
+        Ok(bytes) => {
+            let page =
+                String::from_utf8_lossy(&bytes).replacen(VIEWPORT, &format!("{VIEWPORT}, viewport-fit=cover"), 1);
+            res.html(page)
+        }
+        Err(_) => res.status(500),
+    }
+}
+
 /// Une page : `/`, `/comparer/`, `/{parcours}/`, `/{parcours}/{page}/`, et les mêmes
 /// derrière `/en` et `/es`.
 fn page(site: &Site, req: &Request) -> Response {
@@ -175,8 +201,25 @@ fn route(app: &mut App, path: &str, site: &Arc<Site>, handler: fn(&Site, &Reques
     let site = site.clone();
     app.get(path, move |req: Request| {
         let site = site.clone();
-        async move { handler(&site, &req) }
+        async move { edge_to_edge(handler(&site, &req)).await }
     });
+}
+
+/// `/manifest.webmanifest` (et `/en/…`, `/es/…`) : l'application, dans sa langue.
+fn manifest(_site: &Site, req: &Request) -> Response {
+    let (lang, _) = Route::parse(req.path());
+    Response::new()
+        .header("content-type", "application/manifest+json")
+        .header("cache-control", "no-cache")
+        .send(crate::pwa::manifest(lang))
+}
+
+/// `/sw.js` : le service worker, qui garde les pages lues.
+fn worker(site: &Site, _req: &Request) -> Response {
+    Response::new()
+        .header("content-type", "text/javascript; charset=utf-8")
+        .header("cache-control", "no-cache")
+        .send(crate::pwa::worker(&site.version))
 }
 
 /// L'application, prête à lancer ou à tester.
@@ -187,27 +230,18 @@ pub fn app(site: Arc<Site>) -> App {
     }
     route(&mut app, "/sitemap.xml", &site, sitemap);
     route(&mut app, "/robots.txt", &site, robots);
+    // Installable sur téléphone et ordinateur, lisible hors ligne.
+    for lang in Lang::ALL {
+        route(&mut app, &format!("{}{MANIFEST}", lang.prefix()), &site, manifest);
+    }
+    route(&mut app, WORKER, &site, worker);
     for path in ["/", "/:a", "/:a/:b", "/:a/:b/:c"] {
         route(&mut app, path, &site, page);
     }
-    // Installable sur téléphone et ordinateur, lisible hors ligne.
-    app.pwa(
-        Pwa::new("Docs : apprendre à programmer")
-            .short_name("Docs")
-            .description("Des documentations simples pour Python, JavaScript, TypeScript, Go, Ruby, Rust et Rythme.")
-            .lang("fr")
-            .start_url("/")
-            .theme_color("#0e0d12")
-            .background_color("#fbfaf7")
-            .categories(["education", "developer"])
-            .icon("/icons/icon-192.png", "192x192", "image/png")
-            .icon("/icons/icon-512.png", "512x512", "image/png")
-            .maskable_icon("/icons/icon-maskable-512.png", "512x512", "image/png"),
-    );
     let fallback = site.clone();
     app.fallback(move |req: Request| {
         let site = fallback.clone();
-        async move { not_found(&site, &req) }
+        async move { edge_to_edge(not_found(&site, &req)).await }
     });
     app
 }

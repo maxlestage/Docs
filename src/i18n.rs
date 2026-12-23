@@ -449,9 +449,79 @@ const TEXTS: &[[&str; 3]] = &[
         "Simple documentation, in English, for Python, JavaScript, TypeScript, Go, Ruby, Rust and Rythme. Every example is run before it is published.",
         "Documentación sencilla, en español, para Python, JavaScript, TypeScript, Go, Ruby, Rust y Rythme. Cada ejemplo se ejecuta antes de publicarse.",
     ],
+    ["Glossaire", "Glossary", "Glosario"],
+    ["Ressources", "Resources", "Recursos"],
     ["Plan du site", "Site map", "Mapa del sitio"],
     ["Le code du site", "The site's code", "El código del sitio"],
-    ["Fait avec Paquets 📦", "Made with Paquets 📦", "Hecho con Paquets 📦"],
+    ["Signaler un problème", "Report a problem", "Informar de un problema"],
+    ["Nouveautés", "What's new", "Novedades"],
+    ["Fait avec Paquets", "Made with Paquets", "Hecho con Paquets"],
+    ["Du même auteur", "By the same author", "Del mismo autor"],
+    ["Informations légales", "Legal", "Información legal"],
+    ["Mentions légales", "Legal notice", "Aviso legal"],
+    ["Confidentialité", "Privacy", "Privacidad"],
+    ["Licence", "Licence", "Licencia"],
+    ["Installer l'application", "Install the app", "Instalar la aplicación"],
+    ["Installer Docs maintenant", "Install Docs now", "Instalar Docs ahora"],
+    ["iPhone et iPad", "iPhone and iPad", "iPhone y iPad"],
+    [
+        " : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».",
+        ": in Safari, tap Share, then “Add to Home Screen”.",
+        ": en Safari, toca Compartir y luego «Añadir a pantalla de inicio».",
+    ],
+    ["Android", "Android", "Android"],
+    [
+        " : dans Chrome, ouvrez le menu ⋮, puis « Installer l'application ».",
+        ": in Chrome, open the ⋮ menu, then “Install app”.",
+        ": en Chrome, abre el menú ⋮ y luego «Instalar aplicación».",
+    ],
+    ["Ordinateur", "Computer", "Ordenador"],
+    [
+        " : dans Chrome ou Edge, cliquez sur l'icône d'installation de la barre d'adresse.",
+        ": in Chrome or Edge, click the install icon in the address bar.",
+        ": en Chrome o Edge, haz clic en el icono de instalación de la barra de direcciones.",
+    ],
+    [
+        "© 2026 Maxime Nathan Lestage. Tous droits réservés.",
+        "© 2026 Maxime Nathan Lestage. All rights reserved.",
+        "© 2026 Maxime Nathan Lestage. Todos los derechos reservados.",
+    ],
+    [
+        "Docs est un projet indépendant, sans lien avec Python, Ruby ou Rust. Les noms et marques cités appartiennent à leurs propriétaires.",
+        "Docs is an independent project, not affiliated with Python, Ruby or Rust. The names and trademarks quoted belong to their owners.",
+        "Docs es un proyecto independiente, sin relación con Python, Ruby ni Rust. Los nombres y marcas citados pertenecen a sus propietarios.",
+    ],
+    [
+        "Conçu et développé par Maxime Nathan Lestage",
+        "Designed and developed by Maxime Nathan Lestage",
+        "Diseñado y desarrollado por Maxime Nathan Lestage",
+    ],
+    ["Retour en haut de la page", "Back to top", "Volver arriba"],
+    // Hors ligne, mentions légales
+    ["Hors ligne", "Offline", "Sin conexión"],
+    ["Vous êtes hors ligne", "You are offline", "No tienes conexión"],
+    [
+        "Cette page n'a pas encore été lue sur cet appareil.",
+        "This page has not been read on this device yet.",
+        "Esta página todavía no se ha leído en este dispositivo.",
+    ],
+    [
+        "Cette page n'a pas encore été lue sur cet appareil. L'accueil et les derniers chapitres que vous avez lus s'ouvrent sans réseau.",
+        "This page has not been read on this device yet. The home page and the last chapters you read open without a network.",
+        "Esta página todavía no se ha leído en este dispositivo. La página de inicio y los últimos capítulos que leíste se abren sin conexión.",
+    ],
+    ["Réessayer", "Try again", "Reintentar"],
+    ["Aller à l'accueil", "Go to the home page", "Ir a la página de inicio"],
+    [
+        "Mentions légales et confidentialité",
+        "Legal notice and privacy",
+        "Aviso legal y privacidad",
+    ],
+    [
+        "Qui publie ce site, où il est hébergé, et ce qu'il garde sur votre appareil.",
+        "Who publishes this site, where it is hosted, and what it keeps on your device.",
+        "Quién publica este sitio, dónde está alojado y qué guarda en tu dispositivo.",
+    ],
     [
         "Chercher un sujet : boucle, closure, match…",
         "Search a topic: loop, closure, match…",
@@ -490,7 +560,7 @@ const TEXTS: &[[&str; 3]] = &[
         "Comparar los lenguajes",
     ],
     [
-        "Chercher : « closure », « match », « hash »…",
+        "Chercher : « closure », « match », « hash »…",
         "Search: “closure”, “match”, “hash”…",
         "Busca: «closure», «match», «hash»…",
     ],
@@ -794,6 +864,8 @@ mod tests {
             include_str!("pages.rs"),
             include_str!("markdown.rs"),
             include_str!("library.rs"),
+            include_str!("legal.rs"),
+            include_str!("pwa.rs"),
         ];
         for source in sources {
             for (_, rest) in source.match_indices("tr(l, \"").map(|(i, _)| ((), &source[i + 7..])) {
