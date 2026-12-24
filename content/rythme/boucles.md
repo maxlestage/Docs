@@ -205,6 +205,9 @@ print("{reussites} notes de 10 ou plus")
 > **Astuce :** pour une simple addition, Rythme a une fonction toute prête :
 > `sum(prix)` donne directement 20.
 
+> **Astuce :** `rythme etapes fichier.ry` montre une boucle tour par tour, avec la
+> nouvelle valeur de chaque nom (voir [suivre un programme pas à pas](pas-a-pas.md)).
+
 **À vous :** avec une boucle, calculez la somme des nombres de 1 à 10.
 
 > **Solution**
@@ -427,9 +430,8 @@ erreur[E024]: cette ligne calcule une valeur mais n'en fait rien
 1 | carres = for x in 1..3 do x * x
   |                           ^^^^^ cette valeur est perdue
   |
-  = aide: pour changer `x`, écrivez `x *= x`
-  = aide: pour garder la valeur, donnez-lui un nom : `resultat = ...` ; pour l'afficher : `print(...)`.
-      Les valeurs ne changent jamais : `x + 1` ne modifie pas `x`.
+  = aide: un `for` ne donne pas de liste ; `map` donne la liste des résultats :
+        carres = map(1..3 fn(x) = x * x)
   = en savoir plus : `rythme explain E024`
 ```
 

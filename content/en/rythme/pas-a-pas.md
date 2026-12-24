@@ -544,9 +544,37 @@ add_up([4 10 3 7] 0)
 
 It's exactly the "Next call" column of your table.
 
-A loop, on the other hand, is shown in **a single** step: its rounds are not
-detailed. To see them, put a `print` inside the loop, or use the debugger,
-just below.
+A loop is followed **round by round**. With program 3 in `total.ry`:
+
+```text
+$ rythme steps total.ry
+purchases = [4 10 3 7]
+
+total = 0
+
+for x in purchases do
+  total += x
+end
+  • x = 4
+    → total = 4
+  • x = 10
+    → total = 14
+  • x = 3
+    → total = 17
+  • x = 7
+    → total = 24
+  → ()
+
+print("Total: {total}")
+  → print("Total: 24")
+Total: 24
+  → ()
+```
+
+Each `•` is a round, with the value of `x`. Below it, `→ total = 4` gives the
+new value of the name: these are the "x" and "total (after)" columns of your
+table. For a `while` loop, the `•` shows the question and its answer, like
+`• 120 < 100 → false` at the end of program 6.
 
 The "Steps" button of the playground and `:steps` in interactive mode show
 the same steps. The chapter [understanding a calculation step by
@@ -614,7 +642,7 @@ print(scan(purchases 0 fn(total x) = total + x))
 ```
 
 > **Remember:** `print` with labels to follow a loop, `debug` in the middle
-> of a calculation, `rythme steps` to see a whole calculation,
+> of a calculation, `rythme steps` to see a whole calculation or loop,
 > `rythme debug` to stop on a line.
 
 ## Common mistakes
@@ -648,7 +676,7 @@ error[E024]: this line computes a value but does nothing with it
   |
   = help: to change `total`, write `total += x`
   = help: to keep the value, give it a name: `result = ...`; to show it: `print(...)`.
-      Values never change: `x + 1` does not change `x`.
+      Alone on its line, `x + 1` computes a result that nothing keeps.
   = more about this error: `rythme explain E024`
 ```
 
@@ -657,7 +685,8 @@ error[E024]: this line computes a value but does nothing with it
 `total = total + x`, or shorter, `total += x`.
 
 That is what the last sentence of the message means: `x + 1` gives a new
-number, and the name `x` keeps its value until an `=` gives it another one.
+number, but nothing keeps it. The name `x` keeps its value until an `=` gives
+it another one.
 
 ### Going back to the starting value instead of the last one
 

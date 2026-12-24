@@ -115,7 +115,7 @@ advertencia[W002]: este `match` no trata todos los casos
 3 | fn siguiente(luz) = match luz
   |                     ^^^^^^^^^
   |
-  = note: sin tratar: `Naranja`
+  = nota: sin tratar: `Naranja`
   = ayuda: añade los casos que faltan, como `Naranja -> ...`, o un último caso `_ -> ...`
 ```
 
@@ -277,7 +277,7 @@ advertencia[W002]: este `match` no trata todos los casos
 3 | fn siguiente(luz) = match luz
   |                     ^^^^^^^^^
   |
-  = note: sin tratar: `Naranja`
+  = nota: sin tratar: `Naranja`
   = ayuda: añade los casos que faltan, como `Naranja -> ...`, o un último caso `_ -> ...`
 
 error[E006]: ningún caso de este `match` trata Semaforo Naranja

@@ -374,7 +374,7 @@ advertencia[W002]: este `match` no trata todos los casos
 3 | fn accion(luz) = match luz
   |                  ^^^^^^^^^
   |
-  = note: sin tratar: `Naranja`
+  = nota: sin tratar: `Naranja`
   = ayuda: añade los casos que faltan, como `Naranja -> ...`, o un último caso `_ -> ...`
 ```
 
@@ -431,7 +431,7 @@ error[E011]: `a` aparece dos veces en este patrón
 1 | fn iguales([a a]) = true
   |             - la primera vez aquí
   |
-  = ayuda: usa dos nombres distintos, y luego compáralos con `==` en una condición: `[a, b] if a == b -> ...`
+  = ayuda: usa dos nombres distintos, y luego compáralos con `==` en una condición: `[a b] if a == b -> ...`
   = más sobre este error: `rythme explain E011`
 ```
 

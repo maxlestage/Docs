@@ -379,21 +379,22 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: too many nested calls (682793 calls in progress)
+error[E014]: too many nested calls (917504 calls in progress)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
   |                       ^^^^^^^^^^^^^^^^ this call goes too deep
   |
   = help: a recursive function that never stops? Check that it always reaches a base case.
-      Otherwise, make the recursive call the very last thing the function does
-      (tail call), for example with an accumulator:
-        fn sum([] acc) = acc
-        fn sum([x ..rest] acc) = sum(rest acc + x)
-      or use `fold`, `map`, `filter`, which have no limit.
+      Otherwise, use a loop, which has no limit:
+        total = 0
+        for x in xs do total += x
+      or make the recursive call the last thing the function does, with an accumulator:
+        fn add([] acc) = acc
+        fn add([x ..rest] acc) = add(rest acc + x)
   = call trace (most recent first):
       in `factorial` (×40) called at main.ry:1:23
-      … and 682753 more calls
+      … and 917464 more calls
   = more about this error: `rythme explain E014`
 ```
 

@@ -297,7 +297,7 @@ error[E017]: archivo `geometira.ry` no encontrado
 1 | use geometira
   |     ^^^^^^^^^
   |
-  = note: se buscó: geometira.ry
+  = nota: se buscó: geometira.ry
   = ayuda: ¿quisiste decir `use geometria`?
   = ayuda: la ruta es relativa a la carpeta del archivo que contiene `use`
   = más sobre este error: `rythme explain E017`
@@ -343,7 +343,7 @@ error[E003]: `_cuadrado` es privado del archivo `puntos.ry`
 3 | print(puntos._cuadrado(3))
   |       ^^^^^^^^^^^^^^^^ privado
   |
-  = note: un nombre que empieza por `_` solo se puede usar en su propio archivo
+  = nota: un nombre que empieza por `_` solo se puede usar en su propio archivo
   = ayuda: para usarlo desde otros archivos, quítale el `_` en `puntos.ry`
   = más sobre este error: `rythme explain E003`
 ```

@@ -378,21 +378,22 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: demasiadas llamadas anidadas (682793 llamadas en curso)
+error[E014]: demasiadas llamadas anidadas (917504 llamadas en curso)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
   |                       ^^^^^^^^^^^^^^^^ esta llamada va demasiado lejos
   |
   = ayuda: ¿una función recursiva que nunca se detiene? Comprueba que siempre llega a un caso base.
-      Si no, haz que la llamada recursiva sea lo último que hace la función
-      (llamada final), por ejemplo con un acumulador:
+      Si no, usa un bucle, que no tiene límite:
+        total = 0
+        for x in xs do total += x
+      o haz que la llamada recursiva sea lo último que hace la función, con un acumulador:
         fn suma([] acc) = acc
         fn suma([x ..resto] acc) = suma(resto acc + x)
-      o usa `fold`, `map`, `filter`, que no tienen límite.
   = llamadas en curso (la más reciente primero):
       en `factorial` (×40) llamada en main.ry:1:23
-      … y 682753 llamadas más
+      … y 917464 llamadas más
   = más sobre este error: `rythme explain E014`
 ```
 
@@ -440,7 +441,7 @@ advertencia[W002]: `suma` no trata todos los argumentos posibles
 1 | fn suma([]) = 0
   |    ^^^^
   |
-  = note: sin tratar: `[_ _ _ ..]`
+  = nota: sin tratar: `[_ _ _ ..]`
   = ayuda: añade una definición para ese caso, como `fn suma([_ _ _ ..]) = ...`
 
 error[E006]: ninguna definición de `suma` acepta estos argumentos: suma([1 2 3])

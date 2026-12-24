@@ -5,7 +5,7 @@
 > **Objectifs :**
 >
 > - vous saurez lancer `rythme etapes fichier.ry "expression"` et lire ce qu'il affiche ;
-> - vous saurez suivre une fonction récursive, comme `factorielle` ou `fib` ;
+> - vous saurez suivre une fonction récursive, comme `factorielle` ou `fib`, et une boucle, tour par tour ;
 > - vous saurez vous servir des étapes pour trouver une erreur de raisonnement ;
 > - vous saurez utiliser le mode interactif, avec `:etapes`, `:doc` et `help` ;
 > - vous saurez documenter vos fonctions pour que `help` les explique.
@@ -183,24 +183,6 @@ Deux choses à remarquer : le `|>` est montré comme les appels qu'il fait
 la liste élément par élément : `[x ..reste]` prend le premier et laisse
 le reste, jusqu'à la liste vide.
 
-Une boucle `for` ou `while` se fait aussi en une seule étape. Pour voir ce
-qui change à chaque tour, mettez plutôt un `print` dans la boucle :
-
-```rythme
-total = 0
-
-for x in [1 4 9] do
-  total += x
-  print("x = {x}, total = {total}")
-end
-```
-
-```sortie
-x = 1, total = 1
-x = 4, total = 5
-x = 9, total = 14
-```
-
 ## Tout un fichier
 
 Sans expression, `rythme etapes` montre chaque définition et chaque
@@ -236,6 +218,51 @@ moyenne : 12.0
 
 La ligne `moyenne : 12.0` sans flèche est ce que `print` affiche ; puis
 `print` donne `()`, la valeur « rien d'intéressant ».
+
+## Une boucle, tour par tour
+
+Une boucle `for` ou `while` est suivie tour par tour. Avec `total.ry` :
+
+```rythme
+total = 0
+
+for x in [1 4 9] do
+  total += x
+end
+
+print(total)
+```
+
+```sortie
+14
+```
+
+```text
+$ rythme etapes total.ry
+total = 0
+
+for x in [1 4 9] do
+  total += x
+end
+  • x = 1
+    → total = 1
+  • x = 4
+    → total = 5
+  • x = 9
+    → total = 14
+  → ()
+
+print(total)
+  → print(14)
+14
+  → ()
+```
+
+Chaque `•` commence un tour, avec la valeur de `x`. Dessous, `→ total = 5`
+est la nouvelle valeur du nom `total`. Pour un `while`, le `•` montre la
+condition et sa réponse, comme `• 3 < 10 → true`. Une fonction qui contient
+une boucle est suivie de la même façon. Quand `--max` coupe une boucle, Rythme
+dit combien de tours ne sont pas montrés.
 
 ## Déboguer avec les étapes
 
@@ -281,7 +308,7 @@ l'autre ; `:etapes` montre les étapes d'une expression :
 
 ```text
 $ rythme
-Rythme 4.0.1 — :help pour l'aide, :quit pour quitter
+Rythme 4.0.2 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> fn fact(0) = 1
@@ -446,6 +473,8 @@ explique votre fonction `moyenne` ?
   fois : chaque appel est remplacé par le corps de la fonction.
 - Les fonctions intégrées donnent leur résultat en une étape ; les vôtres
   sont détaillées.
+- Une boucle est suivie tour par tour : après `•`, les valeurs du tour ;
+  dessous, ce qui change.
 - Les étapes rendent la récursion visible, et révèlent les erreurs de
   raisonnement : testez sur un petit exemple.
 - `--max N` limite les étapes montrées, `--width N` coupe les lignes.

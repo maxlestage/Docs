@@ -431,7 +431,7 @@ erreur[E011]: `a` apparaît deux fois dans ce motif
 1 | fn egaux([a a]) = true
   |           - une première fois ici
   |
-  = aide: utilisez deux noms différents, puis comparez-les avec `==` dans une condition : `[a, b] if a == b -> ...`
+  = aide: utilisez deux noms différents, puis comparez-les avec `==` dans une condition : `[a b] if a == b -> ...`
   = en savoir plus : `rythme explain E011`
 ```
 

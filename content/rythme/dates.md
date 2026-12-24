@@ -355,7 +355,7 @@ print(add_days("2024-07-14" 1))
 ```
 
 ```text
-erreur[E005]: `add_days` attend une date (un enregistrement {year, month, day}) comme argument 1, mais a reçu Text "2024-07-14"
+erreur[E005]: `add_days` attend une date (un enregistrement {year month day}) comme argument 1, mais a reçu Text "2024-07-14"
  --> main.ry:1:16
   |
 1 | print(add_days("2024-07-14" 1))
@@ -377,7 +377,7 @@ print(add_days(depart 7))
 ```
 
 ```text
-erreur[E005]: `add_days` attend une date (un enregistrement {year, month, day}) comme argument 1, mais a reçu une valeur de type Result
+erreur[E005]: `add_days` attend une date (un enregistrement {year month day}) comme argument 1, mais a reçu une valeur de type Result
  --> main.ry:2:16
   |
 2 | print(add_days(depart 7))
@@ -406,7 +406,7 @@ erreur[E023]: `format_date` a besoin d'une date valide : le jour doit aller de 1
 2 | print(format_date(rentree))
   |       ^^^^^^^^^^^^^^^^^^^^ pas une date valide
   |
-  = aide: une date est un enregistrement comme `{year: 2024, month: 2, day: 29}`, avec `hour`, `minute`, `second` et `offset` (minutes d'avance sur UTC) si besoin
+  = aide: une date est un enregistrement comme `{year: 2024 month: 2 day: 29}`, avec `hour`, `minute`, `second` et `offset` (minutes d'avance sur UTC) si besoin
   = en savoir plus : `rythme explain E023`
 ```
 

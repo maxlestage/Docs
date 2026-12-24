@@ -383,21 +383,22 @@ print(factorielle(5))
 ```
 
 ```text
-erreur[E014]: trop d'appels imbriqués (682793 appels en cours)
+erreur[E014]: trop d'appels imbriqués (917504 appels en cours)
  --> main.ry:1:25
   |
 1 | fn factorielle(n) = n * factorielle(n - 1)
   |                         ^^^^^^^^^^^^^^^^^^ cet appel va trop loin
   |
   = aide: une fonction récursive qui ne s'arrête jamais ? Vérifiez qu'elle atteint toujours un cas de base.
-      Sinon, faites de l'appel récursif la toute dernière chose que fait la fonction
-      (appel terminal), par exemple avec un accumulateur :
+      Sinon, utilisez une boucle, qui n'a pas de limite :
+        total = 0
+        for x in xs do total += x
+      ou faites de l'appel récursif la dernière chose que fait la fonction, avec un accumulateur :
         fn somme([] acc) = acc
         fn somme([x ..reste] acc) = somme(reste acc + x)
-      ou utilisez `fold`, `map`, `filter`, qui n'ont pas de limite.
   = appels en cours (le plus récent d'abord) :
       dans `factorielle` (×40) appelée en main.ry:1:25
-      … et 682753 autres appels
+      … et 917464 autres appels
   = en savoir plus : `rythme explain E014`
 ```
 

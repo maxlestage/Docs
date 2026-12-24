@@ -430,7 +430,7 @@ error[E011]: `a` appears twice in this pattern
 1 | fn equal([a a]) = true
   |           - first here
   |
-  = help: use two different names, then compare them with `==` in a condition: `[a, b] if a == b -> ...`
+  = help: use two different names, then compare them with `==` in a condition: `[a b] if a == b -> ...`
   = more about this error: `rythme explain E011`
 ```
 

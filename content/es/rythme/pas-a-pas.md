@@ -545,9 +545,37 @@ sumar([4 10 3 7] 0)
 
 Es exactamente la columna «Llamada siguiente» de tu tabla.
 
-Un bucle, en cambio, se muestra en **un solo** paso: sus vueltas no se
-detallan. Para verlas, pon un `print` dentro del bucle, o usa el depurador,
-justo después.
+Un bucle se sigue **vuelta a vuelta**. Con el programa 3 en `total.ry`:
+
+```text
+$ rythme steps total.ry
+compras = [4 10 3 7]
+
+total = 0
+
+for x in compras do
+  total += x
+end
+  • x = 4
+    → total = 4
+  • x = 10
+    → total = 14
+  • x = 3
+    → total = 17
+  • x = 7
+    → total = 24
+  → ()
+
+print("Total: {total}")
+  → print("Total: 24")
+Total: 24
+  → ()
+```
+
+Cada `•` es una vuelta, con el valor de `x`. Debajo, `→ total = 4` da el nuevo
+valor del nombre: son las columnas «x» y «total (después)» de tu tabla. En un
+bucle `while`, el `•` muestra la pregunta y su respuesta, como
+`• 120 < 100 → false` al final del programa 6.
 
 El botón «Pasos» del playground y `:steps` en modo interactivo muestran los
 mismos pasos. El capítulo [entender un cálculo paso a paso](etapes.md)
@@ -615,8 +643,8 @@ print(scan(compras 0 fn(total x) = total + x))
 ```
 
 > **Recuerda:** `print` con etiquetas para seguir un bucle, `debug` en medio
-> de un cálculo, `rythme steps` para ver un cálculo entero, `rythme debug`
-> para pararse en una línea.
+> de un cálculo, `rythme steps` para ver un cálculo o un bucle entero,
+> `rythme debug` para pararse en una línea.
 
 ## Errores frecuentes
 
@@ -648,7 +676,7 @@ error[E024]: esta línea calcula un valor pero no hace nada con él
   |
   = ayuda: para cambiar `total`, escribe `total += x`
   = ayuda: para conservar el valor, dale un nombre: `resultado = ...`; para mostrarlo: `print(...)`.
-      Los valores nunca cambian: `x + 1` no cambia `x`.
+      Por sí sola, la línea `x + 1` calcula un resultado que nada conserva.
   = más sobre este error: `rythme explain E024`
 ```
 
@@ -656,8 +684,9 @@ error[E024]: esta línea calcula un valor pero no hace nada con él
 columna `total` se quedaría en 0. Solo un `=` rellena una casilla: escribe
 `total = total + x` o, más corto, `total += x`.
 
-Eso quiere decir la última frase del mensaje: `x + 1` da un número nuevo, y
-el nombre `x` conserva su valor mientras ningún `=` le dé otro.
+Eso quiere decir la última frase del mensaje: `x + 1` da un número nuevo, pero
+nada lo conserva. El nombre `x` conserva su valor mientras ningún `=` le dé
+otro.
 
 ### Volver al valor inicial en vez del último
 

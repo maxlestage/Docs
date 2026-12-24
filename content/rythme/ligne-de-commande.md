@@ -333,7 +333,7 @@ erreur[E007]: l'indice 0 est hors limites : la liste est vide
 1 | fichier = args()[0]
   |                  ^ aucun élément ici
   |
-  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x, 0)`
+  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x 0)`
   = en savoir plus : `rythme explain E007`
 ```
 

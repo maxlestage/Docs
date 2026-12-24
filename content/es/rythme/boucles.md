@@ -205,6 +205,9 @@ print("{aprobados} notas de 10 o más")
 > **Consejo:** para una simple suma, Rythme tiene una función ya hecha: `sum(precios)` da
 > directamente 20.
 
+> **Consejo:** `rythme steps archivo.ry` muestra un bucle vuelta a vuelta, con el nuevo
+> valor de cada nombre (ver [seguir un programa paso a paso](pas-a-pas.md)).
+
 **Te toca:** con un bucle, calcula la suma de los números del 1 al 10.
 
 > **Solución**
@@ -427,9 +430,8 @@ error[E024]: esta línea calcula un valor pero no hace nada con él
 1 | cuadrados = for x in 1..3 do x * x
   |                              ^^^^^ este valor se pierde
   |
-  = ayuda: para cambiar `x`, escribe `x *= x`
-  = ayuda: para conservar el valor, dale un nombre: `resultado = ...`; para mostrarlo: `print(...)`.
-      Los valores nunca cambian: `x + 1` no cambia `x`.
+  = ayuda: un `for` no da una lista; `map` da la lista de los resultados:
+        cuadrados = map(1..3 fn(x) = x * x)
   = más sobre este error: `rythme explain E024`
 ```
 

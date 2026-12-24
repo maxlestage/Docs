@@ -740,7 +740,7 @@ erreur[E007]: l'indice 3 est hors limites : la liste a 3 élément(s)
   |              ^ aucun élément ici
   |
   = aide: les indices valides vont de 0 à 2 (ou -1 pour le dernier élément)
-  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x, 3)`
+  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x 3)`
   = en savoir plus : `rythme explain E007`
 ```
 

@@ -516,7 +516,7 @@ ages = dict(["Ada" 36])
 ```
 
 ```text
-erreur[E023]: `dict` a besoin d'une liste de paires [clé, valeur], mais elle contient Text "Ada"
+erreur[E023]: `dict` a besoin d'une liste de paires [clé valeur], mais elle contient Text "Ada"
  --> main.ry:1:8
   |
 1 | ages = dict(["Ada" 36])

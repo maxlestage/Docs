@@ -184,7 +184,7 @@ rythme doc --html points.ry     # une page web
 fn distance(a b)
 ~~~
 
-La distance entre deux points {x, y}.
+La distance entre deux points {x y}.
 
 ## Valeurs
 

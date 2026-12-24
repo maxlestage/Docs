@@ -510,7 +510,7 @@ ages = dict(["Ada" 36])
 ```
 
 ```text
-error[E023]: `dict` needs a list of [key, value] pairs, but it contains Text "Ada"
+error[E023]: `dict` needs a list of [key value] pairs, but it contains Text "Ada"
  --> main.ry:1:8
   |
 1 | ages = dict(["Ada" 36])

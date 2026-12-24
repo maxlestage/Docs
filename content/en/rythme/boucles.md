@@ -204,6 +204,9 @@ print("{passed} grades of 10 or more")
 > **Tip:** for a simple addition, Rythme has a ready-made function: `sum(prices)`
 > gives 20 directly.
 
+> **Tip:** `rythme steps file.ry` shows a loop round by round, with the new value of
+> each name (see [following a program step by step](pas-a-pas.md)).
+
 **Your turn:** with a loop, calculate the sum of the numbers from 1 to 10.
 
 > **Solution**
@@ -426,9 +429,8 @@ error[E024]: this line computes a value but does nothing with it
 1 | squares = for x in 1..3 do x * x
   |                            ^^^^^ this value is lost
   |
-  = help: to change `x`, write `x *= x`
-  = help: to keep the value, give it a name: `result = ...`; to show it: `print(...)`.
-      Values never change: `x + 1` does not change `x`.
+  = help: a `for` gives no list; `map` gives the list of the results:
+        squares = map(1..3 fn(x) = x * x)
   = more about this error: `rythme explain E024`
 ```
 

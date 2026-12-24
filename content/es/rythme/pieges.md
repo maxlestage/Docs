@@ -738,7 +738,7 @@ error[E007]: el índice 3 está fuera de rango: la lista tiene 3 elemento(s)
   |              ^ no hay ningún elemento aquí
   |
   = ayuda: los índices válidos van de 0 a 2 (o -1 para el último elemento)
-  = ayuda: para obtener una Option en vez de un error, usa `get(x, 3)`
+  = ayuda: para obtener una Option en vez de un error, usa `get(x 3)`
   = más sobre este error: `rythme explain E007`
 ```
 

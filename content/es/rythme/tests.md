@@ -145,7 +145,7 @@ error[E015]: aserción fallida: los valores son distintos
 16 | test "un error a propósito" = assert_eq(doble(3) 7)
    |                               ^^^^^^^^^^^^^^^^^^^^^
    |
-   = note: obtenido: 6
+   = nota: obtenido: 6
        esperado: 7
    = más sobre este error: `rythme explain E015`
 

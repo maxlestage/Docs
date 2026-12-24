@@ -492,7 +492,7 @@ error[E007]: index 3 is out of range: the list has 3 element(s)
   |              ^ no element here
   |
   = help: valid indices go from 0 to 2 (or -1 for the last element)
-  = help: to get an Option instead of an error, use `get(x, 3)`
+  = help: to get an Option instead of an error, use `get(x 3)`
   = more about this error: `rythme explain E007`
 ```
 

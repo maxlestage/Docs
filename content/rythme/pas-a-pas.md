@@ -547,9 +547,38 @@ additionner([4 10 3 7] 0)
 
 C'est exactement la colonne « Appel suivant » de votre tableau.
 
-Une boucle, elle, est montrée en **une seule** étape : ses tours ne sont pas
-détaillés. Pour les voir, mettez un `print` dans la boucle, ou servez-vous
-du débogueur, juste après.
+Une boucle est suivie **tour par tour**. Avec le programme 3 dans
+`total.ry` :
+
+```text
+$ rythme etapes total.ry
+achats = [4 10 3 7]
+
+total = 0
+
+for x in achats do
+  total += x
+end
+  • x = 4
+    → total = 4
+  • x = 10
+    → total = 14
+  • x = 3
+    → total = 17
+  • x = 7
+    → total = 24
+  → ()
+
+print("Total : {total}")
+  → print("Total : 24")
+Total : 24
+  → ()
+```
+
+Chaque `•` est un tour, avec la valeur de `x`. Dessous, `→ total = 4` donne
+la nouvelle valeur du nom : ce sont les colonnes « x » et « total (après) »
+de votre tableau. Pour une boucle `while`, le `•` montre la question et sa
+réponse, comme `• 120 < 100 → false` à la fin du programme 6.
 
 Le bouton « Étapes » du playground et `:etapes` en mode interactif montrent
 les mêmes étapes. Le chapitre [comprendre un calcul étape par
@@ -617,8 +646,8 @@ print(scan(achats 0 fn(total x) = total + x))
 ```
 
 > **À retenir :** `print` avec étiquettes pour suivre une boucle, `debug`
-> au milieu d'un calcul, `rythme etapes` pour voir un calcul en entier,
-> `rythme debug` pour s'arrêter sur une ligne.
+> au milieu d'un calcul, `rythme etapes` pour voir un calcul ou une boucle en
+> entier, `rythme debug` pour s'arrêter sur une ligne.
 
 ## Erreurs fréquentes
 
@@ -651,7 +680,7 @@ erreur[E024]: cette ligne calcule une valeur mais n'en fait rien
   |
   = aide: pour changer `total`, écrivez `total += x`
   = aide: pour garder la valeur, donnez-lui un nom : `resultat = ...` ; pour l'afficher : `print(...)`.
-      Les valeurs ne changent jamais : `x + 1` ne modifie pas `x`.
+      Seul sur sa ligne, `x + 1` calcule un résultat que rien ne garde.
   = en savoir plus : `rythme explain E024`
 ```
 
@@ -660,8 +689,8 @@ la colonne `total` resterait à 0. Seul un `=` remplit une case : écrivez
 `total = total + x`, ou plus court, `total += x`.
 
 C'est le sens de la dernière phrase du message : `x + 1` donne un nouveau
-nombre, et le nom `x` garde sa valeur tant qu'aucun `=` ne lui en donne une
-autre.
+nombre, mais rien ne le garde. Le nom `x`, lui, garde sa valeur tant qu'aucun
+`=` ne lui en donne une autre.
 
 ### Reprendre la valeur de départ au lieu de la dernière
 

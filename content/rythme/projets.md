@@ -766,7 +766,7 @@ erreur[E007]: l'indice 2 est hors limites : la liste a 1 élément(s)
   |                             ^ aucun élément ici
   |
   = aide: les indices valides vont de 0 à 0 (ou -1 pour le dernier élément)
-  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x, 2)`
+  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x 2)`
   = appels en cours (le plus récent d'abord) :
       dans `terminer` appelée en taches.ry:7:7
   = en savoir plus : `rythme explain E007`
