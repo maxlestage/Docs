@@ -342,6 +342,9 @@ Ver [gestionar los errores](erreurs.md).
 | `read_bytes(ruta)`, `write_bytes(ruta octetos)` | un archivo que no es un texto |
 | `temp_folder()`, `current_folder()` | una carpeta temporal, la carpeta de partida (un Result) |
 | `to_json(valor)`, `parse_json(texto)` | JSON, y la vuelta (un Result) |
+| `await_all(tareas)` | esperar varias tareas de una `async fn` |
+| `await_for(tarea segundos)` | esperar como mucho ese tiempo: `Ok(...)` o `Err(mensaje)` |
+| `await_first(tareas)` | la primera respuesta; las otras tareas se detienen |
 
 ```rythme
 write_file("compras.txt" "pan\nleche")

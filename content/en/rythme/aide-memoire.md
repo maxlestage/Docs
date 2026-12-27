@@ -342,6 +342,9 @@ See [handling errors](erreurs.md).
 | `read_bytes(path)`, `write_bytes(path bytes)` | a file that is not a text |
 | `temp_folder()`, `current_folder()` | a temporary folder, the starting folder (a Result) |
 | `to_json(value)`, `parse_json(content)` | JSON, and back (a Result) |
+| `await_all(tasks)` | wait for several tasks of an `async fn` |
+| `await_for(task seconds)` | wait at most this long: `Ok(...)` or `Err(message)` |
+| `await_first(tasks)` | the first answer; the other tasks stop |
 
 ```rythme
 write_file("shopping.txt" "bread\nmilk")

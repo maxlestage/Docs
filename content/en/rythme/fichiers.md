@@ -359,6 +359,50 @@ program stops instead of reading an old file back.
 > **Tip:** `to_json(value 2)` writes one element per line, indented by
 > 2 spaces: the file is easier for a human to read.
 
+## Doing several things at the same time
+
+A web page, a big file, another program: we often wait. A function made with
+`async fn` gives a **task** at once, which works on the side. `await` waits for
+its result, and `await_all` for those of a whole list:
+
+```rythme
+async fn cook(dish seconds)
+  sleep(seconds)
+  "{dish}: ready"
+end
+
+dishes = await_all([cook("soup" 0.2) cook("pie" 0.1)])
+print(dishes)
+```
+
+```sortie
+["soup: ready" "pie: ready"]
+```
+
+Both wait together: 0.2 seconds in all, not 0.3.
+
+And if it takes too long? `await_for` gives a **time limit**: `Ok(result)`, or
+`Err(message)`, and the task is stopped. `await_first` takes the **first**
+answer and stops the others. `cancel(task)` stops a task.
+
+```rythme
+async fn cook(dish seconds)
+  sleep(seconds)
+  dish
+end
+
+match await_for(cook("roast" 5) 0.1)
+  Ok(dish) -> print("Here it is: {dish}")
+  Err(_) -> print("Too long, never mind")
+end
+print(await_first([cook("pizza" 3) cook("salad" 0.1)]))
+```
+
+```sortie
+Too long, never mind
+salad
+```
+
 ## Common mistakes
 
 ### Computing with what the user types
@@ -483,5 +527,7 @@ exist?
 - To process a file, you split it with `lines`, then `split` for the
   columns of a CSV.
 - `to_json` and `parse_json` write and read back data in JSON.
+- `async fn` starts a task on the side; `await_all`, `await_for` and
+  `await_first` wait for its results.
 
 Next: [JSON data](formats.md)

@@ -328,7 +328,7 @@ rythme verify caramelos.ry
 ```
 
 ```text
-rythme verify caramelos.ry        rythme 5.0.0 · sha256:22b83768f1b5
+rythme verify caramelos.ry        rythme 5.1.0 · sha256:22b83768f1b5
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -350,6 +350,12 @@ Overall: BROKEN
 han probado. `CHECKED` quiere decir que Rythme no supo demostrarlo: la promesa se
 comprueba entonces mientras el programa se ejecuta. `BROKEN` muestra un caso en que
 es falsa.
+
+Para una lista, `all` dice lo que es verdadero de cada elemento:
+`requires all(notas fn(n) = n >= 0)`. Rythme lo sigue a través de `map`,
+`filter`, `push` y los bucles. Y `Termination` vale `PROVED` cuando Rythme sabe
+que el programa siempre termina: cada `while`, y cada función que se llama a sí
+misma, se acerca a su final cada vez.
 
 ## Dónde guardar las pruebas
 

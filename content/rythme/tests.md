@@ -327,7 +327,7 @@ rythme prouver bonbons.ry
 ```
 
 ```text
-rythme verify bonbons.ry        rythme 5.0.0 · sha256:54cd2b156bcd
+rythme verify bonbons.ry        rythme 5.1.0 · sha256:54cd2b156bcd
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -349,6 +349,12 @@ Overall: BROKEN
 qu'on a essayées. `CHECKED` veut dire que Rythme n'a pas su le prouver : la
 promesse est alors vérifiée pendant que le programme tourne. `BROKEN` montre un
 cas où elle est fausse.
+
+Pour une liste, `all` dit ce qui est vrai de chaque élément :
+`requires all(notes fn(n) = n >= 0)`. Rythme le suit à travers `map`, `filter`,
+`push` et les boucles. Et `Termination` vaut `PROVED` quand Rythme sait que le
+programme finit toujours : chaque `while`, et chaque fonction qui s'appelle
+elle-même, se rapproche de sa fin à chaque fois.
 
 ## Où ranger ses tests
 

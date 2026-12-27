@@ -359,6 +359,50 @@ programa se detiene en lugar de leer un archivo antiguo.
 > **Consejo:** `to_json(valor 2)` escribe un elemento por línea, con una sangría de
 > 2 espacios: el archivo es más fácil de leer para una persona.
 
+## Hacer varias cosas a la vez
+
+Una página web, un archivo grande, otro programa: a menudo se espera. Una
+función `async fn` da enseguida una **tarea**, que trabaja aparte. `await`
+espera su resultado, y `await_all` los de toda una lista:
+
+```rythme
+async fn cocina(plato segundos)
+  sleep(segundos)
+  "{plato}: listo"
+end
+
+platos = await_all([cocina("sopa" 0.2) cocina("tarta" 0.1)])
+print(platos)
+```
+
+```sortie
+["sopa: listo" "tarta: listo"]
+```
+
+Las dos esperas se hacen juntas: 0,2 segundos en total, no 0,3.
+
+¿Y si tarda demasiado? `await_for` pone un **límite de tiempo**: `Ok(resultado)`,
+o `Err(mensaje)`, y la tarea se detiene. `await_first` toma la **primera**
+respuesta y detiene las demás. `cancel(tarea)` detiene una tarea.
+
+```rythme
+async fn cocina(plato segundos)
+  sleep(segundos)
+  plato
+end
+
+match await_for(cocina("asado" 5) 0.1)
+  Ok(plato) -> print("Aquí está: {plato}")
+  Err(_) -> print("Demasiado largo, da igual")
+end
+print(await_first([cocina("pizza" 3) cocina("ensalada" 0.1)]))
+```
+
+```sortie
+Demasiado largo, da igual
+ensalada
+```
+
 ## Errores frecuentes
 
 ### Calcular con lo que escribe el usuario
@@ -482,5 +526,7 @@ existe?
 - Para procesar un archivo, se corta con `lines`, y luego `split` para las
   columnas de un CSV.
 - `to_json` y `parse_json` escriben y vuelven a leer datos en JSON.
+- `async fn` lanza una tarea aparte; `await_all`, `await_for` y `await_first`
+  esperan sus resultados.
 
 Siguiente: [datos JSON](formats.md)

@@ -343,6 +343,9 @@ Voir [gérer les erreurs](erreurs.md).
 | `read_bytes(chemin)`, `write_bytes(chemin octets)` | un fichier qui n'est pas un texte |
 | `temp_folder()`, `current_folder()` | un dossier temporaire, le dossier de départ (un Result) |
 | `to_json(valeur)`, `parse_json(texte)` | du JSON, et le retour (un Result) |
+| `await_all(taches)` | attendre plusieurs tâches d'une `async fn` |
+| `await_for(tache secondes)` | attendre au plus ce temps : `Ok(...)` ou `Err(message)` |
+| `await_first(taches)` | la première réponse ; les autres tâches s'arrêtent |
 
 ```rythme
 write_file("courses.txt" "pain\nlait")

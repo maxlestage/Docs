@@ -327,7 +327,7 @@ rythme verify sweets.ry
 ```
 
 ```text
-rythme verify sweets.ry        rythme 5.0.0 · sha256:9936f852c9b3
+rythme verify sweets.ry        rythme 5.1.0 · sha256:9936f852c9b3
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -348,6 +348,12 @@ Overall: BROKEN
 `PROVED` means: true for **every** value, not only for those that were tried.
 `CHECKED` means that Rythme could not prove it: the promise is then checked while
 the program runs. `BROKEN` shows a case where it is false.
+
+For a list, `all` says what is true of each element:
+`requires all(marks fn(n) = n >= 0)`. Rythme follows it through `map`, `filter`,
+`push` and loops. And `Termination` is `PROVED` when Rythme knows that the
+program always ends: each `while`, and each function that calls itself, gets
+nearer to its end every time.
 
 ## Where to put your tests
 
