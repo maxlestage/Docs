@@ -387,6 +387,9 @@ Ver [los módulos](modules.md).
 | `rythme test f.ry --filter palabra` | solo las pruebas cuyo nombre contiene `palabra` |
 | `rythme test f.ry --watch` | volver a ejecutar tras cada cambio |
 | `rythme test .` | las pruebas de todos los archivos de la carpeta |
+| `requires n > 0` | lo que la función pide, comprobado en cada llamada |
+| `ensures result >= 0` | lo que garantiza |
+| `rythme verify f.ry` | decir qué promesas están demostradas, sin ejecutar |
 
 ```rythme
 fn cuadrado(x) = x * x

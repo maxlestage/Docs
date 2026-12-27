@@ -383,7 +383,7 @@ print(factorielle(5))
 ```
 
 ```text
-erreur[E014]: trop d'appels imbriqués (674945 appels en cours)
+erreur[E014]: trop d'appels imbriqués (659778 appels en cours)
  --> main.ry:1:25
   |
 1 | fn factorielle(n) = n * factorielle(n - 1)
@@ -398,7 +398,7 @@ erreur[E014]: trop d'appels imbriqués (674945 appels en cours)
         fn somme([x ..reste] acc) = somme(reste acc + x)
   = appels en cours (le plus récent d'abord) :
       dans `factorielle` (×40) appelée en main.ry:1:25
-      … et 674905 autres appels
+      … et 659738 autres appels
   = en savoir plus : `rythme explain E014`
 ```
 

@@ -101,7 +101,7 @@ rythme version
 ```
 
 ```text
-rythme 4.1.0
+rythme 5.0.0
 ```
 
 If the terminal answers "command not found", close it, open it again, and
@@ -121,7 +121,7 @@ a [REPL](../debuter/glossaire.md#repl)). You type a line, and Rythme shows
 the result right away. It's a very clever calculator.
 
 ```text
-Rythme 4.1.0 — :help for help, :quit to leave
+Rythme 5.0.0 — :help for help, :quit to leave
 ry> 1 + 2
 3
 ry> name = "Ada"

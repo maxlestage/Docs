@@ -278,6 +278,77 @@ error[E015]: the test ended with Err("division by zero")
 The rule is simple: a test **passes** if it ends without error, and its
 result is not `false`, `Err(...)` or `None`.
 
+## Promises: requires and ensures
+
+A test checks **one** example. A promise is checked at **every** call. It is
+written at the top of the function:
+
+- `requires` says what the function needs from its caller;
+- `ensures` says what it guarantees. There, `result` is the result.
+
+```rythme norun
+fn share(sweets: Int children: Int) -> Int
+  requires children > 0
+  ensures result * children <= sweets
+  sweets // children
+end
+
+print(share(12 4))
+print(share(12 0))
+```
+
+The first call shows `3`. The second one breaks the promise: the program stops,
+and the message shows the call at fault.
+
+```text
+error[E029]: `share` requires `children > 0`
+ --> sweets.ry:8:7
+  |
+8 | print(share(12 0))
+  |       ^^^^^^^^^^^ called here, with children = 0
+  |
+2 |   requires children > 0
+  |            ------------ this promise is broken
+  |
+  = help: change what this call gives, or the promise
+  = more about this error: `rythme explain E029`
+```
+
+`invariant condition`, at the top of a loop, is checked at each turn. And
+`type Age = Age(years: Int) where years >= 0` refuses a negative age as soon as it
+is built.
+
+### Proving without running: rythme verify
+
+Without running the program, Rythme finds the same mistake, and proves the rest:
+
+```sh
+rythme verify sweets.ry
+```
+
+```text
+rythme verify sweets.ry        rythme 5.0.0 · sha256:9936f852c9b3
+
+Contracts           BROKEN       2 PROVED, 1 BROKEN
+Division by zero    PROVED       1 PROVED
+Index in range      NONE
+Termination         PROVED
+
+sweets.ry:3  ensures result * children <= sweets  PROVED   by the integer rules
+    relying on: children: Int; requires children > 0; sweets: Int
+sweets.ry:7  requires children > 0                PROVED   by the integer rules
+sweets.ry:8  requires children > 0                BROKEN   false with children = 0
+
+Relies on, not proved: the integer rules, the compiler, the virtual machine (TESTED); the types written in the code
+Leaves out: the other errors that stop a program, its time and its memory
+
+Overall: BROKEN
+```
+
+`PROVED` means: true for **every** value, not only for those that were tried.
+`CHECKED` means that Rythme could not prove it: the promise is then checked while
+the program runs. `BROKEN` shows a case where it is false.
+
 ## Where to put your tests
 
 **Next to the code.** It's the simplest way: the tests of a function sit
@@ -426,6 +497,8 @@ Fix: `test "double of 3" = assert_eq(double(3) 6)`. If it fails,
 - A failing test shows its name, the line, and what was got and expected.
 - `--filter word` chooses tests, `--watch` runs them again on every change,
   `rythme test .` runs the whole folder.
+- `requires` and `ensures` are checked at every call; `rythme verify` says which
+  ones are true for every value.
 - A test fails if it stops on an error or ends with `false`, `Err(...)` or
   `None`: `?` is allowed in it.
 

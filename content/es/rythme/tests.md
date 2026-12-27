@@ -279,6 +279,78 @@ error[E015]: la prueba terminó con Err("división por cero")
 La regla es sencilla: una prueba **pasa** si termina sin error, y su
 resultado no es `false`, ni `Err(...)`, ni `None`.
 
+## Promesas: requires y ensures
+
+Una prueba comprueba **un** ejemplo. Una promesa se comprueba en **cada** llamada.
+Se escribe al principio de la función:
+
+- `requires` dice lo que la función pide a quien la llama;
+- `ensures` dice lo que garantiza. Allí, `result` es el resultado.
+
+```rythme norun
+fn parte(caramelos: Int niños: Int) -> Int
+  requires niños > 0
+  ensures result * niños <= caramelos
+  caramelos // niños
+end
+
+print(parte(12 4))
+print(parte(12 0))
+```
+
+La primera llamada muestra `3`. La segunda no cumple la promesa: el programa se
+detiene, y el mensaje muestra la llamada culpable.
+
+```text
+error[E029]: `parte` requiere `niños > 0`
+ --> caramelos.ry:8:7
+  |
+8 | print(parte(12 0))
+  |       ^^^^^^^^^^^ llamada aquí, con niños = 0
+  |
+2 |   requires niños > 0
+  |            --------- esta promesa no se cumple
+  |
+  = ayuda: cambia lo que da esta llamada, o la promesa
+  = más sobre este error: `rythme explain E029`
+```
+
+`invariant condición`, al principio de un bucle, se comprueba en cada vuelta. Y
+`type Edad = Edad(años: Int) where años >= 0` rechaza una edad negativa en cuanto
+se construye.
+
+### Demostrar sin ejecutar: rythme verify
+
+Sin ejecutar el programa, Rythme encuentra el mismo error y demuestra el resto:
+
+```sh
+rythme verify caramelos.ry
+```
+
+```text
+rythme verify caramelos.ry        rythme 5.0.0 · sha256:22b83768f1b5
+
+Contracts           BROKEN       2 PROVED, 1 BROKEN
+Division by zero    PROVED       1 PROVED
+Index in range      NONE
+Termination         PROVED
+
+caramelos.ry:3  ensures result * niños <= caramelos  PROVED   por las reglas de los enteros
+    apoyándose en: caramelos: Int; niños: Int; requires niños > 0
+caramelos.ry:7  requires niños > 0                   PROVED   por las reglas de los enteros
+caramelos.ry:8  requires niños > 0                   BROKEN   falso con niños = 0
+
+Se apoya en esto, sin haberlo probado: las reglas de los enteros, el compilador, la máquina virtual (TESTED); los tipos escritos en el código
+Deja fuera: los otros errores que detienen un programa, su tiempo y su memoria
+
+Overall: BROKEN
+```
+
+`PROVED` quiere decir: verdadero para **todos** los valores, no solo para los que se
+han probado. `CHECKED` quiere decir que Rythme no supo demostrarlo: la promesa se
+comprueba entonces mientras el programa se ejecuta. `BROKEN` muestra un caso en que
+es falsa.
+
 ## Dónde guardar las pruebas
 
 **Junto al código.** Es lo más sencillo: las pruebas de una función están
@@ -428,6 +500,8 @@ Corrección: `test "el doble de 3" = assert_eq(doble(3) 6)`. Si falla,
   que se esperaba.
 - `--filter palabra` elige pruebas, `--watch` las vuelve a ejecutar en cada
   cambio, `rythme test .` ejecuta toda la carpeta.
+- `requires` y `ensures` se comprueban en cada llamada; `rythme verify` dice cuáles
+  son verdaderas para todos los valores.
 - Una prueba falla si se detiene en un error o termina en `false`,
   `Err(...)` o `None`: `?` está permitido dentro.
 

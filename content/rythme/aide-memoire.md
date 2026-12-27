@@ -388,6 +388,9 @@ Voir [les modules](modules.md).
 | `rythme test f.ry --filter mot` | seulement les tests dont le nom contient `mot` |
 | `rythme test f.ry --watch` | relancer à chaque modification |
 | `rythme test .` | les tests de tous les fichiers du dossier |
+| `requires n > 0` | ce que la fonction demande, vérifié à chaque appel |
+| `ensures result >= 0` | ce qu'elle garantit |
+| `rythme prouver f.ry` | dire quelles promesses sont prouvées, sans lancer |
 
 ```rythme
 fn carre(x) = x * x
