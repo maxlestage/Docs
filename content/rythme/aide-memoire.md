@@ -90,6 +90,8 @@ Voir [les conditions](conditions-boucles.md).
 | `for [i x] in enumerate(xs) do` ... `end` | avec la position, à partir de 0 |
 | `for cle valeur in d do` ... `end` | les paires d'un dictionnaire |
 | `while c do` ... `end` | répéter tant que `c` est vraie |
+| `if c then break` | quitter la boucle tout de suite |
+| `if c then continue` | passer au tour suivant |
 
 ```rythme
 for [i nom] in enumerate(["Ada" "Bob"]) do
@@ -99,6 +101,12 @@ end
 total = 0
 for x in 1..4 do total += x
 print(total)
+
+for x in [3 -1 8 0 5] do
+  if x < 0 then continue
+  if x == 0 then break
+  print(x)
+end
 
 n = 3
 
@@ -112,13 +120,15 @@ end
 0 : Ada
 1 : Bob
 10
+3
+8
 encore 3
 encore 2
 encore 1
 ```
 
-`break` et `continue` n'existent pas : pour quitter une boucle plus tôt,
-mettez-la dans une fonction et utilisez `return`.
+`break` et `continue` agissent sur la boucle la plus proche ; dans une fonction,
+`return` quitte toutes les boucles d'un coup.
 
 Voir [les boucles](boucles.md).
 
@@ -131,6 +141,8 @@ fn presenter(nom)
   message = "Je suis {nom}"
   message + "."
 end
+
+fn saluer(nom formule = "Bonjour") = "{formule} {nom}"
 
 fn fact(0) = 1
 fn fact(n) = n * fact(n - 1)
@@ -148,15 +160,18 @@ fn signe(_) = "positif ou zéro"
 triple = fn(x) = x * 3
 print(double(4) presenter("Ada") fact(5) signe(-2) triple(2))
 print(premier_pair([3 8 5]))
+print(saluer("Ada") saluer("Ada" "Salut"))
 ```
 
 ```sortie
 8 Je suis Ada. 120 négatif 6
 8
+Bonjour Ada Salut Ada
 ```
 
 La dernière ligne d'une fonction est son résultat ; `return x` sert à la
-quitter plus tôt.
+quitter plus tôt. `formule = "Bonjour"` est une valeur par défaut : on peut omettre cet
+argument.
 
 Voir [les fonctions](fonctions.md).
 
@@ -194,12 +209,33 @@ Voir [travailler avec du texte](texte.md).
 | `[..xs 4]`, `xs + [4]`, `push(xs 4)` | une nouvelle liste avec 4 en plus |
 | `{nom: "Ada" age: 36}`, `r.nom` | un enregistrement, un champ |
 | `{..r age: 37}` | une copie avec un champ changé |
-| `set_at(xs 0 9)` | une copie avec un élément changé |
-| `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | un dictionnaire |
+| `dict([["a" 1]])`, `d["a"]` | un dictionnaire, la valeur d'une clé |
+| `put(d "b" 2)`, `remove(d "a")` | un nouveau dictionnaire |
 | `set([1 2 2])` | un ensemble, affiché `set(1 2)` |
 
-Une collection ne change jamais sur place (`xs[0] = 9` est une erreur) :
-donnez la nouvelle valeur au nom, `xs = push(xs 4)`, `r = {..r age: 37}`.
+| Écrire | Pour |
+|--------|------|
+| `xs[0] = 9`, `xs[-1] += 1` | changer un élément |
+| `r.age = 37`, `r.age += 1` | changer un champ, ou en ajouter un |
+| `d["b"] = 2` | changer la valeur d'une clé, ou ajouter une clé |
+| `jeu.joueur.score += 1` | changer une partie plus profonde |
+| `xs += [4]`, `xs = push(xs 4)` | ajouter un élément à la fin |
+
+Chaque fois, c'est le **nom** qui reçoit une nouvelle valeur : un autre nom qui avait la
+même valeur ne change pas.
+
+```rythme
+xs = [1 2 3]
+avant = xs
+xs[0] = 9
+r = {nom: "Ada" age: 36}
+r.age += 1
+print(xs avant r)
+```
+
+```sortie
+[9 2 3] [1 2 3] {nom: "Ada" age: 37}
+```
 
 Voir [listes, enregistrements et dictionnaires](collections.md).
 
@@ -302,6 +338,10 @@ Voir [gérer les erreurs](erreurs.md).
 | `append_file(chemin texte)` | `Ok(())` : ajoute à la fin |
 | `read_file(chemin)` | `Ok(texte)` ou `Err(message)` |
 | `file_exists(chemin)` | `true` ou `false` |
+| `copy_file(de vers)`, `move_file(de vers)` | copier, déplacer ou renommer (un Result) |
+| `find_files(dossier "*.txt")` | les fichiers du dossier et de ses sous-dossiers (un Result) |
+| `read_bytes(chemin)`, `write_bytes(chemin octets)` | un fichier qui n'est pas un texte |
+| `temp_folder()`, `current_folder()` | un dossier temporaire, le dossier de départ (un Result) |
 | `to_json(valeur)`, `parse_json(texte)` | du JSON, et le retour (un Result) |
 
 ```rythme
@@ -327,6 +367,8 @@ Voir [lire et écrire : clavier et fichiers](fichiers.md).
 | `use formes/cercle as rond` | le même, sous le nom `rond` |
 | `use ../outils/calculs` | `..` remonte d'un dossier |
 | `fn _aide(x) = ...` | un nom privé : invisible depuis les autres fichiers |
+| `run("git log -3")` | lancer un autre programme : `Ok(ce qu'il a écrit)` ou `Err(message)` |
+| `ask("moyenne.py" [2 4 6])` | envoyer une valeur à un programme, et lire sa réponse |
 
 ```rythme norun
 use geometrie  # en haut du fichier, hors de toute fonction
@@ -374,6 +416,7 @@ Un test échoue s'il s'arrête sur une erreur, ou s'il finit par `false`,
 |----------|-----------------|
 | `rythme` | le mode interactif |
 | `rythme run f.ry` | lancer un programme |
+| `rythme run --watch f.ry` | le relancer à chaque modification |
 | `rythme check f.ry` | vérifier sans lancer |
 | `rythme test f.ry` | lancer les tests |
 | `rythme fix f.ry` | appliquer les corrections sûres |
@@ -399,10 +442,12 @@ Un test échoue s'il s'arrête sur une erreur, ou s'il finit par `false`,
 | `xs.each do \|x\| ... end` | `for x in xs do ... end` |
 | `xs.each_with_index { \|x, i\| ... }` | `for [i x] in enumerate(xs) do ... end` |
 | `while c do ... end` | pareil |
+| `break`, `next` | `break`, `continue` |
+| `def f(x, n = 2)` | `fn f(x n = 2) = ...` |
 | `xs.map { \|x\| x * 2 }` | `xs.map(fn(x) = x * 2)` |
 | `xs.select(&:even?)` | `xs.filter(is_even)` |
 | `xs << 4` | `xs = push(xs 4)` |
-| `xs[0] = 9` | `xs = set_at(xs 0 9)` |
+| `xs[0] = 9`, `p.x = 3` | pareil, pour ce nom seulement |
 | `return x` | pareil, ou juste `x` sur la dernière ligne |
 | `nil` | `None` (et `Some(x)` pour une valeur) |
 | `raise` / `rescue` | `Err(e)` / `match` ou `?` |
@@ -411,12 +456,12 @@ Un test échoue s'il s'arrête sur une erreur, ou s'il finit par `false`,
 | `[1, 2, 3]` | `[1 2 3]` (les virgules sont facultatives) |
 | `gets` | `input("question ")` |
 | `File.read("f.txt")` | `read_file("f.txt")` (un Result) |
+| `` `git log` `` | `run("git log")` (un Result) |
 | `"42".to_i` | `parse_int("42")` (un Result : le texte peut ne pas être un nombre) |
 
 `rythme help ruby` détaille ce qui est pareil et ce qui change. Voir aussi
 [l'aide-mémoire de Ruby](../ruby/aide-memoire.md) et
 [celui de Rust](../rust/aide-memoire.md).
 
-> **À retenir :** un nom peut recevoir une nouvelle valeur, une liste ou un
-> enregistrement ne change jamais sur place, la dernière ligne d'une fonction
-> est son résultat, et `rythme help` est toujours là.
+> **À retenir :** `=` donne une nouvelle valeur à un nom, sans changer les autres
+> noms, la dernière ligne d'une fonction est son résultat, et `rythme help` est toujours là.

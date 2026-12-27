@@ -472,9 +472,9 @@ El principito, de Saint-Exupéry (96 páginas)
 > 96 120
 > ```
 >
-> Por qué funciona: `libro.paginas = 120` sería un error, porque un registro
-> no se modifica. `{..libro paginas: 120}` fabrica una copia, y el original
-> conserva sus 96 páginas.
+> Por qué funciona: `{..libro paginas: 120}` fabrica una copia, y el original
+> conserva sus 96 páginas. `libro.paginas = 120` también funcionaría, pero el
+> nombre `libro` solo tendría entonces la ficha nueva.
 
 ### Ejercicio 14: Las capitales
 

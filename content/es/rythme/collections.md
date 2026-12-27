@@ -41,8 +41,8 @@ de elementos.
 Tus datos crecen: un artículo más en la cesta, un alumno más en la clase. Por eso
 necesitas saber alargar una lista.
 
-Una lista no cambia en su sitio. Para «añadir» un elemento, se fabrica una **nueva**
-lista, y la antigua se queda tal cual:
+`push(lista x)` no modifica la lista que recibe. Fabrica una **nueva**, con un elemento
+más, y la antigua se queda tal cual:
 
 ```rythme
 frutas = ["manzana" "pera"]
@@ -83,17 +83,15 @@ nueva, con `=`:
 ```rythme
 frutas = ["manzana" "pera"]
 frutas = push(frutas "kiwi")
-frutas = set_at(frutas 0 "melón")
 print(frutas)
 ```
 
 ```sortie
-["melón" "pera" "kiwi"]
+["manzana" "pera" "kiwi"]
 ```
 
-La segunda línea se lee: «`frutas` es ahora esta lista, con el kiwi además». En la
-tercera, `set_at(frutas 0 "melón")` da una lista donde el elemento de la posición 0 se
-reemplaza por `"melón"`.
+La segunda línea se lee: «`frutas` es ahora esta lista, con el kiwi además».
+`frutas += ["kiwi"]` hace lo mismo.
 
 **Te toca:** escribe un programa que guarde `["pan" "leche"]` con el nombre
 `compra`, añada `"mantequilla"` al final conservando el mismo nombre, y luego muestre la
@@ -109,6 +107,54 @@ lista y su número de elementos.
 >
 > ```sortie
 > ["pan" "leche" "mantequilla"] 3
+> ```
+
+## Reemplazar un elemento
+
+Una nota estaba mal, un artículo cambia: quieres reemplazar un elemento, sin volver a
+escribir toda la lista. Escribe su posición entre corchetes, y luego `=`:
+
+```rythme
+notas = [12 15 9]
+antes = notas
+notas[0] = 20
+notas[-1] += 1
+print(notas)
+print(antes)
+```
+
+```sortie
+[20 15 10]
+[12 15 9]
+```
+
+Línea por línea:
+
+- `antes = notas` da un segundo nombre a la misma lista;
+- `notas[0] = 20` da al nombre `notas` una lista nueva: la misma, con 20 en la posición
+  0;
+- `notas[-1] += 1` suma 1 al último elemento;
+- `antes` sigue siendo la lista antigua: no ha cambiado.
+
+> **Recuerda:** `notas[0] = 20` da un valor nuevo al **nombre** `notas`. Otro nombre que
+> tenía la misma lista no cambia.
+
+La posición tiene que existir: `notas[3] = 8` es un error para una lista de 3 elementos.
+Para alargar la lista, usa `push`.
+
+**Te toca:** parte de `compra = ["pan" "leche" "arroz"]`. Reemplaza la leche por
+mantequilla, y luego muestra la lista.
+
+> **Solución**
+>
+> ```rythme
+> compra = ["pan" "leche" "arroz"]
+> compra[1] = "mantequilla"
+> print(compra)
+> ```
+>
+> ```sortie
+> ["pan" "mantequilla" "arroz"]
 > ```
 
 ## Leer sin riesgo con get
@@ -248,12 +294,36 @@ print(keys(ada) contains(ada "edad") get(ada "ciudad"))
 
 ## Actualizar un registro
 
-Un dato cambia: una dirección, una edad, una nota corregida. Necesitas entonces una
-versión actualizada de la ficha.
+Un dato cambia: una dirección, una edad, una nota corregida. Da un valor nuevo al campo,
+con `=`:
 
-Un registro no se modifica en su sitio: se fabrica uno nuevo.
-`{..ada nacimiento: 1816}` copia todos los campos de `ada` y luego
-reemplaza `nacimiento`:
+```rythme
+ada = {nombre: "Ada" edad: 36}
+antes = ada
+ada.edad = 37
+ada.ciudad = "Londres"
+print(ada)
+print(antes)
+```
+
+```sortie
+{nombre: "Ada" edad: 37 ciudad: "Londres"}
+{nombre: "Ada" edad: 36}
+```
+
+Línea por línea:
+
+- `ada.edad = 37` da al nombre `ada` una ficha nueva: la misma, con otra edad;
+- `ada.ciudad = "Londres"` añade un campo, porque `ciudad` no existía;
+- `antes` sigue siendo la ficha antigua: no ha cambiado.
+
+`ada.edad += 1` también funciona. Y si la ficha contiene una lista `notas`,
+`ada.notas[0] = 18` cambia su primera nota.
+
+### Fabricar otra versión
+
+A veces quieres conservar las dos fichas. `{..ada nacimiento: 1816}` copia todos los
+campos de `ada` y luego reemplaza `nacimiento`:
 
 ```rythme
 ada = {nombre: "Ada" nacimiento: 1815}
@@ -279,8 +349,8 @@ Línea por línea:
 - `con_ciudad` copia `ada` y añade un campo `ciudad`;
 - los tres `print` muestran tres fichas distintas: la primera no se ha movido.
 
-Si la ficha antigua ya no hace falta, dale su nombre a la nueva:
-`ada = {..ada nacimiento: 1816}`.
+Con un solo nombre, las dos escrituras valen lo mismo: `ada.nacimiento = 1816` quiere
+decir `ada = {..ada nacimiento: 1816}`.
 
 **Te toca:** escribe un programa que cree un registro `libro` con los campos
 `titulo` (`"El principito"`) y `paginas` (96), fabrique una versión con 300 páginas, y
@@ -407,7 +477,7 @@ Línea por línea:
 - el último `print` muestra que `edades` no se ha movido: Bob sigue teniendo 25 años.
 
 `put` da un **nuevo** diccionario, y `edades` no ha cambiado. Para conservar el cambio
-con el mismo nombre, escribe `edades = put(edades "Bob" 26)`. Un diccionario siempre
+con el mismo nombre, escribe `edades["Bob"] = 26`. Un diccionario siempre
 está ordenado según sus claves.
 
 Las claves suelen ser **símbolos**, nombres precedidos de `:`. Para pasar por cada par,
@@ -525,30 +595,27 @@ advertencia[W008]: el resultado de `push` se pierde
 El programa sigue mostrando `["manzana" "pera"]`. Dale el nombre
 `frutas` a la nueva lista: `frutas = push(frutas "kiwi")`.
 
-### Modificar un campo con =
+### Cambiar el nombre del bucle, no la lista
 
 ```rythme norun
-ada = {nombre: "Ada" edad: 36}
-ada.edad = 37
+enemigos = [{nombre: "lobo" vida: 5} {nombre: "oso" vida: 9}]
+for e in enemigos do e.vida -= 1
+print(enemigos)
 ```
 
 ```text
-error[E001]: no se puede dar un valor a esto
- --> main.ry:2:1
+advertencia[W001]: el nuevo valor de `e` se pierde en la vuelta siguiente del bucle
+ --> main.ry:2:22
   |
-2 | ada.edad = 37
-  | ^^^^^^^^ esto no es un nombre
+2 | for e in enemigos do e.vida -= 1
+  |                      ^
   |
-2 | ada.edad = 37
-  |          - `=` da un nombre a un valor
-  |
-  = ayuda: un registro no se cambia en su sitio: da a su nombre un registro nuevo, el mismo con otro `edad`:
-        ada = {..ada edad: 37}
-  = más sobre este error: `rythme explain E001`
+  = ayuda: `e` es un nombre aparte; para cambiar `enemigos`, escribe:
+        for [i e] in enumerate(enemigos) do enemigos[i].vida -= 1
 ```
 
-Fabrica un nuevo registro, con el mismo nombre: `ada = {..ada edad: 37}`. Del mismo
-modo, `xs[0] = 5` es un error para una lista: escribe `xs = set_at(xs 0 5)`.
+`e` es otro nombre que `enemigos`: cambiar `e` no cambia la lista. Pasa por la lista y la
+posición, como dice la ayuda: `enemigos[i].vida -= 1`.
 
 ### Leer un campo que no existe
 
@@ -611,8 +678,9 @@ print(p.y q.y)
   punto: `ada.nombre`.
 - Un diccionario encuentra un valor por su clave; un conjunto guarda cada
   valor una sola vez.
-- Ninguna colección cambia en su sitio: `push`, `put` y `{..r campo: valor}`
-  fabrican un valor nuevo, que puede volver a tomar el mismo nombre:
-  `xs = push(xs 4)`.
+- `xs[0] = 9`, `ada.edad = 37` y `d["clave"] = 2` dan un valor nuevo al nombre; otro
+  nombre que tenía el mismo valor no cambia.
+- `push`, `put` y `{..r campo: valor}` no modifican nada: fabrican un valor nuevo, que
+  puede volver a tomar el mismo nombre: `xs = push(xs 4)`.
 
 Siguiente: [diccionarios y conjuntos](dictionnaires.md)

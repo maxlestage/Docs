@@ -289,9 +289,9 @@ numéroter à partir de 1.
 
 ### Étape 2 : ajouter et terminer une tâche
 
-En Rythme, une liste ne change jamais sur place : `ajouter` et `terminer` ne
-modifient pas la liste reçue, elles donnent une **nouvelle** liste. C'est le
-nom `liste` qui change : on lui donne à chaque fois le résultat.
+En Rythme, une fonction ne change jamais la liste qu'elle reçoit : `ajouter` et
+`terminer` donnent une **nouvelle** liste. C'est le nom `liste` qui change : on
+lui donne à chaque fois le résultat.
 
 ```rythme
 fn afficher(taches)
@@ -305,8 +305,8 @@ fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
 fn terminer(taches numero) if numero < 1 or numero > len(taches) = taches
 fn terminer(taches numero)
-  i = numero - 1
-  set_at(taches i {..taches[i] faite: true})
+  taches[numero - 1].faite = true
+  taches
 end
 
 liste = []
@@ -326,8 +326,9 @@ afficher(liste)
 ```
 
 - `push(taches tache)` donne une nouvelle liste, avec la tâche à la fin.
-- `{..tache faite: true}` copie la tâche en changeant un seul champ, et
-  `set_at` la remet à sa place.
+- `taches[numero - 1].faite = true` change un champ d'une tâche, dans la liste de la
+  fonction. La dernière ligne, `taches`, donne cette nouvelle liste ; le nom `liste`,
+  dehors, ne change qu'avec `liste = terminer(...)`.
 - La première version de `terminer` a une **garde** (voir
   [les gardes](fonctions.md#les-gardes)) : pour un numéro qui n'existe pas,
   comme `9`, la liste reste la même au lieu de provoquer une erreur.
@@ -415,8 +416,8 @@ fn ajouter(taches titre) = push(taches {titre: titre faite: false})
 
 fn terminer(taches numero) if numero < 1 or numero > len(taches) = taches
 fn terminer(taches numero)
-  i = numero - 1
-  set_at(taches i {..taches[i] faite: true})
+  taches[numero - 1].faite = true
+  taches
 end
 
 fn sauver(taches) = unwrap(write_file(fichier to_json(taches 2)))
@@ -750,8 +751,8 @@ Sans la garde de l'étape 2, `terminer` plante sur un numéro trop grand :
 
 ```rythme norun
 fn terminer(taches numero)
-  i = numero - 1
-  set_at(taches i {..taches[i] faite: true})
+  taches[numero - 1].faite = true
+  taches
 end
 
 taches = [{titre: "Acheter du pain" faite: false}]
@@ -760,13 +761,13 @@ print(terminer(taches 3))
 
 ```text
 erreur[E007]: l'indice 2 est hors limites : la liste a 1 élément(s)
- --> taches.ry:3:29
+ --> taches.ry:2:10
   |
-3 |   set_at(taches i {..taches[i] faite: true})
-  |                             ^ aucun élément ici
+2 |   taches[numero - 1].faite = true
+  |          ^^^^^^^^^^ aucun élément ici
   |
   = aide: les indices valides vont de 0 à 0 (ou -1 pour le dernier élément)
-  = aide: pour obtenir une Option au lieu d'une erreur, utilisez `get(x 2)`
+  = aide: pour ajouter un élément à la fin d'une liste, utilisez `taches += [x]`
   = appels en cours (le plus récent d'abord) :
       dans `terminer` appelée en taches.ry:7:7
   = en savoir plus : `rythme explain E007`
@@ -782,9 +783,9 @@ avant l'autre cas.
 
 > **Réponse**
 >
-> Une boucle `for` essaie toujours **tous** les éléments. `return` quitte la
-> fonction, et donc la boucle, dès que le nombre est trouvé : les
-> propositions suivantes ne sont pas essayées.
+> Il quitte la fonction, et donc la boucle, dès que le nombre est trouvé : les
+> propositions suivantes ne sont pas essayées, et « Perdu ! » n'est pas affiché.
+> `break` quitterait seulement la boucle : « Perdu ! » s'afficherait quand même.
 
 2. Pourquoi `charger` donne-t-elle `Ok([])` quand le fichier n'existe pas ?
 
@@ -805,9 +806,9 @@ avant l'autre cas.
 
 - On construit un programme par petites étapes, en le lançant à chaque fois.
 - `for` répète pour chaque élément d'une liste, `while` tant qu'une condition
-  est vraie ; dans une fonction, `return` permet de s'arrêter plus tôt.
-- Une liste ne change pas sur place : `push`, `set_at` et `{..r champ: x}`
-  donnent une nouvelle valeur, que l'on donne au nom.
+  est vraie ; `break` quitte la boucle, `return` quitte la fonction.
+- Une fonction ne change pas la liste qu'elle reçoit : elle donne une nouvelle
+  liste, que l'on donne au nom.
 - `to_json` et `write_file` gardent des données ; `read_file` et
   `parse_json` les relisent, dans des `Result`.
 - `lines`, `split` et `parse_int` transforment un CSV en enregistrements ;

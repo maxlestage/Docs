@@ -342,7 +342,7 @@ herramienta más simple:
 |------------|---------------|
 | hacer algo con cada elemento | `for x in lista do ... end` |
 | repetir mientras una condición es verdadera | `while condición do ... end` |
-| parar en cuanto encuentras algo | `return` en un bucle, o `find` |
+| parar en cuanto encuentras algo | `break` o `return` en un bucle, o `find` |
 | transformar cada elemento | `map(lista f)` |
 | quedarte con algunos elementos | `filter(lista f)` |
 | sumar | `sum(lista)` |
@@ -378,7 +378,7 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: demasiadas llamadas anidadas (917504 llamadas en curso)
+error[E014]: demasiadas llamadas anidadas (674945 llamadas en curso)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
@@ -393,7 +393,7 @@ error[E014]: demasiadas llamadas anidadas (917504 llamadas en curso)
         fn suma([x ..resto] acc) = suma(resto acc + x)
   = llamadas en curso (la más reciente primero):
       en `factorial` (×40) llamada en main.ry:1:23
-      … y 917464 llamadas más
+      … y 674905 llamadas más
   = más sobre este error: `rythme explain E014`
 ```
 

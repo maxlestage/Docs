@@ -7,7 +7,8 @@ When a program grows, you split it into several files: each file is a **module**
 > - use the functions of another file with `use name`;
 > - put files in folders, with `use folder/name`;
 > - give a module a shorter name with `use x as y`;
-> - keep a function private to its file, with a name that starts with `_`.
+> - keep a function private to its file, with a name that starts with `_`;
+> - start a program written in another language, with `ask` and `run`.
 
 ## Why several files
 
@@ -254,6 +255,54 @@ When you run `rythme run main.ry`:
 Two modules cannot use each other (`a.ry` uses `b.ry`, which uses `a.ry`):
 put what both of them need in a third file.
 
+## Using a program in another language
+
+`use` loads only `.ry` files. But you may already have a program in Python, Go or Rust
+that does a good job. Rythme can **start** it and read its answer.
+
+Here is `mean.py`, a Python program. It reads a list of numbers, and prints their mean:
+
+```python norun
+import json, sys
+
+numbers = json.load(sys.stdin)
+print(json.dumps(sum(numbers) / len(numbers)))
+```
+
+In the same folder, `main.ry` asks it the question with `ask`:
+
+```rythme norun
+match ask("mean.py" [12 15 9])
+  Ok(mean) -> print("Mean: {mean}")
+  Err(message) -> print("Problem: {message}")
+end
+```
+
+```text
+Mean: 12.0
+```
+
+`ask(program value)` starts the program, sends it the value, and reads the value that it
+prints. Both travel in JSON, a format that almost every language can read (see
+[reading and writing files](fichiers.md)). The answer is a `Result`, because the program
+may be missing or fail.
+
+When you only want to start a command and read the text that it writes, use `run`:
+
+```rythme norun
+print(run("mean.py" {input: "[2, 4]"}))
+print(run("absent"))
+```
+
+```text
+Ok("3.0")
+Err("program not found: `absent` (is it installed on this computer?)")
+```
+
+> **Note:** the language must be installed on the computer: Python for a `.py` file, Go
+> for a `.go` file... `rythme help other_languages` shows the same small program in
+> Python, JavaScript, Go, Rust and Shell.
+
 ## Common mistakes
 
 ### Forgetting the module's name
@@ -385,6 +434,8 @@ Fix: if other files really need it, rename the function `square` (without
 - A module gives its functions, its values and its types; a name that
   starts with `_` stays private to its file.
 - Rythme checks all the files before running the program.
+- `ask` sends a value to a program in another language and reads its answer; `run` starts a
+  command and gives the text that it writes.
 
 Next: [reading and writing files](fichiers.md). Compare with modules in
 [Ruby](../ruby/modules.md) and in [Rust](../rust/modules.md).

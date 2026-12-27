@@ -40,7 +40,9 @@ print(numeros)
 ```
 
 El nombre cambia, el valor nunca. Es como una etiqueta: puedes despegarla de
-una caja y pegarla en otra, pero la primera caja se queda como estaba.
+una caja y pegarla en otra, pero la primera caja se queda como estaba. También
+es así cuando cambias una sola parte: `numeros[0] = 9` da al nombre `numeros` una
+lista nueva, y otro nombre de la lista antigua no cambia.
 
 Así es más fácil de seguir: cuando das una lista a una función, sabes que la
 encontrarás intacta después. Y una función que solo mira sus argumentos

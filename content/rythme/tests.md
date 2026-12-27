@@ -224,6 +224,8 @@ Surveillance de 1 fichier(s) : les tests sont relancés quand l'un d'eux change 
 Gardez le terminal ouvert à côté de votre éditeur : vous voyez le résultat
 à chaque enregistrement. `Ctrl+C` arrête la surveillance.
 
+La même option relance le programme lui-même : `rythme run --watch calculs.ry`.
+
 ## Tester les erreurs et les Results
 
 Une fonction qui peut échouer renvoie un `Result` (voir

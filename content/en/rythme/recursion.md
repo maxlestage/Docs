@@ -343,7 +343,7 @@ enough:
 |----------------|------------------|
 | do something for each element | `for x in list do ... end` |
 | repeat as long as a condition is true | `while condition do ... end` |
-| stop as soon as you have found something | `return` in a loop, or `find` |
+| stop as soon as you have found something | `break` or `return` in a loop, or `find` |
 | transform each element | `map(list f)` |
 | keep some elements | `filter(list f)` |
 | add up | `sum(list)` |
@@ -379,7 +379,7 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: too many nested calls (917504 calls in progress)
+error[E014]: too many nested calls (674945 calls in progress)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
@@ -394,7 +394,7 @@ error[E014]: too many nested calls (917504 calls in progress)
         fn add([x ..rest] acc) = add(rest acc + x)
   = call trace (most recent first):
       in `factorial` (×40) called at main.ry:1:23
-      … and 917464 more calls
+      … and 674905 more calls
   = more about this error: `rythme explain E014`
 ```
 

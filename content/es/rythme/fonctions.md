@@ -6,6 +6,7 @@ Una función guarda un cálculo con un nombre, para repetirlo cuando quieras: es
 >
 > - sabrás escribir una función en una línea o en bloque, y llamarla;
 > - sabrás distinguir entre parámetro y argumento;
+> - sabrás dar un valor por defecto a un parámetro;
 > - sabrás salir antes de una función con `return`;
 > - sabrás por qué una función no cambia los nombres de fuera;
 > - sabrás definir una función por casos, con patrones y guardas;
@@ -72,12 +73,53 @@ Hay dos palabras que aparecen todo el tiempo:
   la llamada: `3` y `4` en `area(3 4)`.
 
 En la llamada, `ancho` recibe 3 y `alto` recibe 4, en orden. Un espacio los
-separa. Hay que dar exactamente un argumento por parámetro.
+separa. Hay que dar un argumento por parámetro, salvo si el parámetro tiene un valor por
+defecto (mira la sección siguiente).
 
 **Llamar** a una función es escribir su nombre seguido de los argumentos
 entre paréntesis: `doble(21)`. En esta forma, los paréntesis son obligatorios. El
 resultado se puede usar en cualquier sitio donde se permita un valor:
 `doble(doble(5))` vale 20.
+
+## Un valor por defecto
+
+En un bar, el café llega sin azúcar, salvo si pides otra cosa. Un parámetro también puede
+tener su valor habitual: escribe `=` y ese valor después de su nombre.
+
+```rythme
+fn saludar(nombre formula = "Hola") = "{formula} {nombre}"
+
+print(saludar("Ada"))
+print(saludar("Ada" "Buenos días"))
+```
+
+```sortie
+Hola Ada
+Buenos días Ada
+```
+
+Línea por línea:
+
+- `formula = "Hola"` da a `formula` su **valor por defecto**;
+- `saludar("Ada")` no da ninguna fórmula: `formula` vale `"Hola"`;
+- `saludar("Ada" "Buenos días")` da una: `formula` vale `"Buenos días"`.
+
+Los parámetros que tienen un valor por defecto van siempre al final.
+
+**Te toca:** escribe una función `precio_total(precio cantidad)` que multiplica los dos, con
+una cantidad de 1 por defecto. Muestra `precio_total(5)` y `precio_total(5 3)`.
+
+> **Solución**
+>
+> ```rythme
+> fn precio_total(precio cantidad = 1) = precio * cantidad
+>
+> print(precio_total(5) precio_total(5 3))
+> ```
+>
+> ```sortie
+> 5 15
+> ```
 
 ## Una función en bloque
 
@@ -176,7 +218,8 @@ Línea por línea:
   5 en `gastos`, y su última línea da `"5 €"`.
 
 `return` también sirve para salir de un bucle en cuanto encuentras lo que buscas: sale del
-bucle **y** de la función.
+bucle **y** de la función. (Para salir solo del bucle, está
+[`break`](boucles.md#parar-antes-break-y-continue).)
 
 ```rythme
 fn primera_helada(temperaturas)
@@ -565,7 +608,7 @@ error[E004]: `area` espera 2 argumentos, pero recibió 1
   = más sobre este error: `rythme explain E004`
 ```
 
-Rythme no tiene valores por defecto: da un argumento por parámetro,
+`alto` no tiene [valor por defecto](#un-valor-por-defecto): da los dos argumentos,
 `area(3 4)`.
 
 ### Olvidar los paréntesis de una función sin parámetros
@@ -649,6 +692,8 @@ print(signo(0) signo(-2) signo(5))
   en bloque, donde la última línea es el resultado.
 - Una llamada `f(args)` lleva sus paréntesis, con un argumento por cada parámetro;
   `valor.f(args)` es otra forma de escribir `f(valor args)`.
+- `fn f(x n = 2)` da un valor por defecto al último parámetro: `f(5)` y `f(5 3)` funcionan
+  los dos.
 - `return valor` sale antes de la función, desde un `if` o un bucle.
 - Una función no cambia un nombre de fuera: da el valor nuevo, y tú lo guardas
   (`puntuacion = ganar(puntuacion 10)`).

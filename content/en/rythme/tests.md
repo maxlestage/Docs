@@ -224,6 +224,8 @@ Watching 1 file(s): the tests run again when one changes (Ctrl+C to stop).
 Keep the terminal open next to your editor: you see the result every time
 you save. `Ctrl+C` stops watching.
 
+The same option runs the program itself again: `rythme run --watch calculations.ry`.
+
 ## Testing errors and Results
 
 A function that can fail returns a `Result` (see

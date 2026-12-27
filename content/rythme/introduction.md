@@ -102,7 +102,7 @@ rythme version
 ```
 
 ```text
-rythme 4.0.2
+rythme 4.1.0
 ```
 
 Si le terminal répond « commande introuvable », fermez-le, rouvrez-le, et
@@ -122,7 +122,7 @@ aussi [REPL](../debuter/glossaire.md#repl)). Vous tapez une ligne, Rythme
 affiche tout de suite le résultat. C'est une calculatrice très savante.
 
 ```text
-Rythme 4.0.2 — :help pour l'aide, :quit pour quitter
+Rythme 4.1.0 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> nom = "Ada"
@@ -166,6 +166,9 @@ rythme run bonjour.ry
 ```
 
 `rythme bonjour.ry` marche aussi, sans le mot `run`.
+
+> **Astuce :** `rythme run --watch bonjour.ry` relance le programme chaque fois que vous
+> enregistrez le fichier. Ctrl+C l'arrête.
 
 ## Vérifier sans lancer
 

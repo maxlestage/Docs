@@ -143,9 +143,8 @@ años y Alan 41. Muestra la edad de Ada, y después la edad de Grace, o 0 si no 
 Los datos cambian: llega un país nuevo, otro desaparece, un valor estaba mal. Por eso
 hay que poder añadir, quitar o corregir una clave.
 
-Un diccionario no cambia nunca en su sitio: es
-[inmutable](../debuter/glossaire.md#inmutable). `put` y `remove` fabrican un
-diccionario **nuevo**:
+`put` y `remove` no modifican el diccionario que reciben. Fabrican uno
+**nuevo**:
 
 ```rythme
 capitales = dict([["Francia" "París"] ["Italia" "Roma"]])
@@ -175,19 +174,29 @@ Línea por línea:
 `put` añade la clave, o reemplaza su valor si ya existe. El diccionario
 `capitales` original no ha cambiado.
 
-A menudo solo quieres conservar la versión actualizada. Dale entonces el mismo nombre al
-diccionario nuevo:
+A menudo solo quieres conservar la versión actualizada. Escribe la clave entre corchetes,
+y luego `=`:
 
 ```rythme
 stock = dict([["manzana" 2]])
-stock = put(stock "pera" 3)
+stock["pera"] = 3
+stock["manzana"] += 1
+print(stock)
 stock = remove(stock "manzana")
 print(stock)
 ```
 
 ```sortie
+dict("manzana" => 3 "pera" => 3)
 dict("pera" => 3)
 ```
+
+- `stock["pera"] = 3` añade la clave, o reemplaza su valor si ya existe;
+- `stock["manzana"] += 1` suma 1 al valor; la clave ya tiene que existir;
+- para quitar una clave, dale el nombre `stock` al resultado de `remove`.
+
+`stock["pera"] = 3` quiere decir `stock = put(stock "pera" 3)`: el **nombre** `stock`
+recibe un diccionario nuevo. Otro nombre que tenía el antiguo no cambia.
 
 **Te toca:** parte de `cesta = dict([["manzana" 2]])`. Crea un diccionario nuevo
 `llena` con 3 peras más, y después muestra `llena` y `cesta`.
@@ -312,7 +321,7 @@ cuenta = dict()
 
 for palabra in split(texto) do
   ya = unwrap_or(get(cuenta palabra) 0)
-  cuenta = put(cuenta palabra ya + 1)
+  cuenta[palabra] = ya + 1
 end
 
 print(cuenta)
@@ -329,8 +338,7 @@ Línea por línea:
 - `cuenta` empieza vacío: todavía no se ha visto ninguna palabra;
 - `split(texto)` corta la frase en una lista de palabras: `["el" "gato" "y" ...]`;
 - para cada palabra, `ya` recibe su contador, o 0 si no está;
-- `put` da un diccionario donde ese contador vale 1 más, y `cuenta =` le vuelve a dar el
-  mismo nombre para la vuelta siguiente;
+- `cuenta[palabra] = ya + 1` guarda el contador, con 1 más, en esa palabra;
 - después de la última palabra, `cuenta` tiene el resultado: «el» apareció 3 veces.
 
 Rythme también tiene una función ya hecha para esto: `tally` cuenta cuántas veces está
@@ -567,8 +575,8 @@ advertencia[W008]: el resultado de `put` se pierde
         stock = put(stock "kiwi" 5)
 ```
 
-El kiwi no aparece. Dale el nombre `stock` al resultado:
-`stock = put(stock "kiwi" 5)`.
+El kiwi no aparece. Escribe `stock["kiwi"] = 5`, o dale el nombre `stock` al
+resultado: `stock = put(stock "kiwi" 5)`.
 
 ## Ponte a prueba
 
@@ -604,8 +612,9 @@ danza = set(["Lea" "Sam" "Tom"])
   textos, números, símbolos, listas...
 - `d[clave]` lee un valor seguro, `get(d clave)` un valor que puede
   faltar, `contains(d clave)` comprueba.
-- `put` y `remove` dan un diccionario nuevo: `d = put(d clave valor)` lo conserva con
-  el mismo nombre. `keys`, `values` y `entries` dan listas.
+- `d[clave] = valor` añade una clave o reemplaza su valor. `put` y `remove` dan un
+  diccionario nuevo, que se guarda con un nombre: `d = remove(d clave)`.
+- `keys`, `values` y `entries` dan listas.
 - `for clave valor in d do ... end` pasa por todos los pares.
 - `set(lista)` crea un conjunto sin duplicados; `push`, `remove`,
   `contains`, `union`, `intersection` y `difference` trabajan con él.

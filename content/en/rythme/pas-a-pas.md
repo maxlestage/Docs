@@ -61,9 +61,10 @@ the `=`, with the old value: `10 + 5`. Then it gives the result to the name:
 `total = total + 1`.
 
 A [value](../debuter/glossaire.md#value), however, is
-[immutable](../debuter/glossaire.md#immutable): a list never changes in
-place. `push(xs 4)` gives a **new** list, and `xs = push(xs 4)` gives it to
-the name `xs` (see [the traps](pieges.md)).
+[immutable](../debuter/glossaire.md#immutable). `push(xs 4)` gives a **new** list,
+and `xs = push(xs 4)` gives it to the name `xs`. `xs[0] = 9` also gives a new list to the
+name `xs`: another name that had the old one does not change (see
+[the traps](pieges.md)).
 
 In your table, never erase anything: when a name gets a new value, write it
 **on a new row**, in the same column. The value of a name is always the last

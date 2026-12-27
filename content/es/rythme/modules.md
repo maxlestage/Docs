@@ -7,7 +7,8 @@ Cuando un programa crece, se reparte en varios archivos: cada archivo es un **m�
 > - usar las funciones de otro archivo con `use nombre`;
 > - guardar archivos en carpetas, con `use carpeta/nombre`;
 > - dar un nombre más corto a un módulo con `use x as y`;
-> - mantener una función privada en su archivo, con un nombre que empieza por `_`.
+> - mantener una función privada en su archivo, con un nombre que empieza por `_`;
+> - ejecutar un programa escrito en otro lenguaje, con `ask` y `run`.
 
 ## Por qué varios archivos
 
@@ -255,6 +256,54 @@ Cuando ejecutas `rythme run main.ry`:
 Dos módulos no pueden usarse el uno al otro (`a.ry` usa `b.ry`, que usa
 `a.ry`): pon lo que necesitan los dos en un tercer archivo.
 
+## Usar un programa de otro lenguaje
+
+`use` solo carga archivos `.ry`. Pero quizá ya tienes un programa en Python, en Go o en
+Rust que hace un buen trabajo. Rythme puede **ejecutarlo** y leer su respuesta.
+
+Aquí está `media.py`, un programa Python. Lee una lista de números, y muestra su media:
+
+```python norun
+import json, sys
+
+numeros = json.load(sys.stdin)
+print(json.dumps(sum(numeros) / len(numeros)))
+```
+
+En la misma carpeta, `main.ry` le hace la pregunta con `ask`:
+
+```rythme norun
+match ask("media.py" [12 15 9])
+  Ok(media) -> print("Media: {media}")
+  Err(mensaje) -> print("Problema: {mensaje}")
+end
+```
+
+```text
+Media: 12.0
+```
+
+`ask(programa valor)` ejecuta el programa, le envía el valor, y lee el valor que muestra.
+Los dos viajan en JSON, un formato que casi todos los lenguajes saben leer (ver
+[leer y escribir archivos](fichiers.md)). La respuesta es un `Result`, porque el programa
+puede faltar o fallar.
+
+Cuando solo quieres ejecutar un comando y leer el texto que escribe, usa `run`:
+
+```rythme norun
+print(run("media.py" {input: "[2, 4]"}))
+print(run("ausente"))
+```
+
+```text
+Ok("3.0")
+Err("programa no encontrado: `ausente` (¿está instalado en este ordenador?)")
+```
+
+> **Nota:** el lenguaje tiene que estar instalado en el ordenador: Python para un archivo
+> `.py`, Go para uno `.go`... `rythme help other_languages` muestra el mismo programita en
+> Python, JavaScript, Go, Rust y Shell.
+
 ## Errores frecuentes
 
 ### Olvidar el nombre del módulo
@@ -388,6 +437,8 @@ Corrección: si otros archivos la necesitan de verdad, renombra la función
 - Un módulo da sus funciones, sus valores y sus tipos; un nombre que empieza
   por `_` queda privado en su archivo.
 - Rythme comprueba todos los archivos antes de ejecutar el programa.
+- `ask` envía un valor a un programa de otro lenguaje y lee su respuesta; `run` ejecuta un
+  comando y da el texto que escribe.
 
 Siguiente: [leer y escribir archivos](fichiers.md). Compara con los módulos
 de [Ruby](../ruby/modules.md) y de [Rust](../rust/modules.md).

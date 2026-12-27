@@ -59,6 +59,9 @@ $ rythme saluer.ry "Ada Lovelace" Grace
 Bonjour, Ada Lovelace !
 ```
 
+> **Astuce :** pendant que vous écrivez votre outil, `rythme run --watch saluer.ry Ada` le
+> relance chaque fois que vous enregistrez le fichier. Ctrl+C l'arrête.
+
 ## Des options
 
 Beaucoup d'outils acceptent des **options** : des mots qui commencent par
@@ -162,6 +165,10 @@ $ echo $?
 
 Un script qui enchaîne plusieurs commandes peut ainsi savoir si votre outil
 a réussi, et s'arrêter sinon.
+
+> **Astuce :** votre outil peut lui aussi lancer d'autres programmes : `run("git log -3")`
+> donne `Ok(ce qu'il a écrit)`, ou `Err(message)` s'il sort avec un autre code que 0. Voir
+> [se servir d'un programme d'un autre langage](modules.md#se-servir-d-un-programme-d-un-autre-langage).
 
 ## Lire au clavier : input
 

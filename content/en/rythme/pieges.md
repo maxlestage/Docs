@@ -4,7 +4,7 @@ This page gathers the twelve surprises that most often block beginners in Rythme
 
 > **Goals:**
 >
-> - you will know why a list never changes in place, and what to write instead;
+> - you will know why `push` does not change a list, and how to change a value without surprises;
 > - you will know how to write a loop without mistakes, and how to replace a `null` value;
 > - you will know how to avoid the number traps: `/`, `//` and `0.1 + 0.2`;
 > - you will know what `+` does between a text and a number;
@@ -116,9 +116,8 @@ warning[W008]: the result of `push` is lost
         shopping = push(shopping "eggs")
 ```
 
-**Why:** a list is [immutable](../debuter/glossaire.md#immutable): it never
-changes in place. `push` makes a **new** list. Since nobody gives it a name,
-it is lost. The same goes for `put` on a
+**Why:** a function never changes what it receives. `push` makes a **new** list. Since
+nobody gives it a name, it is lost. The same goes for `put` on a
 [dictionary](../debuter/glossaire.md#dictionary).
 
 **The fix:** give the new list to the name.
@@ -136,53 +135,66 @@ print(shopping)
 It is like a photocopy of the shopping list: you write on the copy, then you
 stick the label `shopping` on the copy.
 
-A field of a [record](../debuter/glossaire.md#record) cannot be
-changed either:
-
-```rythme norun
-ada = {name: "Ada" age: 36}
-ada.age = 37
-```
-
-```text
-error[E001]: cannot give a value to this
- --> main.ry:2:1
-  |
-2 | ada.age = 37
-  | ^^^^^^^ this is not a name
-  |
-2 | ada.age = 37
-  |         - `=` gives a name to a value
-  |
-  = help: a record is not changed in place: give its name a new record, the same with another `age`:
-        ada = {..ada age: 37}
-  = more about this error: `rythme explain E001`
-```
-
-You build a copy with one field changed, and you give it to the name. To
-replace an element of a list, `grades[0] = 20` is refused in the same way:
-`set_at(list position value)` makes the copy.
+**You also expect (in Python):** `copy = grades` gives two names to the same list, so
+changing one changes the other. In Rythme, it does not:
 
 ```rythme
-ada = {name: "Ada" age: 36}
-ada = {..ada age: 37}
-print(ada)
-
 grades = [12 15 9]
-grades = set_at(grades 0 20)
-print(grades)
+copy = grades
+grades[0] = 20
+print(grades copy)
+
+ada = {name: "Ada" age: 36}
+before = ada
+ada.age = 37
+print(ada before)
 ```
 
 ```sortie
-{name: "Ada" age: 37}
-[20 15 9]
+[20 15 9] [12 15 9]
+{name: "Ada" age: 37} {name: "Ada" age: 36}
 ```
 
-> **Remember:** a name can receive a new value, but a list or a record never
-> changes in place. You make the new one, and you give it back to the name:
-> `shopping = push(shopping "eggs")`.
+`grades[0] = 20` gives a new list to the **name** `grades`. `copy` keeps the old one. The
+same goes for a field of a [record](../debuter/glossaire.md#record).
 
-### 3. A loop needs do, and break does not exist
+The name of a `for` loop is a name of its own too:
+
+```rythme norun
+students = [{name: "Ada" grade: 12} {name: "Bob" grade: 9}]
+for s in students do s.grade += 1
+print(students)
+```
+
+```text
+warning[W001]: the new value of `s` is lost at the next turn of the loop
+ --> main.ry:2:22
+  |
+2 | for s in students do s.grade += 1
+  |                      ^
+  |
+  = help: `s` is a name of its own; to change `students` itself, write:
+        for [i s] in enumerate(students) do students[i].grade += 1
+```
+
+The program still prints the old grades.
+
+**The fix:** change the list, with the position of the element.
+
+```rythme
+students = [{name: "Ada" grade: 12} {name: "Bob" grade: 9}]
+for [i s] in enumerate(students) do students[i].grade += 1
+print(students)
+```
+
+```sortie
+[{name: "Ada" grade: 13} {name: "Bob" grade: 10}]
+```
+
+> **Remember:** `=` gives a new value to **one** name, even when it changes only a part
+> (`grades[0] = 20`, `ada.age = 37`). The other names do not change.
+
+### 3. A loop needs do, and break needs a loop
 
 **You expect (in Python):** a colon opens the
 [loop](../debuter/glossaire.md#loop).
@@ -238,45 +250,44 @@ again 1
 > true and the loop would never end. If this happens to you, `Ctrl+C` stops
 > the program.
 
-**You also expect:** `break` to leave a loop before the end.
+**You also expect:** `break` stops `each`, like a loop.
 
 ```rythme norun
+each(["Ada" "Bob" "Eve"] fn(name)
+  if name == "Bob" then break
+  print(name)
+end)
+```
+
+```text
+error[E016]: `break` can only be used in a loop
+ --> main.ry:2:25
+  |
+2 |   if name == "Bob" then break
+  |                         ^^^^^ no loop around it
+  |
+  = help: a function given to `each` or `map` cannot stop it: use a loop, which `break` leaves:
+        for x in xs do
+          if x > 3 then break
+          print(x)
+        end
+  = more about this error: `rythme explain E016`
+```
+
+**Why:** `each` calls a [function](../debuter/glossaire.md#function) for each element. In
+this function, there is no loop to leave.
+
+**The fix:** a real loop. `break` leaves it, and `continue` goes on with the next round.
+
+```rythme
 for name in ["Ada" "Bob" "Eve"] do
   if name == "Bob" then break
   print(name)
 end
 ```
 
-```text
-error[E001]: `break` is not used in Rythme
- --> main.ry:2:25
-  |
-2 |   if name == "Bob" then break
-  |                         ^^^^^ comes from another language
-  |
-  = help: Rythme has no `break`: say when the loop goes on in its condition (`while not found and i < n do`),
-      or put the loop in a function and leave it with `return`
-  = more about this error: `rythme explain E001`
-```
-
-**The fix:** put the loop in a function. `return` leaves the function, and so
-the loop too.
-
-```rythme
-fn search(names wanted)
-  for name in names do
-    if name == wanted then return "found"
-  end
-  "missing"
-end
-
-print(search(["Ada" "Bob" "Eve"] "Bob"))
-print(search(["Ada" "Bob" "Eve"] "Zoe"))
-```
-
 ```sortie
-found
-missing
+Ada
 ```
 
 Finally, to **compute** a new list, you do not need a loop: `map` is shorter.
@@ -350,8 +361,8 @@ print(nothing + 1 something + 1)
 
 Options are explained in detail in [handling errors](erreurs.md).
 
-> **Remember:** no `break`, no `null`. Rythme tells you what to write instead,
-> in the `help:` line.
+> **Remember:** no `:` to open a loop, no `null`. Rythme tells you what to write
+> instead, in the `help:` line.
 
 ## Number and text traps
 
@@ -920,10 +931,11 @@ print(xs)
 
 - A name can change (`total += 1`), but a function does not change an outside
   name: it returns the new value.
-- A list or a record never changes in place: `push`, `put`, `set_at` and
-  `{..r field: v}` give a new value, to give back to the name.
-- A loop goes from `do` to `end`. No `break` and no `null`: `return` in a
-  function on one side, `Some(x)` and `None` on the other.
+- `push` and `put` change nothing: give their result back to the name. `xs[0] = 9` and
+  `r.field = v` give a new value to a single name, the others do not change.
+- A loop goes from `do` to `end`, and `break` leaves it; in a function given to `each`,
+  there is no loop to leave.
+- No `null`: `Some(x)` and `None`.
 - `/` gives a decimal number, `//` an integer; round before comparing
   decimal numbers.
 - With a text, `+` glues: `"{x}"` to print, `int` or `parse_int` before you

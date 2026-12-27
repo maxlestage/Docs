@@ -53,6 +53,9 @@ Cercle(2) Rect(3 4) 3
 Pensez à un formulaire à plusieurs modèles : le modèle « cercle » a une
 case `rayon`, le modèle « rectangle » deux cases, `largeur` et `hauteur`.
 
+> **Note :** `r.largeur = 5` marche pour un enregistrement, pas encore pour une valeur
+> d'un `type`. Fabriquez-la de nouveau : `r = Rect(5 r.hauteur)`.
+
 ## Examiner une valeur avec match
 
 `match` reconnaît chaque variante, et donne un nom à ses champs :

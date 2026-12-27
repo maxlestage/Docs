@@ -7,6 +7,7 @@ This page shows how to repeat an action with `for` and `while`, keep a total, an
 > - you will know how to repeat an action for each element of a list with `for`, and number the elements;
 > - you will know how to keep a total during a loop with `total += x`;
 > - you will know how to repeat "while" a condition is true with `while`;
+> - you will know how to leave a loop with `break`, and go on with the next round with `continue`;
 > - you will know how to calculate a new list with `map`, and choose between these tools.
 
 This chapter follows [conditions](conditions-boucles.md): you know how to choose with `if` and `match`, and now you will learn how to repeat an action.
@@ -259,10 +260,6 @@ Line by line:
 > stays true forever and the loop never stops. To stop such a program, press Ctrl+C in
 > the terminal.
 
-Rythme has neither `break` nor `continue`, words from other languages to leave a loop or
-skip a round. Say in the condition of the `while` when to go on, and put in an `if` what
-should not be done on every round.
-
 **Your turn:** you have 20 euros and you save 15 euros every week. Print the number of
 weeks it takes to have at least 100 euros.
 
@@ -282,6 +279,72 @@ weeks it takes to have at least 100 euros.
 >
 > ```sortie
 > 6
+> ```
+
+## Stopping early: break and continue
+
+You are looking for your keys: you look in one pocket, then in another, and you stop as
+soon as you have them. `break` does the same: it leaves the loop **at once**.
+
+```rythme
+for pocket in ["empty" "keys" "coins"] do
+  print("In this pocket: {pocket}")
+  if pocket == "keys" then break
+end
+
+print("Done!")
+```
+
+```sortie
+In this pocket: empty
+In this pocket: keys
+Done!
+```
+
+Line by line:
+
+- on the first round, the condition is false: the loop goes on;
+- on the second, `pocket` is `"keys"`: `break` leaves the loop;
+- nobody looks in the third pocket, and the program goes on after `end`.
+
+`continue` does not leave the loop: it skips the rest of the round and goes on with the
+**next round**. Here, it leaves out the impossible grades:
+
+```rythme
+for grade in [12 -1 15] do
+  if grade < 0 then continue
+  print("Grade: {grade}")
+end
+```
+
+```sortie
+Grade: 12
+Grade: 15
+```
+
+With `break`, a loop can start with `while true do`: the condition is always true, and it
+is `break` that stops the loop, in the middle of a round.
+
+> **Note:** `break` and `continue` act on the nearest loop around them. To leave two loops
+> at once, put them in a function and use
+> [`return`](fonctions.md#leaving-early-with-return).
+
+**Your turn:** print the first number whose square (`n * n`) is greater than 200, then stop
+the loop.
+
+> **Solution**
+>
+> ```rythme
+> for n in 1..100 do
+>   if n * n > 200 then
+>     print(n)
+>     break
+>   end
+> end
+> ```
+>
+> ```sortie
+> 15
 > ```
 
 ## Transforming each element with map
@@ -343,6 +406,8 @@ list, a total)?
 | get the position too | `for [i x] in enumerate(list) do ... end` |
 | repeat 10 times | `for i in 1..10 do ... end` |
 | repeat without knowing how many times | `while condition do ... end` |
+| stop as soon as it is found | `if condition then break` in the loop |
+| leave out an element | `if condition then continue` in the loop |
 | calculate a new list | `map(list function)` |
 | keep some of the elements | `filter(list function)` |
 | add up a list | `sum(list)` |
@@ -481,6 +546,7 @@ print(n)
 - For a total: `total = 0` before the loop, `total += x` inside it.
 - `while condition do ... end` repeats as long as the condition is true; the body must
   end up making it false.
+- `break` leaves the loop at once; `continue` goes on with the next round.
 - To calculate a new list, `map` is shorter than a loop.
 
 Next: [functions](fonctions.md).

@@ -7,6 +7,7 @@ Esta página muestra cómo repetir una acción con `for` y `while`, llevar un to
 > - sabrás repetir una acción para cada elemento de una lista con `for`, y numerar los elementos;
 > - sabrás llevar un total durante un bucle con `total += x`;
 > - sabrás repetir «mientras» una condición sea verdadera con `while`;
+> - sabrás salir de un bucle con `break`, y pasar a la vuelta siguiente con `continue`;
 > - sabrás calcular una lista nueva con `map`, y elegir entre estas herramientas.
 
 Este capítulo sigue a [las condiciones](conditions-boucles.md): ya sabes elegir con `if` y `match`, y ahora vas a aprender a repetir una acción.
@@ -260,10 +261,6 @@ Línea por línea:
 > siendo siempre verdadera y el bucle no se detiene nunca. Para detener un programa así,
 > pulsa Ctrl+C en la terminal.
 
-Rythme no tiene ni `break` ni `continue`, palabras de otros lenguajes para salir de un
-bucle o saltarse una vuelta. Di en la condición del `while` cuándo hay que continuar, y pon
-dentro de un `if` lo que no hay que hacer en cada vuelta.
-
 **Te toca:** tienes 20 euros y ahorras 15 euros cada semana. Muestra el número de semanas
 que hacen falta para tener al menos 100 euros.
 
@@ -283,6 +280,72 @@ que hacen falta para tener al menos 100 euros.
 >
 > ```sortie
 > 6
+> ```
+
+## Parar antes: break y continue
+
+Buscas tus llaves: miras en un bolsillo, luego en otro, y paras en cuanto las tienes.
+`break` hace lo mismo: sale del bucle **enseguida**.
+
+```rythme
+for bolsillo in ["vacío" "llaves" "monedas"] do
+  print("En este bolsillo: {bolsillo}")
+  if bolsillo == "llaves" then break
+end
+
+print("¡Listo!")
+```
+
+```sortie
+En este bolsillo: vacío
+En este bolsillo: llaves
+¡Listo!
+```
+
+Línea por línea:
+
+- en la primera vuelta, la condición es falsa: el bucle continúa;
+- en la segunda, `bolsillo` vale `"llaves"`: `break` sale del bucle;
+- nadie mira en el tercer bolsillo, y el programa continúa después de `end`.
+
+`continue` no sale del bucle: se salta el resto de la vuelta y pasa a la **vuelta
+siguiente**. Aquí, deja de lado las notas imposibles:
+
+```rythme
+for nota in [12 -1 15] do
+  if nota < 0 then continue
+  print("Nota: {nota}")
+end
+```
+
+```sortie
+Nota: 12
+Nota: 15
+```
+
+Con `break`, un bucle puede empezar por `while true do`: la condición siempre es
+verdadera, y es `break` quien lo detiene, en medio de una vuelta.
+
+> **Nota:** `break` y `continue` actúan sobre el bucle más cercano que los rodea. Para salir
+> de dos bucles a la vez, ponlos en una función y usa
+> [`return`](fonctions.md#salir-antes-con-return).
+
+**Te toca:** muestra el primer número cuyo cuadrado (`n * n`) es mayor que 200, y luego
+detén el bucle.
+
+> **Solución**
+>
+> ```rythme
+> for n in 1..100 do
+>   if n * n > 200 then
+>     print(n)
+>     break
+>   end
+> end
+> ```
+>
+> ```sortie
+> 15
 > ```
 
 ## Transformar cada elemento con map
@@ -344,6 +407,8 @@ un total)?
 | tener también la posición | `for [i x] in enumerate(lista) do ... end` |
 | repetir 10 veces | `for i in 1..10 do ... end` |
 | repetir sin saber cuántas veces | `while condición do ... end` |
+| parar en cuanto lo encuentras | `if condición then break` en el bucle |
+| dejar de lado un elemento | `if condición then continue` en el bucle |
 | calcular una lista nueva | `map(lista función)` |
 | quedarte con algunos elementos | `filter(lista función)` |
 | sumar una lista | `sum(lista)` |
@@ -483,6 +548,7 @@ print(n)
 - Para un total: `total = 0` antes del bucle, `total += x` dentro.
 - `while condición do ... end` repite mientras la condición es verdadera; el cuerpo debe
   acabar haciéndola falsa.
+- `break` sale del bucle enseguida; `continue` pasa a la vuelta siguiente.
 - Para calcular una lista nueva, `map` es más corto que un bucle.
 
 Siguiente: [las funciones](fonctions.md).

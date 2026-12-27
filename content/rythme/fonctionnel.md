@@ -41,7 +41,9 @@ print(nombres)
 
 Le nom change, la valeur jamais. C'est comme une étiquette : on peut la
 décoller d'une boîte et la coller sur une autre, mais la première boîte reste
-comme elle était.
+comme elle était. C'est vrai aussi quand vous changez une seule partie :
+`nombres[0] = 9` donne au nom `nombres` une nouvelle liste, et un autre nom de
+l'ancienne liste ne change pas.
 
 C'est plus simple à suivre : quand vous donnez une liste à une fonction, vous
 êtes sûr de la retrouver intacte. Et une fonction qui ne regarde que ses

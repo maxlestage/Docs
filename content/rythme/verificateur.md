@@ -121,7 +121,7 @@ Avant l'exécution, Rythme trouve notamment :
 - les lignes qui calculent une valeur sans rien en faire (E024) ;
 - les opérations qui échoueraient à coup sûr, comme `"a" * 2` (E005) ;
 - les `if` sans `else` dont la valeur est utilisée (E019) ;
-- les mots d'autres langages, comme `break` ou `null` (E001).
+- les mots d'autres langages, comme `null` ou `def` (E001).
 
 Ce qui dépend des valeurs reçues pendant l'exécution (une division par une
 valeur qui vaudra zéro, un indice trop grand...) ne peut être trouvé
@@ -257,19 +257,18 @@ end
 3
 ```
 
-**`break`.** On ne sort pas d'une boucle avec `break`, mais avec la condition
-d'un `while`, ou avec `return` dans une fonction :
+**`next`.** Pour passer au tour suivant d'une boucle, Ruby écrit `next`. Rythme écrit
+`continue` (et `break` quitte la boucle) :
 
 ```text
-erreur[E001]: `break` n'est pas utilisé en Rythme
+erreur[E003]: nom inconnu `next`
  --> main.ry:2:18
   |
-2 |   if x == 2 then break
-  |                  ^^^^^ vient d'un autre langage
+2 |   if x == 2 then next
+  |                  ^^^^ non défini
   |
-  = aide: Rythme n'a pas de `break` : dites dans la condition quand la boucle continue (`while not trouve and i < n do`),
-      ou mettez la boucle dans une fonction et quittez-la avec `return`
-  = en savoir plus : `rythme explain E001`
+  = aide: en Rythme, cela s'appelle `continue`
+  = en savoir plus : `rythme explain E003`
 ```
 
 **`null`.** Une valeur absente est `None` (voir [gérer les erreurs](erreurs.md)) :
@@ -382,7 +381,7 @@ liste tous les codes. Les plus fréquents :
 
 | Code | En une ligne |
 |------|--------------|
-| E001 | erreur de syntaxe, ou mot d'un autre langage (`null`, `break`, `def`) |
+| E001 | erreur de syntaxe, ou mot d'un autre langage (`null`, `def`, `let`) |
 | E002 | un texte jamais fermé : il manque un `"` |
 | E003 | nom inconnu : faute de frappe, ou nom utilisé avant sa définition |
 | E004 | mauvais nombre d'arguments |
@@ -393,12 +392,12 @@ liste tous les codes. Les plus fréquents :
 | E010 | champ inconnu dans un enregistrement |
 | E011 | nom déjà pris par une fonction ou un type, ou changé depuis une fonction qui ne l'a pas défini |
 | E013 | `unwrap` sur `None` ou `Err(...)` |
-| E016 | `?` ou `return` hors d'une fonction, ou `?` sur autre chose qu'une Option ou un Result |
+| E016 | `?` ou `return` hors d'une fonction, `break` ou `continue` hors d'une boucle, ou `?` sur autre chose qu'une Option ou un Result |
 | E019 | `if` sans `else`, alors que sa valeur est utilisée |
 | E020 | il manque un `end` |
 | E024 | une ligne calcule une valeur dont rien ne se sert |
 | E028 | une écriture retirée dans Rythme 3.0, comme `print x` sans parenthèses |
-| W001 | un nom local jamais utilisé |
+| W001 | un nom local jamais utilisé, ou une nouvelle valeur perdue au tour suivant d'une boucle |
 | W002 | un cas oublié dans un `match` ou une fonction |
 | W003 | une définition cache une fonction intégrée (`len = 3`) |
 | W005 | dans une fonction, `x.nom()` alors qu'aucune fonction ne s'appelle `nom` |
@@ -507,7 +506,7 @@ message. Que faites-vous ?
   colonne, `^`) et **comment corriger** (`= aide:`).
 - Une erreur `E…` empêche le démarrage ; un avertissement `W…` non, mais il
   signale souvent un vrai oubli.
-- Les fautes de frappe et les mots d'autres langages (`break`, `null`, `def`,
+- Les fautes de frappe et les mots d'autres langages (`null`, `def`, `next`,
   `x++`) reçoivent une suggestion.
 - `rythme explain CODE` explique chaque code, avec des exemples.
 

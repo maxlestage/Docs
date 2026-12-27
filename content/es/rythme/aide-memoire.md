@@ -90,6 +90,8 @@ Ver [las condiciones](conditions-boucles.md).
 | `for [i x] in enumerate(xs) do` ... `end` | con la posición, a partir de 0 |
 | `for clave valor in d do` ... `end` | los pares de un diccionario |
 | `while c do` ... `end` | repetir mientras `c` sea verdadera |
+| `if c then break` | salir del bucle enseguida |
+| `if c then continue` | pasar a la vuelta siguiente |
 
 ```rythme
 for [i nombre] in enumerate(["Ada" "Bob"]) do
@@ -99,6 +101,12 @@ end
 total = 0
 for x in 1..4 do total += x
 print(total)
+
+for x in [3 -1 8 0 5] do
+  if x < 0 then continue
+  if x == 0 then break
+  print(x)
+end
 
 n = 3
 
@@ -112,13 +120,15 @@ end
 0: Ada
 1: Bob
 10
+3
+8
 otra vez 3
 otra vez 2
 otra vez 1
 ```
 
-`break` y `continue` no existen: para salir antes de un bucle, ponlo en una
-función y usa `return`.
+`break` y `continue` actúan sobre el bucle más cercano; en una función, `return` sale de
+todos los bucles a la vez.
 
 Ver [los bucles](boucles.md).
 
@@ -131,6 +141,8 @@ fn presentar(nombre)
   mensaje = "Soy {nombre}"
   mensaje + "."
 end
+
+fn saludar(nombre formula = "Hola") = "{formula} {nombre}"
 
 fn fact(0) = 1
 fn fact(n) = n * fact(n - 1)
@@ -148,15 +160,17 @@ fn signo(_) = "positivo o cero"
 triple = fn(x) = x * 3
 print(doble(4) presentar("Ada") fact(5) signo(-2) triple(2))
 print(primer_par([3 8 5]))
+print(saludar("Ada") saludar("Ada" "Buenos días"))
 ```
 
 ```sortie
 8 Soy Ada. 120 negativo 6
 8
+Hola Ada Buenos días Ada
 ```
 
 La última línea de una función es su resultado; `return x` sirve para salir
-antes.
+antes. `formula = "Hola"` es un valor por defecto: puedes omitir ese argumento.
 
 Ver [las funciones](fonctions.md).
 
@@ -194,12 +208,33 @@ Ver [trabajar con texto](texte.md).
 | `[..xs 4]`, `xs + [4]`, `push(xs 4)` | una lista nueva con 4 añadido |
 | `{nombre: "Ada" edad: 36}`, `r.nombre` | un registro, un campo |
 | `{..r edad: 37}` | una copia con un campo cambiado |
-| `set_at(xs 0 9)` | una copia con un elemento cambiado |
-| `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | un diccionario |
+| `dict([["a" 1]])`, `d["a"]` | un diccionario, el valor de una clave |
+| `put(d "b" 2)`, `remove(d "a")` | un diccionario nuevo |
 | `set([1 2 2])` | un conjunto, que se muestra `set(1 2)` |
 
-Una colección nunca cambia en su sitio (`xs[0] = 9` es un error): da el valor
-nuevo al nombre, `xs = push(xs 4)`, `r = {..r edad: 37}`.
+| Escribir | Para |
+|----------|------|
+| `xs[0] = 9`, `xs[-1] += 1` | cambiar un elemento |
+| `r.edad = 37`, `r.edad += 1` | cambiar un campo, o añadir uno |
+| `d["b"] = 2` | cambiar el valor de una clave, o añadir una clave |
+| `juego.jugador.puntos += 1` | cambiar una parte más profunda |
+| `xs += [4]`, `xs = push(xs 4)` | añadir un elemento al final |
+
+Cada vez, es el **nombre** el que recibe un valor nuevo: otro nombre que tenía el mismo
+valor no cambia.
+
+```rythme
+xs = [1 2 3]
+antes = xs
+xs[0] = 9
+r = {nombre: "Ada" edad: 36}
+r.edad += 1
+print(xs antes r)
+```
+
+```sortie
+[9 2 3] [1 2 3] {nombre: "Ada" edad: 37}
+```
 
 Ver [listas, registros y diccionarios](collections.md).
 
@@ -302,6 +337,10 @@ Ver [gestionar los errores](erreurs.md).
 | `append_file(ruta texto)` | `Ok(())`: añade al final |
 | `read_file(ruta)` | `Ok(texto)` o `Err(mensaje)` |
 | `file_exists(ruta)` | `true` o `false` |
+| `copy_file(de a)`, `move_file(de a)` | copiar, mover o cambiar de nombre (un Result) |
+| `find_files(carpeta "*.txt")` | los archivos de la carpeta y de sus subcarpetas (un Result) |
+| `read_bytes(ruta)`, `write_bytes(ruta octetos)` | un archivo que no es un texto |
+| `temp_folder()`, `current_folder()` | una carpeta temporal, la carpeta de partida (un Result) |
 | `to_json(valor)`, `parse_json(texto)` | JSON, y la vuelta (un Result) |
 
 ```rythme
@@ -327,6 +366,8 @@ Ver [leer y escribir: teclado y archivos](fichiers.md).
 | `use formas/circulo as disco` | el mismo, con el nombre `disco` |
 | `use ../herramientas/calculos` | `..` sube una carpeta |
 | `fn _ayuda(x) = ...` | un nombre privado: invisible desde los demás archivos |
+| `run("git log -3")` | ejecutar otro programa: `Ok(lo que ha escrito)` o `Err(mensaje)` |
+| `ask("media.py" [2 4 6])` | enviar un valor a un programa, y leer su respuesta |
 
 ```rythme norun
 use geometria  # arriba del archivo, fuera de cualquier función
@@ -374,6 +415,7 @@ Una prueba falla si se detiene en un error, o si termina con `false`,
 |---------|----------|
 | `rythme` | el modo interactivo |
 | `rythme run f.ry` | ejecutar un programa |
+| `rythme run --watch f.ry` | volver a ejecutarlo tras cada cambio |
 | `rythme check f.ry` | comprobar sin ejecutar |
 | `rythme test f.ry` | ejecutar las pruebas |
 | `rythme fix f.ry` | aplicar las correcciones seguras |
@@ -399,10 +441,12 @@ Una prueba falla si se detiene en un error, o si termina con `false`,
 | `xs.each do \|x\| ... end` | `for x in xs do ... end` |
 | `xs.each_with_index { \|x, i\| ... }` | `for [i x] in enumerate(xs) do ... end` |
 | `while c do ... end` | igual |
+| `break`, `next` | `break`, `continue` |
+| `def f(x, n = 2)` | `fn f(x n = 2) = ...` |
 | `xs.map { \|x\| x * 2 }` | `xs.map(fn(x) = x * 2)` |
 | `xs.select(&:even?)` | `xs.filter(is_even)` |
 | `xs << 4` | `xs = push(xs 4)` |
-| `xs[0] = 9` | `xs = set_at(xs 0 9)` |
+| `xs[0] = 9`, `p.x = 3` | igual, solo para ese nombre |
 | `return x` | igual, o solo `x` en la última línea |
 | `nil` | `None` (y `Some(x)` para un valor) |
 | `raise` / `rescue` | `Err(e)` / `match` o `?` |
@@ -411,12 +455,12 @@ Una prueba falla si se detiene en un error, o si termina con `false`,
 | `[1, 2, 3]` | `[1 2 3]` (las comas son opcionales) |
 | `gets` | `input("pregunta ")` |
 | `File.read("f.txt")` | `read_file("f.txt")` (un Result) |
+| `` `git log` `` | `run("git log")` (un Result) |
 | `"42".to_i` | `parse_int("42")` (un Result: puede que el texto no sea un número) |
 
 `rythme help ruby` detalla lo que es igual y lo que cambia. Ver también
 [la chuleta de Ruby](../ruby/aide-memoire.md) y
 [la de Rust](../rust/aide-memoire.md).
 
-> **Recuerda:** un nombre puede recibir un valor nuevo, una lista o un registro
-> nunca cambia en su sitio, la última línea de una función es su resultado, y
-> `rythme help` siempre está ahí.
+> **Recuerda:** `=` da un valor nuevo a un nombre, sin cambiar los demás nombres, la
+> última línea de una función es su resultado, y `rythme help` siempre está ahí.

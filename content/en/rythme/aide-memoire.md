@@ -90,6 +90,8 @@ See [conditions](conditions-boucles.md).
 | `for [i x] in enumerate(xs) do` ... `end` | with the position, starting from 0 |
 | `for key value in d do` ... `end` | the pairs of a dictionary |
 | `while c do` ... `end` | repeat while `c` is true |
+| `if c then break` | leave the loop at once |
+| `if c then continue` | go on with the next round |
 
 ```rythme
 for [i name] in enumerate(["Ada" "Bob"]) do
@@ -99,6 +101,12 @@ end
 total = 0
 for x in 1..4 do total += x
 print(total)
+
+for x in [3 -1 8 0 5] do
+  if x < 0 then continue
+  if x == 0 then break
+  print(x)
+end
 
 n = 3
 
@@ -112,13 +120,15 @@ end
 0: Ada
 1: Bob
 10
+3
+8
 again 3
 again 2
 again 1
 ```
 
-`break` and `continue` do not exist: to leave a loop earlier, put it in a
-function and use `return`.
+`break` and `continue` act on the nearest loop; in a function, `return` leaves all the
+loops at once.
 
 See [loops](boucles.md).
 
@@ -131,6 +141,8 @@ fn introduce(name)
   message = "I am {name}"
   message + "."
 end
+
+fn greet(name greeting = "Hello") = "{greeting} {name}"
 
 fn fact(0) = 1
 fn fact(n) = n * fact(n - 1)
@@ -148,15 +160,17 @@ fn sign(_) = "positive or zero"
 triple = fn(x) = x * 3
 print(double(4) introduce("Ada") fact(5) sign(-2) triple(2))
 print(first_even([3 8 5]))
+print(greet("Ada") greet("Ada" "Hi"))
 ```
 
 ```sortie
 8 I am Ada. 120 negative 6
 8
+Hello Ada Hi Ada
 ```
 
 The last line of a function is its result; `return x` is for leaving it
-earlier.
+earlier. `greeting = "Hello"` is a default value: you can leave out this argument.
 
 See [functions](fonctions.md).
 
@@ -194,12 +208,33 @@ See [working with text](texte.md).
 | `[..xs 4]`, `xs + [4]`, `push(xs 4)` | a new list with 4 added |
 | `{name: "Ada" age: 36}`, `r.name` | a record, a field |
 | `{..r age: 37}` | a copy with one field changed |
-| `set_at(xs 0 9)` | a copy with one element changed |
-| `dict([["a" 1]])`, `d["a"]`, `put(d "b" 2)` | a dictionary |
+| `dict([["a" 1]])`, `d["a"]` | a dictionary, the value of a key |
+| `put(d "b" 2)`, `remove(d "a")` | a new dictionary |
 | `set([1 2 2])` | a set, shown as `set(1 2)` |
 
-A collection never changes in place (`xs[0] = 9` is an error): give the new
-value to the name, `xs = push(xs 4)`, `r = {..r age: 37}`.
+| Write | To |
+|-------|----|
+| `xs[0] = 9`, `xs[-1] += 1` | change an element |
+| `r.age = 37`, `r.age += 1` | change a field, or add one |
+| `d["b"] = 2` | change the value of a key, or add a key |
+| `game.player.score += 1` | change a deeper part |
+| `xs += [4]`, `xs = push(xs 4)` | add an element at the end |
+
+Each time, it is the **name** that receives a new value: another name that had the same
+value does not change.
+
+```rythme
+xs = [1 2 3]
+before = xs
+xs[0] = 9
+r = {name: "Ada" age: 36}
+r.age += 1
+print(xs before r)
+```
+
+```sortie
+[9 2 3] [1 2 3] {name: "Ada" age: 37}
+```
 
 See [lists, records and dictionaries](collections.md).
 
@@ -302,6 +337,10 @@ See [handling errors](erreurs.md).
 | `append_file(path content)` | `Ok(())`: adds at the end |
 | `read_file(path)` | `Ok(content)` or `Err(message)` |
 | `file_exists(path)` | `true` or `false` |
+| `copy_file(from to)`, `move_file(from to)` | copy, move or rename (a Result) |
+| `find_files(folder "*.txt")` | the files of the folder and of the folders inside it (a Result) |
+| `read_bytes(path)`, `write_bytes(path bytes)` | a file that is not a text |
+| `temp_folder()`, `current_folder()` | a temporary folder, the starting folder (a Result) |
 | `to_json(value)`, `parse_json(content)` | JSON, and back (a Result) |
 
 ```rythme
@@ -327,6 +366,8 @@ See [reading and writing: keyboard and files](fichiers.md).
 | `use shapes/circle as disc` | the same, under the name `disc` |
 | `use ../tools/calculations` | `..` goes up one folder |
 | `fn _helper(x) = ...` | a private name: invisible from other files |
+| `run("git log -3")` | start another program: `Ok(what it wrote)` or `Err(message)` |
+| `ask("mean.py" [2 4 6])` | send a value to a program, and read its answer |
 
 ```rythme norun
 use geometry  # at the top of the file, outside any function
@@ -374,6 +415,7 @@ A test fails if it stops on an error, or if it ends with `false`,
 |---------|--------------|
 | `rythme` | the interactive mode |
 | `rythme run f.ry` | run a program |
+| `rythme run --watch f.ry` | run it again after each change |
 | `rythme check f.ry` | check without running |
 | `rythme test f.ry` | run the tests |
 | `rythme fix f.ry` | apply the safe fixes |
@@ -399,10 +441,12 @@ A test fails if it stops on an error, or if it ends with `false`,
 | `xs.each do \|x\| ... end` | `for x in xs do ... end` |
 | `xs.each_with_index { \|x, i\| ... }` | `for [i x] in enumerate(xs) do ... end` |
 | `while c do ... end` | the same |
+| `break`, `next` | `break`, `continue` |
+| `def f(x, n = 2)` | `fn f(x n = 2) = ...` |
 | `xs.map { \|x\| x * 2 }` | `xs.map(fn(x) = x * 2)` |
 | `xs.select(&:even?)` | `xs.filter(is_even)` |
 | `xs << 4` | `xs = push(xs 4)` |
-| `xs[0] = 9` | `xs = set_at(xs 0 9)` |
+| `xs[0] = 9`, `p.x = 3` | the same, for this name only |
 | `return x` | the same, or just `x` on the last line |
 | `nil` | `None` (and `Some(x)` for a value) |
 | `raise` / `rescue` | `Err(e)` / `match` or `?` |
@@ -411,12 +455,12 @@ A test fails if it stops on an error, or if it ends with `false`,
 | `[1, 2, 3]` | `[1 2 3]` (commas are optional) |
 | `gets` | `input("question ")` |
 | `File.read("f.txt")` | `read_file("f.txt")` (a Result) |
+| `` `git log` `` | `run("git log")` (a Result) |
 | `"42".to_i` | `parse_int("42")` (a Result: the text may not be a number) |
 
 `rythme help ruby` explains what stays the same and what changes. See also
 [the Ruby cheat sheet](../ruby/aide-memoire.md) and
 [the Rust one](../rust/aide-memoire.md).
 
-> **Remember:** a name can receive a new value, a list or a record never
-> changes in place, the last line of a function is its result, and
-> `rythme help` is always there.
+> **Remember:** `=` gives a new value to one name, without changing the other names,
+> the last line of a function is its result, and `rythme help` is always there.

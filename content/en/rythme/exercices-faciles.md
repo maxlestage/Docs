@@ -470,9 +470,9 @@ The Little Prince, by Saint-Exupéry (96 pages)
 > 96 120
 > ```
 >
-> Why it works: `book.pages = 120` would be an error, because a record cannot
-> be modified. `{..book pages: 120}` builds a copy, and the original keeps
-> its 96 pages.
+> Why it works: `{..book pages: 120}` builds a copy, and the original keeps its
+> 96 pages. `book.pages = 120` would work too, but the name `book` would then
+> have only the new card.
 
 ### Exercise 14: The capitals
 

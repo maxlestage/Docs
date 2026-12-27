@@ -142,9 +142,8 @@ Alan is 41. Print Ada's age, then Grace's age, or 0 if she is not in it.
 Data moves: a new country arrives, another one disappears, a value was wrong. So you
 need to be able to add, remove or fix a key.
 
-A dictionary never changes in place: it is
-[immutable](../debuter/glossaire.md#immutable). `put` and `remove` build a
-**new** dictionary:
+`put` and `remove` do not change the dictionary they receive. They build a **new**
+one:
 
 ```rythme
 capitals = dict([["France" "Paris"] ["Italy" "Rome"]])
@@ -174,19 +173,29 @@ Line by line:
 `put` adds the key, or replaces its value if it already exists. The
 original `capitals` dictionary has not moved.
 
-Often, you only want to keep the up-to-date version. Then give the same name to the new
-dictionary:
+Often, you only want to keep the up-to-date version. Write the key between square
+brackets, then `=`:
 
 ```rythme
 stock = dict([["apple" 2]])
-stock = put(stock "pear" 3)
+stock["pear"] = 3
+stock["apple"] += 1
+print(stock)
 stock = remove(stock "apple")
 print(stock)
 ```
 
 ```sortie
+dict("apple" => 3 "pear" => 3)
 dict("pear" => 3)
 ```
+
+- `stock["pear"] = 3` adds the key, or replaces its value if it already exists;
+- `stock["apple"] += 1` adds 1 to the value; the key must already exist;
+- to remove a key, give the name `stock` to the result of `remove`.
+
+`stock["pear"] = 3` means `stock = put(stock "pear" 3)`: the **name** `stock` receives a
+new dictionary. Another name that had the old one does not change.
 
 **Your turn:** start from `basket = dict([["apple" 2]])`. Create a new dictionary
 `full` with 3 pears added, then print `full` and `basket`.
@@ -311,7 +320,7 @@ counts = dict()
 
 for word in split(sentence) do
   already = unwrap_or(get(counts word) 0)
-  counts = put(counts word already + 1)
+  counts[word] = already + 1
 end
 
 print(counts)
@@ -328,8 +337,7 @@ Line by line:
 - `counts` starts empty: no word has been seen yet;
 - `split(sentence)` cuts the sentence into a list of words: `["the" "cat" "and" ...]`;
 - for each word, `already` receives its counter, or 0 if it is missing;
-- `put` gives a dictionary where this counter is 1 higher, and `counts =` gives it the
-  same name again for the next round;
+- `counts[word] = already + 1` stores the counter, 1 higher, under this word;
 - after the last word, `counts` holds the result: "the" was seen 3 times.
 
 Rythme also has a ready-made function for this: `tally` counts how many times each
@@ -563,8 +571,8 @@ warning[W008]: the result of `put` is lost
         stock = put(stock "kiwi" 5)
 ```
 
-The kiwi doesn't appear. Give the name `stock` to the result:
-`stock = put(stock "kiwi" 5)`.
+The kiwi doesn't appear. Write `stock["kiwi"] = 5`, or give the name `stock` to the
+result: `stock = put(stock "kiwi" 5)`.
 
 ## Test yourself
 
@@ -599,8 +607,9 @@ dance = set(["Léa" "Sam" "Tom"])
   numbers, symbols, lists...
 - `d[key]` reads a value that is sure to exist, `get(d key)` one that may
   be missing, `contains(d key)` checks.
-- `put` and `remove` give a new dictionary: `d = put(d key value)` keeps it under the
-  same name. `keys`, `values` and `entries` give lists.
+- `d[key] = value` adds a key or replaces its value. `put` and `remove` give a new
+  dictionary, to store under a name: `d = remove(d key)`.
+- `keys`, `values` and `entries` give lists.
 - `for key value in d do ... end` goes through all the pairs.
 - `set(list)` creates a set without duplicates; `push`, `remove`,
   `contains`, `union`, `intersection` and `difference` work with it.

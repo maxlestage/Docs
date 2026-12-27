@@ -52,6 +52,9 @@ Circle(2) Rect(3 4) 3
 Think of a form with several templates: the "circle" template has one
 box, `radius`, the "rectangle" template has two boxes, `width` and `height`.
 
+> **Note:** `r.width = 5` works for a record, not yet for a value of a `type`. Build it
+> again: `r = Rect(5 r.height)`.
+
 ## Examining a value with match
 
 `match` recognizes each variant, and gives a name to its fields:

@@ -61,9 +61,10 @@ vaut maintenant 15. `total += 1` est la façon courte d'écrire
 `total = total + 1`.
 
 Une [valeur](../debuter/glossaire.md#valeur), elle, est
-[immuable](../debuter/glossaire.md#immuable) : une liste ne change jamais sur
-place. `push(xs 4)` donne une **nouvelle** liste, et `xs = push(xs 4)` la
-donne au nom `xs` (voir [les pièges](pieges.md)).
+[immuable](../debuter/glossaire.md#immuable). `push(xs 4)` donne une **nouvelle**
+liste, et `xs = push(xs 4)` la donne au nom `xs`. `xs[0] = 9` aussi donne une nouvelle
+liste au nom `xs` : un autre nom qui avait l'ancienne ne change pas (voir
+[les pièges](pieges.md)).
 
 Dans votre tableau, n'effacez jamais rien : quand un nom reçoit une nouvelle
 valeur, écrivez-la **sur une nouvelle ligne**, dans la même colonne. La

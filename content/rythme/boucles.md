@@ -7,6 +7,7 @@ Cette page montre comment répéter une action avec `for` et `while`, garder un 
 > - vous saurez répéter une action pour chaque élément d'une liste avec `for`, et numéroter les éléments ;
 > - vous saurez garder un total pendant une boucle avec `total += x` ;
 > - vous saurez répéter « tant que » une condition est vraie avec `while` ;
+> - vous saurez quitter une boucle avec `break`, et passer au tour suivant avec `continue` ;
 > - vous saurez calculer une nouvelle liste avec `map`, et choisir entre ces outils.
 
 Ce chapitre suit [les conditions](conditions-boucles.md) : vous savez choisir avec `if` et `match`, vous allez maintenant apprendre à répéter une action.
@@ -260,10 +261,6 @@ Ligne par ligne :
 > Sinon, elle reste toujours vraie et la boucle ne s'arrête jamais. Pour arrêter un
 > tel programme, tapez Ctrl+C dans le terminal.
 
-Rythme n'a ni `break` ni `continue`, des mots d'autres langages pour quitter une boucle
-ou sauter un tour. Dites dans la condition du `while` quand il faut continuer, et mettez
-dans un `if` ce qu'il ne faut pas faire à chaque tour.
-
 **À vous :** vous avez 20 euros et vous mettez 15 euros de côté chaque semaine.
 Affichez le nombre de semaines qu'il faut pour avoir au moins 100 euros.
 
@@ -283,6 +280,73 @@ Affichez le nombre de semaines qu'il faut pour avoir au moins 100 euros.
 >
 > ```sortie
 > 6
+> ```
+
+## S'arrêter plus tôt : break et continue
+
+Vous cherchez vos clés : vous regardez dans une poche, puis dans une autre, et vous
+arrêtez dès que vous les avez. `break` fait pareil : il quitte la boucle **tout de
+suite**.
+
+```rythme
+for poche in ["vide" "clés" "monnaie"] do
+  print("Dans cette poche : {poche}")
+  if poche == "clés" then break
+end
+
+print("Fini !")
+```
+
+```sortie
+Dans cette poche : vide
+Dans cette poche : clés
+Fini !
+```
+
+Ligne par ligne :
+
+- au premier tour, la condition est fausse : la boucle continue ;
+- au deuxième, `poche` vaut `"clés"` : `break` quitte la boucle ;
+- la troisième poche n'est jamais regardée, et le programme continue après `end`.
+
+`continue` ne quitte pas la boucle : il saute le reste du tour et passe au **tour
+suivant**. Ici, il laisse de côté les notes impossibles :
+
+```rythme
+for note in [12 -1 15] do
+  if note < 0 then continue
+  print("Note : {note}")
+end
+```
+
+```sortie
+Note : 12
+Note : 15
+```
+
+Avec `break`, une boucle peut commencer par `while true do` : la condition est toujours
+vraie, et c'est `break` qui l'arrête, au milieu du tour.
+
+> **Note :** `break` et `continue` agissent sur la boucle la plus proche autour d'eux.
+> Pour quitter deux boucles d'un coup, mettez-les dans une fonction et utilisez
+> [`return`](fonctions.md#partir-plus-tot-avec-return).
+
+**À vous :** affichez le premier nombre dont le carré (`n * n`) dépasse 200, puis arrêtez
+la boucle.
+
+> **Solution**
+>
+> ```rythme
+> for n in 1..100 do
+>   if n * n > 200 then
+>     print(n)
+>     break
+>   end
+> end
+> ```
+>
+> ```sortie
+> 15
 > ```
 
 ## Transformer chaque élément avec map
@@ -344,6 +408,8 @@ Demandez-vous d'abord : est-ce que je veux **faire** quelque chose (afficher), o
 | avoir aussi la position | `for [i x] in enumerate(liste) do ... end` |
 | répéter 10 fois | `for i in 1..10 do ... end` |
 | répéter sans savoir combien de fois | `while condition do ... end` |
+| s'arrêter dès que c'est trouvé | `if condition then break` dans la boucle |
+| laisser un élément de côté | `if condition then continue` dans la boucle |
 | calculer une nouvelle liste | `map(liste fonction)` |
 | garder certains éléments | `filter(liste fonction)` |
 | additionner une liste | `sum(liste)` |
@@ -483,6 +549,7 @@ print(n)
 - Pour un total : `total = 0` avant la boucle, `total += x` dedans.
 - `while condition do ... end` répète tant que la condition est vraie ; le corps doit
   finir par la rendre fausse.
+- `break` quitte la boucle tout de suite ; `continue` passe au tour suivant.
 - Pour calculer une nouvelle liste, `map` est plus court qu'une boucle.
 
 Suite : [les fonctions](fonctions.md).

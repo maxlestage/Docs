@@ -143,9 +143,8 @@ Alan 41 ans. Affichez l'âge d'Ada, puis l'âge de Grace, ou 0 si elle n'y est p
 Les données bougent : un nouveau pays arrive, un autre disparaît, une valeur était
 fausse. Il faut donc pouvoir ajouter, retirer ou corriger une clé.
 
-Un dictionnaire ne change jamais sur place : il est
-[immuable](../debuter/glossaire.md#immuable). `put` et `remove` fabriquent
-un **nouveau** dictionnaire :
+`put` et `remove` ne modifient pas le dictionnaire reçu. Ils en fabriquent un
+**nouveau** :
 
 ```rythme
 capitales = dict([["France" "Paris"] ["Italie" "Rome"]])
@@ -175,19 +174,29 @@ Ligne par ligne :
 `put` ajoute la clé, ou remplace sa valeur si elle existe déjà. Le
 dictionnaire `capitales` d'origine n'a pas bougé.
 
-Souvent, vous voulez seulement garder la version à jour. Redonnez alors le même nom au
-nouveau dictionnaire :
+Souvent, vous voulez seulement garder la version à jour. Écrivez la clé entre crochets,
+puis `=` :
 
 ```rythme
 stock = dict([["pomme" 2]])
-stock = put(stock "poire" 3)
+stock["poire"] = 3
+stock["pomme"] += 1
+print(stock)
 stock = remove(stock "pomme")
 print(stock)
 ```
 
 ```sortie
+dict("poire" => 3 "pomme" => 3)
 dict("poire" => 3)
 ```
+
+- `stock["poire"] = 3` ajoute la clé, ou remplace sa valeur si elle existe déjà ;
+- `stock["pomme"] += 1` ajoute 1 à la valeur ; la clé doit déjà exister ;
+- pour retirer une clé, redonnez le nom `stock` au résultat de `remove`.
+
+`stock["poire"] = 3` veut dire `stock = put(stock "poire" 3)` : le **nom** `stock` reçoit
+un nouveau dictionnaire. Un autre nom qui avait l'ancien ne change pas.
 
 **À vous :** partez de `panier = dict([["pomme" 2]])`. Créez un nouveau dictionnaire
 `rempli` avec 3 poires en plus, puis affichez `rempli` et `panier`.
@@ -313,7 +322,7 @@ compte = dict()
 
 for mot in split(texte) do
   deja = unwrap_or(get(compte mot) 0)
-  compte = put(compte mot deja + 1)
+  compte[mot] = deja + 1
 end
 
 print(compte)
@@ -330,8 +339,7 @@ Ligne par ligne :
 - `compte` commence vide : aucun mot n'a encore été vu ;
 - `split(texte)` coupe la phrase en une liste de mots : `["le" "chat" "et" ...]` ;
 - pour chaque mot, `deja` reçoit son compteur, ou 0 s'il est absent ;
-- `put` donne un dictionnaire où ce compteur vaut 1 de plus, et `compte =` lui redonne
-  le même nom pour le tour suivant ;
+- `compte[mot] = deja + 1` range le compteur, avec 1 de plus, sous ce mot ;
 - après le dernier mot, `compte` contient le résultat : « le » a été vu 3 fois.
 
 Rythme a aussi une fonction toute prête pour cela : `tally` compte combien de fois
@@ -569,8 +577,8 @@ avertissement[W008]: le résultat de `put` est perdu
         stock = put(stock "kiwi" 5)
 ```
 
-Le kiwi n'apparaît pas. Redonnez le nom `stock` au résultat :
-`stock = put(stock "kiwi" 5)`.
+Le kiwi n'apparaît pas. Écrivez `stock["kiwi"] = 5`, ou redonnez le nom `stock` au
+résultat : `stock = put(stock "kiwi" 5)`.
 
 ## Testez-vous
 
@@ -606,8 +614,9 @@ danse = set(["Léa" "Sam" "Tom"])
   des textes, des nombres, des symboles, des listes...
 - `d[clé]` lit une valeur sûre, `get(d clé)` une valeur qui peut manquer,
   `contains(d clé)` vérifie.
-- `put` et `remove` donnent un nouveau dictionnaire : `d = put(d clé valeur)` le garde
-  sous le même nom. `keys`, `values` et `entries` donnent des listes.
+- `d[clé] = valeur` ajoute une clé ou remplace sa valeur. `put` et `remove` donnent un
+  nouveau dictionnaire, à ranger sous un nom : `d = remove(d clé)`.
+- `keys`, `values` et `entries` donnent des listes.
 - `for clé valeur in d do ... end` passe sur toutes les paires.
 - `set(liste)` crée un ensemble sans doublons ; `push`, `remove`,
   `contains`, `union`, `intersection` et `difference` s'en servent.

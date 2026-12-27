@@ -7,6 +7,7 @@ Cette page montre comment un programme Rythme reçoit des informations (le clavi
 > - vous saurez lire une ligne tapée au clavier, et la transformer en nombre ;
 > - vous saurez lire les mots donnés sur la ligne de commande ;
 > - vous saurez écrire, compléter et lire un fichier texte, en traitant les échecs ;
+> - vous saurez copier, déplacer et trouver des fichiers ;
 > - vous saurez traiter un fichier ligne par ligne, et lire un petit fichier CSV ;
 > - vous saurez garder des données en JSON.
 
@@ -208,6 +209,42 @@ print(message)
 true false
 réglages par défaut
 ```
+
+## Copier, déplacer et trouver des fichiers
+
+Ranger un dossier à la main est long. Un programme peut le faire : `create_folder` crée un
+dossier, `copy_file` copie un fichier, `move_file` le déplace ou change son nom, et
+`find_files` donne la liste des fichiers dont le nom a une certaine forme :
+
+```rythme
+unwrap(write_file("notes.txt" "17"))
+unwrap(create_folder("copies"))
+unwrap(copy_file("notes.txt" "copies/notes.txt"))
+unwrap(move_file("notes.txt" "lundi.txt"))
+
+print(file_exists("notes.txt"))
+print(find_files("." "*.txt"))
+```
+
+```sortie
+false
+Ok(["copies/notes.txt" "lundi.txt"])
+```
+
+Ligne par ligne :
+
+- `copy_file("notes.txt" "copies/notes.txt")` copie le fichier dans le dossier `copies`,
+  qui doit exister ;
+- `move_file` donne un autre nom au fichier d'origine : `notes.txt` n'existe donc plus ;
+- `find_files("." "*.txt")` cherche dans le dossier du programme (`"."`) et dans tous ses
+  sous-dossiers. `*` remplace n'importe quels caractères.
+
+Chacune donne un `Result`, comme `write_file`. `copy_file` et `move_file` marchent aussi
+avec un dossier entier.
+
+> **Note :** pour un fichier qui n'est pas un texte, comme une image, `read_bytes` et
+> `write_bytes` lisent et écrivent une liste de nombres de 0 à 255. `temp_folder()` crée
+> un dossier pour des fichiers temporaires.
 
 ## Traiter un fichier ligne par ligne
 
@@ -439,6 +476,7 @@ pas ?
   texte ; `args()` donne les mots de la ligne de commande.
 - `write_file` remplace le contenu d'un fichier, `append_file` ajoute à la
   fin, `file_exists` dit s'il existe.
+- `copy_file`, `move_file` et `find_files` copient, déplacent et trouvent des fichiers.
 - `read_file` donne un `Result` : `Ok(texte)` ou `Err(message)`. Dans une
   fonction, `?` transmet l'erreur.
 - Pour traiter un fichier, on le découpe avec `lines`, puis `split` pour les

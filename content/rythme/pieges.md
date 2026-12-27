@@ -4,7 +4,7 @@ Cette page rassemble les douze surprises qui bloquent le plus souvent les début
 
 > **Objectifs :**
 >
-> - vous saurez pourquoi une liste ne change jamais sur place, et quoi écrire à la place ;
+> - vous saurez pourquoi `push` ne modifie pas une liste, et comment changer une valeur sans surprise ;
 > - vous saurez écrire une boucle sans vous tromper, et remplacer une valeur `null` ;
 > - vous saurez éviter les pièges des nombres : `/`, `//` et `0.1 + 0.2` ;
 > - vous saurez ce que fait `+` entre un texte et un nombre ;
@@ -118,9 +118,9 @@ avertissement[W008]: le résultat de `push` est perdu
         courses = push(courses "œufs")
 ```
 
-**Pourquoi :** une liste est [immuable](../debuter/glossaire.md#immuable) :
-elle ne change jamais sur place. `push` fabrique une **nouvelle** liste. Comme
-personne ne lui donne de nom, elle est perdue. C'est pareil pour `put` sur un
+**Pourquoi :** une fonction ne modifie jamais ce qu'elle reçoit. `push` fabrique une
+**nouvelle** liste. Comme personne ne lui donne de nom, elle est perdue. C'est pareil
+pour `put` sur un
 [dictionnaire](../debuter/glossaire.md#dictionnaire).
 
 **La correction :** donnez la nouvelle liste au nom.
@@ -138,53 +138,66 @@ print(courses)
 C'est comme une photocopie de la liste de courses : vous écrivez sur la
 copie, puis vous collez l'étiquette `courses` sur la copie.
 
-Un champ d'[enregistrement](../debuter/glossaire.md#enregistrement) ne se
-modifie pas non plus :
-
-```rythme norun
-ada = {nom: "Ada" age: 36}
-ada.age = 37
-```
-
-```text
-erreur[E001]: impossible de donner une valeur à ceci
- --> main.ry:2:1
-  |
-2 | ada.age = 37
-  | ^^^^^^^ ceci n'est pas un nom
-  |
-2 | ada.age = 37
-  |         - `=` donne un nom à une valeur
-  |
-  = aide: un enregistrement ne se change pas sur place : donnez à son nom un nouvel enregistrement, le même avec un autre `age` :
-        ada = {..ada age: 37}
-  = en savoir plus : `rythme explain E001`
-```
-
-On construit une copie avec un champ changé, et on la donne au nom. Pour
-remplacer un élément d'une liste, `notes[0] = 20` est refusé de la même
-façon : c'est `set_at(liste position valeur)` qui fait la copie.
+**Vous attendez aussi (en Python) :** `copie = notes` donne deux noms à la même liste, donc
+changer l'un change l'autre. En Rythme, non :
 
 ```rythme
-ada = {nom: "Ada" age: 36}
-ada = {..ada age: 37}
-print(ada)
-
 notes = [12 15 9]
-notes = set_at(notes 0 20)
-print(notes)
+copie = notes
+notes[0] = 20
+print(notes copie)
+
+ada = {nom: "Ada" age: 36}
+avant = ada
+ada.age = 37
+print(ada avant)
 ```
 
 ```sortie
-{nom: "Ada" age: 37}
-[20 15 9]
+[20 15 9] [12 15 9]
+{nom: "Ada" age: 37} {nom: "Ada" age: 36}
 ```
 
-> **À retenir :** un nom peut recevoir une nouvelle valeur, mais une liste ou
-> un enregistrement ne change jamais sur place. On fabrique le nouveau, et on
-> le redonne au nom : `courses = push(courses "œufs")`.
+`notes[0] = 20` donne une nouvelle liste au **nom** `notes`. `copie` garde l'ancienne.
+C'est pareil pour un champ d'[enregistrement](../debuter/glossaire.md#enregistrement).
 
-### 3. Une boucle a besoin de do, et break n'existe pas
+Le nom d'une boucle `for` est, lui aussi, un nom à part :
+
+```rythme norun
+eleves = [{nom: "Ada" note: 12} {nom: "Bob" note: 9}]
+for e in eleves do e.note += 1
+print(eleves)
+```
+
+```text
+avertissement[W001]: la nouvelle valeur de `e` est perdue au tour suivant de la boucle
+ --> main.ry:2:20
+  |
+2 | for e in eleves do e.note += 1
+  |                    ^
+  |
+  = aide: `e` est un nom à part ; pour changer `eleves`, écrivez :
+        for [i e] in enumerate(eleves) do eleves[i].note += 1
+```
+
+Le programme affiche encore les anciennes notes.
+
+**La correction :** changez la liste, avec la position de l'élément.
+
+```rythme
+eleves = [{nom: "Ada" note: 12} {nom: "Bob" note: 9}]
+for [i e] in enumerate(eleves) do eleves[i].note += 1
+print(eleves)
+```
+
+```sortie
+[{nom: "Ada" note: 13} {nom: "Bob" note: 10}]
+```
+
+> **À retenir :** `=` donne une nouvelle valeur à **un** nom, même quand il ne change
+> qu'une partie (`notes[0] = 20`, `ada.age = 37`). Les autres noms ne changent pas.
+
+### 3. Une boucle a besoin de do, et break a besoin d'une boucle
 
 **Vous attendez (en Python) :** deux points ouvrent la
 [boucle](../debuter/glossaire.md#boucle).
@@ -240,45 +253,45 @@ encore 1
 > et la boucle ne finirait jamais. Si cela vous arrive, `Ctrl+C` arrête le
 > programme.
 
-**Vous attendez aussi :** `break` pour sortir d'une boucle avant la fin.
+**Vous attendez aussi :** `break` arrête `each`, comme une boucle.
 
 ```rythme norun
+each(["Ada" "Bob" "Eve"] fn(nom)
+  if nom == "Bob" then break
+  print(nom)
+end)
+```
+
+```text
+erreur[E016]: `break` ne peut être utilisé que dans une boucle
+ --> main.ry:2:24
+  |
+2 |   if nom == "Bob" then break
+  |                        ^^^^^ pas de boucle autour
+  |
+  = aide: une fonction donnée à `each` ou à `map` ne peut pas l'arrêter : utilisez une boucle, que `break` quitte :
+        for x in xs do
+          if x > 3 then break
+          print(x)
+        end
+  = en savoir plus : `rythme explain E016`
+```
+
+**Pourquoi :** `each` appelle une [fonction](../debuter/glossaire.md#fonction) pour chaque
+élément. Dans cette fonction, il n'y a pas de boucle à quitter.
+
+**La correction :** une vraie boucle. `break` la quitte, et `continue` passe au tour
+suivant.
+
+```rythme
 for nom in ["Ada" "Bob" "Eve"] do
   if nom == "Bob" then break
   print(nom)
 end
 ```
 
-```text
-erreur[E001]: `break` n'est pas utilisé en Rythme
- --> main.ry:2:24
-  |
-2 |   if nom == "Bob" then break
-  |                        ^^^^^ vient d'un autre langage
-  |
-  = aide: Rythme n'a pas de `break` : dites dans la condition quand la boucle continue (`while not trouve and i < n do`),
-      ou mettez la boucle dans une fonction et quittez-la avec `return`
-  = en savoir plus : `rythme explain E001`
-```
-
-**La correction :** mettez la boucle dans une fonction. `return` quitte la
-fonction, donc aussi la boucle.
-
-```rythme
-fn chercher(noms cherche)
-  for nom in noms do
-    if nom == cherche then return "trouvé"
-  end
-  "absent"
-end
-
-print(chercher(["Ada" "Bob" "Eve"] "Bob"))
-print(chercher(["Ada" "Bob" "Eve"] "Zoé"))
-```
-
 ```sortie
-trouvé
-absent
+Ada
 ```
 
 Enfin, pour **calculer** une nouvelle liste, pas besoin de boucle : `map` est
@@ -353,8 +366,8 @@ print(vide + 1 plein + 1)
 
 Les options sont expliquées en détail dans [gérer les erreurs](erreurs.md).
 
-> **À retenir :** pas de `break`, pas de `null`. Rythme vous dit quoi écrire à
-> la place, dans la ligne `aide:`.
+> **À retenir :** pas de `:` pour ouvrir une boucle, pas de `null`. Rythme vous dit quoi
+> écrire à la place, dans la ligne `aide:`.
 
 ## Les pièges des nombres et des textes
 
@@ -925,10 +938,11 @@ print(xs)
 
 - Un nom peut changer (`total += 1`), mais une fonction ne change pas un nom
   du dehors : elle renvoie la nouvelle valeur.
-- Une liste ou un enregistrement ne change jamais sur place : `push`, `put`,
-  `set_at` et `{..r champ: v}` donnent une nouvelle valeur, à redonner au nom.
-- Une boucle va de `do` à `end`. Pas de `break` ni de `null` : `return` dans
-  une fonction d'un côté, `Some(x)` et `None` de l'autre.
+- `push` et `put` ne modifient rien : redonnez leur résultat au nom. `xs[0] = 9` et
+  `r.champ = v` donnent une nouvelle valeur à un seul nom, les autres ne changent pas.
+- Une boucle va de `do` à `end`, et `break` la quitte ; dans une fonction donnée à
+  `each`, il n'y a pas de boucle à quitter.
+- Pas de `null` : `Some(x)` et `None`.
 - `/` donne un nombre à virgule, `//` un entier ; arrondissez avant de
   comparer des nombres à virgule.
 - Avec un texte, `+` colle : `"{x}"` pour afficher, `int` ou `parse_int` avant

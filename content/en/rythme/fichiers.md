@@ -7,6 +7,7 @@ This page shows how a Rythme program receives information (the keyboard, the com
 > - you will know how to read a line typed on the keyboard, and turn it into a number;
 > - you will know how to read the words given on the command line;
 > - you will know how to write, extend and read a text file, handling failures;
+> - you will know how to copy, move and find files;
 > - you will know how to process a file line by line, and read a small CSV file;
 > - you will know how to keep data in JSON.
 
@@ -208,6 +209,42 @@ print(message)
 true false
 default settings
 ```
+
+## Copying, moving and finding files
+
+Tidying a folder by hand takes a long time. A program can do it: `create_folder` creates a
+folder, `copy_file` copies a file, `move_file` moves it or changes its name, and
+`find_files` gives the list of the files whose name has a certain form:
+
+```rythme
+unwrap(write_file("notes.txt" "17"))
+unwrap(create_folder("copies"))
+unwrap(copy_file("notes.txt" "copies/notes.txt"))
+unwrap(move_file("notes.txt" "monday.txt"))
+
+print(file_exists("notes.txt"))
+print(find_files("." "*.txt"))
+```
+
+```sortie
+false
+Ok(["copies/notes.txt" "monday.txt"])
+```
+
+Line by line:
+
+- `copy_file("notes.txt" "copies/notes.txt")` copies the file into the folder `copies`,
+  which must exist;
+- `move_file` gives another name to the original file: so `notes.txt` no longer exists;
+- `find_files("." "*.txt")` looks in the folder of the program (`"."`) and in all the
+  folders inside it. `*` stands for any characters.
+
+Each one gives a `Result`, like `write_file`. `copy_file` and `move_file` also work with a
+whole folder.
+
+> **Note:** for a file that is not a text, like a picture, `read_bytes` and `write_bytes`
+> read and write a list of numbers from 0 to 255. `temp_folder()` creates a folder for
+> temporary files.
 
 ## Processing a file line by line
 
@@ -440,6 +477,7 @@ exist?
   text; `args()` gives the words of the command line.
 - `write_file` replaces the content of a file, `append_file` adds at the
   end, `file_exists` tells whether it exists.
+- `copy_file`, `move_file` and `find_files` copy, move and find files.
 - `read_file` gives a `Result`: `Ok(content)` or `Err(message)`. Inside a
   function, `?` passes the error on.
 - To process a file, you split it with `lines`, then `split` for the

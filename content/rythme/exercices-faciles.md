@@ -472,9 +472,9 @@ Le Petit Prince, de Saint-Exupéry (96 pages)
 > 96 120
 > ```
 >
-> Pourquoi ça marche : `livre.pages = 120` serait une erreur, car un
-> enregistrement ne se modifie pas. `{..livre pages: 120}` fabrique une copie,
-> et l'original garde ses 96 pages.
+> Pourquoi ça marche : `{..livre pages: 120}` fabrique une copie, et l'original
+> garde ses 96 pages. `livre.pages = 120` marcherait aussi, mais le nom `livre`
+> n'aurait plus que la nouvelle fiche.
 
 ### Exercice 14 : Les capitales
 

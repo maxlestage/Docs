@@ -6,6 +6,7 @@ Une fonction range un calcul sous un nom, pour le refaire quand vous voulez : ce
 >
 > - vous saurez écrire une fonction sur une ligne ou en bloc, et l'appeler ;
 > - vous saurez faire la différence entre paramètre et argument ;
+> - vous saurez donner une valeur par défaut à un paramètre ;
 > - vous saurez quitter une fonction plus tôt avec `return` ;
 > - vous saurez pourquoi une fonction ne change pas les noms du dehors ;
 > - vous saurez définir une fonction par cas, avec des motifs et des gardes ;
@@ -72,12 +73,53 @@ Deux mots reviennent sans cesse :
   l'appel : `3` et `4` dans `aire(3 4)`.
 
 À l'appel, `largeur` reçoit 3 et `hauteur` reçoit 4, dans l'ordre. Une espace
-les sépare. Il faut donner exactement un argument par paramètre.
+les sépare. Il faut donner un argument par paramètre, sauf si le paramètre a une valeur
+par défaut (voir la section suivante).
 
 **Appeler** une fonction, c'est écrire son nom suivi des arguments entre
 parenthèses : `double(21)`. Dans cette écriture, les parenthèses sont obligatoires. On
 peut utiliser le résultat partout où une valeur est permise :
 `double(double(5))` vaut 20.
+
+## Une valeur par défaut
+
+Au café, on vous sert un café sans sucre, sauf si vous demandez autre chose. Un paramètre
+peut avoir, lui aussi, sa valeur habituelle : écrivez `=` et cette valeur après son nom.
+
+```rythme
+fn saluer(nom formule = "Bonjour") = "{formule} {nom} !"
+
+print(saluer("Ada"))
+print(saluer("Ada" "Salut"))
+```
+
+```sortie
+Bonjour Ada !
+Salut Ada !
+```
+
+Ligne par ligne :
+
+- `formule = "Bonjour"` donne à `formule` sa **valeur par défaut** ;
+- `saluer("Ada")` ne donne pas de formule : `formule` vaut `"Bonjour"` ;
+- `saluer("Ada" "Salut")` en donne une : `formule` vaut `"Salut"`.
+
+Les paramètres qui ont une valeur par défaut viennent toujours en dernier.
+
+**À vous :** écrivez une fonction `prix_total(prix quantite)` qui multiplie les deux, avec
+une quantité de 1 par défaut. Affichez `prix_total(5)` et `prix_total(5 3)`.
+
+> **Solution**
+>
+> ```rythme
+> fn prix_total(prix quantite = 1) = prix * quantite
+>
+> print(prix_total(5) prix_total(5 3))
+> ```
+>
+> ```sortie
+> 5 15
+> ```
 
 ## Une fonction en bloc
 
@@ -175,7 +217,8 @@ Ligne par ligne :
   range 5 dans `frais`, et sa dernière ligne donne `"5 €"`.
 
 `return` sert aussi à sortir d'une boucle dès que l'on a trouvé ce que l'on cherche : il
-quitte la boucle **et** la fonction.
+quitte la boucle **et** la fonction. (Pour quitter seulement la boucle, il y a
+[`break`](boucles.md#s-arreter-plus-tot-break-et-continue).)
 
 ```rythme
 fn premier_gel(temperatures)
@@ -569,8 +612,8 @@ erreur[E004]: `aire` attend 2 arguments, mais en a reçu 1
   = en savoir plus : `rythme explain E004`
 ```
 
-Rythme n'a pas de valeurs par défaut : donnez un argument par paramètre,
-`aire(3 4)`.
+`hauteur` n'a pas de [valeur par défaut](#une-valeur-par-defaut) : donnez les deux
+arguments, `aire(3 4)`.
 
 ### Oublier les parenthèses d'une fonction sans paramètre
 
@@ -653,6 +696,8 @@ print(signe(0) signe(-2) signe(5))
   en bloc, où la dernière ligne est le résultat.
 - Un appel `f(args)` a ses parenthèses, avec un argument pour chaque paramètre ;
   `valeur.f(args)` est une autre façon d'écrire `f(valeur args)`.
+- `fn f(x n = 2)` donne une valeur par défaut au dernier paramètre : `f(5)` et `f(5 3)`
+  marchent tous les deux.
 - `return valeur` quitte la fonction plus tôt, depuis un `if` ou une boucle.
 - Une fonction ne change pas un nom du dehors : elle donne la nouvelle valeur, et
   vous la rangez (`score = gagner(score 10)`).

@@ -6,6 +6,7 @@ A function stores a calculation under a name, so that you can redo it whenever y
 >
 > - you will know how to write a function on one line or as a block, and call it;
 > - you will know the difference between a parameter and an argument;
+> - you will know how to give a parameter a default value;
 > - you will know how to leave a function early with `return`;
 > - you will know why a function does not change outside names;
 > - you will know how to define a function by cases, with patterns and guards;
@@ -72,11 +73,52 @@ Two words come up all the time:
   call: `3` and `4` in `area(3 4)`.
 
 In the call, `width` receives 3 and `height` receives 4, in order. A space
-separates them. You must give exactly one argument per parameter.
+separates them. You must give one argument per parameter, unless the parameter has a
+default value (see the next section).
 
 **Calling** a function means writing its name followed by the arguments
 between parentheses: `double(21)`. In this form, the parentheses are required. You
 can use the result anywhere a value is allowed: `double(double(5))` is 20.
+
+## A default value
+
+In a café, your coffee comes without sugar, unless you ask for something else. A parameter
+can have its usual value too: write `=` and this value after its name.
+
+```rythme
+fn greet(name greeting = "Hello") = "{greeting} {name}!"
+
+print(greet("Ada"))
+print(greet("Ada" "Hi"))
+```
+
+```sortie
+Hello Ada!
+Hi Ada!
+```
+
+Line by line:
+
+- `greeting = "Hello"` gives `greeting` its **default value**;
+- `greet("Ada")` gives no greeting: `greeting` is `"Hello"`;
+- `greet("Ada" "Hi")` gives one: `greeting` is `"Hi"`.
+
+Parameters that have a default value always come last.
+
+**Your turn:** write a function `total_price(price quantity)` that multiplies the two, with
+a quantity of 1 by default. Print `total_price(5)` and `total_price(5 3)`.
+
+> **Solution**
+>
+> ```rythme
+> fn total_price(price quantity = 1) = price * quantity
+>
+> print(total_price(5) total_price(5 3))
+> ```
+>
+> ```sortie
+> 5 15
+> ```
 
 ## A function as a block
 
@@ -174,7 +216,8 @@ Line by line:
   stores 5 in `fee`, and its last line gives `"5 €"`.
 
 `return` is also the way out of a loop as soon as you have found what you are looking
-for: it leaves the loop **and** the function.
+for: it leaves the loop **and** the function. (To leave only the loop, there is
+[`break`](boucles.md#stopping-early-break-and-continue).)
 
 ```rythme
 fn first_frost(temperatures)
@@ -562,8 +605,7 @@ error[E004]: `area` takes 2 arguments, but 1 was given
   = more about this error: `rythme explain E004`
 ```
 
-Rythme has no default values: give one argument per parameter,
-`area(3 4)`.
+`height` has no [default value](#a-default-value): give both arguments, `area(3 4)`.
 
 ### Forgetting the parentheses of a function without parameters
 
@@ -646,6 +688,8 @@ print(sign(0) sign(-2) sign(5))
   as a block, where the last line is the result.
 - A call `f(args)` has its parentheses, with one argument for each parameter;
   `value.f(args)` is another way to write `f(value args)`.
+- `fn f(x n = 2)` gives a default value to the last parameter: `f(5)` and `f(5 3)` both
+  work.
 - `return value` leaves the function early, from an `if` or a loop.
 - A function does not change an outside name: it gives the new value, and you
   store it (`score = win(score 10)`).

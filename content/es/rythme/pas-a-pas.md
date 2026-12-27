@@ -61,9 +61,10 @@ nombre: `total` vale ahora 15. `total += 1` es la forma corta de escribir
 `total = total + 1`.
 
 Un [valor](../debuter/glossaire.md#valor), en cambio, es
-[inmutable](../debuter/glossaire.md#inmutable): una lista nunca se modifica
-en su sitio. `push(xs 4)` da una lista **nueva**, y `xs = push(xs 4)` se la
-da al nombre `xs` (mira [las trampas](pieges.md)).
+[inmutable](../debuter/glossaire.md#inmutable). `push(xs 4)` da una lista
+**nueva**, y `xs = push(xs 4)` se la da al nombre `xs`. `xs[0] = 9` también da una lista
+nueva al nombre `xs`: otro nombre que tenía la antigua no cambia (mira
+[las trampas](pieges.md)).
 
 En tu tabla, no borres nunca nada: cuando un nombre recibe un valor nuevo,
 escríbelo **en una fila nueva**, en la misma columna. El valor de un nombre

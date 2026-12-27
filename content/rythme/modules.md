@@ -7,7 +7,8 @@ Quand un programme grandit, on le range dans plusieurs fichiers : chaque fichier
 > - utiliser les fonctions d'un autre fichier avec `use nom` ;
 > - ranger des fichiers dans des dossiers, avec `use dossier/nom` ;
 > - donner un nom plus court à un module avec `use x as y` ;
-> - garder une fonction privée à son fichier, avec un nom qui commence par `_`.
+> - garder une fonction privée à son fichier, avec un nom qui commence par `_` ;
+> - lancer un programme écrit dans un autre langage, avec `ask` et `run`.
 
 ## Pourquoi plusieurs fichiers
 
@@ -258,6 +259,57 @@ Deux modules ne peuvent pas s'utiliser l'un l'autre (`a.ry` utilise
 `b.ry`, qui utilise `a.ry`) : rangez ce dont les deux ont besoin dans un
 troisième fichier.
 
+## Se servir d'un programme d'un autre langage
+
+`use` charge seulement des fichiers `.ry`. Mais vous avez peut-être déjà un programme en
+Python, en Go ou en Rust qui fait un bon travail. Rythme peut le **lancer** et lire sa
+réponse.
+
+Voici `moyenne.py`, un programme Python. Il lit une liste de nombres, et affiche leur
+moyenne :
+
+```python norun
+import json, sys
+
+nombres = json.load(sys.stdin)
+print(json.dumps(sum(nombres) / len(nombres)))
+```
+
+Dans le même dossier, `main.ry` lui pose la question avec `ask` :
+
+```rythme norun
+match ask("moyenne.py" [12 15 9])
+  Ok(moyenne) -> print("Moyenne : {moyenne}")
+  Err(message) -> print("Problème : {message}")
+end
+```
+
+```text
+Moyenne : 12.0
+```
+
+`ask(programme valeur)` lance le programme, lui envoie la valeur, et lit la valeur qu'il
+affiche. Les deux voyagent en JSON, un format que presque tous les langages savent lire
+(voir [lire et écrire des fichiers](fichiers.md)). La réponse est un `Result`, car le
+programme peut manquer ou échouer.
+
+Quand vous voulez seulement lancer une commande et lire le texte qu'elle écrit, prenez
+`run` :
+
+```rythme norun
+print(run("moyenne.py" {input: "[2, 4]"}))
+print(run("absent"))
+```
+
+```text
+Ok("3.0")
+Err("programme introuvable : `absent` (est-il installé sur cet ordinateur ?)")
+```
+
+> **Note :** le langage doit être installé sur l'ordinateur : Python pour un fichier `.py`,
+> Go pour un `.go`... `rythme help other_languages` montre le même petit programme en
+> Python, JavaScript, Go, Rust et Shell.
+
 ## Erreurs fréquentes
 
 ### Oublier le nom du module
@@ -390,6 +442,8 @@ fonction `carre` (sans `_`) dans `points.ry`.
 - Un module donne ses fonctions, ses valeurs et ses types ; un nom qui
   commence par `_` reste privé à son fichier.
 - Rythme vérifie tous les fichiers avant de lancer le programme.
+- `ask` envoie une valeur à un programme d'un autre langage et lit sa réponse ; `run`
+  lance une commande et donne le texte qu'elle écrit.
 
 Suite : [lire et écrire des fichiers](fichiers.md). Comparez avec les modules
 en [Ruby](../ruby/modules.md) et en [Rust](../rust/modules.md).

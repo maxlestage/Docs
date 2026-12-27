@@ -41,8 +41,8 @@ of elements.
 Your data grows: one more item in the basket, one more student in the class. So you
 need to know how to make a list longer.
 
-A list never changes in place. To "add" an element, you build a **new** list, and the
-old one stays as it is:
+`push(list x)` does not change the list it receives. It builds a **new** one, with one more
+element, and the old one stays as it is:
 
 ```rythme
 fruits = ["apple" "pear"]
@@ -82,17 +82,15 @@ new one, with `=`:
 ```rythme
 fruits = ["apple" "pear"]
 fruits = push(fruits "kiwi")
-fruits = set_at(fruits 0 "melon")
 print(fruits)
 ```
 
 ```sortie
-["melon" "pear" "kiwi"]
+["apple" "pear" "kiwi"]
 ```
 
-Read the second line as: "`fruits` now means this list, with the kiwi added". On the
-third one, `set_at(fruits 0 "melon")` gives a list where the element at position 0 is
-replaced by `"melon"`.
+Read the second line as: "`fruits` now means this list, with the kiwi added".
+`fruits += ["kiwi"]` does the same thing.
 
 **Your turn:** write a program that stores `["bread" "milk"]` under the name
 `shopping`, adds `"butter"` at the end while keeping the same name, then prints the list
@@ -108,6 +106,54 @@ and its number of elements.
 >
 > ```sortie
 > ["bread" "milk" "butter"] 3
+> ```
+
+## Replacing an element
+
+A grade was wrong, an item changes: you want to replace one element, without writing the
+whole list again. Write its position between square brackets, then `=`:
+
+```rythme
+grades = [12 15 9]
+before = grades
+grades[0] = 20
+grades[-1] += 1
+print(grades)
+print(before)
+```
+
+```sortie
+[20 15 10]
+[12 15 9]
+```
+
+Line by line:
+
+- `before = grades` gives a second name to the same list;
+- `grades[0] = 20` gives the name `grades` a new list: the same one, with 20 at position
+  0;
+- `grades[-1] += 1` adds 1 to the last element;
+- `before` still means the old list: it has not changed.
+
+> **Remember:** `grades[0] = 20` gives a new value to the **name** `grades`. Another name
+> that had the same list does not change.
+
+The position must exist: `grades[3] = 8` is an error for a list of 3 elements. To make the
+list longer, use `push`.
+
+**Your turn:** start from `shopping = ["bread" "milk" "rice"]`. Replace the milk with
+butter, then print the list.
+
+> **Solution**
+>
+> ```rythme
+> shopping = ["bread" "milk" "rice"]
+> shopping[1] = "butter"
+> print(shopping)
+> ```
+>
+> ```sortie
+> ["bread" "butter" "rice"]
 > ```
 
 ## Reading safely with get
@@ -247,11 +293,36 @@ print(keys(ada) contains(ada "age") get(ada "city"))
 
 ## Updating a record
 
-A piece of information changes: an address, an age, a corrected grade. You then
-need an up-to-date version of the card.
+A piece of information changes: an address, an age, a corrected grade. Give the field a
+new value, with `=`:
 
-You don't change a record in place: you build a new one. `{..ada born: 1816}`
-copies all the fields of `ada`, then replaces `born`:
+```rythme
+ada = {name: "Ada" age: 36}
+before = ada
+ada.age = 37
+ada.city = "London"
+print(ada)
+print(before)
+```
+
+```sortie
+{name: "Ada" age: 37 city: "London"}
+{name: "Ada" age: 36}
+```
+
+Line by line:
+
+- `ada.age = 37` gives the name `ada` a new card: the same one, with another age;
+- `ada.city = "London"` adds a field, because `city` did not exist;
+- `before` still means the old card: it has not changed.
+
+`ada.age += 1` works too. And if the card holds a list `grades`, `ada.grades[0] = 18`
+changes the first grade in it.
+
+### Building another version
+
+Sometimes you want to keep both cards. `{..ada born: 1816}` copies all the fields of
+`ada`, then replaces `born`:
 
 ```rythme
 ada = {name: "Ada" born: 1815}
@@ -277,7 +348,7 @@ Line by line:
 - `with_city` copies `ada` and adds a `city` field;
 - the three `print` calls show three different cards: the first one has not moved.
 
-If you no longer need the old card, give its name to the new one:
+With a single name, both ways of writing mean the same: `ada.born = 1816` means
 `ada = {..ada born: 1816}`.
 
 **Your turn:** write a program that creates a record `book` with the fields
@@ -404,8 +475,8 @@ Line by line:
 - the last `print` shows that `ages` has not moved: Bob is still 25.
 
 `put` gives a **new** dictionary, and `ages` has not changed. To keep the change under
-the same name, write `ages = put(ages "Bob" 26)`. A dictionary is always kept in the
-order of its keys.
+the same name, write `ages["Bob"] = 26`. A dictionary is always kept in the order of its
+keys.
 
 Keys are often **symbols**, names preceded by `:`. To visit every pair, a `for` loop
 with two names gives the key and the value:
@@ -522,30 +593,27 @@ warning[W008]: the result of `push` is lost
 The program still prints `["apple" "pear"]`. Give the name `fruits` to
 the new list: `fruits = push(fruits "kiwi")`.
 
-### Changing a field with =
+### Changing the name of the loop, not the list
 
 ```rythme norun
-ada = {name: "Ada" age: 36}
-ada.age = 37
+enemies = [{name: "wolf" hp: 5} {name: "bear" hp: 9}]
+for e in enemies do e.hp -= 1
+print(enemies)
 ```
 
 ```text
-error[E001]: cannot give a value to this
- --> main.ry:2:1
+warning[W001]: the new value of `e` is lost at the next turn of the loop
+ --> main.ry:2:21
   |
-2 | ada.age = 37
-  | ^^^^^^^ this is not a name
+2 | for e in enemies do e.hp -= 1
+  |                     ^
   |
-2 | ada.age = 37
-  |         - `=` gives a name to a value
-  |
-  = help: a record is not changed in place: give its name a new record, the same with another `age`:
-        ada = {..ada age: 37}
-  = more about this error: `rythme explain E001`
+  = help: `e` is a name of its own; to change `enemies` itself, write:
+        for [i e] in enumerate(enemies) do enemies[i].hp -= 1
 ```
 
-Build a new record, under the same name: `ada = {..ada age: 37}`. In the same way,
-`xs[0] = 5` is an error for a list: write `xs = set_at(xs 0 5)`.
+`e` is another name than `enemies`: changing `e` does not change the list. Go through the
+list and the position, as the help says: `enemies[i].hp -= 1`.
 
 ### Reading a field that doesn't exist
 
@@ -606,7 +674,9 @@ Which collection should you choose?
 - A record `{name: "Ada" age: 36}` groups fields, read with a dot:
   `ada.name`.
 - A dictionary finds a value by its key; a set keeps each value only once.
-- No collection changes in place: `push`, `put` and `{..r field: value}` build a
-  new value, which can take the same name again: `xs = push(xs 4)`.
+- `xs[0] = 9`, `ada.age = 37` and `d["key"] = 2` give the name a new value; another name
+  that had the same value does not change.
+- `push`, `put` and `{..r field: value}` change nothing: they build a new value, which can
+  take the same name again: `xs = push(xs 4)`.
 
 Next: [dictionaries and sets](dictionnaires.md)

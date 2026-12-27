@@ -6,7 +6,7 @@ Si vous connaissez déjà Ruby ou Python, Rythme vous semblera familier, à quel
 >
 > - vous saurez ce qui marche en Rythme comme en Ruby, et ce qui change ;
 > - vous saurez choisir entre une boucle `for` ou `while` et `map`, `filter` ou `sum` ;
-> - vous saurez donner une nouvelle valeur à un nom, au lieu de modifier une liste sur place ;
+> - vous saurez ce que change `xs[0] = 9` : un seul nom, jamais les autres ;
 > - vous saurez remplacer `nil` par une `Option` et les exceptions par un `Result` ;
 > - vous saurez traduire un petit programme Ruby en Rythme.
 
@@ -81,11 +81,13 @@ nom de Ruby, le message d'erreur donne celui de Rythme, et la commande
 | afficher | `puts "salut"` | `print("salut")` | `print("salut")` |
 | insérer une valeur | `"total : #{x}"` | `f"total : {x}"` | `"total : {x}"` |
 | une fonction | `def double(x) = x * 2` | `def double(x): return x * 2` | `fn double(x) = x * 2` |
+| une valeur par défaut | `def f(x, n = 2)` | `def f(x, n=2):` | `fn f(x n = 2) = ...` |
 | une fonction anonyme | `->(x) { x * 2 }` | `lambda x: x * 2` | `fn(x) = x * 2` |
 | le résultat | dernière ligne, ou `return` | `return` | dernière ligne, ou `return` pour sortir plus tôt |
 | faire pour chacun | `xs.each { \|x\| puts x }` | `for x in xs: print(x)` | `for x in xs do print(x)` |
 | avec la position | `xs.each_with_index { ... }` | `for i, x in enumerate(xs):` | `for [i x] in enumerate(xs) do ... end` |
 | tant que | `while n > 0 ... end` | `while n > 0:` | `while n > 0 do ... end` |
+| quitter la boucle, passer au tour suivant | `break`, `next` | `break`, `continue` | `break`, `continue` |
 | transformer | `xs.map { \|x\| x * 2 }` | `[x * 2 for x in xs]` | `map(xs fn(x) = x * 2)` |
 | garder | `xs.select(&:even?)` | `[x for x in xs if x % 2 == 0]` | `filter(xs is_even)` |
 | réduire | `xs.reduce(0) { \|a, x\| a + x }` | `functools.reduce(...)` | `fold(xs 0 fn(a x) = a + x)` |
@@ -95,7 +97,9 @@ nom de Ruby, le message d'erreur donne celui de Rythme, et la commande
 | pas de valeur | `nil` | `None` | `None`, et `Some(x)` pour une valeur |
 | un échec | `raise` / `rescue` | `raise` / `except` | `Err(e)` / `Ok(x)`, avec `match` ou `?` |
 | changer un nom | `x += 1` | `x += 1` | `x += 1` |
-| ajouter à une liste | `xs << 4` | `xs.append(4)` | `xs = push(xs 4)` |
+| ajouter à une liste | `xs << 4` | `xs.append(4)` | `xs = push(xs 4)`, ou `xs += [4]` |
+| changer une partie | `xs[0] = 9`, `d["a"] = 2` | `xs[0] = 9`, `d["a"] = 2` | `xs[0] = 9`, `d["a"] = 2`, `p.x = 3` |
+| lancer un autre programme | `` `git log` `` | `subprocess.run(...)` | `run("git log")` |
 | des champs nommés | `Struct`, `Hash` | `dict`, `dataclass` | `{nom: "Ada" age: 36}` |
 | un dictionnaire | `{ "ada" => 36 }` | `{"ada": 36}` | `dict([["ada" 36]])` |
 | des sortes de valeurs | `class` | `class` | `type Forme = Cercle(r) \| Carre(c)` |
@@ -143,9 +147,9 @@ tour 3
 partez !
 ```
 
-`break` et `next` n'existent pas. Pour s'arrêter plus tôt, mettez la
-condition dans le `while`, ou rangez la boucle dans une fonction et quittez-la
-avec `return`. Voir [les boucles](boucles.md).
+`break` quitte la boucle, comme en Ruby, et `next` s'appelle `continue`. Ils marchent
+dans un `for` ou un `while`, pas dans la fonction donnée à `each` ou à `map`. Voir
+[les boucles](boucles.md#s-arreter-plus-tot-break-et-continue).
 
 ## Un nom change, une liste non
 
@@ -153,30 +157,38 @@ En Ruby, `liste << 4` modifie la liste elle-même, et `compte.solde = 150`
 modifie l'objet. Toutes les variables qui désignent la même liste voient le
 changement.
 
-En Rythme, un **nom** peut recevoir une nouvelle valeur, comme `x += 1`. Mais
-une liste ou un enregistrement ne change jamais sur place : ils sont
-[immuables](../debuter/glossaire.md#immuable). On **construit une nouvelle
-valeur**, et on la donne au nom :
+En Rythme, seul un **nom** change. `compte.solde = 150` s'écrit aussi, mais cela veut
+dire : le nom `compte` reçoit un nouvel enregistrement, avec un autre `solde`. Un autre
+nom qui avait la même valeur ne change pas :
 
 ```rythme
 liste = [1 2 3]
 copie = liste
 liste = push(liste 4)
+liste[0] = 9
 print(liste copie)
 
 compte = {titulaire: "Ada" solde: 100}
-compte = {..compte solde: compte.solde + 50}
+compte.solde += 50
 print(compte)
 ```
 
 ```sortie
-[1 2 3 4] [1 2 3]
+[9 2 3 4] [1 2 3]
 {titulaire: "Ada" solde: 150}
 ```
 
-`{..compte solde: ...}` recopie tous les champs de `compte` et remplace
-`solde`. Remarquez `copie` : elle n'a pas bougé. Aucune ligne de code ne peut
-changer une valeur dans votre dos.
+Remarquez `copie` : elle n'a pas bougé. Aucune ligne de code ne peut changer une
+valeur dans votre dos. Pour fabriquer une copie avec un champ changé, sans toucher au
+nom, écrivez `{..compte solde: 200}`.
+
+Trois conséquences :
+
+- `push(liste 4)` seul sur sa ligne ne fait rien : écrivez `liste = push(liste 4)` ;
+- une fonction qui écrit `compte.solde = 0` ne change que son propre `compte` : elle
+  donne le nouveau, et celui qui l'appelle le garde ;
+- dans `for e in liste do ...`, changer `e` ne change pas la liste : écrivez
+  `for [i e] in enumerate(liste) do liste[i].solde = 0`.
 
 ## Pas de nil : Option
 
@@ -265,6 +277,9 @@ Ruby                                Rythme
   unless fini then a else b           if not fini then a else b
   x += 1                              x += 1
   while c do ... end                  while c do ... end
+  break, next                         break, continue
+  def f(x, n = 2) ... end             fn f(x n = 2) = ...
+  a[0] = 9, a[0] += 1                 pareil ; b, donné avant par b = a, garde sa valeur
   xs << 4                             xs = push(xs 4)
   return x                            return x, ou simplement x sur la dernière ligne
   nil                                 None, et Some(x) pour une valeur
@@ -341,8 +356,7 @@ p compte
 {"le"=>3, "chat"=>1, "et"=>2, "chien"=>1, "loup"=>1}
 ```
 
-Le Hash est modifié à chaque tour. En Rythme, `put` donne un **nouveau**
-dictionnaire avec la clé mise à jour, et on le donne au nom `compte` :
+Le programme Rythme lui ressemble : `compte[m] = ...` range un nombre sous la clé `m`.
 
 ```rythme
 mots = split("le chat et le chien et le loup")
@@ -350,7 +364,7 @@ mots = split("le chat et le chien et le loup")
 compte = dict()
 
 for m in mots do
-  compte = put(compte m unwrap_or(get(compte m) 0) + 1)
+  compte[m] = unwrap_or(get(compte m) 0) + 1
 end
 
 print(compte)
@@ -568,30 +582,27 @@ erreur[E001]: inattendu ici : le mot-clé `if`
 Le `if` de fin de ligne de Ruby n'existe pas. Mettez la condition en
 premier : `if ok then print("oui")`.
 
-### Modifier un champ
+### Écrire après la fin d'une liste
 
 ```rythme norun
-compte = {solde: 100}
-compte.solde = 150
+scores = [12 15 9]
+scores[3] = 20
 ```
 
 ```text
-erreur[E001]: impossible de donner une valeur à ceci
- --> main.ry:2:1
+erreur[E007]: l'indice 3 est hors limites : la liste a 3 élément(s)
+ --> main.ry:2:8
   |
-2 | compte.solde = 150
-  | ^^^^^^^^^^^^ ceci n'est pas un nom
+2 | scores[3] = 20
+  |        ^ aucun élément ici
   |
-2 | compte.solde = 150
-  |              - `=` donne un nom à une valeur
-  |
-  = aide: un enregistrement ne se change pas sur place : donnez à son nom un nouvel enregistrement, le même avec un autre `solde` :
-        compte = {..compte solde: 150}
-  = en savoir plus : `rythme explain E001`
+  = aide: les indices valides vont de 0 à 2 (ou -1 pour le dernier élément)
+  = aide: pour ajouter un élément à la fin d'une liste, utilisez `scores += [x]`
+  = en savoir plus : `rythme explain E007`
 ```
 
-Construisez un nouvel enregistrement, et donnez-le au nom :
-`compte = {..compte solde: 150}`.
+En Ruby, `scores[3] = 20` allonge le tableau. En Rythme, la position doit déjà exister.
+Pour ajouter un élément, écrivez `scores += [20]`.
 
 ### Changer un nom depuis une fonction
 
@@ -643,8 +654,8 @@ Une boucle `for`, elle, peut changer les noms qui l'entourent :
 
 > **Réponse**
 >
-> `scores = push(scores 15)`. `push` ne modifie pas la liste : il donne une
-> nouvelle liste, que l'on donne au nom `scores`.
+> `scores = push(scores 15)`, ou `scores += [15]`. `push` ne modifie pas la liste :
+> il donne une nouvelle liste, que l'on donne au nom `scores`.
 
 **Question 3 :** que renvoie `find([1 3 5] is_even)`, et que renverrait
 l'équivalent Ruby ?
@@ -657,12 +668,12 @@ l'équivalent Ruby ?
 
 ## En résumé
 
-- `for`, `while`, `x += 1`, `return` et les méthodes avec un point marchent
+- `for`, `while`, `break`, `x += 1`, `return` et les méthodes avec un point marchent
   presque comme en Ruby ; `rythme help ruby` résume le reste.
 - Une seule façon d'écrire : des parenthèses à chaque appel, `{x}` dans les
   textes, des fonctions `fn(x) = ...` à la place des blocs.
-- Un nom peut recevoir une nouvelle valeur ; une liste ou un enregistrement
-  ne change pas sur place : `xs = push(xs 4)`, `e = {..e champ: v}`.
+- `xs[0] = 9` et `e.champ = v` donnent une nouvelle valeur à ce nom seulement ; `push` ne
+  modifie rien : `xs = push(xs 4)`.
 - Pas de `nil` : une `Option` ; pas d'exceptions : un `Result`, transmis
   avec `?`.
 - `if` a un `else` quand il donne une valeur, et la dernière ligne d'une

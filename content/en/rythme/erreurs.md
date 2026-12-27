@@ -260,7 +260,7 @@ Here are the most common codes when you start:
 
 | Code | Meaning |
 |------|---------|
-| E001 | syntax error (often a word from another language: `null`, `break`, `def`...) |
+| E001 | syntax error (often a word from another language: `null`, `def`, `let`...) |
 | E003 | unknown name (often a typo: Rythme suggests the right name) |
 | E004 | wrong number of arguments |
 | E005 | wrong kind of value |

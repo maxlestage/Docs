@@ -51,6 +51,9 @@ Circulo(2) Rect(3 4) 3
 Piensa en un formulario con varios modelos: el modelo «círculo» tiene una
 casilla, `radio`, el modelo «rectángulo» tiene dos, `ancho` y `alto`.
 
+> **Nota:** `r.ancho = 5` funciona con un registro, todavía no con un valor de un `type`.
+> Fabrícalo de nuevo: `r = Rect(5 r.alto)`.
+
 ## Examinar un valor con match
 
 `match` reconoce cada variante, y da un nombre a sus campos:

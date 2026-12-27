@@ -100,7 +100,7 @@ rythme version
 ```
 
 ```text
-rythme 4.0.2
+rythme 4.1.0
 ```
 
 Si la terminal responde «comando no encontrado», ciérrala, vuelve a abrirla
@@ -121,7 +121,7 @@ Escribe `rythme` sin nada más: es el **modo interactivo** (también se dice
 el resultado enseguida. Es una calculadora muy sabia.
 
 ```text
-Rythme 4.0.2 — :help para la ayuda, :quit para salir
+Rythme 4.1.0 — :help para la ayuda, :quit para salir
 ry> 1 + 2
 3
 ry> nombre = "Ada"
@@ -164,6 +164,9 @@ rythme run hola.ry
 ```
 
 `rythme hola.ry` también funciona, sin la palabra `run`.
+
+> **Consejo:** `rythme run --watch hola.ry` vuelve a ejecutar el programa cada vez que
+> guardas el archivo. Ctrl+C lo detiene.
 
 ## Comprobar sin ejecutar
 

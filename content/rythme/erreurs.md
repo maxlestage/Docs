@@ -262,7 +262,7 @@ Voici les codes les plus fréquents au début :
 
 | Code | Signification |
 |------|---------------|
-| E001 | erreur de syntaxe (souvent un mot d'un autre langage : `null`, `break`, `def`...) |
+| E001 | erreur de syntaxe (souvent un mot d'un autre langage : `null`, `def`, `let`...) |
 | E003 | nom inconnu (souvent une faute de frappe : Rythme propose le bon nom) |
 | E004 | mauvais nombre d'arguments |
 | E005 | mauvaise sorte de valeur |

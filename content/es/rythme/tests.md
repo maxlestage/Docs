@@ -225,6 +225,8 @@ Vigilando 1 archivo(s): las pruebas se vuelven a ejecutar cuando uno cambia (Ctr
 Deja la terminal abierta junto a tu editor: ves el resultado cada vez que
 guardas. `Ctrl+C` detiene la vigilancia.
 
+La misma opción vuelve a ejecutar el propio programa: `rythme run --watch calculos.ry`.
+
 ## Probar los errores y los Results
 
 Una función que puede fallar devuelve un `Result` (ver
