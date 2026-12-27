@@ -403,6 +403,33 @@ Trop long, tant pis
 salade
 ```
 
+Une tâche peut aussi donner des valeurs **une par une**, pendant qu'elle
+travaille, par un **canal**. `channel()` le crée, `send` y met une valeur,
+`for ... in` les prend l'une après l'autre, et `close` dit que c'est fini :
+
+```rythme
+async fn cuisine(sortie)
+  for plat in ["soupe" "tarte" "café"] do
+    sleep(0.05)
+    send(sortie plat)
+  end
+  close(sortie)
+end
+
+plats = channel()
+cuisine(plats)
+for plat in plats do print("À table : {plat}")
+```
+
+```sortie
+À table : soupe
+À table : tarte
+À table : café
+```
+
+> **Attention :** sans `close`, la boucle attendrait toujours la suite. Rythme
+> s'en aperçoit quand plus aucune tâche ne peut envoyer : il s'arrête et le dit.
+
 ## Erreurs fréquentes
 
 ### Calculer avec ce que tape l'utilisateur
@@ -527,6 +554,7 @@ pas ?
   colonnes d'un CSV.
 - `to_json` et `parse_json` écrivent et relisent des données en JSON.
 - `async fn` lance une tâche à côté ; `await_all`, `await_for` et `await_first`
-  attendent ses résultats.
+  attendent ses résultats. Un canal (`channel`, `send`, `close`) donne ses
+  valeurs une par une.
 
 Suite : [Données JSON](formats.md)

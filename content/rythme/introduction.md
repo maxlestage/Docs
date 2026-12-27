@@ -102,7 +102,7 @@ rythme version
 ```
 
 ```text
-rythme 5.1.0
+rythme 5.2.0
 ```
 
 Si le terminal répond « commande introuvable », fermez-le, rouvrez-le, et
@@ -122,7 +122,7 @@ aussi [REPL](../debuter/glossaire.md#repl)). Vous tapez une ligne, Rythme
 affiche tout de suite le résultat. C'est une calculatrice très savante.
 
 ```text
-Rythme 5.1.0 — :help pour l'aide, :quit pour quitter
+Rythme 5.2.0 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> nom = "Ada"

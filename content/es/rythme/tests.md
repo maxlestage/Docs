@@ -328,7 +328,7 @@ rythme verify caramelos.ry
 ```
 
 ```text
-rythme verify caramelos.ry        rythme 5.1.0 · sha256:22b83768f1b5
+rythme verify caramelos.ry        rythme 5.2.0 · sha256:22b83768f1b5
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -353,7 +353,9 @@ es falsa.
 
 Para una lista, `all` dice lo que es verdadero de cada elemento:
 `requires all(notas fn(n) = n >= 0)`. Rythme lo sigue a través de `map`,
-`filter`, `push` y los bucles. Y `Termination` vale `PROVED` cuando Rythme sabe
+`filter`, `push` y los bucles. También sigue los campos de los registros y las
+claves de los diccionarios: después de `if contains(edades nombre)`, sabe que
+`edades[nombre]` está. Y `Termination` vale `PROVED` cuando Rythme sabe
 que el programa siempre termina: cada `while`, y cada función que se llama a sí
 misma, se acerca a su final cada vez.
 

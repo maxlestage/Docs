@@ -346,6 +346,9 @@ Voir [gérer les erreurs](erreurs.md).
 | `await_all(taches)` | attendre plusieurs tâches d'une `async fn` |
 | `await_for(tache secondes)` | attendre au plus ce temps : `Ok(...)` ou `Err(message)` |
 | `await_first(taches)` | la première réponse ; les autres tâches s'arrêtent |
+| `channel()` | un canal : des valeurs passent d'une tâche à une autre |
+| `send(canal valeur)`, `close(canal)` | y mettre une valeur ; dire que c'est fini |
+| `for x in canal` | prendre les valeurs l'une après l'autre |
 
 ```rythme
 write_file("courses.txt" "pain\nlait")

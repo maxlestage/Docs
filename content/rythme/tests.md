@@ -327,7 +327,7 @@ rythme prouver bonbons.ry
 ```
 
 ```text
-rythme verify bonbons.ry        rythme 5.1.0 · sha256:54cd2b156bcd
+rythme verify bonbons.ry        rythme 5.2.0 · sha256:54cd2b156bcd
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -352,7 +352,9 @@ cas où elle est fausse.
 
 Pour une liste, `all` dit ce qui est vrai de chaque élément :
 `requires all(notes fn(n) = n >= 0)`. Rythme le suit à travers `map`, `filter`,
-`push` et les boucles. Et `Termination` vaut `PROVED` quand Rythme sait que le
+`push` et les boucles. Il suit aussi les champs des enregistrements et les clés
+des dictionnaires : après `if contains(ages nom)`, il sait que `ages[nom]` est
+là. Et `Termination` vaut `PROVED` quand Rythme sait que le
 programme finit toujours : chaque `while`, et chaque fonction qui s'appelle
 elle-même, se rapproche de sa fin à chaque fois.
 

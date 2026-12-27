@@ -345,6 +345,9 @@ See [handling errors](erreurs.md).
 | `await_all(tasks)` | wait for several tasks of an `async fn` |
 | `await_for(task seconds)` | wait at most this long: `Ok(...)` or `Err(message)` |
 | `await_first(tasks)` | the first answer; the other tasks stop |
+| `channel()` | a channel: values go from a task to another |
+| `send(channel value)`, `close(channel)` | put a value in it; say that it is over |
+| `for x in channel` | take the values one after the other |
 
 ```rythme
 write_file("shopping.txt" "bread\nmilk")

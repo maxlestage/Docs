@@ -403,6 +403,33 @@ Too long, never mind
 salad
 ```
 
+A task can also give values **one by one**, while it works, through a
+**channel**. `channel()` makes it, `send` puts a value in it, `for ... in`
+takes them one after the other, and `close` says that it is over:
+
+```rythme
+async fn kitchen(out)
+  for dish in ["soup" "pie" "coffee"] do
+    sleep(0.05)
+    send(out dish)
+  end
+  close(out)
+end
+
+dishes = channel()
+kitchen(dishes)
+for dish in dishes do print("Ready: {dish}")
+```
+
+```sortie
+Ready: soup
+Ready: pie
+Ready: coffee
+```
+
+> **Careful:** without `close`, the loop would wait for more for ever. Rythme
+> notices it when no task can send any more: it stops and says so.
+
 ## Common mistakes
 
 ### Computing with what the user types
@@ -528,6 +555,7 @@ exist?
   columns of a CSV.
 - `to_json` and `parse_json` write and read back data in JSON.
 - `async fn` starts a task on the side; `await_all`, `await_for` and
-  `await_first` wait for its results.
+  `await_first` wait for its results. A channel (`channel`, `send`, `close`)
+  gives its values one by one.
 
 Next: [JSON data](formats.md)

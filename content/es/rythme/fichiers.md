@@ -403,6 +403,33 @@ Demasiado largo, da igual
 ensalada
 ```
 
+Una tarea también puede dar valores **uno por uno**, mientras trabaja, por un
+**canal**. `channel()` lo crea, `send` pone un valor en él, `for ... in` los
+toma uno tras otro, y `close` dice que se acabó:
+
+```rythme
+async fn cocina(salida)
+  for plato in ["sopa" "tarta" "café"] do
+    sleep(0.05)
+    send(salida plato)
+  end
+  close(salida)
+end
+
+platos = channel()
+cocina(platos)
+for plato in platos do print("A la mesa: {plato}")
+```
+
+```sortie
+A la mesa: sopa
+A la mesa: tarta
+A la mesa: café
+```
+
+> **Atención:** sin `close`, el bucle esperaría siempre la continuación. Rythme
+> se da cuenta cuando ninguna tarea puede enviar más: se detiene y lo dice.
+
 ## Errores frecuentes
 
 ### Calcular con lo que escribe el usuario
@@ -527,6 +554,7 @@ existe?
   columnas de un CSV.
 - `to_json` y `parse_json` escriben y vuelven a leer datos en JSON.
 - `async fn` lanza una tarea aparte; `await_all`, `await_for` y `await_first`
-  esperan sus resultados.
+  esperan sus resultados. Un canal (`channel`, `send`,
+  `close`) da sus valores uno por uno.
 
 Siguiente: [datos JSON](formats.md)
