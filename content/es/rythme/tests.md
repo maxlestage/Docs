@@ -328,11 +328,12 @@ rythme verify caramelos.ry
 ```
 
 ```text
-rythme verify caramelos.ry        rythme 5.2.0 · sha256:22b83768f1b5
+rythme verify caramelos.ry        rythme 5.3.0 · sha256:22b83768f1b5
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
 Index in range      NONE
+Value to unwrap     NONE
 Termination         PROVED
 
 caramelos.ry:3  ensures result * niños <= caramelos  PROVED   por las reglas de los enteros
@@ -355,9 +356,65 @@ Para una lista, `all` dice lo que es verdadero de cada elemento:
 `requires all(notas fn(n) = n >= 0)`. Rythme lo sigue a través de `map`,
 `filter`, `push` y los bucles. También sigue los campos de los registros y las
 claves de los diccionarios: después de `if contains(edades nombre)`, sabe que
-`edades[nombre]` está. Y `Termination` vale `PROVED` cuando Rythme sabe
+`edades[nombre]` está. Y sigue la longitud de los textos y las `Option`: después de
+`if is_some(x)`, `unwrap(x)` tiene un valor. Por último, `Termination` vale `PROVED` cuando Rythme sabe
 que el programa siempre termina: cada `while`, y cada función que se llama a sí
 misma, se acerca a su final cada vez.
+
+## Encontrar lo que es lento: rythme profile
+
+El programa es correcto, pero lento. ¿En qué gasta su tiempo? Este es
+`primos.ry`, que cuenta los números primos hasta 5000:
+
+```rythme
+fn es_primo(n)
+  for d in 2..n - 1 do
+    if n % d == 0 then return false
+  end
+  true
+end
+
+fn primos(limite)
+  hallados = []
+  for n in 2..limite do
+    if es_primo(n) then hallados = push(hallados n)
+  end
+  hallados
+end
+
+print(len(primos(5000)))
+```
+
+```sh
+rythme profile primos.ry
+```
+
+```text
+669
+
+Tiempo del programa: 58.36 ms
+
+  función   llamadas  tiempo propio        con sus llamadas
+  es_primo     4 999       57.58 ms  99 %          57.58 ms   99 %  primos.ry:1
+  primos           1        0.54 ms   1 %          58.25 ms  100 %  primos.ry:8
+
+  línea         llamadas    tiempo
+  primos.ry:16         3  58.36 ms  100 %  print(len(primos(5000)))
+  primos.ry:11     5 668  58.05 ms   99 %  if es_primo(n) then hallados = push(hallados n)
+  primos.ry:2          0  57.35 ms   98 %  for d in 2..n - 1 do
+```
+
+**tiempo propio** es el tiempo pasado en la propia función; **con sus llamadas**
+le añade el de las funciones a las que llama. La primera línea es la que conviene
+mejorar: aquí, `es_primo`. Prueba todos los divisores, cuando podría parar en la raíz
+cuadrada de `n`. Una línea más, al principio de su bucle, hace este programa más
+de diez veces más rápido:
+
+```rythme norun
+    if d * d > n then return true
+```
+
+Mide primero, cambia después: el sitio lento rara vez es el que crees.
 
 ## Dónde guardar las pruebas
 

@@ -397,6 +397,7 @@ Voir [les modules](modules.md).
 | `requires n > 0` | ce que la fonction demande, vérifié à chaque appel |
 | `ensures result >= 0` | ce qu'elle garantit |
 | `rythme prouver f.ry` | dire quelles promesses sont prouvées, sans lancer |
+| `rythme profile f.ry` | dire où le programme passe son temps |
 
 ```rythme
 fn carre(x) = x * x

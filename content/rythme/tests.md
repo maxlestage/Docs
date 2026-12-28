@@ -327,11 +327,12 @@ rythme prouver bonbons.ry
 ```
 
 ```text
-rythme verify bonbons.ry        rythme 5.2.0 · sha256:54cd2b156bcd
+rythme verify bonbons.ry        rythme 5.3.0 · sha256:54cd2b156bcd
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
 Index in range      NONE
+Value to unwrap     NONE
 Termination         PROVED
 
 bonbons.ry:3  ensures result * enfants <= bonbons  PROVED   par les règles des entiers
@@ -354,9 +355,65 @@ Pour une liste, `all` dit ce qui est vrai de chaque élément :
 `requires all(notes fn(n) = n >= 0)`. Rythme le suit à travers `map`, `filter`,
 `push` et les boucles. Il suit aussi les champs des enregistrements et les clés
 des dictionnaires : après `if contains(ages nom)`, il sait que `ages[nom]` est
-là. Et `Termination` vaut `PROVED` quand Rythme sait que le
+là. Et il suit la longueur des textes et les `Option` : après `if is_some(x)`,
+`unwrap(x)` a une valeur. Enfin, `Termination` vaut `PROVED` quand Rythme sait que le
 programme finit toujours : chaque `while`, et chaque fonction qui s'appelle
 elle-même, se rapproche de sa fin à chaque fois.
+
+## Trouver ce qui est lent : rythme profile
+
+Le programme est juste, mais lent. Où passe son temps ? Voici `premiers.ry`,
+qui compte les nombres premiers jusqu'à 5000 :
+
+```rythme
+fn est_premier(n)
+  for d in 2..n - 1 do
+    if n % d == 0 then return false
+  end
+  true
+end
+
+fn premiers(limite)
+  trouves = []
+  for n in 2..limite do
+    if est_premier(n) then trouves = push(trouves n)
+  end
+  trouves
+end
+
+print(len(premiers(5000)))
+```
+
+```sh
+rythme profile premiers.ry
+```
+
+```text
+669
+
+Temps du programme : 57.71 ms
+
+  fonction     appels  temps propre        avec ses appels
+  est_premier   4 999      56.96 ms  99 %         56.96 ms   99 %  premiers.ry:1
+  premiers          1       0.55 ms   1 %         57.63 ms  100 %  premiers.ry:8
+
+  ligne           appels     temps
+  premiers.ry:16       3  57.71 ms  100 %  print(len(premiers(5000)))
+  premiers.ry:11   5 668  57.41 ms   99 %  if est_premier(n) then trouves = push(trouves n)
+  premiers.ry:2        0  56.73 ms   98 %  for d in 2..n - 1 do
+```
+
+**temps propre** est le temps passé dans la fonction elle-même ; **avec ses
+appels** y ajoute celui des fonctions qu'elle appelle. La première ligne est
+celle à améliorer : ici, `est_premier`. Elle essaie tous les diviseurs, alors
+qu'on peut s'arrêter à la racine carrée de `n`. Une ligne de plus, en haut de
+sa boucle, rend ce programme plus de dix fois plus rapide :
+
+```rythme norun
+    if d * d > n then return true
+```
+
+Mesurez d'abord, changez ensuite : l'endroit lent est rarement celui qu'on croit.
 
 ## Où ranger ses tests
 

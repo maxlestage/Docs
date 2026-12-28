@@ -327,11 +327,12 @@ rythme verify sweets.ry
 ```
 
 ```text
-rythme verify sweets.ry        rythme 5.2.0 · sha256:9936f852c9b3
+rythme verify sweets.ry        rythme 5.3.0 · sha256:9936f852c9b3
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
 Index in range      NONE
+Value to unwrap     NONE
 Termination         PROVED
 
 sweets.ry:3  ensures result * children <= sweets  PROVED   by the integer rules
@@ -353,9 +354,65 @@ For a list, `all` says what is true of each element:
 `requires all(marks fn(n) = n >= 0)`. Rythme follows it through `map`, `filter`,
 `push` and loops. It also follows the fields of records and the keys of
 dictionaries: after `if contains(ages name)`, it knows that `ages[name]` is
-there. And `Termination` is `PROVED` when Rythme knows that the
+there. And it follows the length of texts, and Options: after `if is_some(x)`,
+`unwrap(x)` has a value. Last, `Termination` is `PROVED` when Rythme knows that the
 program always ends: each `while`, and each function that calls itself, gets
 nearer to its end every time.
+
+## Finding what is slow: rythme profile
+
+The program is right, but slow. Where does its time go? Here is `primes.ry`,
+which counts the prime numbers up to 5000:
+
+```rythme
+fn is_prime(n)
+  for d in 2..n - 1 do
+    if n % d == 0 then return false
+  end
+  true
+end
+
+fn primes(limit)
+  found = []
+  for n in 2..limit do
+    if is_prime(n) then found = push(found n)
+  end
+  found
+end
+
+print(len(primes(5000)))
+```
+
+```sh
+rythme profile primes.ry
+```
+
+```text
+669
+
+Time of the program: 58.92 ms
+
+  function  calls  its own time        with its calls
+  is_prime  4 999      58.12 ms  99 %        58.12 ms   99 %  primes.ry:1
+  primes        1       0.56 ms   1 %        58.81 ms  100 %  primes.ry:8
+
+  line          calls      time
+  primes.ry:16      3  58.92 ms  100 %  print(len(primes(5000)))
+  primes.ry:11  5 668  58.60 ms   99 %  if is_prime(n) then found = push(found n)
+  primes.ry:2       0  57.81 ms   98 %  for d in 2..n - 1 do
+```
+
+**its own time** is the time spent in the function itself; **with its calls**
+adds that of the functions it calls. The first line is the one to improve:
+here, `is_prime`. It tries every divisor, when it could stop at the square root
+of `n`. One more line, at the top of its loop, makes this program more than ten
+times faster:
+
+```rythme norun
+    if d * d > n then return true
+```
+
+Measure first, change after: the slow place is seldom the one you think.
 
 ## Where to put your tests
 

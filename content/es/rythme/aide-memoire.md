@@ -396,6 +396,7 @@ Ver [los módulos](modules.md).
 | `requires n > 0` | lo que la función pide, comprobado en cada llamada |
 | `ensures result >= 0` | lo que garantiza |
 | `rythme verify f.ry` | decir qué promesas están demostradas, sin ejecutar |
+| `rythme profile f.ry` | decir en qué gasta su tiempo el programa |
 
 ```rythme
 fn cuadrado(x) = x * x
