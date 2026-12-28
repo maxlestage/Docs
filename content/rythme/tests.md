@@ -327,7 +327,7 @@ rythme prouver bonbons.ry
 ```
 
 ```text
-rythme verify bonbons.ry        rythme 5.3.0 · sha256:54cd2b156bcd
+rythme verify bonbons.ry        rythme 5.4.0 · sha256:54cd2b156bcd
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -359,6 +359,53 @@ là. Et il suit la longueur des textes et les `Option` : après `if is_some(x)`,
 `unwrap(x)` a une valeur. Enfin, `Termination` vaut `PROVED` quand Rythme sait que le
 programme finit toujours : chaque `while`, et chaque fonction qui s'appelle
 elle-même, se rapproche de sa fin à chaque fois.
+
+Rythme suit aussi les types à plusieurs cas, et les fonctions données à d'autres,
+comme `moitie` donnée à `map` :
+
+```rythme
+type Arbre = Feuille | Noeud(gauche: Arbre valeur: Int droite: Arbre)
+
+fn hauteur(Feuille) = 0
+fn hauteur(Noeud(gauche _ droite)) = 1 + max(hauteur(gauche) hauteur(droite))
+
+fn moitie(bonbons: Int) -> Int
+  requires bonbons > 0
+  bonbons // 2
+end
+
+print(hauteur(Noeud(Noeud(Feuille 1 Feuille) 2 Feuille)))
+print(map([12 8] moitie))
+```
+
+```sortie
+2
+[6 4]
+```
+
+```sh
+rythme prouver arbre.ry
+```
+
+```text
+rythme verify arbre.ry        rythme 5.4.0 · sha256:6d73a97e74fd
+
+Contracts           PROVED       1 PROVED
+Division by zero    PROVED       1 PROVED
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+arbre.ry:12  requires bonbons > 0  PROVED   par les règles des entiers
+
+S'appuie sur ceci, sans l'avoir prouvé : les règles des entiers, le compilateur, la machine virtuelle (TESTED) ; les types écrits dans le code
+Laisse de côté : les autres erreurs qui arrêtent un programme, son temps et sa mémoire
+
+Overall: FULLY VERIFIED
+```
+
+La promesse de `moitie` est tenue pour chaque nombre de la liste. Et `hauteur` finit
+toujours : elle ne s'appelle que sur des morceaux de l'arbre, plus petits que lui.
 
 ## Trouver ce qui est lent : rythme profile
 

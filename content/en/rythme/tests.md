@@ -327,7 +327,7 @@ rythme verify sweets.ry
 ```
 
 ```text
-rythme verify sweets.ry        rythme 5.3.0 · sha256:9936f852c9b3
+rythme verify sweets.ry        rythme 5.4.0 · sha256:9936f852c9b3
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -358,6 +358,53 @@ there. And it follows the length of texts, and Options: after `if is_some(x)`,
 `unwrap(x)` has a value. Last, `Termination` is `PROVED` when Rythme knows that the
 program always ends: each `while`, and each function that calls itself, gets
 nearer to its end every time.
+
+Rythme also follows the types with several cases, and the functions given to
+others, like `half` given to `map`:
+
+```rythme
+type Tree = Leaf | Node(left: Tree value: Int right: Tree)
+
+fn height(Leaf) = 0
+fn height(Node(left _ right)) = 1 + max(height(left) height(right))
+
+fn half(sweets: Int) -> Int
+  requires sweets > 0
+  sweets // 2
+end
+
+print(height(Node(Node(Leaf 1 Leaf) 2 Leaf)))
+print(map([12 8] half))
+```
+
+```sortie
+2
+[6 4]
+```
+
+```sh
+rythme verify tree.ry
+```
+
+```text
+rythme verify tree.ry        rythme 5.4.0 · sha256:2958336dfd58
+
+Contracts           PROVED       1 PROVED
+Division by zero    PROVED       1 PROVED
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+tree.ry:12  requires sweets > 0  PROVED   by the integer rules
+
+Relies on, not proved: the integer rules, the compiler, the virtual machine (TESTED); the types written in the code
+Leaves out: the other errors that stop a program, its time and its memory
+
+Overall: FULLY VERIFIED
+```
+
+The promise of `half` holds for each number of the list. And `height` always
+ends: it only calls itself on pieces of the tree, smaller than the tree.
 
 ## Finding what is slow: rythme profile
 

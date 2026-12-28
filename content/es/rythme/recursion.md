@@ -378,7 +378,7 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: demasiadas llamadas anidadas (898779 llamadas en curso)
+error[E014]: demasiadas llamadas anidadas (983040 llamadas en curso)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
@@ -393,7 +393,7 @@ error[E014]: demasiadas llamadas anidadas (898779 llamadas en curso)
         fn suma([x ..resto] acc) = suma(resto acc + x)
   = llamadas en curso (la más reciente primero):
       en `factorial` (×40) llamada en main.ry:1:23
-      … y 898739 llamadas más
+      … y 983000 llamadas más
   = más sobre este error: `rythme explain E014`
 ```
 

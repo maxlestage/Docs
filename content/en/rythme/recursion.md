@@ -379,7 +379,7 @@ print(factorial(5))
 ```
 
 ```text
-error[E014]: too many nested calls (898779 calls in progress)
+error[E014]: too many nested calls (983040 calls in progress)
  --> main.ry:1:23
   |
 1 | fn factorial(n) = n * factorial(n - 1)
@@ -394,7 +394,7 @@ error[E014]: too many nested calls (898779 calls in progress)
         fn add([x ..rest] acc) = add(rest acc + x)
   = call trace (most recent first):
       in `factorial` (×40) called at main.ry:1:23
-      … and 898739 more calls
+      … and 983000 more calls
   = more about this error: `rythme explain E014`
 ```
 

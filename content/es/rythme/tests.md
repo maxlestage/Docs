@@ -328,7 +328,7 @@ rythme verify caramelos.ry
 ```
 
 ```text
-rythme verify caramelos.ry        rythme 5.3.0 · sha256:22b83768f1b5
+rythme verify caramelos.ry        rythme 5.4.0 · sha256:22b83768f1b5
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -360,6 +360,53 @@ claves de los diccionarios: después de `if contains(edades nombre)`, sabe que
 `if is_some(x)`, `unwrap(x)` tiene un valor. Por último, `Termination` vale `PROVED` cuando Rythme sabe
 que el programa siempre termina: cada `while`, y cada función que se llama a sí
 misma, se acerca a su final cada vez.
+
+Rythme sigue también los tipos con varios casos y las funciones dadas a otras,
+como `mitad` dada a `map`:
+
+```rythme
+type Arbol = Hoja | Nodo(izquierda: Arbol valor: Int derecha: Arbol)
+
+fn altura(Hoja) = 0
+fn altura(Nodo(izquierda _ derecha)) = 1 + max(altura(izquierda) altura(derecha))
+
+fn mitad(caramelos: Int) -> Int
+  requires caramelos > 0
+  caramelos // 2
+end
+
+print(altura(Nodo(Nodo(Hoja 1 Hoja) 2 Hoja)))
+print(map([12 8] mitad))
+```
+
+```sortie
+2
+[6 4]
+```
+
+```sh
+rythme verify arbol.ry
+```
+
+```text
+rythme verify arbol.ry        rythme 5.4.0 · sha256:76f265da1bee
+
+Contracts           PROVED       1 PROVED
+Division by zero    PROVED       1 PROVED
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+arbol.ry:12  requires caramelos > 0  PROVED   por las reglas de los enteros
+
+Se apoya en esto, sin haberlo probado: las reglas de los enteros, el compilador, la máquina virtual (TESTED); los tipos escritos en el código
+Deja fuera: los otros errores que detienen un programa, su tiempo y su memoria
+
+Overall: FULLY VERIFIED
+```
+
+La promesa de `mitad` se cumple para cada número de la lista. Y `altura` siempre
+termina: solo se llama a sí misma con trozos del árbol, más pequeños que él.
 
 ## Encontrar lo que es lento: rythme profile
 
