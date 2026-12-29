@@ -199,6 +199,45 @@ Le point de départ, au centre.
 
 Les noms privés (comme `_carre`) sont laissés de côté.
 
+## Donner son programme avec rythme build
+
+`rythme build` fabrique un seul fichier, qui se lance sur un ordinateur
+**sans Rythme**. Prenons ce programme, dans `fib.ry` :
+
+```rythme
+fn fib(n) = if n < 2 then n else fib(n - 1) + fib(n - 2)
+
+print(fib(32))
+```
+
+```text
+2178309
+```
+
+Avec `--native`, il devient du **code machine** : les instructions que le
+processeur lit lui-même, sans interprète entre les deux.
+
+```bash
+rythme build --native fib.ry
+```
+
+```text
+fib est construit pour linux-x86_64 (code machine) : 1 fichier(s) Rythme, 9.5 Mo.
+Il se lance sans Rythme : ./fib
+```
+
+Le programme affiche exactement la même chose, mais plus vite : ici, environ
+0,02 seconde au lieu de 0,1. Un programme qui calcule beaucoup est 3 à 9 fois
+plus rapide ; un programme qui travaille surtout sur des textes ne gagne presque rien.
+
+- La première fois, Rythme télécharge son compilateur (11 Mo). Rien d'autre
+  n'est à installer.
+- `--native` marche sous Linux et macOS. Sous Windows, utilisez
+  `rythme build` sans lui.
+- Les tâches (`async fn`), les fenêtres et `serve` ne peuvent pas encore
+  devenir du code machine : Rythme le dit, avec la ligne. Là aussi,
+  `rythme build` sans `--native` marche.
+
 ## Votre éditeur
 
 Un bon éditeur souligne les erreurs pendant que vous tapez, et affiche
@@ -306,6 +345,8 @@ d'abord dans le dossier du projet (`cd bonjour`).
   marchent sans nom de fichier.
 - `rythme fmt` met le code en forme, `rythme doc` écrit sa documentation à
   partir des commentaires `##`.
+- `rythme build` fait un programme à donner ; avec `--native`, il calcule
+  plus vite.
 - Votre éditeur vous aide grâce à `rythme lsp`.
 - `rythme learn` et `rythme exercise` permettent de s'entraîner.
 
