@@ -308,7 +308,7 @@ l'autre ; `:etapes` montre les étapes d'une expression :
 
 ```text
 $ rythme
-Rythme 5.4.0 — :help pour l'aide, :quit pour quitter
+Rythme 5.5.0 — :help pour l'aide, :quit pour quitter
 ry> 1 + 2
 3
 ry> fn fact(0) = 1

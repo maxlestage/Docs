@@ -327,7 +327,7 @@ rythme prouver bonbons.ry
 ```
 
 ```text
-rythme verify bonbons.ry        rythme 5.4.0 · sha256:54cd2b156bcd
+rythme verify bonbons.ry        rythme 5.5.0 · sha256:54cd2b156bcd
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -388,7 +388,7 @@ rythme prouver arbre.ry
 ```
 
 ```text
-rythme verify arbre.ry        rythme 5.4.0 · sha256:6d73a97e74fd
+rythme verify arbre.ry        rythme 5.5.0 · sha256:6d73a97e74fd
 
 Contracts           PROVED       1 PROVED
 Division by zero    PROVED       1 PROVED
@@ -406,6 +406,67 @@ Overall: FULLY VERIFIED
 
 La promesse de `moitie` est tenue pour chaque nombre de la liste. Et `hauteur` finit
 toujours : elle ne s'appelle que sur des morceaux de l'arbre, plus petits que lui.
+
+Et il suit les nombres à virgule, et trouve seul ce qu'une boucle garde vrai à
+chaque tour. Ici, aucun `invariant` n'est écrit :
+
+```rythme
+fn total(prix: List(Float) remise: Float) -> Float
+  requires all(prix fn(p) = p >= 0.0)
+  requires remise >= 0.0 and remise <= 1.0
+  ensures result >= 0.0
+  somme = 0.0
+  for p in prix do somme += p
+  somme * (1.0 - remise)
+end
+
+fn positifs(xs: List(Int)) -> List(Int)
+  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)
+  gardes = []
+  for x in xs do
+    if x > 0 then gardes = push(gardes x)
+  end
+  gardes
+end
+
+print(total([2.5 4.0] 0.5))
+print(positifs([3 -1 2]))
+```
+
+```sortie
+3.25
+[3 2]
+```
+
+```sh
+rythme prouver panier.ry
+```
+
+```text
+rythme verify panier.ry        rythme 5.5.0 · sha256:bdf3c31fdbd6
+
+Contracts           PROVED       4 PROVED
+Division by zero    NONE
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+panier.ry:4  ensures result >= 0.0                                        PROVED   par les règles des nombres
+    en s'appuyant sur : an element: Float; prix: List(Float); remise: Float; requires all(prix fn(p) = p >= 0.0); requires remise >= 0.0 and remise <= 1.0
+panier.ry:11  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)  PROVED   par les règles des entiers
+    en s'appuyant sur : an element: Int; xs: List(Int)
+panier.ry:19  requires all(prix fn(p) = p >= 0.0)                         PROVED   par les règles des entiers
+panier.ry:19  requires remise >= 0.0 and remise <= 1.0                    PROVED   par les règles des entiers
+
+S'appuie sur ceci, sans l'avoir prouvé : les règles des nombres, le compilateur, la machine virtuelle (TESTED) ; les types écrits dans le code
+Laisse de côté : les autres erreurs qui arrêtent un programme, son temps et sa mémoire
+
+Overall: FULLY VERIFIED
+```
+
+`somme` ne passe jamais sous 0, et `gardes` n'a que des nombres positifs : Rythme
+l'a vu dans les boucles. Quand il ne trouve pas, il dit `CHECKED` : écrivez
+alors un `invariant`.
 
 ## Trouver ce qui est lent : rythme profile
 

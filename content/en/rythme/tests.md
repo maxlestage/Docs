@@ -327,7 +327,7 @@ rythme verify sweets.ry
 ```
 
 ```text
-rythme verify sweets.ry        rythme 5.4.0 · sha256:9936f852c9b3
+rythme verify sweets.ry        rythme 5.5.0 · sha256:9936f852c9b3
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -387,7 +387,7 @@ rythme verify tree.ry
 ```
 
 ```text
-rythme verify tree.ry        rythme 5.4.0 · sha256:2958336dfd58
+rythme verify tree.ry        rythme 5.5.0 · sha256:2958336dfd58
 
 Contracts           PROVED       1 PROVED
 Division by zero    PROVED       1 PROVED
@@ -405,6 +405,67 @@ Overall: FULLY VERIFIED
 
 The promise of `half` holds for each number of the list. And `height` always
 ends: it only calls itself on pieces of the tree, smaller than the tree.
+
+And it follows decimal numbers, and finds by itself what a loop keeps true at each
+turn. Here, no `invariant` is written:
+
+```rythme
+fn total(prices: List(Float) discount: Float) -> Float
+  requires all(prices fn(p) = p >= 0.0)
+  requires discount >= 0.0 and discount <= 1.0
+  ensures result >= 0.0
+  sum = 0.0
+  for p in prices do sum += p
+  sum * (1.0 - discount)
+end
+
+fn positives(xs: List(Int)) -> List(Int)
+  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)
+  kept = []
+  for x in xs do
+    if x > 0 then kept = push(kept x)
+  end
+  kept
+end
+
+print(total([2.5 4.0] 0.5))
+print(positives([3 -1 2]))
+```
+
+```sortie
+3.25
+[3 2]
+```
+
+```sh
+rythme verify cart.ry
+```
+
+```text
+rythme verify cart.ry        rythme 5.5.0 · sha256:7073c6d671d8
+
+Contracts           PROVED       4 PROVED
+Division by zero    NONE
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+cart.ry:4  ensures result >= 0.0                                          PROVED   by the rules of numbers
+    relying on: an element: Float; discount: Float; prices: List(Float); requires all(prices fn(p) = p >= 0.0); requires discount >= 0.0 and discount <= 1.0
+cart.ry:11  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)  PROVED   by the integer rules
+    relying on: an element: Int; xs: List(Int)
+cart.ry:19  requires all(prices fn(p) = p >= 0.0)                         PROVED   by the integer rules
+cart.ry:19  requires discount >= 0.0 and discount <= 1.0                  PROVED   by the integer rules
+
+Relies on, not proved: the rules of numbers, the compiler, the virtual machine (TESTED); the types written in the code
+Leaves out: the other errors that stop a program, its time and its memory
+
+Overall: FULLY VERIFIED
+```
+
+`sum` never goes below 0, and `kept` has only positive numbers: Rythme saw it in
+the loops. When it does not find it, it says `CHECKED`: write an `invariant`
+then.
 
 ## Finding what is slow: rythme profile
 

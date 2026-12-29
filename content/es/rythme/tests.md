@@ -328,7 +328,7 @@ rythme verify caramelos.ry
 ```
 
 ```text
-rythme verify caramelos.ry        rythme 5.4.0 · sha256:22b83768f1b5
+rythme verify caramelos.ry        rythme 5.5.0 · sha256:22b83768f1b5
 
 Contracts           BROKEN       2 PROVED, 1 BROKEN
 Division by zero    PROVED       1 PROVED
@@ -389,7 +389,7 @@ rythme verify arbol.ry
 ```
 
 ```text
-rythme verify arbol.ry        rythme 5.4.0 · sha256:76f265da1bee
+rythme verify arbol.ry        rythme 5.5.0 · sha256:76f265da1bee
 
 Contracts           PROVED       1 PROVED
 Division by zero    PROVED       1 PROVED
@@ -407,6 +407,67 @@ Overall: FULLY VERIFIED
 
 La promesa de `mitad` se cumple para cada número de la lista. Y `altura` siempre
 termina: solo se llama a sí misma con trozos del árbol, más pequeños que él.
+
+También sigue los números con decimales, y encuentra solo lo que un bucle mantiene
+en cada vuelta. Aquí no se escribe ningún `invariant`:
+
+```rythme
+fn total(precios: List(Float) descuento: Float) -> Float
+  requires all(precios fn(p) = p >= 0.0)
+  requires descuento >= 0.0 and descuento <= 1.0
+  ensures result >= 0.0
+  suma = 0.0
+  for p in precios do suma += p
+  suma * (1.0 - descuento)
+end
+
+fn positivos(xs: List(Int)) -> List(Int)
+  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)
+  guardados = []
+  for x in xs do
+    if x > 0 then guardados = push(guardados x)
+  end
+  guardados
+end
+
+print(total([2.5 4.0] 0.5))
+print(positivos([3 -1 2]))
+```
+
+```sortie
+3.25
+[3 2]
+```
+
+```sh
+rythme verify carrito.ry
+```
+
+```text
+rythme verify carrito.ry        rythme 5.5.0 · sha256:d2a3f2494559
+
+Contracts           PROVED       4 PROVED
+Division by zero    NONE
+Index in range      NONE
+Value to unwrap     NONE
+Termination         PROVED
+
+carrito.ry:4  ensures result >= 0.0                                       PROVED   por las reglas de los números
+    apoyándose en: an element: Float; descuento: Float; precios: List(Float); requires all(precios fn(p) = p >= 0.0); requires descuento >= 0.0 and descuento <= 1.0
+carrito.ry:11  ensures all(result fn(x) = x > 0) and len(result) <= len(xs)  PROVED   por las reglas de los enteros
+    apoyándose en: an element: Int; xs: List(Int)
+carrito.ry:19  requires all(precios fn(p) = p >= 0.0)                     PROVED   por las reglas de los enteros
+carrito.ry:19  requires descuento >= 0.0 and descuento <= 1.0             PROVED   por las reglas de los enteros
+
+Se apoya en esto, sin haberlo probado: las reglas de los números, el compilador, la máquina virtual (TESTED); los tipos escritos en el código
+Deja fuera: los otros errores que detienen un programa, su tiempo y su memoria
+
+Overall: FULLY VERIFIED
+```
+
+`suma` nunca baja de 0, y `guardados` solo tiene números positivos: Rythme lo vio
+en los bucles. Cuando no lo encuentra, dice `CHECKED`: escriba entonces un
+`invariant`.
 
 ## Encontrar lo que es lento: rythme profile
 
