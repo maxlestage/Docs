@@ -522,6 +522,39 @@ times faster:
 
 Measure first, change after: the slow place is seldom the one you think.
 
+## Comparing two ways: rythme bench
+
+Two programs give the same answer. Which one is faster? Here is `loop.ry`:
+
+```rythme
+total = 0
+for n in 1..200000 do total += n
+print(total)
+```
+
+and `formula.ry`:
+
+```rythme
+n = 200000
+print(n * (n + 1) // 2)
+```
+
+```sh
+rythme bench loop.ry formula.ry
+```
+
+```text
+  program        time             between
+  loop.ry     9.94 ms  9.88 ms – 10.16 ms
+  formula.ry  2.24 ms   2.12 ms – 2.39 ms  4.4 times as fast
+
+30 runs of each, start included. The time is the median; 8 runs in 10 are in between.
+```
+
+Rythme runs each program several times, because a single run may come at a bad
+moment. It speaks of a difference only when it is certain. Your times will be
+different: what matters is the gap between the two.
+
 ## Where to put your tests
 
 **Next to the code.** It's the simplest way: the tests of a function sit

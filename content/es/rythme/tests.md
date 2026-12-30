@@ -524,6 +524,39 @@ de diez veces más rápido:
 
 Mide primero, cambia después: el sitio lento rara vez es el que crees.
 
+## Comparar dos maneras: rythme bench
+
+Dos programas dan la misma respuesta. ¿Cuál es más rápido? Este es `bucle.ry`:
+
+```rythme
+total = 0
+for n in 1..200000 do total += n
+print(total)
+```
+
+y `formula.ry`:
+
+```rythme
+n = 200000
+print(n * (n + 1) // 2)
+```
+
+```sh
+rythme bench bucle.ry formula.ry
+```
+
+```text
+  programa     tiempo               entre
+  bucle.ry    9.89 ms  9.82 ms – 10.00 ms
+  formula.ry  2.13 ms   2.04 ms – 2.22 ms  4.6 veces más rápido
+
+30 ejecuciones de cada uno, arranque incluido. El tiempo es la mediana; 8 de cada 10 ejecuciones están en el intervalo.
+```
+
+Rythme ejecuta cada programa varias veces, porque una sola ejecución puede caer
+en un mal momento. Solo habla de una diferencia cuando es segura. Tus tiempos
+serán distintos: lo que cuenta es la distancia entre los dos.
+
 ## Dónde guardar las pruebas
 
 **Junto al código.** Es lo más sencillo: las pruebas de una función están

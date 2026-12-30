@@ -398,6 +398,7 @@ Voir [les modules](modules.md).
 | `ensures result >= 0` | ce qu'elle garantit |
 | `rythme prouver f.ry` | dire quelles promesses sont prouvées, sans lancer |
 | `rythme profile f.ry` | dire où le programme passe son temps |
+| `rythme bench a.ry b.ry` | dire lequel est le plus rapide |
 | `rythme build f.ry` | faire un programme à donner, qui marche sans Rythme |
 | `rythme build --native f.ry` | le même en code machine, plus rapide pour calculer |
 

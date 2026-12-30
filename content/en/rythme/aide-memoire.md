@@ -397,6 +397,7 @@ See [modules](modules.md).
 | `ensures result >= 0` | what it guarantees |
 | `rythme verify f.ry` | say which promises are proved, without running |
 | `rythme profile f.ry` | say where the program spends its time |
+| `rythme bench a.ry b.ry` | say which one is faster |
 | `rythme build f.ry` | make a program to give away, which runs without Rythme |
 | `rythme build --native f.ry` | the same in machine code, faster to calculate |
 
