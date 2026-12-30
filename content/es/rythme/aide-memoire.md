@@ -400,6 +400,7 @@ Ver [los módulos](modules.md).
 | `rythme bench a.ry b.ry` | decir cuál es más rápido |
 | `rythme build f.ry` | hacer un programa para regalar, que funciona sin Rythme |
 | `rythme build --native f.ry` | lo mismo en código máquina, más rápido para calcular |
+| `rythme build --for wasm f.ry` | un solo archivo para todos los sistemas (WebAssembly) |
 
 ```rythme
 fn cuadrado(x) = x * x

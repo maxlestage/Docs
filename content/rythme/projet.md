@@ -234,6 +234,17 @@ plus rapide ; un programme qui travaille surtout sur des textes ne gagne presque
   n'est à installer.
 - `--native` marche sous Linux, macOS et Windows, avec tous les programmes.
 
+Et pour un ordinateur d'un autre genre que le vôtre, `--for` : `--for windows-x86_64`,
+`--for macos-arm64`... Avec `--for wasm`, un seul fichier marche sur tous, dans un
+programme comme [wasmtime](https://wasmtime.dev) :
+
+```bash
+rythme build --for wasm fib.ry
+wasmtime --dir . fib.wasm
+```
+
+Il calcule, affiche et lit des fichiers comme ailleurs, sans réseau ni fenêtre.
+
 ## Votre éditeur
 
 Un bon éditeur souligne les erreurs pendant que vous tapez, et affiche

@@ -401,6 +401,7 @@ Voir [les modules](modules.md).
 | `rythme bench a.ry b.ry` | dire lequel est le plus rapide |
 | `rythme build f.ry` | faire un programme à donner, qui marche sans Rythme |
 | `rythme build --native f.ry` | le même en code machine, plus rapide pour calculer |
+| `rythme build --for wasm f.ry` | un seul fichier pour tous les systèmes (WebAssembly) |
 
 ```rythme
 fn carre(x) = x * x
