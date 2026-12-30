@@ -230,13 +230,9 @@ Le programme affiche exactement la même chose, mais plus vite : ici, environ
 0,02 seconde au lieu de 0,1. Un programme qui calcule beaucoup est 3 à 9 fois
 plus rapide ; un programme qui travaille surtout sur des textes ne gagne presque rien.
 
-- La première fois, Rythme télécharge son compilateur (11 Mo). Rien d'autre
+- La première fois, Rythme télécharge son compilateur (15 Mo). Rien d'autre
   n'est à installer.
-- `--native` marche sous Linux et macOS. Sous Windows, utilisez
-  `rythme build` sans lui.
-- Les tâches (`async fn`), les fenêtres et `serve` ne peuvent pas encore
-  devenir du code machine : Rythme le dit, avec la ligne. Là aussi,
-  `rythme build` sans `--native` marche.
+- `--native` marche sous Linux, macOS et Windows, avec tous les programmes.
 
 ## Votre éditeur
 

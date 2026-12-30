@@ -100,7 +100,7 @@ rythme version
 ```
 
 ```text
-rythme 5.6.0
+rythme 5.7.0
 ```
 
 Si la terminal responde «comando no encontrado», ciérrala, vuelve a abrirla
@@ -121,7 +121,7 @@ Escribe `rythme` sin nada más: es el **modo interactivo** (también se dice
 el resultado enseguida. Es una calculadora muy sabia.
 
 ```text
-Rythme 5.6.0 — :help para la ayuda, :quit para salir
+Rythme 5.7.0 — :help para la ayuda, :quit para salir
 ry> 1 + 2
 3
 ry> nombre = "Ada"

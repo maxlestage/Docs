@@ -399,7 +399,7 @@ Voir [les modules](modules.md).
 | `rythme prouver f.ry` | dire quelles promesses sont prouvées, sans lancer |
 | `rythme profile f.ry` | dire où le programme passe son temps |
 | `rythme build f.ry` | faire un programme à donner, qui marche sans Rythme |
-| `rythme build --native f.ry` | le même en code machine, plus rapide pour calculer (Linux, macOS) |
+| `rythme build --native f.ry` | le même en code machine, plus rapide pour calculer |
 
 ```rythme
 fn carre(x) = x * x
